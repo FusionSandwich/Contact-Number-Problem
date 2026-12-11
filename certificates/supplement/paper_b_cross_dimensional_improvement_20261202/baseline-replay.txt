@@ -1,0 +1,12 @@
+PASS: graph_census
+PASS: inherited_exposure_geometry_gates
+PASS: ten_short_pair_wheel
+PASS: paid_six_star_and_first_transfer
+PASS: exact_coefficient_final
+PASS: optimized_final_rejected
+PASS: higher_degree_scalar_and_wheel_negative_controls
+PASS: marked_split_wheel_interval_bounds
+PASS: six-star face area exclusions
+PASS: individual degree-seven through degree-eleven prices
+PASS: 36 source hashes match before and after replay
+PASS: manifest SHA-256 aeab41d35594e378223bc77fa4304ff2e78285e4273b38ab66faf816e8623e61

@@ -1,0 +1,121 @@
+\section{Original protection and retained volume}\label{sec:protected}
+Write $d_X(x)$ for original degree. Input (H1) gives $d_X(x)\le12$:
+each contact contributes one and the remaining annular weights are
+nonnegative. If $d_X(x)=12$, a further point at distance in $(1,63/50)$
+would contribute a positive weight, so no such point exists.
+
+Let $Z=\{x:d_X(x)<12\}$ and
+\[
+ C_X=\{x:d_X(x)=12,\ \#(N_X(x)\cap Z)\le1\}.
+\]
+For two neighbours of $x\in C_X$, at least one is a full original
+site. Applying its gap proves their separation is one or at least
+$63/50$. The local classification input therefore applies to the
+original twelve-neighbour shell of $x$.
+
+\begin{lemma}\label{lem:protected}
+We have $|X\setminus C_X|\le13D(X)$. There exists a legal residual
+$Y\subseteq X$ with $D(Y)\le D(X)$, every degree at least six, every
+degree-six site in the original $C_X$, and
+\[
+ |Y\cap C_X|\ge N-14D(X)+D(Y).
+\]
+\end{lemma}
+\begin{proof}
+Handshake gives $2D=\sum_x(12-d_X(x))$, hence $z=|Z|\le2D$.
+If $R$ denotes the full sites with at least two neighbours in $Z$,
+then $X\setminus C_X=Z\sqcup R$ and
+\[
+ 2|R|\le e(Z,X\setminus Z)
+ =12z-2D-2E(Z).
+\]
+Thus $|X\setminus C_X|\le7z-D-E(Z)\le13D$.
+Delete a current site of degree at most five, or a current
+degree-six site outside the frozen $C_X$, until neither is possible.
+A deletion of degree $a$ changes deficit by $a-6$.
+The number $\ell$ of deletions with $a\le5$ is at most $D(X)-D(Y)$;
+only these deletions can remove protected sites.
+Consequently $|C_X\cap Y|\ge|C_X|-\ell\ge N-14D(X)+D(Y)$.
+Deletion creates no contacts, so any terminal degree-six shell is a
+six-subset of its original native twelve-shell.
+\end{proof}
+
+\begin{lemma}[Original native cells]\label{lem:nativecell}
+In contact-distance-two coordinates the full original Voronoi cell
+at a protected centre has volume $4\sqrt2$ and lies in the closed
+ball of radius $\sqrt2<r$.
+\end{lemma}
+\begin{proof}
+Translate the protected centre to the origin and double all original
+coordinates. For a native shell $S$ of radius two, its shell cell is
+$P(S)=\{p:p\cdot s\le2\ (s\in S)\}$.
+One FCC shell consists of all permutations of
+$(\pm\sqrt2,\pm\sqrt2,0)$, with independent signs.
+Its inequalities are
+$|x|+|y|,|x|+|z|,|y|+|z|\le\sqrt2$.
+To bound its radius, order the absolute coordinates as $0\le a\le b\le c$.
+Then $a^2\le bc$, so $a^2+b^2+c^2\le(b+c)^2\le2$.
+After dividing coordinates by $\sqrt2$, at a first coordinate
+$a\in[0,1]$ the positive-quadrant section has area
+$1/2-a^2$ for $a\le1/2$ and $(1-a)^2$ for $a\ge1/2$.
+The positive octant has volume
+$\int_0^{1/2}(1/2-a^2)\,da+\int_{1/2}^1(1-a)^2\,da=1/4$.
+All eight octants and the scaling Jacobian $(\sqrt2)^3$ therefore give
+physical volume $8(1/4)(\sqrt2)^3=4\sqrt2$.
+
+For HCP take the six equatorial vectors
+$(2\cos(k\pi/3),2\sin(k\pi/3),0)$, $k=0,\ldots,5$, and the six vectors
+\[
+ (1,1/\sqrt3,\pm2\sqrt{2/3}),\quad
+ (-1,1/\sqrt3,\pm2\sqrt{2/3}),\quad
+ (0,-2/\sqrt3,\pm2\sqrt{2/3}).
+\]
+Both layers have the same three horizontal positions, as required for HCP.
+For a cell point use physical coordinates $(A,\sqrt3 B,\sqrt6 C)$.
+The exact shell-cell inequalities are
+\[
+ |A|\le1,\quad |A|+3|B|\le2,\quad
+ |A|+B+4|C|\le2,\quad -B+2|C|\le1.
+\]
+Here $a=|A|\in[0,1]$ and
+\[
+ (a-2)/3\le B\le(2-a)/3,\qquad
+ |C|\le\min((2-a-B)/4,(1+B)/2).
+\]
+Integrating this half-height across the two branches split at $B=-a/3$
+gives $1/2-a/3$. Including both signs of $C$ and $A$ gives rational
+coordinate volume $4/3$. The Jacobian is $3\sqrt2$, giving
+volume $4\sqrt2$.
+For completeness, the whole-cell radius bound also follows directly.
+If $B\ge-a/3$, put $v=(a+3B)/2\in[0,1]$ and bound the squared norm by
+$g=3a^2/2+3v^2/2-av-a-v+3/2$.
+Then
+\[
+ 2-g=\tfrac32a(1-a)+\tfrac32v(1-v)
+                  +\tfrac12((1-a)(1-v)+av)\ge0.
+\]
+If $B\le-a/3$, put $v=-3B\in[a,2-a]$; the squared norm is at most
+$a^2+(v-1)^2/2+1\le2$, with remaining difference
+$(1-a)(3a+1)/2$.
+
+No further original site cuts either shell cell. All points in this
+paragraph remain in doubled coordinates and have mutual separation at
+least two. For a site $q\ne0$ outside $S$, expanding $\|q-s\|^2\ge4$
+and using $\|s\|^2=4$ gives
+$q\cdot s\le\|q\|^2/2$.
+Thus $4q/\|q\|^2\in P(S)$ and the radius bound implies $\|q\|^2\ge8$.
+For $p\in P(S)$,
+$2p\cdot q\le2\sqrt2\|q\|\le\|q\|^2$, the full Voronoi inequality.
+This proves equality of shell and full original cells.
+Orthogonal maps preserve the conclusions.
+\end{proof}
+
+Distinct original Voronoi cells meet only on affine bisector planes,
+which have volume zero. In the doubled configuration $2X$, the cell at
+$2y$ lies in $\overline B(2y,\sqrt2)\subset\overline B(2y,r)$.
+Retaining these original cells at sites in
+$Y\cap C_X$, rather than rebuilding cells in $Y$, therefore gives
+\[
+ \vol U_r(2Y)\ge4\sqrt2\,|Y\cap C_X|
+ \ge4\sqrt2\max(0,N-14D(X)+D(Y)). \tag{V}
+\]

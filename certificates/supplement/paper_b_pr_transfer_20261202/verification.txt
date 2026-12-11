@@ -1,0 +1,22 @@
+Six contacts, eight short pairs, distorted: 1.893945448779 < 47453/25000
+Six contacts, eight exact pairs, eligible count capped at 0: 1.895644180896 < 47453/25000
+Six contacts, eight exact pairs, eligible count capped at 1: 1.896391884903 < 47453/25000
+Six contacts, eight exact pairs, eligible count capped at 2: 1.897140429227 < 47453/25000
+Six contacts, nine short pairs with large total distortion: 1.894921943271 < 47453/25000
+Six contacts, two distortions totaling at least .207: 1.897864146151 < 47453/25000
+Six contacts, no-hub hexagon, two distortions: 1.898114362364 < 47453/25000
+Six contacts, quadrilateral and pentagon, two distortions: 1.896065370430 < 47453/25000
+Six contacts, no-hub hexagon, at least three distortions: 1.894034899954 < 47453/25000
+Six contacts, quadrilateral and pentagon, at least three distortions: 1.894406738746 < 47453/25000
+Seven contacts, marked wheel with 0 eligible extra pairs: 1.893859206135 < 47447/25000
+Seven contacts, marked wheel with 1 eligible extra pairs: 1.892354654246 < 47447/25000
+Seven contacts, marked wheel with 2 eligible extra pairs: 1.890850250958 < 47447/25000
+Seven contacts, marked wheel with 3 eligible extra pairs: 1.889345996244 < 47447/25000
+Seven contacts, marked wheel with 4 eligible extra pairs: 1.887841890077 < 47447/25000
+Eleven contacts, inherited alternatives: 1.857054381521 < 236/125
+Eleven contacts, opposite the distorted rim is a triangle: 1.887687695641 < 236/125
+Eleven contacts, opposite the distorted rim is a quadrilateral: 1.887687695641 < 236/125
+Eleven contacts, opposite the distorted rim is a hexagon: 1.882818182048 < 236/125
+Transfer n=37, universal floor: margin >= 0.000607236888
+Transfer n=37, retained floor: margin >= 0.000559856022
+PASS: unrestricted all-cardinality coefficient in (4.04433501080545593877, 4.04433501080545593878)

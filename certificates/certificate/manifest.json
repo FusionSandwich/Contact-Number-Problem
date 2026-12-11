@@ -1,0 +1,123 @@
+{
+  "sha256": {
+    "paper_b_uniform_split_wheel_20261202/PROOF.md": "6f7e71a291417a0d08cb60fe6f1034e425d751e30a7cc76b0c2803c7b3017770",
+    "paper_b_uniform_split_wheel_20261202/verify_uniform.py": "c6d3c79e83332b3d10a73b69a41c14d705c0b8a7157669d7fccb5654ce63e323",
+    "paper_b_uniform_40306_20261202/PROOF.md": "dfc908bdf6e31b79a4e8b34d1f558884db8b550421f83176b71f046e3d30e893",
+    "paper_b_uniform_40306_20261202/verify_40306.py": "5b2c65637206409cc1ac98fd3caa1736eb6b9ad230b92e578766ada4cd8adeca",
+    "paper_b_above_four_all_cardinality_20261123/PROOF.md": "290c5993f61f979cd70b028630f3a631f817fd3e6ce6479e0543e2f561c9d244",
+    "paper_b_above_four_all_cardinality_20261123/verify_census.py": "eea17a9198af03a0f84447ca9905837a6c0476af7a6fa0514b140c00b920b3da",
+    "paper_b_above_four_all_cardinality_20261123/verify_exposure.py": "074daddc5224d5d351a3e57143f19e9590160d10c08ee0e71e3d37a3d65fc143",
+    "paper_b_above_four_all_cardinality_20261123/verify_transfer.py": "82bfdb6598277bbe1feec3460abdfe2d450d649800adc2ebc771a498bfeb8139",
+    "paper_b_all_cardinality_20261123/PROOF.md": "e75ea5dad9d9ebde8445284a9b64b51711697627d6da46ab17b22d2a3ffb3fa4",
+    "paper_b_all_cardinality_20261123/verify_six_star.py": "5d32dcc6c8ed1201b6c6dd5b11a17b34819df41a9ccacaf04b1d3813974797b2",
+    "paper_b_scope_compile_audit_20261123/baseline/physical_shell_cert_20261029.py": "1a1e004d65a7c3a3aa341d6e6868409184e7e683b0713f09519ad5a3b9fee893",
+    "paper_b_scope_compile_audit_20261123/baseline/verify_nine_short_graphs_exact.py": "d83e9bc111140d6fbd94d5813aa794ff69a96d8e00fe0bac41102fe199f09bad",
+    "paper_b_split_wheel_candidate_20261116/verify_split_wheel.py": "a83e8cb0d440451a82a644e7a5552508088a98e0dd9903ce814cb6cda3b86156",
+    "paper_b_split_wheel_candidate_20261116/verification/referee_checks.py": "72f8950eb40187e3bf600619c1b6eefef93dc8d964c8aff877c732849bc7761c",
+    "paper_b_split_wheel_candidate_20261116/verification/verify_actual_scalar_admission.py": "d7f1959901d8efb3a3b84c35aff3c688ef97239e3176c736a01c7359ad4db98e",
+    "paper_b_split_wheel_candidate_20261116/verification/verify_native_six_exact.py": "3e090e93f9477a6f8821a0011e4515ac07140a61451d1696448a346c8c827bf7",
+    "paper_b_split_wheel_candidate_20261116/verification/wheel/verify_wheel_gates.py": "3c1bfe0232abf76a12fe8579e74a6aedf474d434a74ec8719343085ee72d7b18",
+    "paper_b_split_wheel_candidate_20261116/verification/certificates/face_duals_20261115.json": "5546d21af29869fb89216e192c30828c11dc5b7b96a67f51d8748d621fc5fe77",
+    "paper_b_split_wheel_candidate_20261116/verification/certificates/native6_exact_referee_receipt.json": "9304ef4bbc62dc674960137099b04fbbe9016c95f165b36d7dcde5fe7906c961",
+    "paper_b_split_wheel_candidate_20261116/verification/code/emit_face_duals_20261115.py": "c116f9cd5ef9513c38f214de326af2d0dcff7ddd5ee59974b2d12a0e674a155a",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_best_candidate.py": "3d261dca9f1d582a3291b5a1f0470635b6d86f4b8c67af829bcae091b18dcec1",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_degree11.py": "39a2b9aea8255208d5567f3e0779b703ccde2ca27a7fc20a86cb0e85cca817b1",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_geometry.py": "b4d7d47d3ac6f4b017f0f98991e632cd5d82ad1dfc398457aad55fcdb38630e1",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_interval.py": "2a7e167c177fa60720edd355c2f4bf741f8797469d895d609880570757c1bf83",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_native6.py": "956dc16119052a88d5942f1a206801f31f7745a5496109a817e0739496315933",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_rows.py": "535ba8c5780992e7704d5c2bc4c1d74d49f0db44886276fa8c01a71883137e42",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_transfer.py": "bd49ab4a02e6ede9d22b84bb6ca6f7f0c2dae3ba79a8856106174556d856d052",
+    "paper_b_split_wheel_candidate_20261116/verification/code/pb_wheel.py": "f729e57b53203c67dca62b84476c751c58fa42be69e808fc1755a6b1d3c75522",
+    "paper_b_split_wheel_candidate_20261116/manuscript/sections/preliminaries.tex": "6b6c78dd9c1871991e1a1bc8789ed5c21d805be833b52f6cd23ea999e629e073",
+    "paper_b_split_wheel_candidate_20261116/manuscript/sections/protected.tex": "64f11ca30a6ca06ac15a44c1e4e0dc028fe38d8f4d6069d9442386ddf0782406",
+    "paper_b_split_wheel_candidate_20261116/manuscript/sections/triangles_quad.tex": "235780af0b4c4f90473b782f6aadc672ed20b44a1cc3a66313af9de37b6717a6",
+    "paper_b_split_wheel_candidate_20261116/manuscript/sections/wheel.tex": "c9b8cba4493d5fb6efabaea2d6df89cafdca37d3eef46f26d85430dce9e20d9d",
+    "paper_b_split_wheel_candidate_20261116/manuscript/sections/scalar_native.tex": "75ae95b12424fcdfdd4c72312f26fedf9d18afe2ef62129eb0f3ba2a8c930822",
+    "paper_b_split_wheel_candidate_20261116/manuscript/sections/debit_transfer.tex": "0997764eb54ce788df716cf896f931539f14810c2c66cbb14aa900928476a88b",
+    "replay.py": "2724e4c2a3f216fa2f5f09a74049332dd983bfe03da75271beab79f97d4c0414",
+    "verify_manuscript_gates.py": "2a116923db1f8c931c970de3f30bb47c3d9ab4316b9791242e862e0b1605cfed"
+  },
+  "checks": {
+    "graph_census": {
+      "source": "paper_b_above_four_all_cardinality_20261123/verify_census.py",
+      "argv": [
+        "-B",
+        "verify_census.py"
+      ],
+      "code": 0,
+      "required_output": "PASS: surviving [4,5] rotations and both hexagon triangulations",
+      "cwd": "paper_b_above_four_all_cardinality_20261123"
+    },
+    "inherited_exposure_geometry_gates": {
+      "source": "paper_b_above_four_all_cardinality_20261123/verify_exposure.py",
+      "argv": [
+        "-B",
+        "verify_exposure.py"
+      ],
+      "code": 0,
+      "required_output": "Nine-edge quadrilateral/pentagon",
+      "cwd": "paper_b_above_four_all_cardinality_20261123"
+    },
+    "ten_short_pair_wheel": {
+      "source": "paper_b_all_cardinality_20261123/verify_six_star.py",
+      "argv": [
+        "-B",
+        "verify_six_star.py"
+      ],
+      "code": 0,
+      "required_output": "Ten-edge wheel: price <=",
+      "cwd": "paper_b_all_cardinality_20261123"
+    },
+    "paid_six_star_and_first_transfer": {
+      "source": "paper_b_uniform_40306_20261202/verify_40306.py",
+      "argv": [
+        "-B",
+        "verify_40306.py"
+      ],
+      "code": 0,
+      "required_output": "PASS: D > 20153/5000",
+      "cwd": "paper_b_uniform_40306_20261202"
+    },
+    "exact_coefficient_final": {
+      "source": "paper_b_uniform_split_wheel_20261202/verify_uniform.py",
+      "argv": [
+        "-B",
+        "verify_uniform.py"
+      ],
+      "code": 0,
+      "required_output": "PASS: exact uniform coefficient",
+      "cwd": "paper_b_uniform_split_wheel_20261202"
+    },
+    "optimized_final_rejected": {
+      "source": "paper_b_uniform_split_wheel_20261202/verify_uniform.py",
+      "argv": [
+        "-O",
+        "-B",
+        "verify_uniform.py"
+      ],
+      "code": 1,
+      "required_output": "Exact gates require enabled assertions",
+      "cwd": "paper_b_uniform_split_wheel_20261202"
+    },
+    "higher_degree_scalar_and_wheel_negative_controls": {
+      "source": "paper_b_split_wheel_candidate_20261116/verification/referee_checks.py",
+      "argv": [
+        "-B",
+        "verification/referee_checks.py"
+      ],
+      "code": 0,
+      "required_output": "PASS_REFEREE_EXACT_CHECKS",
+      "cwd": "paper_b_split_wheel_candidate_20261116"
+    },
+    "marked_split_wheel_interval_bounds": {
+      "source": "paper_b_split_wheel_candidate_20261116/verify_split_wheel.py",
+      "argv": [
+        "-B",
+        "verify_split_wheel.py"
+      ],
+      "code": 0,
+      "required_output": "PASS_SPLIT_WHEEL_INTERVAL_GATES",
+      "cwd": "paper_b_split_wheel_candidate_20261116"
+    }
+  }
+}

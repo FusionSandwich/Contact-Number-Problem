@@ -1,0 +1,288 @@
+\section{Triangle domain and analytic formulas}
+Throughout this section put $s=\pi/3$, $t=\arccos(1/3)$,
+$A_-=\arccos(7/16)$, $A_+=\arccos(1/9)$ and
+$E_0=T_{\min}=3t-\pi$. A triangle denotes its minor convex region.
+For side lengths $a,b,c\in[s,t]$, put $x=\cos a,y=\cos b,z=\cos c$ and
+\[
+ D=1+2xyz-x^2-y^2-z^2,\qquad Q=1+x+y+z.
+\]
+Every triple in this closed cube is a nondegenerate spherical triangle:
+the strict triangle inequalities follow from $t<2s$, and its perimeter is
+at most $3t<2\pi$. Also $D\ge1/2$: each partial derivative of $D$ in
+$x,y,z\in[1/3,1/2]$ is negative, and the value at $(1/2,1/2,1/2)$ is $1/2$.
+The spherical cosine and half-area formulas give
+\[
+ \cos A=\frac{x-yz}{\sqrt{1-y^2}\sqrt{1-z^2}},\qquad
+ E(a,b,c)=2\arctan\frac{\sqrt D}{Q}.
+\]
+In the cosine expression the derivatives in $y,z$ have the signs of
+$xy-z,xz-y$, respectively, and are negative throughout the cube.
+The derivative in $x$ is positive. Thus the extrema are at cube corners,
+giving $\cos A\in[1/9,7/16]$, and likewise for the other angles. In particular
+all angles lie in $[A_-,A_+]\subset(\pi/3,\pi/2)$.
+
+Differentiating the half-area formula and simplifying gives
+\begin{equation}\label{eq:variation}
+ \frac{\partial E}{\partial a}
+ =\frac{\sin a}{1+\cos a}
+   \frac{1+\cos a-\cos b-\cos c}{\sqrt D}.
+\end{equation}
+The numerator is at least $1+1/3-1/2-1/2=1/3$ on the cube.
+Therefore $E$ increases in each side there, and
+\begin{equation}\label{eq:base} E(a,b,c)\ge E(s,s,s)=E_0.\end{equation}
+All formulas here also follow by the spherical cosine law and Girard's
+formula, so they do not require a variational assumption about realizations
+inside a larger packing.
+
+Define, on the somewhat larger interval $0\le q\le\pi/2-t$,
+\[
+ h(q)=2\arctan\frac{\sin(t+q)}{3+\cos(t+q)}-E_0.
+\]
+This interval includes every positive corner excess needed below. Direct
+differentiation and $E(s,s,s)=E_0$ give
+\begin{equation}\label{eq:h}
+ h(0)=0,\quad h'(q)=\frac{1+3\cos(t+q)}{5+3\cos(t+q)}\in[1/5,1/3],
+ \quad h''(q)=\frac{-12\sin(t+q)}{(5+3\cos(t+q))^2}<0.
+\end{equation}
+Thus $h$ is increasing and concave, and $0\le h(q)\le q/3$.
+
+\begin{theorem}[Joint corner inequality]\label{thm:joint}
+Every minor spherical triangle with all three sides in the closed interval
+$[s,t]$, and angles $A,B,C$, satisfies
+\[
+ E(a,b,c)\ge E_0+h(\pos{A-t})+h(\pos{B-t})+h(\pos{C-t}).
+\]
+\end{theorem}
+\begin{proof}
+Count angles strictly greater than $t$; an angle equal to $t$ has zero charge.
+If there are none, use \eqref{eq:base}.
+
+If just $A>t$, hold this included angle fixed and write $b,c$ for its
+two spokes. With $k=\tan(b/2)\tan(c/2)$ the half-area formula is
+\[
+ E=2\arctan\frac{k\sin A}{1+k\cos A}.
+\]
+It increases in $k$, since $\sin A>0$ and $1+k\cos A>0$.
+As $b,c\ge s$, it is at least
+$2\arctan(\sin A/(3+\cos A))=E_0+h(A-t)$.
+
+Suppose just $A,B>t$. The side $c$ between these two angles satisfies
+$c\ge s$, so the angle cosine law implies
+\[
+ C\ge C_0(A,B):=\arccos\bigl(\tfrac12\sin A\sin B-\cos A\cos B\bigr).
+\]
+On the whole rectangle $A,B\in[t,A_+]$, the argument of this arccosine is
+between $1/3$ and $1/2$. Thus $\sin C_0\ge\sqrt3/2$ and
+\[
+ 0\le-\partial_A C_0
+ =\frac{\frac12\cos A\sin B+\sin A\cos B}{\sin C_0}
+ \le\frac{1/2}{\sqrt3/2}=\frac1{\sqrt3};
+\]
+the same bound holds in $B$. Here $\cos A,\cos B\le1/3$ bounds the
+numerator by $1/6+1/3=1/2$. Consequently
+\[
+ F(A,B):=A+B+C_0(A,B)-\pi-E_0-h(A-t)-h(B-t)
+\]
+increases in both variables: each partial derivative is at least
+$2/3-1/\sqrt3>0$. At $(t,t)$ we have $C_0=t$ and $F=0$.
+Girard's formula now gives the claimed bound.
+
+If all three angles exceed $t$, Girard gives
+$E-E_0=(A-t)+(B-t)+(C-t)$, and $h(q)\le q/3$ suffices.
+These cases exhaust the domain, including its threshold boundaries.
+\end{proof}
+
+\begin{corollary}[One area account, without repeated corner spending]
+In a cellular spherical triangulated-face arrangement, let $T$ be its
+number of triangular faces of sides in $[s,t]$, and let $I$ vertices be
+incident only to these triangular faces. Suppose each of these $I$ vertices
+has its incident face angles summing to $2\pi$. Then, with
+$\eta=2\pi-5t$,
+\[
+ \sum_{\text{triangular faces }\Delta}\area(\Delta)
+ \ge T E_0+Ih(\eta).
+\]
+In particular, if all faces partition the sphere up to null boundaries,
+the other faces have total area at most $4\pi-TE_0-Ih(\eta)$.
+\end{corollary}
+\begin{proof}
+Each of the indicated vertices meets exactly five triangles: the angle
+window $(\pi/3,\pi/2)$ excludes both four or fewer and six or more.
+Its five positive excesses $q_j=\pos{A_j-t}$ total at least $\eta$.
+We have $\eta>0$, since
+$\cos(2\pi/5)=(\sqrt5-1)/4<1/3$. Also
+$\eta<\pi/2-t$, because $t>3\pi/8$; the latter follows by squaring
+$\cos(3\pi/8)=\sqrt{2-\sqrt2}/2>1/3$.
+Choose $0\le q'_j\le q_j$ with $\sum q'_j=\eta$.
+Increasingness and concavity, with $h(0)=0$, give
+\[
+ \sum_j h(q_j)\ge\sum_jh(q'_j)
+ \ge\sum_j\frac{q'_j}{\eta}h(\eta)=h(\eta).
+\]
+First sum Theorem~\ref{thm:joint} once over triangles, including all three
+corner occurrences of each triangle. Only then group those nonnegative
+corner terms by the selected vertices. Every corner belongs to exactly one
+triangle and one vertex. No triangle's excess area is independently
+reused at a second vertex: its simultaneous three-corner bound was already
+proved before summation.
+\end{proof}
+
+\section{A strict convexity fact for four rays}
+\begin{lemma}\label{lem:convex}
+Let four distinct unit rays $u_1,u_2,u_3,u_4$ have successive distances
+at most $t$ and both diagonal distances at least $t$. All four lie in an
+open hemisphere. None lies in the spherical convex hull of the other three,
+and no three are on a minor great-circle segment with one between the others.
+For a simple cycle in this order, its small region is therefore strictly
+convex and is tiled by the two minor triangles along either diagonal.
+\end{lemma}
+\begin{proof}
+For $w=\sum_i u_i$, each $w\cdot u_i\ge1+2/3-1=2/3>0$.
+This proves the hemisphere assertion. If $u_i$ were in the spherical
+convex hull of the other three, write it as $v/\|v\|$, where
+$v=\sum_{j\ne i}\lambda_j u_j$, $\lambda_j\ge0$, $\sum\lambda_j=1$.
+All three summands are in the closed radius-$t$ cap about the opposite
+vertex $u_{i+2}$: one is that vertex and the other two are its neighbours.
+Distinctness excludes a representation with only one nonzero coefficient.
+Strict convexity of the Euclidean norm gives $\|v\|<1$, while
+$v\cdot u_{i+2}\ge\cos t=1/3$. Hence
+$u_i\cdot u_{i+2}>1/3$, contrary to the diagonal condition.
+The same argument excludes a middle vertex on any minor segment.
+Gnomonic projection from the containing hemisphere transfers spherical
+convex hulls and minor arcs to planar convex hulls and straight segments.
+Four extreme vertices, with no three collinear, and a simple cycle give the
+claimed strictly convex quadrilateral.
+\end{proof}
+
+\begin{theorem}[Quadrilateral floor, including admitted endpoints]
+\label{thm:quad4}
+A simple minor spherical quadrilateral with successive sides in $[s,t]$
+and both diagonals at least $t$ has area at least
+\[
+ 2A_{\rm iso},\qquad
+ A_{\rm iso}=E(s,s,t)
+ =\arccos(1/9)+2\arccos(1/\sqrt6)-\pi.
+\]
+\end{theorem}
+\begin{proof}
+Fix the four successive sides $a,b,c,d\in[s,t]$ of the given quadrilateral.
+Let $e$ be the diagonal $u_1u_3$ and put $M=\min(a+b,c+d)<\pi$.
+For each $e\in[t,M]$ glue the triangles with side triples $(a,b,e)$ and
+$(d,c,e)$ on opposite sides of their common minor diagonal. This defines
+four rays continuously in $e$, including a possibly degenerate triangle
+at $e=M$. The lower triangle inequalities are strict because
+$|a-b|,|c-d|<t$, and each triangle's perimeter is at most $4t<2\pi$.
+For an explicit continuous choice take $u_1=(1,0,0)$,
+$u_3=(\cos e,\sin e,0)$, and
+\begin{align*}
+ u_2=\left(\cos a,\frac{\cos b-\cos a\cos e}{\sin e},
+          \frac{\sqrt{D_{a,b}(e)}}{\sin e}\right),\\
+ u_4=\left(\cos d,\frac{\cos c-\cos d\cos e}{\sin e},
+          -\frac{\sqrt{D_{d,c}(e)}}{\sin e}\right),
+\end{align*}
+where $D_{a,b}(e)=1+2\cos a\cos b\cos e-\cos^2a-\cos^2b-\cos^2e$.
+The sine denominators never vanish on $[t,M]\subset(0,\pi)$.
+For $t\le e<M$ the strict triangle inequalities hold, and each perimeter
+is less than $4t<2\pi$. With $\sigma=(a+b+e)/2$, the identity
+\[
+ D_{a,b}(e)=4\sin\sigma\sin(\sigma-a)\sin(\sigma-b)\sin(\sigma-e)
+\]
+shows that the Gram determinant is positive there and is nonnegative at
+$M$. Moreover $1+\cos a+\cos b+\cos e\ge8/9>0$. Consequently the
+half-area formula and its differentiated form \eqref{eq:variation} apply
+on this entire enlarged family, not just on the original side cube.
+The positive denominator selects the continuous minor-area branch, whose
+formula extends to $M$ even if a Gram determinant vanishes.
+Let $f(e)$
+be the other diagonal, a continuous function, and set
+\[
+ K=\{e\in[t,M]:f(e)\ge t\}.
+\]
+This is compact and nonempty: it contains the original configuration.
+
+Crucially $M\notin K$. At $e=M$, at least one triangle degenerates with
+its middle vertex, say $u_2$, on the minor arc $u_1u_3$.
+Both $u_1,u_3$ lie in the closed radius-$t$ cap about $u_4$.
+Normalizing a positive combination of these distinct rays, as in the proof
+of Lemma~\ref{lem:convex}, puts the interior of that arc in the
+\emph{open} cap. Thus $f(M)=|u_2u_4|<t$.
+The identical argument applies if the other triangle degenerates.
+This explicitly rules out the formerly unaccounted triangle-degeneracy
+endpoint. Every $e\in K$ therefore gives nondegenerate triangles and,
+by Lemma~\ref{lem:convex}, their sum is the small convex quadrilateral area.
+
+Write $Q_4(e)=E(a,b,e)+E(d,c,e)$; this is continuous on $[t,M]$.
+For one of these triangles put $x=\cos a,y=\cos b,z=\cos e$ and
+$D=1+2xyz-x^2-y^2-z^2$. Formula~\eqref{eq:variation} gives
+\[
+ Q_4'(e)=\frac{\sin e}{1+z}\{G_{a,b}(z)+G_{d,c}(z)\},\qquad
+ G_{a,b}(z)=\frac{1+z-x-y}{\sqrt D}.
+\]
+An exact polynomial identity gives
+\[
+ G'_{a,b}(z)=
+ \frac{D-(1+z-x-y)(xy-z)}{D^{3/2}}
+ =\frac{(1-x)(1-y)(1+x+y+z)}{D^{3/2}}>0.
+\]
+The last factor is positive: $x,y\ge1/3$, while
+$z\ge\cos(2t)=-7/9$, so $1+x+y+z\ge8/9$.
+Hence the bracket controlling the sign of $Q_4'$ is strictly decreasing
+as $e$ increases on $(t,M)$. It can change sign only from positive to
+negative. In particular $Q_4$ has no interior local minimum there:
+a stationary point is a strict maximum.
+
+Let $e_*$ minimize $Q_4$ on $K$. If $e_*>t$ and $f(e_*)>t$,
+continuity of $f$ gives an open feasible interval about $e_*$,
+contradicting the preceding no-minimum statement. The endpoint $M$ was
+already excluded. Thus $e_*=t$ or $f(e_*)=t$.
+At either alternative cut along the diagonal that equals $t$.
+The two triangles have their other sides in $[s,t]$, and their areas are
+at least $E(s,s,t)=A_{\rm iso}$ by \eqref{eq:variation} (or side
+monotonicity on the closed cube). This proves the floor.
+
+The minimization enlarged the admissible set by forgetting all other rays
+of a packing. It never asserts that a deformation with all those other
+rays fixed remains legal. Enlargement is sufficient for a lower bound.
+\end{proof}
+
+\section{Admission of the floor for actual four-walk faces}
+\begin{corollary}\label{cor:actual}
+Let a connected short graph on at least four legal rays be embedded by
+minor arcs on the sphere. Legal means pairwise distance at least $s$;
+the graph joins two rays precisely when their distance is less than $t$.
+Every face whose boundary walk has length four has area at least
+$2A_{\rm iso}$. This includes the endpoint convention that distance $t$
+is not an edge.
+\end{corollary}
+\begin{proof}
+The graph is simple. A nonsimple facial four-walk in a simple graph has
+support contained in a tree with at most two distinct edges, on at most
+three vertices. The complement of an embedded tree on the sphere is
+connected. Such a support cannot be the boundary of one proper face while
+there are additional graph edges: a complementary component with boundary
+contained in that tree would be both open and closed relative to the
+connected complement of the tree. Thus the whole graph would be that
+tree, contrary to the number of vertices. The face boundary is a simple
+four-cycle. If its area is at least $2\pi$ the asserted floor is immediate,
+since the triangle defining $A_{\rm iso}$ has all angles below $\pi/2$.
+
+Suppose its area is below $2\pi$. Neither diagonal can be short.
+Indeed if $u_1u_3$ were short, both triangles $123$ and $134$ would have
+all sides in $[s,t]$. At $u_1$, the two bearings relative to $u_1u_3$
+belong to $[A_-,A_+]$. If $u_2,u_4$ are on the same side of that diagonal,
+their bearing separation is at most $A_+-A_-<A_-$. But any two rays at distance
+at least $s$ with spokes in $[s,t]$ at $u_1$ have bearing separation at
+least $A_-$: the same cosine-law extremum used above gives its cosine at
+most $7/16$. (The opposite side need only be at least $s$, not short.)
+This is a contradiction. Here $A_+<\pi/2<2A_-$ proves $A_+-A_-<A_-$ exactly.
+
+Thus $u_2,u_4$ are on opposite sides. The two minor triangles tile a disk
+bounded by the four-cycle with diagonal $13$ in its interior. It is the
+small disk: all four rays lie in an open hemisphere by the vector-sum
+argument in Lemma~\ref{lem:convex}, and the triangles lie there as well.
+The other disk has area greater than $2\pi$. The small face would have
+to be the first disk, but it is subdivided by the short diagonal edge,
+which is impossible for a face. Both diagonals are therefore at least $t$.
+Lemma~\ref{lem:convex} and Theorem~\ref{thm:quad4} now apply.
+\end{proof}
+

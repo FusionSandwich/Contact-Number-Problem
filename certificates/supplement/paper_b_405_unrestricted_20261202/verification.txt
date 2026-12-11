@@ -1,0 +1,24 @@
+Eight-contact census: 360 labeled copies of the excluded one-triangle graph
+Six contacts, eight exact pairs, 0 eligible extras: 1.885515328819 < 47321/25000
+Six contacts, eight exact pairs, 1 eligible extras: 1.886699564964 < 47321/25000
+Six contacts, eight exact pairs, 2 eligible extras: 1.887884839561 < 47321/25000
+Six contacts, eight short pairs with a distortion: 1.889397622847 < 47321/25000
+Six contacts, complete wheel: 1.892243449985 < 47321/25000
+Six contacts, open wheel at W below .35: 1.892605379993 < 47321/25000
+Six contacts, nine short pairs, .35 <= W <= .361: 1.890334771154 < 47321/25000
+Six contacts, nine short pairs, W >= .361: 1.892679637866 < 47321/25000
+Each distorted slot pays more than .012 in the combined bound
+Six contacts, no-hub hexagon, at least two distortions: 1.884660554527 < 47321/25000
+Six contacts, quadrilateral and pentagon, two distortions and W below .18: 1.892662318842 < 47321/25000
+Six contacts, quadrilateral and pentagon, at least three distortions and W below .35: 1.891985908021 < 47321/25000
+Six contacts, two distortions and W at least .18: 1.891646588459 < 47321/25000
+Seven contacts, global branch: 1.887389718641 < 47321/25000
+Seven contacts, marked wheel: 1.892831565985 < 47321/25000
+Eleven contacts, rim opposite a triangle: 1.886127880964 < 37723/20000
+Eleven contacts, rim opposite a quadrilateral: 1.886127880964 < 37723/20000
+Eleven contacts, rim opposite a hexagon: 1.881863884010 < 37723/20000
+Transfer n=38, first-floor weight=1: margin >= 0.000095522916
+Transfer n=38, first-floor weight=11/20: margin >= 0.002041060550
+Transfer n=527/10, first-floor weight=11/20: margin >= 0.000059201526
+Transfer n=527/10, first-floor weight=0: margin >= 0.000054676819
+PASS: unrestricted all-cardinality coefficient in (4.05561651841151498621, 4.05561651841151498622)
