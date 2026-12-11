@@ -1,0 +1,62 @@
+[
+  {
+    "tree": "old",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 9,
+    "text": "theorem sparse_gamma_bounds :"
+  },
+  {
+    "tree": "old",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 16,
+    "text": "theorem sparse_lensRadius_lower :"
+  },
+  {
+    "tree": "old",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 29,
+    "text": "theorem sparse_contact_lens_formula :"
+  },
+  {
+    "tree": "old",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 44,
+    "text": "theorem sparse_contact_lens_upper : lensClosed (1/2)≤(84246791357/10^12 : ℝ) := by"
+  },
+  {
+    "tree": "old",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 53,
+    "text": "theorem sparse_R_cap_lower :"
+  },
+  {
+    "tree": "new",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 9,
+    "text": "theorem sparse_gamma_bounds :"
+  },
+  {
+    "tree": "new",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 16,
+    "text": "theorem sparse_lensRadius_lower :"
+  },
+  {
+    "tree": "new",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 29,
+    "text": "theorem sparse_contact_lens_formula :"
+  },
+  {
+    "tree": "new",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 44,
+    "text": "theorem sparse_contact_lens_upper : lensClosed (1/2)≤(84246791357/10^12 : ℝ) := by"
+  },
+  {
+    "tree": "new",
+    "file": "PaperBCompletion/ActualSparseLocalPricesNumerics.lean",
+    "line": 53,
+    "text": "theorem sparse_R_cap_lower :"
+  }
+]

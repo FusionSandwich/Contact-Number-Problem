@@ -1,4 +1,9 @@
-# Lean fixes (proof-only edits; no statements changed). The originals are in the Math repository, Paper B snapshot branch.
+# Lean 4.36 compatibility changes
+
+The port preserves the mathematical conclusions and hypotheses examined. Five theorem headers have source-level changes, four private helpers were added, and several definitions required compatibility edits. See the [declaration comparison](audit-20261211/source/SOURCE_AUDIT_REPORT.md) for locations and classifications.
+
+## Round 1
+
 - PaperBUniform/SixQuadPentagonBridgeAngles.lean: added `import Mathlib.Analysis.Real.Pi.Bounds` (line 1; Real.pi_gt_three exists but was not imported); line 107->108 `rwa [show Real.cos t = Real.cos d from H]` -> `linarith only [H,hFirst]` (whnf timeout on literal unification).
 - PaperBCompletion/ActualDartOrbits.lean:96 `simpa [actualDartOrbitLength,hab] using hc` -> `rw [Finset.card_pair hab] at hc; exact hc` (simp rewrote Quotient class to ⟦d⟧ mismatch).
 - PaperBCompletion/ActualShortValence.lean:51 added `mul_comm` to simpa set (product order mismatch).
@@ -27,7 +32,7 @@
 - PaperBUniform/SixHexagonCapCorrection.lean: bare `univ` (now ambiguous Set.univ/Finset.univ) -> `Finset.univ` at lines 23 (private theorem statement; same meaning as previously elaborated), 30, 54.
 - Chain3D/PaperBCylindricalKernel.lean: `Basis.finTwoProd` -> `Module.Basis.finTwoProd`; `convert` in cylinder_outer_primitive split into `funext t; simp` / `simp`; removed `apply Filter.Eventually.of_forall` (setLIntegral_congr_fun takes EqOn), added `dsimp only` before `rw [hdet,...]`.
 - Chain3D/PaperBCapIntegration.lean: added `import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup` (Real.Gamma_two); planeCoordinateEquiv_volume_preserving: after convert `funext p; rfl`; hn proof -> `rw [EuclideanSpace.norm_sq_eq]; simp [Fin.sum_univ_two, Real.norm_eq_abs, sq_abs]`.
-## Round 5 (bulk mechanical renames, originals backed up)
+## Round 5 (mechanical renames)
 - Global: `ENNReal.zero_toReal` -> `ENNReal.toReal_zero`; `Set.eq_empty_iff_forall_not_mem` -> `Set.eq_empty_iff_forall_notMem`; `measurable_measure_prod_mk_left` -> `measurable_measure_prodMk_left`; removed `apply Filter.Eventually.of_forall` immediately after `apply setLIntegral_congr_fun ...` (setLIntegral_congr_fun now takes EqOn). Files: see the full patch in the Math repository (lean436_drift.patch).
 - PaperBCompletion/SphericalTriangleMeasureNormals.lean:135, Chain3D/PaperBLensIntegral.lean:51: deleted redundant trailing `ring` (no goals).
 - PaperBCompletion/SphericalTriangleMeasureRegistration.lean:29: added `unfold quadDiagonal at he1` before `simpa using he1`.
@@ -105,14 +110,14 @@
 - PhysicalActiveTriangle.lean: `direction_norm` (unknown here) -> local `hpn` via mem_sphere (3 uses); in two nlinarith branches `subst ha0 hb0`/`subst ha0` replaces ha0/hb0 hint terms.
 - PhysicalCapSectors.lean: `rayPoint_norm_one` -> `PaperBCompletion.rayPoint_norm_one` (ambiguous); real_inner_comm arg swaps (4 occurrences).
 - SixHexagonCredit.lean: real_inner_comm arg swap (124); `endpointCreditSum_add_le_income (o := o)`; ~148 `simp only [if_neg h,le_antisymm ..]` -> `rw [if_neg h]; exact (le_antisymm (le_of_not_gt h) hn).symm`.
-- SixEightExactTriangles.lean: NOTE possible rule edge: added `import PaperBUniform.Packing` (defines `contactDegree`, used in statement, was not transitively imported) and `open Classical` (statements need Fintype (neighborSet)/cliqueFinset decidability); `hup` given explicit type `⟪..⟫ < 1`. Statements themselves textually unchanged.
+- SixEightExactTriangles.lean: Added `import PaperBUniform.Packing` (defines `contactDegree`, used in statement, was not transitively imported) and `open Classical` (statements need Fintype (neighborSet)/cliqueFinset decidability); `hup` given explicit type `⟪..⟫ < 1`. Statements themselves textually unchanged.
 - SixEightDistorted.lean: line 28 `simpa only [...] using H` -> `refine le_trans (le_of_eq ?_) H; congr 1; ext p; simp [starQuarterPairs, upperIndexPairs, starPairDot, v]`; line 110 `cost q≤intermediateLensEndpoint` -> `cost q ≤ intermediateLensEndpoint` (`≤i` is now a token); line 212 `Icc` -> `Set.Icc` (ambiguity, 2x); hj2: added `show ((..).card : ℝ) ≤ 2`; `eightLens_first/second` -> `(by convert eightLens_first using 2; norm_num)` (0.493 vs 493/1000); ~318 `simpa using` -> `have h := ..; norm_num at h ⊢; linarith only [h]`.
-- WheelBearings.lean: NOTE added `import PaperBCompletion.ActualSortedWheelEligible` (defines actualSortedWheelSites used in a statement; not transitively imported); line ~186 `rw [actualTriangleAngle_cos ...]` -> `erw`; last line of sorted_wheel_single_rim_gram `congr 2 <;> ring` (whnf heartbeat timeout) -> `rw [show -(((k.val:ℝ)-i.val)*t) = ((i.val:ℝ)-k.val)*t by ring]`.
-- CompleteWheelNorth.lean: NOTE added `import PaperBCompletion.ActualFaceEnvelopeCosine` (faceEnvelope_cos_upper_sixteen) and `Classical` to the `open` line (Fintype (ActualShortNeighbor u) in statement; matches WheelBearings which has `open Classical`).
+- WheelBearings.lean: Added `import PaperBCompletion.ActualSortedWheelEligible` (defines actualSortedWheelSites used in a statement; not transitively imported); line ~186 `rw [actualTriangleAngle_cos ...]` -> `erw`; last line of sorted_wheel_single_rim_gram `congr 2 <;> ring` (whnf heartbeat timeout) -> `rw [show -(((k.val:ℝ)-i.val)*t) = ((i.val:ℝ)-k.val)*t by ring]`.
+- CompleteWheelNorth.lean: Added `import PaperBCompletion.ActualFaceEnvelopeCosine` (faceEnvelope_cos_upper_sixteen) and `Classical` to the `open` line (Fintype (ActualShortNeighbor u) in statement; matches WheelBearings which has `open Classical`).
 - ActualDartRegionInjectiveTraceSubcomplex.lean:57 `simpa only [...] using faceSupport_cone_combination ..` -> `have h := ..; simp only [...] at h; exact h` (actualFacetCone membership not unfolded).
 - SixEightExact.lean: line 45 `simpa only [...]` -> `refine le_trans (le_of_eq ?_) H; congr 1; ext p; simp only [..]; constructor ..` explicit Finset.mem_filter proofs; `Finset.card_map.trans` -> `(Finset.card_map _).trans`; added `hd' : contactDeg X o = 6 := hd` in simp set; added `hPair : finiteCapPairSum solidAngle A = finiteCapPairSum solidAngle (intermediateCaps X o 0.779) := rfl` to final linarith (let atom).
 - OpenWheelGapGeometry.lean: hp `... <;> first | linarith only [hH₂'] | omega`; deleted redundant `ring` (hDen); `hNL'/hNU'`: `dsimp only [NL]/[NU]` before exact_mod_cast.
-- SixNineIntermediateChord.lean: NOTE added `import PaperBUniform.ShortDistortionChord` (starShortDistortion not transitively imported).
+- SixNineIntermediateChord.lean: Added `import PaperBUniform.ShortDistortionChord` (starShortDistortion not transitively imported).
 - WheelSouthBand.lean: added `Classical` to `open`; hChart: `h.elim (fun hx => ..subset_chart _ _ _ hx) ..`; `cyclicLongitudeInterval_disjoint_across` given explicit (a b l r l' r'); `direction_norm p` -> mem_sphere proof; `add_le_add_left` -> `add_le_add_right`; final sum: `rw [show (∑ x : Fin 5, g x) = 2*Real.pi from five_positive_gap_sum a]` (no simp_rw); south panel `by change 0 ≤ ⟪..contactStarRay v.1⟫; linarith only [hlo]`.
 - ActualTraceAuxiliaryRank.lean, ActualRegionalMeshRank.lean: added `import Mathlib.Algebra.Field.ZMod` (Field (ZMod 2) instance moved out of Data.ZMod.Basic).
 - CompleteWheelPanelTransfer.lean: `Classical` added to `open` (statement Fintype instance); added `hSum' : solidAngle.real (⋃ i, D i) = ∑ i, solidAngle.real (D i) := hSum` and used in rw instead of hSum (toReal vs .real syntactic).

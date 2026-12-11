@@ -1,0 +1,10 @@
+{
+  "generated_utc": "2026-12-11T22:29:43.865613+00:00",
+  "audit_script_sha256": "2285eb0becc12ef41f39723935a7194ef3e72ad11d99b9ebb6bd383a4771ebfb",
+  "interpret_script_sha256": "f98a29120539d5639a9a00415389fbe318f995f8daae30cf999f8c3e97520bc4",
+  "modified_declarations": 30,
+  "modified_theorem_headers": 5,
+  "added_theorems": 4,
+  "unclassified": 0,
+  "patch_files": 197
+}
