@@ -1,0 +1,136 @@
+\section{Physical disk debit and the global theorem}\label{sec:assembly}
+Fix the residual $Y$. For $(x,z)\in\mathcal P(Y)$ write
+$\rho=\|z-x\|$, $u=(z-x)/\rho$, and use the disk radius and area of
+Section~\ref{sec:caps}. The corresponding physical disk is
+\[
+ \mathcal D_{xz}=\{2x+rw:w\in S^2,\ \operatorname{dist}_{S^2}(w,u)
+                                                    \le\delta(\rho)\}.
+\]
+It has area $a(\rho)$ and lies on the supporting sphere centred at $2x$.
+
+\begin{lemma}[Actual simultaneous disk debit]\label{lem:debit}
+Every such endpoint disk is contact-free, strictly occluded by its
+own noncontact partner, and disjoint from the other endpoint disks
+on the same sphere. Consequently
+\[
+ A_{\rm out}(Y)+
+ \sum_{x\in Y}\sum_{\substack{z\in Y\\1<\|z-x\|\le7/6}}a(\|z-x\|)
+ \le\sum_{x\in Y}A_{\rm con}(x). \tag{D}
+\]
+\end{lemma}
+\begin{proof}
+For an actual unit contact direction $v$, separation from $\rho u$ gives
+$u\cdot v\le\rho/2$. Its angular distance from $u$ is therefore at least
+$\delta(\rho)+\alpha$; the $\delta$-disk is outside every open contact cap.
+For a disk direction $w$,
+$\|rw-2\rho u\|^2<r^2$, because $q(\rho)>\rho/r$.
+The latter follows by squaring positive quantities:
+$(4-\rho^2)(r^2-1)>\rho^2$ is equivalent to
+$\rho^2<4-4/r^2$, valid since $r^2>2$ and $\rho^2\le49/36<2$.
+
+The radii satisfy $0<\delta(\rho)<\pi/12$:
+$r<12/7$ proves positivity and $r>\sqrt2$ gives
+$\alpha>\pi/4$.
+Two eligible directions on one sphere satisfy
+\[
+ u\cdot u'\le\frac{\rho^2+\rho'^2-1}{2\rho\rho'}\le31/49<\cos(\pi/6).
+\]
+The middle expression increases in both $\rho,\rho'\in[1,7/6]$,
+so its maximum occurs at their upper endpoints.
+Their separation exceeds $\pi/6$, greater than the sum of disk radii.
+The disks are disjoint. Integrate their cap areas and sum over endpoints.
+A pair's reversal is a disk on the other supporting sphere.
+\end{proof}
+
+Let $T_Y=\sum_{(x,z)\in\mathcal P(Y)}a(\|z-x\|)$.
+The single simultaneous allocation of Section~\ref{sec:wheel} gives,
+by interchanging finite sums,
+\[
+ T_Y\ge\sum_{m\in M}\sum_{(x,z)\in\mathcal P(Y)}w_{m,xz}
+       =\sum_{m\in M}I(m)\ge\beta|M_1|+\beta_2|M_2|.
+\]
+Every nonempty terminal residual has degrees in $\{6,\ldots,12\}$.
+The native-six, middle-degree and degree-twelve estimates therefore
+exhaust its sites. Sum their local prices (P), then apply the physical
+debit and handshake on this same $Y$:
+\begin{align*}
+ A_{\rm out}(Y)&\le\sum_{y\in Y}A_{\rm con}(y)-T_Y\\
+ &\le B\sum_{y\in Y}(12-d_Y(y))+\beta|M_1|+\beta_2|M_2|-T_Y\\
+ &\le2BD(Y).
+\end{align*}
+For an empty $Y$ both sides are zero. We have proved
+\[
+ A_{\rm out}(Y)\le2BD(Y). \tag{P*}
+\]
+There is no second debit or separately reusable copy of an endpoint disk.
+
+\subsection{The volume-to-exposure lower bound}
+Let $Z$ be a nonempty finite set of distinct centres, let $a>0$, and put
+$V(a)=\vol U_a(Z)$. Define the outside directions explicitly by
+\[
+ A_z(a)=\{u\in S^2:\|z+au-z'\|\ge a\quad(z'\in Z\setminus\{z\})\}.
+\]
+These are closed measurable sets. For $h>0$, radial sectors give
+\[
+ V(a+h)-V(a)\le\frac{(a+h)^3-a^3}{3}
+                        \sum_{z\in Z}\sigma(A_z(a)),
+\]
+To prove coverage, choose a nearest centre $z$ to a point in
+$U_{a+h}\setminus U_a$ and write that point as $z+tu$, where
+$a<t\le a+h$. Nearestness gives
+$2t\,u\cdot(z'-z)\le\|z'-z\|^2$ for every other $z'$.
+When the dot product is nonnegative, reducing $t$ to $a$ preserves the
+inequality; when it is negative, the inequality at $a$ is automatic.
+Thus $u\in A_z(a)$. The sectors with these directions cover the new
+volume, and each has volume $((a+h)^3-a^3)\sigma(A_z(a))/3$ by polar
+integration. Overlap among sectors only strengthens this upper bound.
+
+Since $U_a+\overline B(0,h)=U_{a+h}$, compact-set
+Brunn--Minkowski~\cite{BMNotes} gives
+\[
+ V(a+h)^{1/3}\ge V(a)^{1/3}+(4\pi/3)^{1/3}h.
+\]
+The latter bound implies
+$V(a+h)-V(a)\ge3(4\pi/3)^{1/3}V(a)^{2/3}h+O(h^2)$.
+Combine with the radial upper bound, divide by $h>0$, and let
+$h\downarrow0$. No differentiability of $V$ is required. This yields
+\[
+ (36\pi)^{1/3}V(a)^{2/3}
+ \le a^2\sum_{z\in Z}\sigma(A_z(a)). \tag{I}
+\]
+All unions are compact and volumes finite. This derivation does
+not require a new perimeter-normalization assumption.
+For $Z=2Y$ and $a=r$, its right-hand side is exactly
+$A_{\rm out}(Y)$ as defined in Section~\ref{sec:inputs}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply (V), (I), and (P*) to the same protected residual.
+If $N\le14D(X)$ the finite inequality is immediate.
+Otherwise the residual is nonempty and
+\[
+ (1152\pi)^{1/3}(N-14D(X))^{2/3}
+ \le(36\pi)^{1/3}\vol U_r(2Y)^{2/3}
+ \le A_{\rm out}(Y)\le2BD(Y)\le2BD(X).
+\]
+Division by $2B>0$ and raising nonnegative quantities to $3/2$
+gives $N\le14D+(D/c_B)^{3/2}$.
+
+For the finite remainder put $n=N^{1/3}$,
+$e=(28/3)c_B/n$, $D_0=c_Bn^2(1-e)$.
+If $e\ge1$ the asserted lower bound is nonpositive.
+Otherwise set $w=\sqrt{1-e}$ and
+$\psi(t)=14t+(t/c_B)^{3/2}$ on $t\ge0$. The exact identity
+\[
+ \frac{\psi(D_0)}N
+ =\frac32(1-w^2)w^2+w^3
+ =1-\frac12(1-w)^2(3w^2+4w+2)\le1
+\]
+and strict monotonicity of $\psi$ imply $D\ge D_0$.
+Divide by $N^{2/3}$ and let $N$ tend to infinity.
+The same $B$ is fixed for every $X$ and $N$.
+
+The coefficient enclosure is checked by cubing rational endpoints
+against $c_B^3=144\pi/B^3$, using rational Machin bounds for $\pi$.
+It is arithmetic verification of the final constant, distinct from
+the actual geometric proof above.
+\end{proof}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS_ACTUAL_FORMULA_TO_SCALAR_CERTIFICATES",
+  "scope": "Ordinary analytical admission plus exact outward arithmetic; no Lean bridge claimed.",
+  "source_certificate_sha256": "5546d21af29869fb89216e192c30828c11dc5b7b96a67f51d8748d621fc5fe77",
+  "coefficient_checks": 8,
+  "facial_rows": 35,
+  "piece_products": 136,
+  "endpoint_checks_with_multiplicity": 652,
+  "global_and_marked_rows": 6,
+  "largest_nonmarked_facial_price_upper_fraction": "189353820916353999529/100000000000000000000",
+  "disconnected_degree11_quad_free_interval": [
+    "0.958833819243636815",
+    "0.958833819243636816"
+  ],
+  "isolated_cap_interval": [
+    "1.152985986532130094",
+    "1.152985986532130095"
+  ],
+  "B": "19026161/10000000",
+  "beta": "189/4000",
+  "geometry_proof": "GRAPH_AND_FACE_ADMISSION.tex and triangle_quad/TRIANGLE_QUAD_PROOFS.tex",
+  "geometry_inferred_from_scalar_pass": false
+}

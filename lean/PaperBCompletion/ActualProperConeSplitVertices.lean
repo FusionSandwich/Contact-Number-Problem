@@ -1,0 +1,205 @@
+import PaperBCompletion.ActualProperConeSplitEmitter
+
+/-! A finite proper-only bilateral split packet. All weak-sign parents stay
+once; mixed parents give two or three independent normalized children. -/
+namespace Erdos1084.PaperBCompletion
+open Erdos1084.Chain3D Erdos1084.Chain3D.PaperB Set
+open scoped RealInnerProductSpace
+noncomputable section
+set_option maxHeartbeats 700000
+set_option maxRecDepth 4096
+
+def properConeAllowedVertices (L : Pt →ₗ[ℝ] ℝ) (S : Set Pt) : Set Pt :=
+  S∪{p | ∃u∈S,∃v∈S,p=planeEdgeCutPoint L u v}
+
+theorem properSplit_cut_neg (L : Pt →ₗ[ℝ] ℝ) (u v : Pt) :
+    planeEdgeCutPoint (-L) u v=planeEdgeCutPoint L u v := by
+  simp only [planeEdgeCutPoint,planeEdgeCutVector,LinearMap.neg_apply,abs_neg]
+
+theorem properSplit_allowed_neg (L : Pt →ₗ[ℝ] ℝ) (S : Set Pt) :
+    properConeAllowedVertices (-L) S=properConeAllowedVertices L S := by
+  simp only [properConeAllowedVertices,properSplit_cut_neg]
+
+theorem properSplit_allowed_parent (L : Pt →ₗ[ℝ] ℝ) (S : Set Pt) (u : Pt) (hu : u∈S) :
+    u∈properConeAllowedVertices L S := Or.inl hu
+
+theorem properSplit_allowed_cut (L : Pt →ₗ[ℝ] ℝ) (S : Set Pt) (u v : Pt)
+    (hu : u∈S) (hv : v∈S) : planeEdgeCutPoint L u v∈properConeAllowedVertices L S :=
+  Or.inr ⟨u,hu,v,hv,rfl⟩
+
+def ProperConeVertexSplitPacket (L : Pt →ₗ[ℝ] ℝ) (a b c : Pt) : Prop :=
+  ∃ts : List (Pt×Pt×Pt),ts.length≤3 ∧
+    (∀t∈ts,ActualProperConeTriangle t.1 t.2.1 t.2.2) ∧
+    coneClipEmittedUnion ts=nonnegativeThreeCone a b c ∧
+    (∀t∈ts,coneClipTripleCone t⊆{p | 0≤L p} ∨ coneClipTripleCone t⊆{p | L p≤0}) ∧
+    (∀t∈ts,t.1∈properConeAllowedVertices L {a,b,c} ∧
+      t.2.1∈properConeAllowedVertices L {a,b,c} ∧ t.2.2∈properConeAllowedVertices L {a,b,c})
+
+theorem properSplit_vertex_packet_reorder (L : Pt →ₗ[ℝ] ℝ) (a b c d e f : Pt)
+    (he : nonnegativeThreeCone a b c=nonnegativeThreeCone d e f)
+    (hv : ({a,b,c}:Set Pt)={d,e,f})
+    (h : ProperConeVertexSplitPacket L d e f) : ProperConeVertexSplitPacket L a b c := by
+  simpa only [ProperConeVertexSplitPacket,he,hv] using h
+
+theorem properSplit_vertex_packet_neg (L : Pt →ₗ[ℝ] ℝ) (a b c : Pt)
+    (h : ProperConeVertexSplitPacket (-L) a b c) : ProperConeVertexSplitPacket L a b c := by
+  obtain ⟨ts,hlen,hproper,hcover,hside,hvertices⟩ := h
+  refine ⟨ts,hlen,hproper,hcover,?_,?_⟩
+  · intro t ht
+    rcases hside t ht with H|H
+    · right
+      simpa only [LinearMap.neg_apply,neg_nonneg] using H
+    · left
+      simpa only [LinearMap.neg_apply,neg_nonpos] using H
+  · simpa only [properSplit_allowed_neg] using hvertices
+
+theorem properSplit_vertex_packet_nonneg (L : Pt →ₗ[ℝ] ℝ) (a b c : Pt)
+    (h : ActualProperConeTriangle a b c) (ha : 0≤L a) (hb : 0≤L b) (hc : 0≤L c) :
+    ProperConeVertexSplitPacket L a b c := by
+  refine ⟨[(a,b,c)],by norm_num,?_,?_,?_,?_⟩
+  · intro t ht
+    have ht : t=(a,b,c) := by simpa using ht
+    subst t
+    exact h
+  · simp only [coneClipEmittedUnion,coneClipTripleCone,union_empty]
+  · intro t ht
+    have ht : t=(a,b,c) := by simpa using ht
+    subst t
+    left
+    exact Set.inter_eq_left.mp (nonnegativeThreeCone_clip_nonneg L a b c ha hb hc)
+  · intro t ht
+    have ht : t=(a,b,c) := by simpa using ht
+    subst t
+    exact ⟨Or.inl (by simp),Or.inl (by simp),Or.inl (by simp)⟩
+
+theorem properSplit_vertex_packet_nonpos (L : Pt →ₗ[ℝ] ℝ) (a b c : Pt)
+    (h : ActualProperConeTriangle a b c) (ha : L a≤0) (hb : L b≤0) (hc : L c≤0) :
+    ProperConeVertexSplitPacket L a b c :=
+  properSplit_vertex_packet_neg L a b c (properSplit_vertex_packet_nonneg (-L) a b c h
+    (by simpa using neg_nonneg.mpr ha) (by simpa using neg_nonneg.mpr hb)
+    (by simpa using neg_nonneg.mpr hc))
+
+theorem properSplit_vertex_packet_two_pos (L : Pt →ₗ[ℝ] ℝ) (a b c : Pt)
+    (h : ActualProperConeTriangle a b c) (ha : 0<L a) (hb : 0<L b) (hc : L c<0) :
+    ProperConeVertexSplitPacket L a b c := by
+  let x := planeEdgeCutPoint L a c
+  let y := planeEdgeCutPoint L b c
+  obtain ⟨h1,h2,h3⟩ := properSplit_two_pos_children L a b c h ha hb hc
+  obtain ⟨hp,hn⟩ := properSplit_two_pos_halfspaces L a b c h ha hb hc
+  refine ⟨[(a,b,x),(b,x,y),(c,x,y)],by norm_num,?_,?_,?_,?_⟩
+  · intro t ht
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+    rcases ht with rfl|rfl|rfl
+    · exact h1
+    · exact h2
+    · exact h3
+  · simpa only [coneClipEmittedUnion,coneClipTripleCone,union_empty,union_assoc] using
+      (properSplit_two_pos_cover L a b c h ha hb hc).symm
+  · intro t ht
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+    rcases ht with rfl|rfl|rfl
+    · left
+      intro p hmem
+      exact ((congrArg (fun s : Set Pt=>p∈s) hp).mpr (Or.inl hmem)).2
+    · left
+      intro p hmem
+      exact ((congrArg (fun s : Set Pt=>p∈s) hp).mpr (Or.inr hmem)).2
+    · right
+      intro p hmem
+      exact ((congrArg (fun s : Set Pt=>p∈s) hn).mpr hmem).2
+
+  · intro t ht
+    have hA : a∈properConeAllowedVertices L {a,b,c} := Or.inl (by simp)
+    have hB : b∈properConeAllowedVertices L {a,b,c} := Or.inl (by simp)
+    have hC : c∈properConeAllowedVertices L {a,b,c} := Or.inl (by simp)
+    have hX : x∈properConeAllowedVertices L {a,b,c} := properSplit_allowed_cut L _ a c (by simp) (by simp)
+    have hY : y∈properConeAllowedVertices L {a,b,c} := properSplit_allowed_cut L _ b c (by simp) (by simp)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+    rcases ht with rfl|rfl|rfl
+    · exact ⟨hA,hB,hX⟩
+    · exact ⟨hB,hX,hY⟩
+    · exact ⟨hC,hX,hY⟩
+
+theorem properSplit_vertex_packet_zero (L : Pt →ₗ[ℝ] ℝ) (a b c : Pt)
+    (h : ActualProperConeTriangle a b c) (ha : 0<L a) (hb : L b=0) (hc : L c<0) :
+    ProperConeVertexSplitPacket L a b c := by
+  let x := planeEdgeCutPoint L a c
+  obtain ⟨h1,h2⟩ := properSplit_zero_children L a b c h ha hb hc
+  obtain ⟨hp,hn⟩ := properSplit_zero_halfspaces L a b c h ha hb hc
+  refine ⟨[(a,b,x),(c,b,x)],by norm_num,?_,?_,?_,?_⟩
+  · intro t ht
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+    rcases ht with rfl|rfl
+    · exact h1
+    · exact h2
+  · simpa only [coneClipEmittedUnion,coneClipTripleCone,union_empty] using
+      (properSplit_zero_cover L a b c h ha hb hc).symm
+  · intro t ht
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+    rcases ht with rfl|rfl
+    · left
+      intro p hmem
+      exact ((congrArg (fun s : Set Pt=>p∈s) hp).mpr hmem).2
+    · right
+      intro p hmem
+      exact ((congrArg (fun s : Set Pt=>p∈s) hn).mpr hmem).2
+
+  · intro t ht
+    have hA : a∈properConeAllowedVertices L {a,b,c} := Or.inl (by simp)
+    have hB : b∈properConeAllowedVertices L {a,b,c} := Or.inl (by simp)
+    have hC : c∈properConeAllowedVertices L {a,b,c} := Or.inl (by simp)
+    have hX : x∈properConeAllowedVertices L {a,b,c} := properSplit_allowed_cut L _ a c (by simp) (by simp)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ht
+    rcases ht with rfl|rfl
+    · exact ⟨hA,hB,hX⟩
+    · exact ⟨hC,hB,hX⟩
+
+/-- Every actual proper parent admits a proper finite bilateral split.
+This is an exact local cone cover, not a supplied conforming mesh. -/
+theorem properSplit_vertex_packet_all_signs (L : Pt →ₗ[ℝ] ℝ) (a b c : Pt)
+    (h : ActualProperConeTriangle a b c) : ProperConeVertexSplitPacket L a b c := by
+  have habc := h
+  have hbac := properSplit_triangle_swap_first h
+  have hacb := properSplit_triangle_swap_last h
+  have hcab := properSplit_triangle_swap_first hacb
+  have hbca := properSplit_triangle_swap_last hbac
+  have hcba := properSplit_triangle_swap_first hbca
+  have hABC := properSplit_vertex_packet_reorder L a b c a b c rfl rfl
+  have hBAC := properSplit_vertex_packet_reorder L a b c b a c (nonnegativeThreeCone_swap_first a b c)
+    (by ext p;simp only [Set.mem_insert_iff,Set.mem_singleton_iff];tauto)
+  have hACB := properSplit_vertex_packet_reorder L a b c a c b (nonnegativeThreeCone_swap_last a b c)
+    (by ext p;simp only [Set.mem_insert_iff,Set.mem_singleton_iff];tauto)
+  have hCAB := properSplit_vertex_packet_reorder L a b c c a b (nonnegativeThreeCone_rotate a b c)
+    (by ext p;simp only [Set.mem_insert_iff,Set.mem_singleton_iff];tauto)
+  have hBCA := properSplit_vertex_packet_reorder L a b c b c a
+    ((nonnegativeThreeCone_rotate b c a).symm)
+    (by ext p;simp only [Set.mem_insert_iff,Set.mem_singleton_iff];tauto)
+  have hCBA := properSplit_vertex_packet_reorder L a b c c b a (nonnegativeThreeCone_swap_outer a b c)
+    (by ext p;simp only [Set.mem_insert_iff,Set.mem_singleton_iff];tauto)
+  rcases lt_trichotomy (L a) 0 with ha|ha|ha <;>
+    rcases lt_trichotomy (L b) 0 with hb|hb|hb <;>
+    rcases lt_trichotomy (L c) 0 with hc|hc|hc
+  all_goals first
+    | exact properSplit_vertex_packet_nonneg L a b c h (by linarith) (by linarith) (by linarith)
+    | exact properSplit_vertex_packet_nonpos L a b c h (by linarith) (by linarith) (by linarith)
+    | exact hABC (properSplit_vertex_packet_two_pos L a b c habc (by linarith) (by linarith) (by linarith))
+    | exact hACB (properSplit_vertex_packet_two_pos L a c b hacb (by linarith) (by linarith) (by linarith))
+    | exact hBCA (properSplit_vertex_packet_two_pos L b c a hbca (by linarith) (by linarith) (by linarith))
+    | exact properSplit_vertex_packet_neg L a b c (properSplit_vertex_packet_two_pos (-L) a b c habc
+        (by simpa using neg_pos.mpr ha) (by simpa using neg_pos.mpr hb) (by simpa using neg_neg_of_pos hc))
+    | exact hACB (properSplit_vertex_packet_neg L a c b (properSplit_vertex_packet_two_pos (-L) a c b hacb
+        (by simpa using neg_pos.mpr ha) (by simpa using neg_pos.mpr hc) (by simpa using neg_neg_of_pos hb)))
+    | exact hBCA (properSplit_vertex_packet_neg L b c a (properSplit_vertex_packet_two_pos (-L) b c a hbca
+        (by simpa using neg_pos.mpr hb) (by simpa using neg_pos.mpr hc) (by simpa using neg_neg_of_pos ha)))
+    | exact hABC (properSplit_vertex_packet_zero L a b c habc (by linarith) (by linarith) (by linarith))
+    | exact hBAC (properSplit_vertex_packet_zero L b a c hbac (by linarith) (by linarith) (by linarith))
+    | exact hACB (properSplit_vertex_packet_zero L a c b hacb (by linarith) (by linarith) (by linarith))
+    | exact hCAB (properSplit_vertex_packet_zero L c a b hcab (by linarith) (by linarith) (by linarith))
+    | exact hBCA (properSplit_vertex_packet_zero L b c a hbca (by linarith) (by linarith) (by linarith))
+    | exact hCBA (properSplit_vertex_packet_zero L c b a hcba (by linarith) (by linarith) (by linarith))
+
+#print axioms properSplit_vertex_packet_two_pos
+#print axioms properSplit_vertex_packet_zero
+#print axioms properSplit_vertex_packet_all_signs
+end
+end Erdos1084.PaperBCompletion

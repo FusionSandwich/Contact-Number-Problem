@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SPLIT_WHEEL_INTERVAL_GATES",
+  "scope": "Numerical gates only; the triangular-pocket exclusion is a separate geometric proof obligation.",
+  "B": "19026161/10000000",
+  "beta_single": "3551321/80000000",
+  "beta_multiple": "189/4000",
+  "triangle_R_free": [
+    "0.0029542894841118197392",
+    "0.0029542894841118197393"
+  ],
+  "single_physical_upper": "9.55343484947328660297",
+  "single_budget": "764597761/80000000",
+  "multiple_physical_upper": "9.56033040211864547985",
+  "multiple_budget": "19120661/2000000",
+  "coefficient": [
+    "4.034777783447775947286097",
+    "4.034777783447775947286098"
+  ],
+  "control_single_credit_without_triangle_rejected": true,
+  "code_sha256": "a83e8cb0d440451a82a644e7a5552508088a98e0dd9903ce814cb6cda3b86156"
+}
