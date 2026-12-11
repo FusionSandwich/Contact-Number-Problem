@@ -1,0 +1,5 @@
+Chain3D/PaperBHalesAdmission.lean:9: [comment] not an axiom or a theorem proved by this file. From that one input we derive
+Chain3D/PaperBHalesAdmission.lean:160: [comment] not an axiom or an internally proved published theorem. -/
+PaperBCompletion/ActualDartRegionInjectiveMeshStep.lean:6: [comment] No mesh or boundary-incidence axiom is introduced. -/
+PaperBCompletion/ActualGlobalHoleAdmission.lean:14: [comment] This proposition is an external published/classical input, not an axiom or
+PaperBCompletion/ActualWholeWalkPerimeterInput.lean:6: [comment] This declaration is a Prop definition, NOT a declared axiom or a claim that

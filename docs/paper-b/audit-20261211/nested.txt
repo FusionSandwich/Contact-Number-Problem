@@ -1,0 +1,104 @@
+## graph_census paper_b_above_four_all_cardinality_20261123/verify_census.py
+class 0 developed 8 legal 1 invalid 7
+  legal signs (1, 0, 1) actual physical face type [3, 3, 3, 3, 6]
+class 1 developed 8 legal 1 invalid 7
+  legal signs (1, 0, 0) actual physical face type [3, 3, 3, 3, 6]
+class 3 developed 8 legal 0 invalid 8
+class 4 developed 4 legal 0 invalid 4
+class 5 developed 4 legal 0 invalid 4
+PASS: 5005 labeled graphs, 2100 face45 supports, six abstract types,
+      two exact legal equilateral Gram types, both physical [6].
+PASS: surviving [4,5] rotations and both hexagon triangulations
+expected exit 0
+## inherited_exposure_geometry_gates paper_b_above_four_all_cardinality_20261123/verify_exposure.py
+At most eight short edges: price <= 1.907112409572 < 1919/1000
+Hexagon central-triangle: price <= 1.909886080484 < 1919/1000
+Hexagon triangle-path: price <= 1.908310437560 < 1919/1000
+Nine edges, distortion >= .275: price <= 1.918860104639 < 1919/1000
+Nine-edge open five-spoke wheel: price <= 1.917449937075 < 1919/1000
+Nine-edge quadrilateral/pentagon, surviving graph: price <= 1.912285149167 < 1919/1000
+expected exit 0
+## ten_short_pair_wheel paper_b_all_cardinality_20261123/verify_six_star.py
+At most 6 short edges with W >= 0: price <= 1.873028019433
+At most 7 short edges with W >= 11/1000: price <= 1.904712113363
+At most 8 short edges with W >= 9/50: price <= 1.904236365084
+At most 9 short edges with W >= 7/20: price <= 1.903556768294
+Ten-edge wheel: price <= 1.896372256178 < 1.898
+expected exit 0
+## paid_six_star_and_first_transfer paper_b_uniform_40306_20261202/verify_40306.py
+At most seven short edges: price <= 1.856698453648 < 380917/200000
+Eight short edges, any distortion: price <= 1.904109226176 < 380917/200000
+Eight short edges, no distortion: price <= 1.904583463995 < 380917/200000
+Nine short edges, two distortions totaling at least 1/4: price <= 1.900185315094 < 380917/200000
+Hexagon central triangle, zero or one distortion: price <= 1.765545128591 < 380917/200000
+Hexagon central triangle, at least two distortions: price <= 1.904129530469 < 380917/200000
+Hexagon triangle path, zero or one distortion: price <= 1.812083136298 < 380917/200000
+Hexagon triangle path, at least two distortions: price <= 1.902553887545 < 380917/200000
+Quadrilateral/pentagon, two distortions below 1/4: price <= 1.903281518082 < 380917/200000
+Quadrilateral/pentagon, at least three distortions below 7/20: price <= 1.904484929488 < 380917/200000
+Every nine-edge star at distortion at least 7/20: price <= 1.903556768294 < 380917/200000
+Nine-edge open wheel below 7/20 distortion: price <= 1.895483654929 < 380917/200000
+Degree 6 transfer PASS; margin >= 0.000002514716
+Degree 7 transfer PASS; margin >= 0.001552762761
+Degree 8 transfer PASS; margin >= 0.024766721518
+Degree 9 transfer PASS; margin >= 0.056184523387
+Degree 10 transfer PASS; margin >= 0.056193793814
+Degree 11 transfer PASS; margin >= 0.000001156360
+PASS: D > 20153/5000 N^(2/3) at every cardinality, given the stated geometry
+expected exit 0
+## exact_coefficient_final paper_b_uniform_split_wheel_20261202/verify_uniform.py
+Eight short edges, one distortion at most 1/8: price <= 1.901842159353 < 9513/5000
+Eight short edges, one distortion at least 1/8: price <= 1.866620234343 < 9513/5000
+Eight short edges, no distortion: price <= 1.901688255159 < 9513/5000
+Every nine-edge star at distortion at least 71/200: price <= 1.902537469304 < 9513/5000
+Open wheel from 7/20 to 71/200: price <= 1.900678493286 < 9513/5000
+Two distortions totaling at least 6/25: price <= 1.900617421437 < 9513/5000
+Either hexagon at two distortions totaling less than 6/25: price <= 1.901143060953 < 9513/5000
+Either hexagon at three or more distortions: price <= 1.896032613620 < 9513/5000
+Quadrilateral/pentagon with two distortions totaling less than 6/25: price <= 1.902202836690 < 9513/5000
+Quadrilateral/pentagon with three or more distortions: price <= 1.902350703035 < 9513/5000
+Degree 6: two finite margins >= 0.000048454706, 0.016227841706; infinite endpoint below one
+Degree 7: two finite margins >= 0.000035921394, 0.015284830929; infinite endpoint equals one
+Degree 8: two finite margins >= 0.022992291588, 0.036845484925; infinite endpoint below one
+Degree 9: two finite margins >= 0.054057732295, 0.065584731969; infinite endpoint below one
+Degree 10: two finite margins >= 0.054066898100, 0.060941510448; infinite endpoint below one
+Degree 11: two finite margins >= 0.007093613164, 0.000011063533; infinite endpoint below one
+PASS: exact uniform coefficient lies in (4034777783447775947286097/1000000000000000000000000, 2017388891723887973643049/500000000000000000000000)
+expected exit 0
+## optimized_final_rejected paper_b_uniform_split_wheel_20261202/verify_uniform.py
+Traceback (most recent call last):
+  File "certificates/certificate\paper_b_uniform_split_wheel_20261202\verify_uniform.py", line 10, in <module>
+    raise RuntimeError("Exact gates require enabled assertions")
+RuntimeError: Exact gates require enabled assertions
+expected exit 1
+## higher_degree_scalar_and_wheel_negative_controls paper_b_split_wheel_candidate_20261116/verification/referee_checks.py
+{
+  "status": "PASS_REFEREE_EXACT_CHECKS",
+  "negative_controls": 16,
+  "scalar_rows": 35,
+  "native_subsets_per_shell": 924
+}
+expected exit 0
+## marked_split_wheel_interval_bounds paper_b_split_wheel_candidate_20261116/verify_split_wheel.py
+{
+  "status": "PASS_SPLIT_WHEEL_INTERVAL_GATES",
+  "scope": "Numerical gates only; the triangular-pocket exclusion is a separate geometric proof obligation.",
+  "B": "19026161/10000000",
+  "beta_single": "3551321/80000000",
+  "beta_multiple": "189/4000",
+  "triangle_R_free": [
+    "0.0029542894841118197392",
+    "0.0029542894841118197393"
+  ],
+  "single_physical_upper": "9.55343484947328660297",
+  "single_budget": "764597761/80000000",
+  "multiple_physical_upper": "9.56033040211864547985",
+  "multiple_budget": "19120661/2000000",
+  "coefficient": [
+    "4.034777783447775947286097",
+    "4.034777783447775947286098"
+  ],
+  "control_single_credit_without_triangle_rejected": true,
+  "code_sha256": "a83e8cb0d440451a82a644e7a5552508088a98e0dd9903ce814cb6cda3b86156"
+}
+expected exit 0

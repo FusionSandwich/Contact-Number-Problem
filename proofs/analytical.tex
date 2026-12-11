@@ -1,0 +1,2368 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{textcomp}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\tolerance=1800
+\setlength{\emergencystretch}{5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+  {\Large\bfseries Analytical proofs for the three-dimensional contact bound\par}
+  \medskip Joshua Smandych
+\end{center}
+
+\section{The finite inequality}
+\begin{theorem}\label{thm:main}
+Let $X\subset\R^3$ be a nonempty finite set with distance at least one
+between distinct points. Let $E(X)$ count the unordered pairs at
+distance one, and put $N=|X|$ and $D(X)=6N-E(X)$. Then
+\begin{equation}\label{eq:finite-main}
+ D(X)>c_B N^{2/3},\qquad
+ c_B=\frac{(1152\pi)^{1/3}}{2B_\star},\quad B_\star=\frac{37807}{20000}.
+\end{equation}
+\end{theorem}
+
+The theorem applies to every finite packing after rescaling to unit
+contact distance. Write $f_3(N)$ for the maximum of $E(X)$ over these
+packings. The theorem gives $f_3(N)<6N-c_BN^{2/3}$ for every $N\ge1$; since $f_3(N)$ is an integer, equivalently
+$f_3(N)\le6N-\lfloor c_BN^{2/3}\rfloor-1$.
+The empty packing gives equality in the corresponding weak bound.
+For the asymptotic estimate write
+\[
+ \kappa_3=\liminf_{N\to\infty}\frac{6N-f_3(N)}{N^{2/3}}.
+\]
+
+\section{Scale, notation, and external theorems}\label{sec:inputs}
+A set is \emph{unit separated} if distinct points have distance at least one.
+All contacts are exact real equalities. We write $d_X(x)$ and $N_X(x)$ for
+the degree and neighbour set of $x$ in the contact graph of $X$. The notation
+$\pos{a}=\max(a,0)$ denotes the positive part.
+Angular area on $S^2$ is denoted by $\sigma$ and has total $4\pi$;
+physical area on a sphere of radius $r$ is $r^2\sigma$.
+We use $r=158731/100000$.
+For a finite centre set $Z$ put
+\[
+ U_a(Z)=\bigcup_{z\in Z}\overline B(z,a).
+\]
+Although contact distance in $X$ is one, the volume argument uses the
+enlarged ball union $U_r(2Y)$, whose centres have contact distance two.
+All occurrences of the factor $r^2$ refer to this physical normalization.
+
+For a finite unit-separated residual $Y$ and $y\in Y$, define its contact
+directions and two closed free-direction sets by
+\begin{align*}
+ V_y&=\{z-y:z\in N_Y(y)\}\subset S^2,\\
+ \Omega_{\rm con}(y)&=\{w\in S^2:w\cdot u\le1/r\ \text{for all }u\in V_y\},\\
+ \Omega_{\rm out}(y)&=\{w\in S^2:\|rw-2(z-y)\|\ge r
+                                  \ \text{for all }z\in Y\setminus\{y\}\}.
+\end{align*}
+Write
+\[
+ A_{\rm con}(y)=r^2\sigma(\Omega_{\rm con}(y)),\qquad
+ A_{\rm out}(Y)=r^2\sum_{y\in Y}\sigma(\Omega_{\rm out}(y)).
+\]
+Indeed, the point $2y+rw$ is outside the open ball at a contact centre
+$2(y+u)$ exactly when $w\cdot u\le1/r$. Thus these are respectively the
+contact-only free area on one supporting sphere and, up to sets of area
+zero, the total exposed area of $U_r(2Y)$. Away from intersections of
+supporting spheres, an uncovered point lies locally on the boundary of
+one ball. The intersections consist of circles or points, which have
+area zero.
+All sets displayed above are closed and measurable. Open versus closed cap
+conventions change only finitely many circle boundaries and never an area.
+
+We use two specific inputs of Hales. The weighted-neighbour inequality is
+Lemma~1 of~\cite{HalesLocal}. Its saturated-packing form appears in
+\cite[Lemma$^{*}$~6.95, (6.96)]{HalesBook}, where the proof is deferred.
+To recover the finite annulus form, adjoin the origin to the doubled
+configuration and extend it to a maximal two-separated set. Such an
+extension exists by taking unions of chains. All additional terms at
+the origin are nonnegative, so discarding them preserves the upper
+bound. The formal proof of the Kepler conjecture establishes the local
+annulus inequality~\cite[Section~4]{Flyspeck}.
+The full computer-assisted local classification argument used below is
+given in the preprint~\cite{HalesLocal}. In our normalization,
+the weighted inequality (H1) holds for every finite unit-separated
+set $A$ with $1\le\|u\|\le63/50$ for all $u\in A$,
+\begin{equation}\label{eq:H1}
+ \sum_{u\in A}\frac{63-50\|u\|}{13}\le12.
+\end{equation}
+The second input is the local classification of a twelve-vector unit shell
+whose distinct pair distances are either one or at least $63/50$: such a shell
+is orthogonally congruent to a face-centred cubic (FCC) or hexagonal
+close-packed (HCP) shell. After scaling by two, the local chain in
+\cite{HalesLocal} is Definition~1, the tame-contact theorem, and
+Lemmas~8--10; see also \cite{HalesFields}.
+In Section~\ref{sec:protected} we show that the gap hypothesis holds at
+certain sites of the six-core, the packing left after repeatedly
+deleting sites of current degree at most five. Hales's classification
+uses computer enumeration and linear programming.
+
+The classical analytic inputs are the spherical perimeter and neighbourhood
+isoperimetric inequalities~\cite{Schmidt,BZ,Ledoux}
+(see in particular \cite[Theorem~2.1]{FLM} for neighbourhoods) and the compact-set
+Brunn--Minkowski inequality~\cite[Theorem 4.1]{GardnerBM}. They are applied, respectively,
+to spherical faces and holes, and to a nonempty finite union of closed balls.
+The appendices derive the local area inequalities and explain the finite
+checks used to bound them.
+
+The truncated dodecahedral theorem~\cite[Theorem~2.1]{Dodec} gives a
+cell-volume input for arbitrary packings. Section~\ref{sec:finite-core}
+uses it on the same six-core on which all contact degrees, exposed
+areas, and noncontact disks are evaluated.
+
+The two area allowances for the exceptional degree-seven sites are
+\[
+ \beta=443915125/10^{10},\qquad \beta_2=189/4000.
+\]
+
+\begin{table}[ht]
+\caption{Notation for the contact and area arguments.}\label{tab:notation}
+\centering\small
+\begin{tabular}{@{}p{2.7cm}p{8.2cm}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$X,N,E,D$ & Original centres, their number, unordered contacts and deficit $6N-E$.\\
+$Y,M,n_j$ & Six-core, its size and its degree counts. In the wheel argument $M$ instead denotes the marked set.\\
+$r,\alpha$ & Radius after doubling centre coordinates and angular radius $\arccos(1/r)$ of a contact cap.\\
+$s,t,R$ & Minimum contact-ray separation $\pi/3$, short-edge cutoff $\arccos(1/3)$ and half that cutoff.\\
+$f_H(F)$ & Angular area in the quadrilateral face $F$ of the component $H$ outside all its open $R$-caps (Lemma~\ref{lem:disconnected}).\\
+$A_{\rm con}, A_{\rm out}$ & Free area on one sphere using only contacts and total exposed area using all centres.\\
+$a(\rho),I(o)$ & One hidden disk's area and the total shares received at site $o$.\\
+$e,w,W$ & Short-pair count, dot deficit $1/2-p$ of a pair and sum of these deficits over short pairs.\\
+$b_j,b_j^\star$ & Baseline and final area bounds per missing contact at degree $j$. The largest final price is $B_\star$.\\
+$v_D,v_F,k$ & Truncated and native volume bounds, and exposed sector volume per unit of physical area.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Recognising close-packed Voronoi cells}\label{sec:protected}
+Let $Y$ be a nonempty finite unit-separated set with minimum
+contact degree at least six, as in the six-core left by the removals.
+We will use the close-packed Voronoi volume at sites where the surrounding contacts
+force the cell. Write $d_Y(x)$ for the contact degree in $Y$.
+The weighted-neighbour inequality (H1) gives $d_Y(x)\le12$. At a site
+of degree twelve an additional neighbour at distance in $(1,63/50)$
+would give a positive extra weight in (H1).
+
+Put $Z=\{x\in Y:d_Y(x)<12\}$ and
+\[
+ C=\{x\in Y:d_Y(x)=12,\ \#(N_Y(x)\cap Z)\le1\}.
+\]
+For every two neighbours of a site in $C$, at least one of the two
+neighbours has degree twelve. Its gap excludes distances in $(1,63/50)$
+for the pair. Hales's classification gives a native shell at each
+site in $C$, meaning that its contacts form an FCC or HCP shell.
+We call these sites protected.
+
+Let $n_j$ be the current degree counts and let $e(Z,Y\setminus Z)$ count
+the contacts with one endpoint in $Z$ and one in $Y\setminus Z$.
+Each degree-twelve site outside $C$ has at least two such contacts, so
+\[
+ 2|Y\setminus(Z\cup C)|\le e(Z,Y\setminus Z)
+     \le\sum_{j=6}^{11} jn_j.
+\]
+Adding the sites of $Z$ gives
+\begin{equation}\label{eq:outside-native-count}
+ |Y\setminus C|\le Q:=\tfrac12\sum_{j=6}^{11}(j+2)n_j
+                 \le 13D(Y).
+\end{equation}
+For the last inequality use $2D(Y)=\sum_{j=6}^{11}(12-j)n_j$ and
+$(j+2)/(12-j)\le13$.
+
+\begin{lemma}[Native cells in the current packing]\label{lem:nativecell}
+In contact-distance-two coordinates the full Voronoi cell
+at a protected centre has volume $4\sqrt2$ and lies in the closed
+ball of radius $\sqrt2<r$.
+\end{lemma}
+\begin{proof}
+Translate the protected centre to the origin and double all original
+coordinates. For a native shell $S$ of radius two, its shell cell is
+$P(S)=\{p:p\cdot s\le2\ (s\in S)\}$.
+One FCC shell consists of all permutations of
+$(\pm\sqrt2,\pm\sqrt2,0)$, with independent signs.
+Its inequalities are
+$|x|+|y|,|x|+|z|,|y|+|z|\le\sqrt2$.
+To bound its radius, order the absolute coordinates as $0\le a\le b\le c$.
+Then $a^2\le bc$, so $a^2+b^2+c^2\le(b+c)^2\le2$.
+After dividing coordinates by $\sqrt2$, at a first coordinate
+$a\in[0,1]$ the positive-quadrant section has area
+$1/2-a^2$ for $a\le1/2$ and $(1-a)^2$ for $a\ge1/2$.
+The positive octant has volume
+$\int_0^{1/2}(1/2-a^2)\,da+\int_{1/2}^1(1-a)^2\,da=1/4$.
+All eight octants and the scaling Jacobian $(\sqrt2)^3$ therefore give
+physical volume $8(1/4)(\sqrt2)^3=4\sqrt2$.
+
+For HCP take the six equatorial vectors
+$(2\cos(k\pi/3),2\sin(k\pi/3),0)$, $k=0,\ldots,5$, and the six vectors
+\[
+ (1,1/\sqrt3,\pm2\sqrt{2/3}),\quad
+ (-1,1/\sqrt3,\pm2\sqrt{2/3}),\quad
+ (0,-2/\sqrt3,\pm2\sqrt{2/3}).
+\]
+Both layers have the same three horizontal positions, as required for HCP.
+For a cell point use physical coordinates $(A,\sqrt3 B,\sqrt6 C)$.
+The exact shell-cell inequalities are
+\[
+ |A|\le1,\quad |A|+3|B|\le2,\quad
+ |A|+B+4|C|\le2,\quad -B+2|C|\le1.
+\]
+Here $a=|A|\in[0,1]$ and
+\[
+ (a-2)/3\le B\le(2-a)/3,\qquad
+ |C|\le\min((2-a-B)/4,(1+B)/2).
+\]
+Integrating this half-height across the two branches split at $B=-a/3$
+gives $1/2-a/3$. Including both signs of $C$ and $A$ gives rational
+coordinate volume $4/3$. The Jacobian is $3\sqrt2$, giving
+volume $4\sqrt2$.
+For completeness, the whole-cell radius bound also follows directly.
+If $B\ge-a/3$, put $v=(a+3B)/2\in[0,1]$ and bound the squared norm by
+$g=3a^2/2+3v^2/2-av-a-v+3/2$.
+Then
+\[
+ 2-g=\tfrac32a(1-a)+\tfrac32v(1-v)
+                  +\tfrac12((1-a)(1-v)+av)\ge0.
+\]
+If $B\le-a/3$, put $v=-3B\in[a,2-a]$; the squared norm is at most
+$a^2+(v-1)^2/2+1\le2$, with remaining difference
+$(1-a)(3a+1)/2$.
+
+No further site cuts either shell cell. All points in this
+paragraph remain in doubled coordinates and have mutual separation at
+least two. For a site $q\ne0$ outside $S$, expanding $\|q-s\|^2\ge4$
+and using $\|s\|^2=4$ gives
+$q\cdot s\le\|q\|^2/2$.
+Thus $4q/\|q\|^2\in P(S)$ and the radius bound implies $\|q\|^2\ge8$.
+For $p\in P(S)$,
+$2p\cdot q\le2\sqrt2\|q\|\le\|q\|^2$, the full Voronoi inequality.
+This proves equality of shell and full cells.
+Orthogonal maps preserve the conclusions.
+\end{proof}
+
+\section{The exposed-area bound}\label{sec:assembly}
+Let $Y$ be the packing left after removing sites with at most five
+contacts in the remaining packing. Write $\mathcal P(Y)$ for the
+ordered pairs $(x,z)$ in $Y$ with $1<\|z-x\|\le7/6$. For each such pair write
+$\rho=\|z-x\|$, $u=(z-x)/\rho$, and use the disk radius and area of
+Section~\ref{sec:caps}. The corresponding physical disk is
+\[
+ \mathcal D_{xz}=\{2x+rw:w\in S^2,\ \operatorname{dist}_{S^2}(w,u)
+                                                    \le\delta(\rho)\}.
+\]
+It has area $a(\rho)$ and lies on the supporting sphere centred at $2x$.
+
+\begin{lemma}[Disjoint disks hidden by noncontact neighbours]\label{lem:debit}
+Every such endpoint disk is contact-free, strictly occluded by its
+own noncontact partner, and disjoint from the other endpoint disks
+on the same sphere. Consequently
+\[
+ A_{\rm out}(Y)+
+ \sum_{x\in Y}\sum_{\substack{z\in Y\\1<\|z-x\|\le7/6}}a(\|z-x\|)
+ \le\sum_{x\in Y}A_{\rm con}(x). \tag{D}
+\]
+\end{lemma}
+\begin{proof}
+For an actual unit contact direction $v$, separation from $\rho u$ gives
+$u\cdot v\le\rho/2$. Its angular distance from $u$ is therefore at least
+$\delta(\rho)+\alpha$; the $\delta$-disk is outside every open contact cap.
+For a disk direction $w$,
+$\|rw-2\rho u\|^2<r^2$, because $q(\rho)>\rho/r$.
+The latter follows by squaring positive quantities:
+$(4-\rho^2)(r^2-1)>\rho^2$ is equivalent to
+$\rho^2<4-4/r^2$, valid since $r^2>2$ and $\rho^2\le49/36<2$.
+
+The radii satisfy $0<\delta(\rho)<\pi/12$:
+$r<12/7$ proves positivity and $r>\sqrt2$ gives
+$\alpha>\pi/4$.
+Two eligible directions on one sphere satisfy
+\[
+ u\cdot u'\le\frac{\rho^2+\rho'^2-1}{2\rho\rho'}\le31/49<\cos(\pi/6).
+\]
+The middle expression increases in both $\rho,\rho'\in[1,7/6]$,
+so its maximum occurs at their upper endpoints.
+Their separation exceeds $\pi/6$, greater than the sum of disk radii.
+The disks are disjoint. Integrate their cap areas and sum over endpoints.
+A pair's reversal is a disk on the other supporting sphere.
+\end{proof}
+
+For the ordinary six-core, put
+$T_Y=\sum_{(x,z)\in\mathcal P(Y)}a(\|z-x\|)$.
+We divide each disk equally among sites that touch both of its defining
+centres. A pair with no common neighbour contributes no shares.
+Let $I_o$ be the total area assigned to a site $o$ by this rule.
+The degree-six estimate
+in Section~\ref{sec:paid-six} is $A_{\rm con}(o)\le 6b_6+I_o$.
+The degree-seven estimate in Section~\ref{sec:scalar} requires an
+extra allowance $\beta$ or $\beta_2$ on two exceptional classes
+$M_1,M_2$. Each site in either class receives at least the required
+allowance by the argument in Section~\ref{sec:wheel}. The degree-six
+sites and the two classes of degree-seven sites are disjoint, so
+\[
+ \sum_{d_Y(o)=6}I_o+\beta|M_1|+\beta_2|M_2|
+       \le \sum_{m\in Y}I_m\le T_Y.
+\]
+Summing the local area estimates and using (D) gives
+\begin{equation}\label{eq:paid-price}
+ \begin{aligned}
+ A_{\rm out}(Y)&\le\sum_{j=6}^{11} b_j(12-j)n_j,\\
+ (b_6,\dots,b_{11})&=(1.9026,B,1.873010,1.832564,1.832552,1.893539).
+ \end{aligned}
+\end{equation}
+Here $n_j$ is the number of sites of degree $j$. A site with twelve
+contacts contributes zero exposed area. Each $b_j$ bounds the area
+per missing contact at a site of degree $j$, after taking account of
+its assigned area. The appendices justify each entry.
+
+The entries above form the baseline table, with \(B=1.9026161\).
+The sharper local estimates of Appendix~\ref{sec:refinements}
+use the same physical allocation and give the prices for the main theorem,
+\begin{equation}\label{eq:review-price}
+ \begin{gathered}
+ A_{\rm out}(Y)\le\sum_{j=6}^{11} b_j^\star(12-j)n_j,\\
+ (b_6^\star,\dots,b_{11}^\star)=
+ (1.89035,1.89,1.873010,1.832564,1.832552,1.8824).
+ \end{gathered}
+\end{equation}
+In particular \(b_j^\star\le B_\star=1.89035\). For each $o$ the refined estimate is
+$A_{\rm con}(o)\le(12-d_Y(o))b^\star_{d_Y(o)}+I(o)$, taking
+$b^\star_{12}=0$. This time the global degree-seven case can also
+use shares. Summing over \emph{all} sites, using
+$\sum_o I(o)\le T_Y$ and then (D), gives \eqref{eq:review-price}
+without carrying any baseline credit forward.
+
+\subsection{The volume-to-exposure lower bound}
+Let $Z$ be a nonempty finite set of distinct centres, let $a>0$, and put
+$V(a)=\vol U_a(Z)$. Define the outside directions explicitly by
+\[
+ A_z(a)=\{u\in S^2:\|z+au-z'\|\ge a\quad(z'\in Z\setminus\{z\})\}.
+\]
+These are closed measurable sets. For $h>0$, radial sectors give
+\[
+ V(a+h)-V(a)\le\frac{(a+h)^3-a^3}{3}
+                        \sum_{z\in Z}\sigma(A_z(a)).
+\]
+To prove coverage, choose a nearest centre $z$ to a point in
+$U_{a+h}\setminus U_a$ and write that point as $z+tu$, where
+$a<t\le a+h$. Nearestness gives
+$2t\,u\cdot(z'-z)\le\|z'-z\|^2$ for every other $z'$.
+When the dot product is nonnegative, reducing $t$ to $a$ preserves the
+inequality; when it is negative, the inequality at $a$ is automatic.
+Thus $u\in A_z(a)$. The sectors with these directions cover the new
+volume, and each has volume $((a+h)^3-a^3)\sigma(A_z(a))/3$ by polar
+integration. Overlap among sectors only strengthens this upper bound.
+
+Since $U_a+\overline B(0,h)=U_{a+h}$, compact-set
+Brunn--Minkowski~\cite[Theorem 4.1]{GardnerBM} gives
+\[
+ V(a+h)^{1/3}\ge V(a)^{1/3}+(4\pi/3)^{1/3}h.
+\]
+The latter bound implies
+$V(a+h)-V(a)\ge3(4\pi/3)^{1/3}V(a)^{2/3}h$,
+since the higher terms of the cubic expansion are nonnegative.
+Combine with the radial upper bound, divide by $h>0$, and let
+$h\downarrow0$. No differentiability of $V$ is required. This yields
+\[
+ (36\pi)^{1/3}V(a)^{2/3}
+ \le a^2\sum_{z\in Z}\sigma(A_z(a)). \tag{I}
+\]
+All unions are compact and volumes finite. This derivation does
+not require a new perimeter-normalization assumption.
+For $Z=2Y$ and $a=r$, its right-hand side is exactly
+$A_{\rm out}(Y)$ as defined in Section~\ref{sec:inputs}.
+
+\section{From area and volume to the contact bound}\label{sec:finite-core}
+
+\begin{lemma}[Volume with an exposed sector]\label{lem:sector-volume}
+Let $Y$ be a nonempty ordinary six-core of size $M$, let
+$V=\vol U_r(2Y)$, and write $A=A_{\rm out}(Y)$. Put
+\[
+ v_D=\sqrt{13000-5800\sqrt5},\qquad v_F=4\sqrt2,\qquad
+ t_0=1.259,\qquad k=\frac{r^3-t_0^3}{3r^2}.
+\]
+Let $Q$ be the upper bound in \eqref{eq:outside-native-count} on the
+number of sites outside the protected set. Then
+\begin{equation}\label{eq:two-volume-floors}
+ V-kA\ge\max\{v_D M,\ v_F M-(v_F-v_D)Q\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work at a doubled centre translated to zero, with Voronoi cell $P$.
+The truncation in Hales--McLaughlin~\cite[Theorem~2.1]{Dodec} is the
+intersection of $P$ with the union of the ball of radius
+$t_{\rm dod}=\sqrt3\tan(\pi/5)<t_0$ and finitely many qualifying
+tetrahedra. Each tetrahedron has vertices
+$0,v_1,v_2,v_3$ at packing centres, with all pairwise distances at most
+$2t_{\rm dod}$. This edge bound suffices for the containment and
+disjointness arguments below. The truncation has volume at least $v_D$.
+Set $L=4t_0^2$. If $p\in P$ is a convex combination of the four vertices
+with weights $\lambda_i$, then nearestness and the variance identity give
+\[
+ |p|^2\le\sum_i\lambda_i|p-v_i|^2
+   =\sum_{i<j}\lambda_i\lambda_j|v_i-v_j|^2\le 3L/8<r^2.
+\]
+Thus the entire truncation lies in the enlarged supporting ball.
+
+Let $H=\{u\in S^2:ru\in P\}$. No positive ray in $H$ meets one of the
+tetrahedra. Otherwise that ray contains a point $q=|q|u$ on the opposite
+triangle, by rescaling the barycentric weights on the nonzero vertices.
+Write $q=\sum_{i=1}^3\eta_i v_i$ and $m=\sum_i\eta_i|v_i|^2\in[4,L]$.
+The Voronoi inequalities at $ru$ give $|q|\le m/(2r)$ and the variance
+identity gives $|q|^2\ge m-L/3$. These contradict
+$m-m^2/(4r^2)>L/3$. The latter concave quadratic bound is checked at
+$m=4,L$ by exact arithmetic.
+
+The sector $\{su:u\in H,\ t_0<s\le r\}$ lies in $P$, by convexity, and
+is disjoint from the published truncation. Its volume is
+$k r^2\sigma(H)$. Apart from null sets, $r^2\sigma(H)$ is the site's
+actual exposed area. Hence each truncated cell contributes
+$v_D+k r^2\sigma(H)$. A protected site instead has the full native cell
+of Lemma~\ref{lem:nativecell}, of volume $v_F$ and contained within
+radius $\sqrt2<r$. Its exposed area is zero. The cells at distinct
+sites have disjoint interiors. Using \eqref{eq:outside-native-count}
+and $v_F>v_D$ gives both bounds.
+\end{proof}
+
+\subsection{A bound for the remaining packing}
+The first volume bound in \eqref{eq:two-volume-floors} is positive,
+so $V>0$. The isoperimetric inequality (I) gives $A>0$. Since
+$b_j^\star\le B_\star$, \eqref{eq:review-price} gives $0<A\le2B_\star D$, where $D=D(Y)$.
+Suppose $D\le aM^{2/3}$ with $a=c_B$. Define
+\[
+ n=M^{1/3},\quad w_j=\frac{(12-j)n_j}{2D},\quad
+ b=\sum_j w_j b_j^\star,\quad \zeta=\frac{v_D}{v_F}.
+\]
+The weights describe how the missing contacts are distributed across
+the degrees. They are nonnegative and sum to one. Equation
+\eqref{eq:review-price} says $A\le2bD$, so in particular
+$A\le A_*=2baM^{2/3}$.
+
+We can now bound $V-kA$ using $A_*$. Cubing (I) gives
+$36\pi V^2\le A^3\le A^2A_*$. Hence
+\[
+ V-kA\le\bigl(\sqrt{A_* /(36\pi)}-k\bigr)A.
+\]
+The first volume bound makes the right side positive, so replacing
+$A$ there by $A_*$ increases it. This gives a common upper bound for the
+two expressions on the right of \eqref{eq:two-volume-floors}.
+The identity
+\[
+ Q=D\sum_{j=6}^{11} w_j\frac{j+2}{12-j}
+\]
+and \(D\le aM^{2/3}\) give
+\((v_F-v_D)Q/(v_F M)\le a\lambda(w)/n\).
+Substituting $A_*$ in the upper bound and dividing by \(v_F M\) gives
+\begin{align}
+ \zeta &\le \theta(b)-a\mu(b)/n,\label{eq:small-gate}\\
+ 1 &\le \theta(b)+a(\lambda(w)-\mu(b))/n,\label{eq:large-gate}\\
+ \theta(b)&=\sqrt{(b/B_\star)^3},\qquad
+ \mu(b)=2kb/v_F,\qquad
+ \lambda(w)=(1-\zeta)\sum_{j=6}^{11}w_j\frac{j+2}{12-j}.\notag
+\end{align}
+Here the equality $\theta(b)^2=(b/B_\star)^3$ uses
+$c_B^3B_\star^3=144\pi$.
+
+
+For \(0\le u\le1\), the two inequalities imply
+\[
+ u\zeta+1-u\le \theta(b)+\frac{a}{n}\bigl((1-u)\lambda(w)-\mu(b)\bigr).
+\]
+For fixed \(n,u\) the right-hand side is convex in the degree weights,
+so it suffices to check the six pure-degree cases. Through \(n=38\)
+use \(u=1\) and monotonicity of the first bound in \(n\).
+Between \(38\) and \(46\) use \(u=11/20\) and check both endpoints
+of the resulting affine function of \(1/n\). For \(n\ge46\) use \(u=0\)
+and interpolate from \(n=46\) to \(1/n=0\).
+The exact endpoint margins are positive at each finite test.
+At \(1/n=0\), the right-hand side is at most one, which can be
+an equality for degree six. Each finite \(n\ge46\) assigns positive
+weight to the strict endpoint. These checks contradict the
+assumption on \(D\) and give \(D(Y)>c_B M^{2/3}\).
+
+\subsection{The original packing}
+Delete any site of current degree at most five until the remainder
+$Y$ is empty or has minimum degree six. Deleting a vertex of degree
+$j$ decreases $D$ by $6-j\ge1$, so
+\begin{equation}\label{eq:prune}
+ D(X)\ge N-M+D(Y),\qquad M=|Y|.
+\end{equation}
+For $N\le4$ the complete-graph upper bound on $E(X)$ suffices.
+If $Y$ is empty and $N\ge5$, summing the degree ceiling
+$\min(5,m-1)$ over the deletions at size $m$ gives
+$D(X)\ge N+15$.
+
+If $Y$ is nonempty then $M\ge7$. For $7\le M\le12$ the first volume
+estimate gives the stronger bound $D(Y)>M+10$. Indeed, if
+$D(Y)\le M+10$, the area bound gives $A\le U=2B_\star(M+10)$. We have
+$U<84$ and $U\le9.25M$ on this range. Since $\pi>3.14$ and
+$k\ge0.264$, we obtain $\sqrt{U/(36\pi)}<0.863$. The same area
+endpoint argument used above gives
+\[
+ 5.55M\le v_DM\le V-kA
+ \le \bigl(\sqrt{U/(36\pi)}-k\bigr)U
+ \le 0.599\cdot9.25M<5.55M.
+\]
+Here $v_D>5.55$ follows by squaring and using
+$\sqrt5<2.2360679775$. Thus for these core sizes
+\eqref{eq:prune} gives $D(X)>N+10$.
+
+If $M\ge13$, then \eqref{eq:prune} and the core theorem give
+$D(X)>N-M+c_BM^{2/3}$. This last expression is concave in $M$
+on $[13,N]$. If the endpoint $N$ gives the smaller value,
+the bound is already strict at $c_BN^{2/3}$. At the other endpoint
+the expression is greater than $N+9$, since $c_B13^{2/3}>22$.
+Integrality gives $D(X)\ge N+10$ in that case. Finally,
+\[
+ N+10\ge3(10/4)^{1/3}N^{2/3}>c_BN^{2/3}
+\]
+by AM--GM and $c_B^3<135/2$. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{Certificates and reproducibility}\label{sec:verification}
+
+The companion source archive contains the graph census, the interval
+engine, the finite certificates and instructions for replay. The
+graph census enumerates the $\binom{15}{9}=5005$ labelled nine-edge
+graphs on six vertices. For the quadrilateral--pentagon case it
+checks the cyclic orders and traces their faces. It retains all
+rotations of the required face type for the surviving graph.
+For the no-hub hexagon it checks every triangulation of the
+complementary disk.
+
+The interval engine represents dyadic endpoints by integers and
+rounds outwards. Square roots use integer square-root bounds and
+arctangents use argument reduction and the alternating Taylor
+remainder. The computations use Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+The open-wheel computation bounds the widths and gap boxes on a
+rational angle grid. The higher-degree certificate checks each
+admitted degree and face list, shared multipliers, and endpoint
+bills. The replay includes the individual degree prices used in
+the global bound. For some earlier inequalities
+it reports only success or failure. The individual checks below give
+the underlying bounds.
+
+The rational interval calculation encloses the exact coefficient as
+\[
+ 4.06095864295503585394<c_B<4.06095864295503585395.
+\]
+The replay checks each local price of Appendix~\ref{sec:refinements} and verifies all four finite endpoint tests for the main coefficient. A separate checker encloses the constants in Appendix~\ref{sec:flux},
+including the stronger asymptotic bound from the final price table.
+
+\subsection*{Guide to the certificates.}
+The graph enumeration and six-ray exclusions use
+\texttt{verify\_\allowbreak census.py} and \texttt{verify\_\allowbreak exposure.py}.
+The complete wheel uses \texttt{verify\_\allowbreak six\_\allowbreak star.py}.
+For the chord estimate, open wheel and two hexagon types use
+\texttt{verify\_\allowbreak 40306.py}. The baseline paid six-ray bounds are
+in \texttt{verify\_\allowbreak uniform.py}.
+The facial prices in Table~\ref{tab:prices} use
+\texttt{verify\_\allowbreak actual\_\allowbreak scalar\_\allowbreak admission.py} and
+\texttt{verify\_\allowbreak manuscript\_\allowbreak gates.py}. The disk floors and marked
+cases use \texttt{verify\_\allowbreak wheel\_\allowbreak gates.py} and
+\texttt{verify\_\allowbreak split\_\allowbreak wheel.py}.
+For the refined prices see Tables~\ref{tab:six-prices}
+and~\ref{tab:seven-prices}. In \texttt{verify\_\allowbreak 406.py},
+\texttt{eleven} tests the three opposite faces and
+\texttt{all\_sizes} tests the four endpoints in
+Section~\ref{sec:finite-core}. The normal-flux estimates use
+\texttt{verify\_\allowbreak flux.py}.
+
+\subsection*{Formal statement.}
+The Lean companion uses Mathlib's bounds on \(\pi\) to obtain
+\[
+  4.06095864295503585391<c_B<4.06095864295503585398.
+\]
+The companion also contains a formal proof
+of Theorem~\ref{thm:main} using Lean~4.36.0~\cite{Lean4}
+and Mathlib~\cite{Mathlib}. Its endpoint
+\texttt{uniform\_coefficient} states \eqref{eq:finite-main} for every
+nonempty finite unit-separated $X\subset\R^3$, with
+$D(X)=6|X|-E(X)$ and $E(X)$ the number of unordered pairs at distance
+exactly one; \texttt{uniform\_coefficient\_weak} gives the
+non-strict form, which also covers the empty set. The six external
+results of Section~\ref{sec:inputs} enter as explicit hypotheses:
+(H1), the FCC/HCP shell classification, compact Brunn--Minkowski in
+$\R^3$, the truncated-cell volume bound of~\cite{Dodec} (stated for
+the envelope described in Section~\ref{sec:finite-core}), and the
+spherical neighbourhood and perimeter isoperimetric inequalities.
+The formal proof derives the required geometric estimates, volume
+bounds and transfer to every cardinality. Its intermediate estimates
+can differ from the written proof. For example, at degree eleven it
+uses a wheel credit in place of the opposite-face calculation.
+The kernel checks the resulting proof independently of the replay
+scripts. The endpoint audit reports only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The normal-flux argument in
+Appendix~\ref{sec:flux} is a separate written proof and is not
+formalized.
+
+\appendix
+
+\section{Spherical caps, lenses, and neighbourhood bounds}\label{sec:caps}
+Throughout the local analysis, set
+\begin{gather*}
+ s=\pi/3,\quad t=\arccos(1/3),\quad R=t/2,\quad
+ \gamma=\cos R=\sqrt{2/3},\\
+ \alpha=\arccos(1/r),\quad \varepsilon=\alpha-R.
+\end{gather*}
+Here $s$ is an angular separation, not an original point-pair length. In
+formulas for a noncontact pair we use $\rho=\|x-z\|$ for that length.
+The chosen rational $r$ satisfies $\sqrt2<r<\sqrt{8/3}$ and $r<12/7$;
+in particular $0<R<\alpha<\pi/2$ and $0<\varepsilon<\pi/2$.
+For $u\in S^2$, a cap of radius $a$ is
+$\mathcal C_a(u)=\{w:\operatorname{dist}_{S^2}(u,w)<a\}$ and has area
+$2\pi(1-\cos a)$. Put $C_R=2\pi(1-\gamma)$.
+For a finite set of contact directions $V$, write
+$G_R=\sigma(S^2\setminus\bigcup_{u\in V}\mathcal C_R(u))$ for its $R$-free area.
+
+\begin{lemma}[Equal-cap lens]\label{lem:lens}
+If the centres of two radius-$R$ caps have separation $\ell\in[s,t]$, their
+intersection has area
+\[
+ L(\ell)=2\pi-2\arccos(3\cos\ell-2)
+               -4\gamma\arccos(\sqrt2\tan(\ell/2)).
+\]
+This function is nonnegative, decreasing and convex on $[s,t]$, with
+$L(t)=0$ and $L_0:=L(s)=2\pi/3-4\gamma R$.
+\end{lemma}
+\begin{proof}
+For $s\le\ell<t$, join an intersection point of the two cap circles to
+their centres. The resulting spherical triangle has sides $R,R,\ell$,
+base angle $\zeta$ and opposite angle $\omega$ satisfying
+\[
+ \cos\zeta=\frac{\tan(\ell/2)}{\tan R}=\sqrt2\tan(\ell/2),\qquad
+ \cos\omega=\frac{\cos\ell-\cos^2R}{\sin^2R}=3\cos\ell-2.
+\]
+Each of the two lens arcs has length $2\zeta\sin R$ and geodesic curvature
+$\cot R$; each of the two exterior corner turns is $\omega$.
+Gauss--Bonnet therefore gives $L+4\gamma\zeta+2\omega=2\pi$.
+At $\ell=t$ the cap circles are tangent and the lens has area zero; the formula extends by
+continuity. At $\ell=s$, $\zeta=R$ and $\omega=2\pi/3$.
+On the interior,
+\[
+ L'(\ell)=-2\sin R\sqrt{\frac{3\cos\ell-1}{1+\cos\ell}}.
+\]
+The ratio $(3c-1)/(1+c)$ increases in $c$, while $c=\cos\ell$ decreases.
+Thus $L'$ is nonpositive and increasing, proving the assertions, including
+convexity at the endpoints by continuity.
+\end{proof}
+
+For $0\le A\le4\pi$, put $H(A)=\sqrt{A(4\pi-A)}$ and
+$f_0=2\pi(1-\cos\varepsilon)$. Define the clipped inverse on $f<4\pi$ by
+\[
+ \Phi(f)=\begin{cases}
+ 0,&f\le f_0,\\
+ 2\pi-(2\pi-f)\cos\varepsilon-H(f)\sin\varepsilon,&f_0<f<4\pi.
+ \end{cases}
+\]
+The second line is only used with positive $f$. We do not use this inverse
+at $f=4\pi$, where a neighbourhood may saturate the whole sphere.
+
+\begin{lemma}[Neighbourhood inversion and convexity]\label{lem:inverse}
+If a measurable $K\subset S^2$ has an open $\varepsilon$-neighbourhood of
+area at most $f<4\pi$, then $\sigma(K)\le\Phi(f)$. On every closed interval
+$[0,U]$ with $U<4\pi$, $\Phi$ is increasing and convex.
+\end{lemma}
+\begin{proof}
+If $\sigma(K)=0$ the conclusion is immediate. Otherwise write its area
+as $2\pi(1-\cos b)$ with $b>0$. Spherical neighbourhood isoperimetry
+compares its neighbourhood to the cap of radius $\min(\pi,b+\varepsilon)$.
+For the open-neighbourhood convention, apply the closed-neighbourhood
+theorem at radii below $\varepsilon$ and take the increasing limit.
+The hypothesis $f<4\pi$ excludes saturation, so
+$b+\varepsilon\le\arccos(1-f/(2\pi))$. Solving for $b$ gives the displayed
+formula. If $f<f_0$, any nonempty $K$ already contains a point whose
+$\varepsilon$-cap has area $f_0$, so $K$ must be empty. At equality the
+same comparison excludes positive area and gives the zero branch.
+
+On $f_0<f<4\pi$,
+\[
+ \Phi'(f)=\cos\varepsilon-\sin\varepsilon\frac{2\pi-f}{H(f)},\qquad
+ \Phi''(f)=\frac{4\pi^2\sin\varepsilon}{H(f)^3}>0.
+\]
+At $f_0$ the formula and its right derivative are zero. This proves the
+monotone convex gluing to the zero branch. Continuity handles the closed
+interval endpoints.
+\end{proof}
+
+An \emph{eligible ordered pair} is $(x,z)\in Y^2$ with
+$1<\rho=\|x-z\|\le7/6$; write $\mathcal P(Y)$ for the set of these pairs.
+For later use define
+\begin{align*}
+ \delta(\rho)&=\arccos(\rho/2)-\alpha,\\
+ q(\rho)&=\cos\delta(\rho)
+       =\frac{\rho+\sqrt{(4-\rho^2)(r^2-1)}}{2r},\\
+ a(\rho)&=2\pi r^2(1-q(\rho)).
+\end{align*}
+This is the physical area of the radius-$\delta(\rho)$ angular disk centred
+in direction $(z-x)/\rho$ on the sphere centred at $2x$.
+The disk is defined here; its simultaneous geometric debit is proved in
+Lemma~\ref{lem:debit}.
+
+\section{Areas of spherical triangles}
+Throughout this section put $s=\pi/3$, $t=\arccos(1/3)$,
+$A_-=\arccos(7/16)$, $A_+=\arccos(1/9)$ and
+$E_0=T_{\min}=3t-\pi$. A triangle denotes its minor convex region.
+For side lengths $a,b,c\in[s,t]$, put $x=\cos a,y=\cos b,z=\cos c$ and
+\[
+ D=1+2xyz-x^2-y^2-z^2,\qquad Q=1+x+y+z.
+\]
+Every triple in this closed cube is a nondegenerate spherical triangle:
+the strict triangle inequalities follow from $t<2s$, and its perimeter is
+at most $3t<2\pi$. Also $D\ge1/2$: each partial derivative of $D$ in
+$x,y,z\in[1/3,1/2]$ is negative, and the value at $(1/2,1/2,1/2)$ is $1/2$.
+The spherical cosine and half-area formulas give
+\[
+ \cos A=\frac{x-yz}{\sqrt{1-y^2}\sqrt{1-z^2}},\qquad
+ E(a,b,c)=2\arctan\frac{\sqrt D}{Q}.
+\]
+In the cosine expression the derivatives in $y,z$ have the signs of
+$xy-z,xz-y$, respectively, and are negative throughout the cube.
+The derivative in $x$ is positive. Thus the extrema are at cube corners,
+giving $\cos A\in[1/9,7/16]$, and likewise for the other angles. In particular
+all angles lie in $[A_-,A_+]\subset(\pi/3,\pi/2)$.
+
+Differentiating the half-area formula and simplifying gives
+\begin{equation}\label{eq:variation}
+ \frac{\partial E}{\partial a}
+ =\frac{\sin a}{1+\cos a}
+   \frac{1+\cos a-\cos b-\cos c}{\sqrt D}.
+\end{equation}
+The numerator of the second fraction is at least $1+1/3-1/2-1/2=1/3$ on the cube.
+Therefore $E$ increases in each side there, and
+\begin{equation}\label{eq:base} E(a,b,c)\ge E(s,s,s)=E_0.\end{equation}
+All formulas here also follow by the spherical cosine law and Girard's
+formula, so they do not require a variational assumption about realizations
+inside a larger packing.
+
+Define, on the somewhat larger interval $0\le q\le\pi/2-t$,
+\[
+ h(q)=2\arctan\frac{\sin(t+q)}{3+\cos(t+q)}-E_0.
+\]
+This interval includes every positive corner excess needed below. Direct
+differentiation and $E(s,s,s)=E_0$ give
+\begin{equation}\label{eq:h}
+ h(0)=0,\quad h'(q)=\frac{1+3\cos(t+q)}{5+3\cos(t+q)}\in[1/5,1/3],
+ \quad h''(q)=\frac{-12\sin(t+q)}{(5+3\cos(t+q))^2}<0.
+\end{equation}
+Thus $h$ is increasing and concave, and $0\le h(q)\le q/3$.
+
+\begin{theorem}[Joint corner inequality]\label{thm:joint}
+Every minor spherical triangle with all three sides in the closed interval
+$[s,t]$, and angles $A,B,C$, satisfies
+\[
+ E(a,b,c)\ge E_0+h(\pos{A-t})+h(\pos{B-t})+h(\pos{C-t}).
+\]
+\end{theorem}
+\begin{proof}
+Count angles strictly greater than $t$; an angle equal to $t$ has zero charge.
+If there are none, use \eqref{eq:base}.
+
+If just $A>t$, hold this included angle fixed and write $b,c$ for its
+two spokes. With $k=\tan(b/2)\tan(c/2)$ the half-area formula is
+\[
+ E=2\arctan\frac{k\sin A}{1+k\cos A}.
+\]
+It increases in $k$, since $\sin A>0$ and $1+k\cos A>0$.
+As $b,c\ge s$, it is at least
+$2\arctan(\sin A/(3+\cos A))=E_0+h(A-t)$.
+
+Suppose just $A,B>t$. The side $c$ between these two angles satisfies
+$c\ge s$, so the angle cosine law implies
+\[
+ C\ge C_0(A,B):=\arccos\bigl(\tfrac12\sin A\sin B-\cos A\cos B\bigr).
+\]
+On the whole rectangle $A,B\in[t,A_+]$, the argument of this arccosine is
+between $1/3$ and $1/2$. Thus $\sin C_0\ge\sqrt3/2$ and
+\[
+ 0\le-\partial_A C_0
+ =\frac{\frac12\cos A\sin B+\sin A\cos B}{\sin C_0}
+ \le\frac{1/2}{\sqrt3/2}=\frac1{\sqrt3};
+\]
+the same bound holds in $B$. Here $\cos A,\cos B\le1/3$ bounds the
+numerator by $1/6+1/3=1/2$. Consequently
+\[
+ F(A,B):=A+B+C_0(A,B)-\pi-E_0-h(A-t)-h(B-t)
+\]
+increases in both variables: each partial derivative is at least
+$2/3-1/\sqrt3>0$. At $(t,t)$ we have $C_0=t$ and $F=0$.
+Girard's formula now gives the claimed bound.
+
+If all three angles exceed $t$, Girard gives
+$E-E_0=(A-t)+(B-t)+(C-t)$, and $h(q)\le q/3$ suffices.
+These cases exhaust the domain, including its threshold boundaries.
+\end{proof}
+
+\begin{corollary}[One area account, without repeated corner spending]
+In a cellular spherical triangulated-face arrangement, let $T$ be its
+number of triangular faces of sides in $[s,t]$, and let $I$ vertices be
+incident only to these triangular faces. Suppose each of these $I$ vertices
+has its incident face angles summing to $2\pi$. Then, with
+$\eta=2\pi-5t$,
+\[
+ \sum_{\text{triangular faces }\Delta}\area(\Delta)
+ \ge T E_0+Ih(\eta).
+\]
+In particular, if all faces partition the sphere up to null boundaries,
+the other faces have total area at most $4\pi-TE_0-Ih(\eta)$.
+\end{corollary}
+\begin{proof}
+Each of the indicated vertices meets exactly five triangles: the angle
+window $(\pi/3,\pi/2)$ excludes both four or fewer and six or more.
+Its five nonnegative excesses $q_j=\pos{A_j-t}$ total at least $\eta$.
+We have $\eta>0$, since
+$\cos(2\pi/5)=(\sqrt5-1)/4<1/3$. Also
+$\eta<\pi/2-t$, because $t>3\pi/8$; the latter follows by squaring
+$\cos(3\pi/8)=\sqrt{2-\sqrt2}/2>1/3$.
+Choose $0\le q'_j\le q_j$ with $\sum q'_j=\eta$.
+Increasingness and concavity, with $h(0)=0$, give
+\[
+ \sum_j h(q_j)\ge\sum_jh(q'_j)
+ \ge\sum_j\frac{q'_j}{\eta}h(\eta)=h(\eta).
+\]
+First sum Theorem~\ref{thm:joint} once over triangles, including all three
+corner occurrences of each triangle. Only then group those nonnegative
+corner terms by the selected vertices. Every corner belongs to exactly one
+triangle and one vertex. No triangle's excess area is independently
+reused at a second vertex: its simultaneous three-corner bound was already
+proved before summation.
+\end{proof}
+
+\section{A lower bound on quadrilateral area}
+\begin{lemma}\label{lem:convex}
+Let four distinct unit rays $u_1,u_2,u_3,u_4$ have successive distances
+at most $t$ and both diagonal distances at least $t$. All four lie in an
+open hemisphere. None lies in the spherical convex hull of the other three,
+and no three are on a minor great-circle segment with one between the others.
+For a simple cycle in this order, its small region is therefore strictly
+convex and is tiled by the two minor triangles along either diagonal.
+\end{lemma}
+\begin{proof}
+For $w=\sum_i u_i$, each $w\cdot u_i\ge1+2/3-1=2/3>0$.
+This proves the hemisphere assertion. If $u_i$ were in the spherical
+convex hull of the other three, write it as $v/\|v\|$, where
+$v=\sum_{j\ne i}\lambda_j u_j$, $\lambda_j\ge0$, $\sum\lambda_j=1$.
+All three summands are in the closed radius-$t$ cap about the opposite
+vertex $u_{i+2}$: one is that vertex and the other two are its neighbours.
+Distinctness excludes a representation with only one nonzero coefficient.
+Strict convexity of the Euclidean norm gives $\|v\|<1$, while
+$v\cdot u_{i+2}\ge\cos t=1/3$. Hence
+$u_i\cdot u_{i+2}>1/3$, contrary to the diagonal condition.
+The same argument excludes a middle vertex on any minor segment.
+Gnomonic projection from the containing hemisphere transfers spherical
+convex hulls and minor arcs to planar convex hulls and straight segments.
+Four extreme vertices, with no three collinear, and a simple cycle give the
+claimed strictly convex quadrilateral.
+\end{proof}
+
+\begin{theorem}[Quadrilateral floor, including admitted endpoints]
+\label{thm:quad4}
+A simple minor spherical quadrilateral with successive sides in $[s,t]$
+and both diagonals at least $t$ has area at least
+\[
+ 2A_{\rm iso},\qquad
+ A_{\rm iso}=E(s,s,t)
+ =\arccos(1/9)+2\arccos(1/\sqrt6)-\pi.
+\]
+\end{theorem}
+\begin{proof}
+Fix the four successive sides $a,b,c,d\in[s,t]$ of the given quadrilateral.
+Let $e$ be the diagonal $u_1u_3$ and put $M=\min(a+b,c+d)<\pi$.
+Lemma~\ref{lem:convex} places the original small quadrilateral on
+opposite sides of its diagonal, so up to orthogonal congruence it
+belongs to the following family.
+For each $e\in[t,M]$ glue the triangles with side triples $(a,b,e)$ and
+$(d,c,e)$ on opposite sides of their common minor diagonal. This defines
+four rays continuously in $e$, including a possibly degenerate triangle
+at $e=M$. The lower triangle inequalities are strict because
+$|a-b|,|c-d|<t$, and each triangle's perimeter is at most $4t<2\pi$.
+For an explicit continuous choice take $u_1=(1,0,0)$,
+$u_3=(\cos e,\sin e,0)$, and
+\begin{align*}
+ u_2=\left(\cos a,\frac{\cos b-\cos a\cos e}{\sin e},
+          \frac{\sqrt{D_{a,b}(e)}}{\sin e}\right),\\
+ u_4=\left(\cos d,\frac{\cos c-\cos d\cos e}{\sin e},
+          -\frac{\sqrt{D_{d,c}(e)}}{\sin e}\right),
+\end{align*}
+where $D_{a,b}(e)=1+2\cos a\cos b\cos e-\cos^2a-\cos^2b-\cos^2e$.
+The sine denominators never vanish on $[t,M]\subset(0,\pi)$.
+For $t\le e<M$ the strict triangle inequalities hold, and each perimeter
+is less than $4t<2\pi$. With $\sigma=(a+b+e)/2$, the identity
+\[
+ D_{a,b}(e)=4\sin\sigma\sin(\sigma-a)\sin(\sigma-b)\sin(\sigma-e)
+\]
+shows that the Gram determinant is positive there and is nonnegative at
+$M$. Moreover $1+\cos a+\cos b+\cos e\ge8/9>0$. Consequently the
+half-area formula and its differentiated form \eqref{eq:variation} apply
+on this entire enlarged family, not just on the original side cube.
+The positive denominator selects the continuous minor-area branch, whose
+formula extends to $M$ even if a Gram determinant vanishes.
+Let $f(e)$
+be the other diagonal, a continuous function, and set
+\[
+ K=\{e\in[t,M]:f(e)\ge t\}.
+\]
+This is compact and nonempty: it contains the original configuration.
+
+Crucially $M\notin K$. At $e=M$, at least one triangle degenerates with
+its middle vertex, say $u_2$, on the minor arc $u_1u_3$.
+Both $u_1,u_3$ lie in the closed radius-$t$ cap about $u_4$.
+Normalizing a positive combination of these distinct rays, as in the proof
+of Lemma~\ref{lem:convex}, puts the interior of that arc in the
+\emph{open} cap. Thus $f(M)=|u_2u_4|<t$.
+The identical argument applies if the other triangle degenerates.
+This explicitly rules out the formerly unaccounted triangle-degeneracy
+endpoint. Every $e\in K$ therefore gives nondegenerate triangles and,
+by Lemma~\ref{lem:convex}, their sum is the small convex quadrilateral area.
+
+Write $Q_4(e)=E(a,b,e)+E(d,c,e)$; this is continuous on $[t,M]$.
+For one of these triangles put $x=\cos a,y=\cos b,z=\cos e$ and
+$D=1+2xyz-x^2-y^2-z^2$. Formula~\eqref{eq:variation} gives
+\[
+ Q_4'(e)=\frac{\sin e}{1+z}\{G_{a,b}(z)+G_{d,c}(z)\},\qquad
+ G_{a,b}(z)=\frac{1+z-x-y}{\sqrt D}.
+\]
+An exact polynomial identity gives
+\[
+ G'_{a,b}(z)=
+ \frac{D-(1+z-x-y)(xy-z)}{D^{3/2}}
+ =\frac{(1-x)(1-y)(1+x+y+z)}{D^{3/2}}>0.
+\]
+The last factor is positive: $x,y\ge1/3$, while
+$z\ge\cos(2t)=-7/9$, so $1+x+y+z\ge8/9$.
+Hence the bracket controlling the sign of $Q_4'$ is strictly decreasing
+as $e$ increases on $(t,M)$. It can change sign only from positive to
+negative. In particular $Q_4$ has no interior local minimum there:
+a stationary point is a strict maximum.
+
+Let $e_*$ minimize $Q_4$ on $K$. If $e_*>t$ and $f(e_*)>t$,
+continuity of $f$ gives an open feasible interval about $e_*$,
+contradicting the preceding no-minimum statement. The endpoint $M$ was
+already excluded. Thus $e_*=t$ or $f(e_*)=t$.
+At either alternative cut along the diagonal that equals $t$.
+The two triangles have their other sides in $[s,t]$, and their areas are
+at least $E(s,s,t)=A_{\rm iso}$ by \eqref{eq:variation} (or side
+monotonicity on the closed cube). This proves the floor.
+
+The minimization enlarged the admissible set by forgetting all other rays
+of a packing. It never asserts that a deformation with all those other
+rays fixed remains legal. Enlargement is sufficient for a lower bound.
+\end{proof}
+
+\section{The quadrilateral bound for graph faces}
+\begin{corollary}\label{cor:actual}
+Let a connected short graph on at least four legal rays be embedded by
+minor arcs on the sphere. Legal means pairwise distance at least $s$;
+the graph joins two rays precisely when their distance is less than $t$.
+Every face whose boundary walk has length four has area at least
+$2A_{\rm iso}$. This includes the endpoint convention that distance $t$
+is not an edge.
+\end{corollary}
+\begin{proof}
+The graph is simple. A nonsimple facial four-walk in a simple graph has
+support contained in a tree with at most two distinct edges, on at most
+three vertices. The complement of an embedded tree on the sphere is
+connected. Such a support cannot be the boundary of one proper face while
+there are additional graph edges: a complementary component with boundary
+contained in that tree would be both open and closed relative to the
+connected complement of the tree. Thus the whole graph would be that
+tree, contrary to the number of vertices. The face boundary is a simple
+four-cycle. If its area is at least $2\pi$ the asserted floor is immediate,
+since the triangle defining $A_{\rm iso}$ has all angles below $\pi/2$.
+
+Suppose its area is below $2\pi$. Neither diagonal can be short.
+Indeed if $u_1u_3$ were short, both triangles $123$ and $134$ would have
+all sides in $[s,t]$. At $u_1$, the two bearings relative to $u_1u_3$
+belong to $[A_-,A_+]$. If $u_2,u_4$ are on the same side of that diagonal,
+their bearing separation is at most $A_+-A_-<A_-$. But any two rays at distance
+at least $s$ with spokes in $[s,t]$ at $u_1$ have bearing separation at
+least $A_-$: the same cosine-law extremum used above gives its cosine at
+most $7/16$. (The opposite side need only be at least $s$, not short.)
+This is a contradiction. Here $A_+<\pi/2<2A_-$ proves $A_+-A_-<A_-$ exactly.
+
+Thus $u_2,u_4$ are on opposite sides. The two minor triangles tile a disk
+bounded by the four-cycle with diagonal $13$ in its interior. It is the
+small disk because the sum $v=\sum_i u_i$ has
+$v\cdot u_i\ge1+2/3-1>0$ for each vertex. The two minor triangles lie in
+the same open hemisphere. The other disk has area greater than $2\pi$.
+A face bounded by the four-cycle is open and relatively closed in
+the corresponding Jordan disk, so the small face would occupy this
+first disk. The short diagonal edge subdivides it, which contradicts
+the face assumption. Both diagonals are therefore at least $t$.
+Lemma~\ref{lem:convex} and Theorem~\ref{thm:quad4} now apply.
+\end{proof}
+
+\section{The short-edge graph on the sphere}\label{sec:actualgraph}
+Throughout this section $s=\pi/3$, $t=\arccos(1/3)$,
+$R=t/2$, $\gamma=\sqrt{2/3}$, $r=158731/100000$ and
+$\alpha=\arccos(1/r)$.
+Let $V=\{u_1,\ldots,u_d\}\subset S^2$ be actual distinct contact
+directions, so $u_i\cdot u_j\le1/2$ for $i\ne j$.
+Its short graph joins a pair precisely when $u_i\cdot u_j>1/3$,
+and draws its minor great-circle arc. Threshold equality is excluded
+from the graph and has zero $R$-lens area.
+
+\begin{lemma}[Clearance, embedding and minor triangular coverage]\label{lem:embed}
+The short graph is a simple embedded spherical graph. Its arcs are
+covered by the $R$-caps of their endpoints. A nonincident contact
+direction is at distance strictly greater than $\alpha$ from every
+point of an arc. Every minor short triangle contains no other legal
+contact direction and is covered by its three $\alpha$-caps.
+\end{lemma}
+\begin{proof}
+An arc of length $\ell<t=2R$ is covered by its two endpoint
+$R$-caps, since every arc point is within $\ell/2<R$ of an endpoint.
+If $a,b$ are the endpoints and $v$ is any other direction, a point of
+the arc has the form $p=(\lambda a+\mu b)/\|\lambda a+\mu b\|$,
+where $\lambda,\mu\ge0$ and $\lambda+\mu>0$. Since $a\cdot b>1/3$,
+\[
+ \|\lambda a+\mu b\|\ge\gamma(\lambda+\mu),\qquad
+ v\cdot p\le\frac1{2\gamma}<\frac1r<\gamma.
+\]
+The middle strict inequality follows from $r^2<8/3$.
+Thus a nonincident arc cannot cross another short arc: at a crossing
+one endpoint of the latter is within $R$, contradicting clearance.
+The same argument excludes an arc passing through a third vertex
+or overlap of distinct incident arcs.
+
+For a minor triangle with vertices $a,b,c$, every point has the form
+$p=w/\|w\|$, $w=\lambda_1a+\lambda_2b+\lambda_3c$,
+$\lambda_i\ge0$, $\Lambda=\sum\lambda_i>0$.
+All three pair products exceed $1/3$, hence
+\[
+ \|w\|^2\ge\frac13\Lambda^2+\frac23\sum\lambda_i^2
+ \ge\frac59\Lambda^2.
+\]
+The weighted average of $a\cdot p,b\cdot p,c\cdot p$ is
+$\|w\|/\Lambda\ge\sqrt5/3>1/r>1/2$.
+This proves both $\alpha$-coverage and exclusion of another legal ray.
+\end{proof}
+
+\begin{lemma}[Angles and components]\label{lem:components}
+A minor short triangle has angles in
+\[
+ [\arccos(7/16),\arccos(1/9)]\subset(\pi/3,\pi/2).
+\]
+Every short-graph vertex has valence at most five.
+For a connected component of $n$ vertices,
+\[
+ e\le0\ (n=1),\quad e\le1\ (n=2),\quad e\le3\ (n=3),\quad
+ e\le3n-7\ (4\le n\le11).
+\]
+For a disconnected graph with $6\le d\le11$,
+$e\le3d-10$. Equality requires exactly an isolated vertex and a
+$(d-1)$-vertex component having $3(d-1)-7$ edges.
+\end{lemma}
+\begin{proof}
+For a triangle, put $p=u\cdot v$, $p'=u\cdot w$ and $q=v\cdot w$.
+Its projected angle has cosine
+\[
+ C(p,p',q)=\frac{q-pp'}{\sqrt{(1-p^2)(1-p'^2)}}.
+\]
+For $p,p',q\in[1/3,1/2]$, $C$ decreases in $p,p'$ and
+increases in $q$, giving the displayed bounds.
+For any two short neighbours of a vertex only $q\le1/2$ is
+needed for the upper bound $C\le7/16$.
+Consecutive bearing gaps therefore have size at least
+$\arccos(7/16)$; six such gaps exceed $2\pi$.
+
+A connected embedded component with $n\ge4$ cannot have a major
+triangular face: every other vertex would then lie inside its minor
+triangular complement, contrary to Lemma~\ref{lem:embed}.
+If the component were a triangulation, all incident triangular angles
+would be below $\pi/2$, so each valence would be at least five.
+The preceding upper bound makes every valence exactly five.
+Euler and handshake then give $5n=2e=6n-12$, hence $n=12$.
+Thus at least one face is nontriangular, and the usual planar bound
+improves to $e\le3n-7$ for $4\le n\le11$.
+For $n=1,2,3$ the elementary simple-graph bounds apply.
+
+For clarity, give a component its loss $3n-e$. The losses are at least
+$3,5,6,7$ respectively for sizes $1,2,3,\ge4$.
+For a disconnected total size at least six, either a component has
+size at least four, in which case the sum of losses is at least $7+3$,
+or all sizes are at most three, in which case $e\le d\le3d-10$.
+In the latter case equality is impossible for $d\ge6$.
+Equality in the former case forces exactly one large component
+with loss seven and one singleton.
+\end{proof}
+
+\begin{lemma}[The only extra disconnected branch at degree eleven]\label{lem:disconnected}
+A disconnected eleven-ray graph has $e\le22=3d-11$.
+Consequently, for $d=7,\ldots,10$ the branches $e\ge3d-9$ are connected;
+for $d=11$ the branches $e\ge23$ are connected.
+\end{lemma}
+\begin{proof}
+Only equality $e=23$ remains after Lemma~\ref{lem:components}.
+It consists of an isolated ray and a ten-vertex component $H$
+with 23 edges. Euler gives fourteen triangular faces and one
+quadrilateral face. A repeated-edge facial walk of length four in a simple
+embedded graph traverses two edges twice. Its two reversals force the
+outer vertices to have degree one, and the rotation between the two
+edges at the middle vertex forces degree two. The corresponding
+component is a two-edge path, incompatible with $H$. Thus the
+quadrilateral facial walk is a simple cycle.
+
+All triangular faces are minor and have area at least
+$T_{\min}=3t-\pi$. Thus the quadrilateral has area
+\[
+ A\le4\pi-14T_{\min}<2\pi.
+\]
+Spherical isoperimetry and its walk perimeter $P<4t$ give
+\[
+ A\le Q=2\pi-\sqrt{4\pi^2-16t^2}.
+\]
+Let $L_0=2\pi/3-4\gamma R$ be the actual $R$-lens at separation $s$.
+The sector/lens identity of Lemma~\ref{lem:walkidentity}, which is
+proved independently of this branch classification below, gives
+\[
+ f_H(F)\le\gamma Q-2\pi(1-\gamma)+2L_0
+ <0.958834<1.152985<2\pi(1-\gamma).
+\]
+The rational interval gates for these strict numerical comparisons
+are recorded in the accompanying certificate.
+
+The isolated ray has distance at least $t=2R$ from every vertex of
+$H$, so its open $R$-cap is disjoint from all open $R$-caps of $H$.
+It cannot cross $H$'s embedded edges, which are $R$-covered.
+It is therefore contained in a single complementary face.
+Its centre cannot lie in a minor short triangle by
+Lemma~\ref{lem:embed}; thus the whole cap lies in the quadrilateral.
+Its area $2\pi(1-\gamma)$ exceeds that face's available $R$-free
+area, a contradiction. Closed-cap equality sets are finite circle
+arcs or points and do not affect this area argument.
+\end{proof}
+
+\begin{lemma}[Actual facial walks and their area identity]\label{lem:walkidentity}
+For a connected short graph with at least four vertices, let $F$ be an
+actual face and let its boundary walk have length $m$, counting both
+sides of every bridge and each repeated corner separately.
+Write $A=\sigma(F)$, with corner occurrence angles $\theta_j$ and
+arc lengths $\ell_j$. If $f_F$ is the $R$-free area inside $F$, then
+\[
+ \sum_{j=1}^m\theta_j=A+(m-2)\pi,\qquad
+ f_F=\gamma A-(m-2)\pi(1-\gamma)
+                    +\frac12\sum_{j=1}^mL(\ell_j).
+\]
+This includes slit walks and major faces.
+\end{lemma}
+\begin{proof}
+A finite connected graph embedded in the sphere has disk faces in
+the facial-walk sense. One direct construction begins with a spanning
+tree, whose closed regular neighbourhood is a disk, and inserts the
+remaining edges one at a time. Each proper arc splits one of the
+complementary disks into two disks. Shrinking regular neighbourhoods
+retain the two sides of every edge and every corner occurrence.
+
+Apply Gauss--Bonnet on each rounded complementary disk. Original
+geodesic sides have zero geodesic curvature. On shrinking offsets their
+total curvature tends to zero; a rounded corner of angle $\theta_j$
+has combined curvature/turn contribution $\pi-\theta_j$.
+For a leaf the face angle is $2\pi$, so the contribution is $-\pi$.
+The limit gives $A+\sum(\pi-\theta_j)=2\pi$.
+The graph and its shrinking neighbourhood have area tending to zero.
+
+By Lemma~\ref{lem:embed}, a vertex $R$-cap meets no nonincident edge;
+incident arcs extend beyond the cap because $\ell_j\ge s>R$.
+Its part assigned to a corner is precisely a sector of area
+$(1-\gamma)\theta_j$. A cap at a vertex outside the facial walk
+cannot enter the face, since it is connected and cannot cross its
+boundary graph.
+
+Two $R$-caps overlap in positive area exactly for a short edge.
+That edge bisects their lens. No other graph edge cuts the lens:
+it would be nonincident to at least one endpoint and violate clearance.
+A bridge assigns both lens halves to the same face, once for each
+walk occurrence. Triple intersections have area zero: if a unit $w$
+belongs to three caps, Cauchy--Schwarz and separation give
+\[
+ \sqrt6=3\gamma\le w\cdot(u+v+z)
+ \le\|u+v+z\|\le\sqrt6.
+\]
+Equality forces an equilateral contact triple and its unique
+equality direction. Inclusion--exclusion therefore subtracts the
+corner sectors and adds precisely the listed half-lenses.
+\end{proof}
+
+\begin{lemma}[Actual holes and complete branch admission]\label{lem:holeadmission}
+Put $\varepsilon=\alpha-R>0$. If $H_F$ is the set in $F$ whose
+distance from every contact ray is at least $\alpha$, then
+\[
+ \sigma(H_F)\le\Phi_\varepsilon(f_F).
+\]
+Here $\Phi_\varepsilon=\Phi$ is the function of Lemma~\ref{lem:inverse}.
+Its domain condition is automatic for an actual face: there is at least
+one contact ray, so $f_F\le G_R\le4\pi-C_R<4\pi$.
+For the connected dense branches with \(7\le d\le11\), let \(T\) count
+the triangular faces, let \(m_i\) be the nontriangular facial-walk lengths,
+and let \(I\) count the vertices incident only to triangular faces. Then
+\[
+ k=3d-6-e=\sum_i(m_i-3),\quad
+ T=2d-4-\sum_i(m_i-2),\quad
+ I\ge\max(0,d-\sum_i m_i).
+\]
+Thus degrees seven through ten have the admitted facial length
+partitions of $k\le3$, while degree eleven has those of $k\le4$.
+The complementary branches are covered by their global short-edge bound.
+\end{lemma}
+\begin{proof}
+The open $\varepsilon$-neighbourhood of $H_F$ stays at distance
+greater than $R$ from every contact ray. A path of length less than
+$\varepsilon$ cannot cross an $R$-covered short edge, so this
+neighbourhood remains in $F$'s $R$-free part.
+Lemma~\ref{lem:inverse}, applied to this measurable set and its geodesic
+neighbourhood, gives the claimed bound. Boundary equalities have zero
+area and may also be handled by monotone limits of open neighbourhoods.
+
+Euler and the edge-side count give the displayed identities. A length-two
+facial walk would have boundary contained in a single edge. Its connected
+complement cannot contain a proper face with boundary in that edge;
+the whole graph would be that one edge, contrary to $d\ge7$.
+Thus every nontriangle walk has $m_i\ge4$. At most $\sum_i m_i$ vertices occur
+on those walks, so every other vertex has only minor triangular
+incident faces. Each such vertex has valence five by the angle bounds.
+The joint triangle-payment lemma, applied before summing triangles,
+therefore supplies exactly the scalar budget
+$4\pi-TT_{\min}-Ih(2\pi-5t)$, with no repeated area charge.
+
+For $d\le10$, $e\le3d-10$ is the global branch; otherwise connectivity
+holds and $k\le3$. At $d=11$, $e\le3d-11$ is the global branch;
+otherwise connectivity holds and $k\le4$. A connected all-triangle
+case is excluded by Lemma~\ref{lem:components}. Partitioning the
+integer $k$ exhausts the admitted length lists. The global $R$-free
+identity is $4\pi-d\,2\pi(1-\gamma)+\sum_{ab}L(\ell_{ab})$;
+using $L(\ell)\le L_0$ gives the global scalar rows without any
+connectivity hypothesis.
+\end{proof}
+
+\section{The exceptional degree-seven wheel}\label{sec:wheel}
+Call a centre \emph{marked} precisely when it has contact degree seven
+and its actual short graph is connected with exactly one nontriangular
+facial walk, of length six. Let $M\subseteq Y$ be the set of these centres.
+Fix $o\in M$. Its graph has six triangular faces and twelve
+edges by Euler. The hexagonal facial walk visits at most six distinct
+vertices. Choose a graphical vertex $h$ outside it. Every sector at
+$h$ is a minor short triangle, so its positive angles sum to $2\pi$.
+Each is in $(\pi/3,\pi/2)$; consequently exactly five meet.
+Thus $h$ and its five cyclic neighbours $v_0,\ldots,v_4$ form an
+actual five-wheel of distinct contact neighbours of $o$.
+The argument also covers a hexagonal walk with a repeated edge.
+Write $h=H-o$ and $v_i=V_i-o$ for the wheel directions, with
+$H,V_i\in N_Y(o)$. The site that receives the area allowance is $o$.
+Every pair in the wheel comes from two actual neighbours of $o$,
+so $o$ is eligible for a share of their disks whenever they are
+an eligible noncontact pair.
+
+\subsection{Rim-lens loss with variable spokes}
+Put $\theta=t$, $\eta=2\pi-5\theta$ and
+$p_i=h\cdot v_i$, $q_i=v_i\cdot v_{i+1}$.
+The projected fan angles satisfy
+\[
+ \cos\phi_i=C(p_i,p_{i+1},q_i)
+ \ge C(1/2,1/2,q_i)=(4q_i-1)/3.
+\]
+Here $C$ decreases in each spoke product; no variable spoke is
+replaced by a contact as an equality.
+For
+\[
+ x_i=\arccos((4q_i-1)/3)-\theta\ge0
+\]
+we therefore have $\sum_i x_i\ge\eta$.
+On $0\le x\le x_{\max}=\arccos(1/9)-\theta$ define
+\[
+ p(x)=\frac{1+3\cos(\theta+x)}4,\qquad
+ H_L(x)=L_0-L(\arccos p(x)).
+\]
+Differentiating the lens formula in Lemma~\ref{lem:lens} gives
+\[
+ H_L'(x)=\sqrt{2/3}\,
+ \frac{\sqrt{(1+2p)(3p-1)}}{1+p}\ge0,\qquad
+ \frac{d}{dp}\frac{6p^2+p-1}{(1+p)^2}
+       =\frac{11p+3}{(1+p)^3}>0.
+\]
+Since $p(x)$ decreases, $H_L$ is increasing and concave, with $H_L(0)=0$.
+We have $0<\eta<x_{\max}$: $\cos(4\theta)=17/81>1/9$ and
+$2\pi-4\theta\in(0,\pi)$.
+Choose $0\le y_i\le x_i$ summing to $\eta$.
+Then
+\[
+ \sum_i[L_0-L(\arccos q_i)]
+ =\sum_iH_L(x_i)\ge\sum_i\frac{y_i}{\eta}H_L(\eta)
+ =L_0-L(\arccos(11/27)).
+\]
+Triple $R$-cap overlaps are area-null by the equality argument
+already given. Global inclusion--exclusion, with twelve short edges,
+now gives
+\[
+ G_R\le4\pi-7C_R+11L_0+L(\arccos(11/27))=G_*,
+ \qquad C_R=2\pi(1-\gamma).
+\]
+The global $\varepsilon$-neighbourhood of the $\alpha$-free set lies
+in the $R$-free set. Spherical neighbourhood isoperimetry therefore
+gives $A_{\rm con}(o)\le r^2\Phi(G_*)$.
+
+\subsection{Which wheel pairs supply hidden disks}
+Call a wheel edge distorted when its product is strictly below $1/2$.
+Its endpoints are original contacts of $o$ at an actual mutual
+separation $1<\rho_e<\sqrt{4/3}<7/6$.
+All ten wheel slots are distinct unordered pairs.
+
+If every rim product is $1/2$, spoke monotonicity gives
+$\phi_i\le\theta$ for all $i$, contrary to $5\theta<2\pi$.
+Thus no all-contact wheel, one-spoke-only distortion or two-spoke-only
+distortion is possible.
+With exactly one distortion it must be a rim, the other four turns
+are $\theta$, and its product is
+$(1+3\cos4\theta)/4=11/27$. Its squared length is $32/27$.
+Choose one of the five-wheels constructed above at each marked centre,
+and let $M_1$ consist of
+the centres whose chosen wheel has one distortion; put $M_2=M\setminus M_1$.
+The latter wheels have at least two distortions.
+
+Suppose there are exactly two distortions, both with product at most
+$3/8$. If both are rims, the turn sum is at least
+$3\theta+2\arccos(1/6)>2\pi$, impossible.
+Otherwise there is one spoke and one rim. If incident, the sum is at most
+\[
+ 3\theta+\arccos\sqrt{5/33}
+               +\arccos\frac7{3\sqrt{165}}<2\pi;
+\]
+if nonincident, it is at most
+\[
+ 2\theta+2\arccos\sqrt{5/33}+\arccos(1/9)<2\pi.
+\]
+These follow by monotonicity of $C$ in its actual variable spokes
+and rim. All inequalities have rational Taylor certificates:
+\[
+ \begin{gathered}
+ 1.23<\theta<1.232,\quad \arccos(1/6)>1.4,\quad
+ \arccos(1/9)<1.46,\\
+ \arccos\sqrt{5/33}<1.172,\quad
+ \arccos(7/(3\sqrt{165}))<1.389.
+ \end{gathered}
+\]
+Bounds $C_6(z)\le\cos z\le C_8(z)$, obtained by successive
+integration of $1-z^2/2\le\cos z$, prove them by rational substitution.
+Hence one distorted pair has squared length less than $5/4$, and
+both have squared length less than $4/3$.
+With three or more distortions choose three distinct slots; their
+injective actual vertex labels give three distinct eligible pairs,
+each with squared length less than $4/3$.
+Every pair selected this way has $o$ as an actual common contact.
+
+\subsection{Sharing the disks among common neighbours}\label{sec:wheel-sharing}
+For an eligible pair $x,z$, put $\rho=\|x-z\|$ and let
+$C_{xz}=\{m\in Y:\|m-x\|=\|m-z\|=1\}$.
+These common contacts lie on a circle of radius
+$\rho_{\rm circ}=\sqrt{1-\rho^2/4}$ and are separated by at least one.
+Six are impossible by the adjacent-chord bound.
+Indeed six points on that circle have a cyclic gap at most $\pi/3$,
+and the corresponding chord is at most $\rho_{\rm circ}<\sqrt3/2<1$,
+where $\rho_{\rm circ}=\sqrt{1-\rho^2/4}$. The common-circle radius is
+strictly below $\sqrt3/2$ because $\rho>1$.
+For $\rho\ge16/15$, five would have an adjacent squared chord at most
+$(161/225)(5-\sqrt5)/2<1$, also impossible.
+Thus $|C_{xz}|\le5$, and at most four above that threshold.
+
+For every ordered eligible pair define the simultaneous credit
+\[
+ w_{m,xz}=\begin{cases}
+ a(\rho)/|C_{xz}|,&m\in C_{xz},\\
+ 0,&m\notin C_{xz}.
+ \end{cases}
+\]
+Capacities are nonnegative. Their sums over any subset of common contacts are at
+most $a(\rho)$ for each ordered pair.
+The zero branch applies when $C_{xz}$ is empty, so no zero denominator
+is evaluated. Define the total income of $m$ by
+$I(m)=\sum_{(x,z)\in\mathcal P(Y)}w_{m,xz}$.
+The physical disk function decreases on $[1,7/6]$: differentiating gives
+$q'(\rho)=(1-\rho\sqrt{r^2-1}/\sqrt{4-\rho^2})/(2r)>0$
+because $r\rho<2$, and $a'=-2\pi r^2q'<0$.
+Its exact rational floors are
+\[
+\begin{array}{c|cccc}
+\rho^2&32/27&5/4&4/3&256/225\\ \hline
+a(\rho)\text{ at least}&2\beta&3/50&69/2000&111/1000.
+\end{array}
+\]
+These floors follow by upper rational enclosures of
+$\sqrt{\rho^2}$ and $\sqrt{(4-\rho^2)(r^2-1)}$, followed by the cap-area
+formula and a rational lower bound on $\pi$.
+They are independently checked in the wheel certificate.
+
+For a pair with squared length at most $32/27$, its two ordered
+occurrences pay $o$ at least $\beta$: use the four-contact divisor
+when $\rho\ge16/15$, and $2(111/1000)/5>\beta$ otherwise.
+For a strong pair $\rho^2\le5/4$ each occurrence pays at least $3/200$;
+for an ordinary pair $\rho^2\le4/3$ it pays at least $69/8000$.
+Indeed, when $\rho\ge16/15$ the divisor is at most four.
+When $\rho<16/15$, the divisor is at most five and the stronger
+floor gives $a(\rho)/|C_{xz}|\ge111/5000>3/200>69/8000$.
+The two-distortion case therefore pays at least
+$2(3/200)+2(69/8000)=189/4000=\beta_2$.
+This is an exact equality, $\beta_2=0.04725$, and $\beta_2>\beta$.
+Three distinct ordinary pairs pay at least
+$6(69/8000)=0.05175>\beta_2>\beta$.
+The strong floor replaces the ordinary floor on that occurrence;
+it is not an independent second purchase.
+The same ordered-pair capacities thus pay $I(o)\ge\beta$ for $o\in M_1$
+and $I(o)\ge\beta_2=189/4000$ for $o\in M_2$.
+All endpoints and common-contact sets belong to residual $Y$.
+
+\section{Exposed area at degrees seven through twelve}\label{sec:scalar}
+Use $H$ and the clipped function $\Phi$ of Section~\ref{sec:caps}.
+Every application below has argument strictly below $4\pi$.
+Lemma~\ref{lem:inverse} proves the increasing convex behaviour on that
+domain. Since $\Phi$ is zero on $(-\infty,f_0]$,
+$\Phi(\max(0,f))=\Phi(f)$ for every $f<4\pi$.
+
+\subsection{Bounding the area in each face}
+By Lemma~\ref{lem:lens}, the lens lies below its endpoint chord:
+$L(\ell)\le L_0(t-\ell)/(t-s)$. For a face walk of length $m$, write
+$P=\sum_j\ell_j$. Its edges have lengths in $[s,t)$, so $P\ge ms$.
+We also need $P\ge H(A)$. This comparison follows directly from spherical
+neighbourhood isoperimetry~\cite{FLM,Ledoux}, without assuming a simple
+boundary curve. If an open set $G\subset S^2$ has frontier covered by
+finitely many minor arcs of total length $P$, subdivide those arcs at
+their endpoints and crossings, and complete their supporting great
+circles to a finite cell arrangement, identifying coincident circles
+and treating zero-length arcs as vertices. Let $G_h$ denote the
+geodesic $h$-neighbourhood of $G$. Membership in $G$ is constant
+on each open two-cell. Outside the given arcs, the two cells adjacent
+to a subdivided edge have the same membership. Along a covered edge,
+at most one adjacent side contributes positive area to $G_h\setminus G$;
+if both sides belong to $G$, a possible omitted slit has zero area.
+The area of a one-sided strip of length $\ell$ and width $h$ is at
+most $\ell\sin h$, apart from $O(h^2)$ contributions near the finitely
+many vertices. Consequently
+\[
+ \limsup_{h\downarrow0}\frac{\sigma(G_h)-\sigma(G)}h\le P.
+\]
+The neighbourhood theorem bounds the same quotient below, in the
+limit, by $H(\sigma(G))$, the boundary length of a cap of area
+$\sigma(G)$. The cases of area zero or $4\pi$ are immediate.
+Overlaps and repeated arcs only increase $P$. In particular a facial
+walk may count a slit twice; $P\ge H(A)$ holds for every actual walk,
+including major faces.
+Thus, writing $\lambda=L_0/[2(t-s)]$ and using the exact facial identity,
+\[
+ f_F\le F_m(A)=\gamma A-(m-2)\pi(1-\gamma)
+       +\lambda\{mt-\max(ms,H(A))\}. \tag{F}
+\]
+Indeed its lens term is at most $\lambda(mt-P)$, and
+$P\ge\max(ms,H(A))$. This proves (F) for every actual facial walk.
+Since $f_F\ge0$, the simpler affine envelope gives the floor
+\[
+ A\ge\max\!\left(0,
+ \frac{(m-2)\pi(1-\gamma)-mL_0/2}{\gamma}\right).
+\]
+For $m=4$ strengthen it to $2A_{\rm iso}$ by Corollary~\ref{cor:actual}.
+
+For a facial length list $(m_i)$ the joint triangle argument gives
+the single budget
+\[
+ \sum_i A_i\le4\pi-TT_{\min}-Ih(\eta),\quad
+ T=2d-4-\sum_i(m_i-2),\quad I=\max(0,d-\sum_i m_i).
+ \tag{B}
+\]
+No independent copy of this budget is used for different faces.
+
+\begin{lemma}[Shared affine certificate]\label{lem:dual}
+Let $\psi_i$ be convex on $[l_i,u_i]$.
+If $q\ge0$, $\psi_i(l_i)\le ql_i+c_i$,
+$\psi_i(u_i)\le qu_i+c_i$, and $q b+\sum c_i\le t_0$,
+then $\sum\psi_i(A_i)\le t_0$ whenever
+$A_i\in[l_i,u_i]$ and $\sum A_i\le b$.
+\end{lemma}
+\begin{proof}
+Jensen bounds $\psi_i(A_i)$ by $qA_i+c_i$. Sum and use $q\ge0$.
+This includes corners with unused budget and allows negative
+intercepts. No coordinatewise monotonicity or saturation is assumed.
+\end{proof}
+
+For transparency, the machine data use rational envelopes
+\[
+ \widehat F_m(A)=gA+C-kH(A),\quad
+ g\ge\gamma,\ k\ge0.
+\]
+Both affine and curved formulas are global upper envelopes of (F).
+For the affine formula $k=0$ and
+$C\ge-(m-2)\pi(1-\gamma)+mL_0/2$.
+For the curved formula $k\le\lambda$ and
+$C\ge-(m-2)\pi(1-\gamma)+\lambda mt$.
+These componentwise comparisons are valid for $A\ge0$ and $H(A)\ge0$.
+Every chosen rational interval can therefore use its specified
+envelope; its cut need not coincide with a transcendental kink.
+Since $-kH$ is convex, so is $\max(0,\widehat F_m)$.
+On each certificate piece the two endpoint image bounds are at most
+$12<4\pi$, and convexity gives that bound on the whole piece.
+The increasing convex function of Lemma~\ref{lem:inverse} can therefore
+be composed with this envelope: $\Phi(\max(0,\widehat F_m(A)))$ is convex.
+This argument never crosses the saturation endpoint $4\pi$.
+
+To make the passage from geometry to a row explicit, let $H_F$ be the
+$\alpha$-free set in a face of a connected short graph. Triangular faces
+have no such directions by Lemma~\ref{lem:embed}; all graph edges are
+$R$-covered and hence $\alpha$-covered. Up to area-zero graph boundaries,
+\begin{equation}\label{eq:actual-to-row}
+ A_{\rm con}(y)
+ =r^2\sum_{\text{nontriangular }F}\sigma(H_F)
+ \le r^2\sum_i\Phi\bigl(\max(0,\widehat F_{m_i}(A_i))\bigr).
+\end{equation}
+The shared affine certificate bounds this one sum using the single
+budget (B), not separate copies of that budget for its coordinates.
+The constants in (B) are matched exactly: for
+$\eta=2\pi-5t$, $\cos(t+\eta)=17/81$ and
+$\sin(t+\eta)=56\sqrt2/81$, whence
+$h(\eta)=2\arctan(14\sqrt2/65)-T_{\min}$, the formula used by the checker.
+
+The complete nontriangular length lists are the partitions of the face
+defect $k$ after adding three to each part:
+\[
+\begin{array}{c|l}
+k&\text{length lists}\\\hline
+1&(4)\\
+2&(5),\ (4,4)\\
+3&(6),\ (5,4),\ (4,4,4)\\
+4&(7),\ (6,4),\ (5,5),\ (5,4,4),\ (4,4,4,4).
+\end{array}
+\]
+Degrees seven through ten require the first six lists, and degree eleven
+requires all eleven: there are $4\cdot6+11=35$ rows. In a global branch,
+inclusion--exclusion and $L(\ell)\le L_0$ give directly
+\[
+ G_R\le4\pi-dC_R+eL_0,\qquad
+ A_{\rm con}(y)\le r^2\Phi(4\pi-dC_R+eL_0).
+\]
+Use $e\le3d-10$ for $d\le10$ and $e\le3d-11$ for $d=11$.
+These five global arguments and the improved marked argument below are
+strictly less than $4\pi$, as checked by their rational enclosures.
+
+The supplied verifier checks outward enclosures of every constant
+in the actual formulas, every area floor and shared budget, and the
+endpoint inequalities in Lemma~\ref{lem:dual}. It checks all 35
+facial rows, all 136 interval products and 652 endpoint occurrences,
+as well as five global rows and the improved marked row.
+Individual ceilings are derived from the same budget and the other
+floors. Piece coverage and exact row identities are checked explicitly.
+Table~\ref{tab:prices} gives outward upper bounds for the physical price
+divided by $12-d$. Every unmarked entry is strictly below $B$.
+The generic $(7,(6))$ row is included for coverage but is not used at
+price $B$; that genuine geometric branch is paid by the marked estimate.
+\begin{table}[ht]
+\caption{Certified upper prices. The degree-seven facial column omits its
+marked hexagon. Displayed decimals are rounded upwards from exact rational
+bills.}\label{tab:prices}
+\centering
+\begin{tabular}{cccc}
+\toprule
+$d$&Global branch&Largest unmarked facial price&Facial list\\
+\midrule
+7&1.900522123&1.885154452&$(5)$\\
+8&1.862519740&1.873009744&$(6)$\\
+9&1.832563378&1.822823521&$(6)$\\
+10&1.832551132&1.787078658&$(6)$\\
+11&1.848560148&1.893538210&$(4,6)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the marked degree-seven one-hexagon case the wheel theorem
+gives global free-area cap
+\[
+ G_*=4\pi-7C_R+11L_0+L(\arccos(11/27)).
+\]
+For $o\in M_2$, the actual-formula verifier proves
+\[
+ r^2\Phi(G_*)\le9.56033040420432577121
+             <5B+\beta_2=9.5603305. \tag{M2}
+\]
+
+For $o\in M_1$, let $T$ be the fan triangle containing the unique
+distorted rim edge. Its other two edges are contacts. Its side lengths
+are $s,s,\arccos(11/27)$, and its area is
+$E_*=2\arctan(14\sqrt2/65)$. The facial identity gives the $R$-free
+area of $T$ as
+\[
+ f_* =\gamma E_*-\pi(1-\gamma)+L_0+
+       \tfrac12L(\arccos(11/27))>\frac{59}{20000}. \tag{T}
+\]
+Indeed $T$ is a genuine minor triangular face with distinct vertices.
+Let $H$ be the full $\alpha$-free set. Every short edge lies in the
+open $R$-caps of its endpoints, and every triangular face is
+$\alpha$-covered. Thus $H$ lies in the unique nontriangular face $F$.
+For $p\in H$ and $d(p,q)<\varepsilon$, every point $z$ on a minimizing
+geodesic from $p$ to $q$ satisfies
+$d(z,u)>\alpha-\varepsilon=R$ for every contact direction $u$.
+The path avoids the short graph and stays in its complementary
+component $F$. Therefore the open $\varepsilon$-neighbourhood of $H$
+is disjoint from the $R$-free part of $T$. Its area is at most
+$G_*-f_*$. Spherical neighbourhood isoperimetry and exact interval
+arithmetic give
+\[
+ A_{\rm con}(o)\le r^2\Phi(G_*-f_*)
+ <9.553434849474<5B+\beta=9.5574720125. \tag{M1}
+\]
+The finite interval checks for (T), (M1), and (M2) are included in
+\texttt{verify\_\allowbreak split\_\allowbreak wheel.py}.
+
+Thus, using the partition $M=M_1\sqcup M_2$ of the genuine marked
+centres, the admitted degree-seven through eleven cases satisfy
+\[
+ A_{\rm con}(y)\le B(12-d_Y(y))+
+ \beta\mathbf1_{M_1}(y)+\beta_2\mathbf1_{M_2}(y). \tag{P}
+\]
+Here $A_{\rm con}$ is actual contact-only physical area.
+The definition of $M$ is geometric, namely the actual connected
+degree-seven branch with one hexagonal face; its partition uses the
+number of distortions of the chosen wheel, not a funding predicate.
+
+\subsection{Degree twelve}
+Suppose a direction $w$ were contact-free at a site with twelve
+unit contact rays $u$. Then $w\cdot u\le1/r$.
+Put $a=2/r\in(1,63/50)$. The twelve rays and $aw$ form an auxiliary
+unit-separated set, since
+$\|aw-u\|^2\ge a^2+1-2a/r=1$.
+Input (H1) assigns total weight twelve to the rays and a strictly
+positive additional weight to $aw$, a contradiction.
+Thus contact-only area at degree twelve is zero. No native
+classification is used in this covering argument.
+This covering argument applies to every degree-twelve site of the current packing.
+
+\section{Geometry of six-contact stars}\label{sec:six-support}
+
+Let $P=A_{\rm con}/6$. We use the same $r$, $R$ and $\alpha$ as above.
+A short pair has dot $p>1/3$ and distortion $w=1/2-p$.
+Let $e$ count the short pairs and let $W$ sum their distortions.
+
+\subsection{The shared allocation at degree six}\label{sec:six-allocation}
+
+If two actual neighbors of \(o\) have direction dot product \(p\in(1/3,1/2)\), call their slot distorted, put \(w=1/2-p\), and note that their real separation has square \(1+2w\). It lies in \((1,\sqrt{4/3})\subset(1,7/6]\). The pair is therefore eligible for the existing physical disk allocation. Write \(k\) for its actual number of common contacts and \(a(\rho)\) for one endpoint disk's area when the pair is at distance \(\rho\). Each direction of the pair pays \(a(\rho)/k\) to each actual common contact. In particular, the two orientations of this slot pay \(2a(\rho)/k\) to \(o\). The sum of the payments over all common contacts is exactly the disk budget for that ordered pair. If there are no common contacts, its disk supplies zero payments.
+
+Section~\ref{sec:wheel} proves \(k\le5\), \(k\le4\) for \(\rho\ge16/15\), and that \(a\) decreases over the eligible interval. Thus each distorted slot with \(w\le u\) gives \(o\) a credit of at least \(C(u)\) in price units, where
+
+\[
+C(u)=\min\left\{\frac{a(16/15)}{15},\frac{a(\sqrt{1+2u})}{12}\right\}.
+\]
+
+Division by six converts the two endpoint payments into price units. Use \(a(16/15)/15\) below the divisor breakpoint and \(a(\sqrt{1+2u})/12\) above it. Distinct slots at one site are distinct unordered actual pairs. If the same pair occurs in other centers' estimates, each center uses only its own share. The degree-six sites and the marked degree-seven sites are disjoint. The physical disk proof debits each ordered endpoint disk once, so adding the degree-six recipients preserves the previously proved marked-wheel payments.
+
+\subsection{Chord and intermediate cap estimates}\label{sec:six-chord}
+
+The radius-\(s\) cap overlap at dot product \(p\) is zero for \(p\le 2\cos^2 s-1\). Above that threshold, with \(c=\cos s\), its area is
+
+\[
+ L_s(p)=2\pi-2\arccos\frac{p-c^2}{1-c^2}
+ -4c\arccos\left(\frac{c}{\sqrt{1-c^2}}\sqrt{\frac{1-p}{1+p}}\right).
+\]
+
+Differentiation gives \(L_s'(p)=2\sqrt{1+p-2c^2}/[(1+p)\sqrt{1-p}]\). In particular \(L_R(p)\) is convex and increasing on \([1/3,1/2]\), as is seen from its derivative or the logarithmic derivative of that derivative. Write \(L_0=L_R(1/2)\) and \(C_R=2\pi(1-\cos R)\). The radius-\(R\) caps have no positive-area triple overlap. The usual spherical cap neighborhood comparison from radius \(R\) to \(\alpha\), denoted \(\Phi\), therefore gives
+
+\[
+ P\le \frac{r^2}{6}\Phi\bigl(4\pi-6C_R+(e-6W)L_0\bigr).
+\]
+Each short lens uses the chord upper bound \(6L_0(p-1/3)\).
+
+Use the intermediate radius \(s_1=\arccos(0.7906)\), where \(2\cos^2s_1-1>1/4\). On six directions, the graph of pairs with \(p>1/4\) has at most ten edges. To see planarity, two crossing minor arcs would give positively collinear convex combinations of their respective endpoints. Each combination has squared norm at least \((1+p)/2>1/2\), whereas their inner product is at most \(1/2\) by separation of the two pairs. Also no arc contains a different ray in its interior, by the same convex-combination norm bound. The graph's vertex degrees are at most five. In fact tangent bearings of any two neighbours differ by more than \(\pi/3\). The cosine formula for the bearing angle is increasing in their mutual dot product and attains its maximum at the two smallest possible spoke dots, since the spoke dots are above \(1/4\) and the mutual dot is at most \(1/2\). That maximum is at most \(7/15<1/2\).
+
+A graph on six vertices with at least eleven edges is connected and has no cut vertex. In a disconnected planar graph the partition \(5+1\) can give at most nine edges, and smaller components give fewer. At a cut vertex the partition of the other five vertices is bounded by the planar counts for blocks of sizes \(5,2\) or \(4,3\), at most ten edges in total. All triangular faces are minor triangles. No other separated ray can be inside such a triangle, since the norm of a convex combination of its vertices is at least \(\sqrt{1/2}>1/2\). Every triangle angle is acute because the pair dots exceed \(1/4\) and any product of two of them is at most \(1/4\). A triangulation would therefore require degree at least five at every vertex, contradicting its degree sum 24. Eleven edges would leave six triangles and one quadrilateral. Each triangle has area at least \(A_0=3\arccos(1/3)-\pi\). For example the determinant in the solid-angle formula is minimized at three dots of \(1/2\), as its derivative in one dot has the sign of the product of the others minus that dot. The solid-angle denominator is largest at that same triple. Each triangle also has area less than \(\pi/2\) by acuteness. Write
+
+\[
+ Q_m(P)=2\pi-\sqrt{4\pi^2-P^2}
+\]
+
+for the upper small-area branch at perimeter at most \(P<2\pi\) of an \(m\)-gon. With \(P=4\arccos(1/4)\), the exact checks give \(Q_4(P)<\pi\) and \(Q_4(P)<6A_0\). The former excludes the small branch, since the sum would be below \(4\pi\), and the latter excludes the large branch, since its complement contains six triangles.
+
+Thus at most ten radius-$s_1$ cap pairs overlap in positive area.
+With eight short pairs the two-term inclusion--exclusion estimate
+is at most $4\pi-6C_{s_1}+8L_{s_1}(1/2)+2L_{s_1}(1/3)$,
+where $C_{s_1}=2\pi(1-\cos s_1)$. Apply the neighbourhood comparison
+from $s_1$ to $\alpha$ to obtain the intermediate price estimate.
+For \(e\le7\), replace the lens sum by \(7L_{s_1}(1/2)+3L_{s_1}(1/3)\).
+The resulting unpaid price is at most \(1.856698454\).
+
+
+
+\subsection{The admissible short graphs}\label{sec:six-graph}
+Let $A_0=3\arccos(1/3)-\pi$, $A_{\max}=3\arccos(1/4)-\pi$
+and $Q=Q_4(4\arccos(1/3))$. The first two quantities are the
+lower and upper triangular areas from the triangle calculation.
+Four short-clique rays would have Gram matrix $J/3+H$, where $J$
+is the all-ones matrix and $H$ has diagonal $2/3$ and off-diagonal
+entries in $[0,1/6]$. Strict diagonal dominance makes $H$ positive
+definite, giving rank four in three dimensions, a contradiction.
+Any graph on five vertices with at least eight edges contains either
+a four-clique or a four-wheel, by inspecting the at most two missing
+edges of $K_5$. At the hub of a four-wheel each cyclic bearing gap
+is at least $\ell=\arccos(7/16)$ and at most $2\pi-3\ell<\pi$.
+Two nonsuccessive rim bearings have separation at least
+$2\ell>\arccos(1/9)$, so they cannot form a short edge by
+Lemma~\ref{lem:components}. The four successive gaps would each
+be at most $\arccos(1/9)<\pi/2$, contradicting their sum $2\pi$.
+Thus five rays have at most seven edges.
+
+On six rays an embedded graph with at least nine edges is connected
+and biconnected. A disconnected graph has at most seven edges by the
+five-ray bound and the planar bounds on smaller components. At a cut
+vertex, group the other five vertices into two nonempty parts with no
+edges between them. A split $1+4$ gives at most $1+7$ edges in the two
+subgraphs joined at the cut vertex. A split $2+3$ gives at most $3+5$,
+using the short four-clique exclusion for the four-vertex subgraph.
+Thus its facial boundaries are
+simple cycles. Eleven edges give six triangles and one quadrilateral,
+excluded by $6A_{\max}+Q<4\pi$ and $6A_0>Q$. Twelve edges are excluded
+by Lemma~\ref{lem:components}.
+
+With ten edges, Euler's formula leaves five triangles and a pentagon,
+or four triangles and two quadrilaterals. In the latter case the
+all-small area bound is $4A_{\max}+2Q<4\pi$. A large quadrilateral
+has complement of area at least $4A_0+2A_{\rm iso}>Q$ by
+Corollary~\ref{cor:actual}. With a pentagon the sole off-face vertex has
+only triangular sectors, all acute, so it has degree five. The hub
+and boundary form the complete five-wheel.
+
+With nine edges, the lists of nontriangular face sizes are $[6]$,
+$[4,5]$ and $[4,4,4]$. The last is excluded by
+$3Q+2A_{\max}<4\pi$ on the all-small branch and
+$4A_{\rm iso}+2A_0>Q$ on the large branch by Corollary~\ref{cor:actual}.
+At most one face
+can be large. The certificate checks these comparisons.
+
+
+\subsection{The nine-edge open wheel}\label{sec:open-wheel}
+
+At a degree-five hub, all five spoke heights lie in \([1/3,1/2]\). The smaller bearing separation of any two rim directions is at least \(\ell=\arccos(7/16)\), by Lemma~\ref{lem:components}. So all five consecutive gaps are less than \(\pi\), since any one gap at least \(\pi\) would leave four other gaps of size at least \(\ell\) with sum at most \(\pi\). Any nonconsecutive pair has smaller separation at least \(2\ell\), and its dot is at most \(1/4+(3/4)\cos(2\ell)<1/3\). Thus precisely four consecutive rim slots are short and one is missing. Rotate the cyclic labels so that the closing slot is the missing one. This is the open wheel used below.
+
+Retain \(W<7/20\). For heights \(h,k\) and rim dot \(p\), write \(g(h,k,p)=\arccos((p-hk)/\sqrt{(1-h^2)(1-k^2)})\). For \(p\in[1/3,1/2]\), \(g\) increases with either height, because the derivative of its cosine in \(h\) has sign \(ph-k<0\). It decreases with \(p\).
+
+Divide the height range into the three closed bands with endpoints \(1/3,7/18,4/9,1/2\). For any five-band assignment, let \(l_i,u_i\) be its height endpoints and put \(W_{\rm sp,min}=\sum_i(1/2-u_i)\). Discard the assignment if this exceeds \(7/20\). Each short gap has lower \(g(l_i,l_{i+1},1/2)\) and upper \(g(u_i,u_{i+1},1/2-\min(1/6,7/20-W_{\rm sp,min}))\). The missing gap has lower \(g(l_4,l_0,1/3)\) and upper \(2\pi\) minus the four short lower bounds. Outward endpoints give a box of allowed gaps, which must intersect the plane where their sum is \(2\pi\).
+
+At spherical height \(z<1/r\) the cap of rim height \(h\) covers longitudes within half-width
+
+\[
+\omega(z,h)=\arccos\!\left(\frac{1/r-zh}{\sqrt{(1-z^2)(1-h^2)}}\right)
+\]
+
+of its azimuth, with width zero if the quotient is at least one. The value at the south pole is zero. The quotient has derivatives with signs \(h/r-z\) in \(h\) and \(z/r-h\) in \(z\). In either variable every interior extremum is a minimum, so the smallest width on a rectangle of heights and a vertical panel occurs at a corner. At \(z\ge1/r\) the hub already covers the sphere slice.
+
+For a gap \(g_i\) between consecutive directions, its uncovered longitude is at most \((g_i-\omega_i-\omega_{i+1})_+\) from its two endpoint caps. For any fixed height-band assignment, replace each width on a panel by its corner lower bound. Summing and integrating gives a convex, coordinatewise nondecreasing upper function of the gaps. If the box might be feasible, the calculation increases the required sum to the smaller of the upper enclosure of \(2\pi\) and the sum of the upper bounds. Every actual gap vector can be increased coordinatewise to a vector in the box with that sum. A convex upper bound on the box section is maximized at a vertex. Each vertex is obtained by fixing at least four gaps at endpoints and solving for the remaining one.
+
+The exact calculation enumerates all band assignments and vertices of these rational box sections. It integrates the upper function with 768 panels from \(-1\) to \(1/r\) using rational panel lengths, inward width floors, and outward gap ceilings on the \(10^{-12}\) angle grid. Sphere area in longitude-height coordinates is \(d\lambda\,dz\). This gives a price at most \(1.895483655\) before credits.
+
+\subsection{The complete ten-edge wheel}\label{sec:complete-wheel}
+
+Place the hub at the north pole. Let \(h_i\in[1/3,1/2]\) be the heights of its five rim rays, and let \(g_i\) be the consecutive azimuthal gaps. The triangular hub sectors occur in cyclic azimuthal order and sum to \(2\pi\). The cosine corresponding to a rim product \(q\in[1/3,1/2]\) is
+
+\[
+ \frac{q-h_i h_{i+1}}{\sqrt{(1-h_i^2)(1-h_{i+1}^2)}}.
+\]
+
+It increases with \(q\) and decreases with either height, since the sign of its first height derivative is the sign of \(qh_i-h_{i+1}<0\). Thus each gap lies in \([\ell,h]=[\arccos(7/16),\arccos(1/9)]\).
+
+Set \(\alpha=\arccos(1/r)\). In the north the hub covers colatitudes up to \(\alpha\), apart from cap boundaries. For \(\alpha\le\theta\le\pi/2\) there is a rim ray at azimuthal distance at most \(h/2\). Its dot product with the point is at least \(\cos\theta/3+\sqrt{3/4}\cos(h/2)\sin\theta\). This lower envelope is concave on the interval. Its two endpoints exceed \(1/r\) by the exact check, so the northern hemisphere is covered up to null sets.
+
+In the south, increasing every rim height to \(1/2\) at fixed azimuth can only reduce cap coverage. For a negative azimuthal cosine the dot product is nonpositive at every height. For a nonnegative one, both terms in \(-u h_i+\sqrt{1-u^2}\sqrt{1-h_i^2}\cos(\phi-\phi_i)\) are nonincreasing in \(h_i\), where \(u\in[0,1]\) is minus the vertical coordinate of the point. The displaced rays serve only to bound the covered area. At this latitude the equal cap half-width is
+
+\[
+ \omega(u)=\arccos\frac{1/r+u/2}{\sqrt{3/4}\sqrt{1-u^2}}
+\]
+
+when the ratio is below one, and zero otherwise. The uncovered longitude length is \(\sum_i(g_i-2\omega(u))_+\). This is convex and symmetric in the five gaps at fixed \(u\). On the box \([\ell,h]^5\) with their prescribed sum, every vertex has all but one coordinate at an endpoint. The exact checks \(\ell<2\pi-2(\ell+h)<h\) show that every vertex is a permutation of \((\ell,\ell,2\pi-2(\ell+h),h,h)\). The longitude bound at that tuple is nondecreasing in \(u\). Right endpoint summation over 1,024 intervals, with the outward lower width at each endpoint, gives an upper bound on its integral against \(du\), the spherical area element after integrating longitude. The certified physical price is below \(1.898\).
+
+\subsection{Face sectors at the physical radius}
+
+For the remaining nine-edge stars, no \(\alpha\)-cap meets any short edge to which its centre is not incident. Indeed, a normalized convex combination along that short edge has dot at most \(\sqrt{3/8}<1/r\) with a distinct ray. Within a face the cap at a vertex consequently contributes its angular sector, and a lens on a boundary edge contributes half its area by reflection across the edge. Any cap at a vertex outside a face misses its interior, since a path within the cap to its centre would have to meet a nonincident edge. For a nonshort pair with an active lens, that connected lens is in a single face. Its diagonal cannot cross a short edge: the product of the two convex-combination norms would exceed \(\sqrt{3/8}\sqrt{2/3}=1/2\), because an active nonshort pair has dot \(>2/r^2-1>-1/4\). The lens contains the diagonal midpoint, so it is in the face containing the diagonal, with both pair endpoints on that face's boundary. An arc cannot contain an extra ray because it has length below \(2\alpha<2\pi/3\). Thus two-term inclusion--exclusion in a simple face with \(m\) sides and area \(A_F\) gives a free-area upper bound
+
+\[
+ (1/r)A_F-(m-2)\pi(1-1/r)+\tfrac12\sum_{ij\subset\partial F}L_\alpha(p_{ij})
+ +\sum_{\text{active nonshort lenses in }F} L_\alpha(p_{ij}).
+\]
+
+Every short triangular face is covered at \(\alpha\), by the earlier minor-triangle lemma. The analogous identity at \(R\) is exact with only the sector and the half-lens terms, since all nonshort lenses and positive-area triple intersections are absent.
+
+\subsection{A flip-pair exclusion}
+
+Two common short neighbours of a short edge must be on opposite sides of its plane. For base dot \(p\) and the two spoke dots \(x,y\) of one neighbour, the squared plane projection is
+
+\[
+ \frac{(x+y)^2}{2(1+p)}+\frac{(x-y)^2}{2(1-p)}\le3/8.
+\]
+
+Convexity in \((x,y)\), and then in \(p\) at the rectangle corners, gives the checked bound on \([1/3,1/2]^3\). Along the normalized sum of the base directions the projection component is at least \(2/(3\sqrt3)\). Along the normalized difference its absolute component is at most \(1/6\). Neighbours on the same side would therefore have dot at least \(5/8+4/27-1/36>1/2\). On opposite sides their dot is at most \(3/8-5/8=-1/4\), so they have no physical \(\alpha\)-lens.
+
+\subsection{The hexagon without a degree-five hub}\label{sec:no-hub-hexagon}
+
+The three triangulating diagonals divide the complement of the hexagonal face into four short triangles. The exact Catalan census with degrees at most four leaves two triangulations up to dihedral relabelling. One has triangles \(015,135,123,345\); the other has \(015,125,245,234\). For both, the three flip pairs have no lens. Every missing pair that skips a degree-four boundary vertex has dot at most
+
+\[
+ \tfrac14+\tfrac34\cos\bigl(2\pi-3\arccos(1/9)\bigr)=1/243.
+\]
+
+Indeed the three intervening short triangle angles on the triangulated side are each above \(\pi/3\) and at most \(\arccos(1/9)\). The complementary angle is therefore the smaller bearing angle and exceeds \(\pi/2\). The dot bound follows from heights at most \(1/2\) and horizontal factors at least \(\sqrt{3/4}\). In the first triangulation the only missing pairs left are three such skip pairs. In the second they are two such pairs and the pair \(03\).
+
+For that last pair use the normalized sum and difference axes of the base \(u_2,u_5\), with the difference pointing toward \(u_5\). The direction \(u_0\) has positive difference coordinate \(y\), and its sum coordinate satisfies \(|x|\le \sqrt{1/2}\,y\). This follows from dots \(p_{05}\ge1/3\), \(p_{02}\le-1/4\) and the ratio of the difference to sum axis lengths, at most \(1/\sqrt2\). Direction \(u_3\) satisfies the reflected inequality with negative difference coordinate. Their normal coordinates have opposite signs. At vertex 5, the turn from 2 to 0 through 1 is the sum of two acute face angles, so 0 is on the same side of the base plane as 1. At vertex 2, the turn from 5 to 3 through 4 shows the opposite side for 3. It follows that \(p_{03}\le0\). Substitution into the sector estimate gives the respective free-price bounds $1.909886081$ and $1.908310438$.
+
+\subsection{The quadrilateral and pentagon}\label{sec:quad-pentagon}
+
+The exact rotation-system census at maximum degree four gives six candidate abstract graphs. Every short triangle is a face, by Lemma~\ref{lem:embed} and the embedded short edges. The first two graphs therefore have four triangular faces and are excluded. The third contains a short \(K_4\), impossible in three dimensions by positive definiteness of its Gram matrix. Two further graphs contain a missing pair with three common short neighbours, including a short edge among those neighbours. By the flip-pair exclusion their missing pair has dot at most \(-1/4\), which is impossible with three common short neighbours:
+
+For endpoints with dot \(p\le-1/4\), the antipodal case has no common short neighbour. Otherwise set \(c^2=(1+p)/2\), \(s^2=(1-p)/2\). In the orthonormal sum and difference axes any common short neighbour has coordinates \((a+b)/(2c)\) and \((a-b)/(2s)\), with \(a,b\in[1/3,1/2]\). The second coordinate has square at most \(1/90\). On projecting away that coordinate and normalizing, the sum coordinate lies in \([l,\min(1,Al)]\), with \(l=1/(3c)\) and \(A=3/(2\sqrt{89/90})\). On either common side of the endpoint plane the projected angles differ by at most \(\arccos(1/A)\): the difference \(\arccos l-\arccos(Al)\) increases up to \(l=1/A\), then the upper bound \(\arccos l\) decreases. Two common neighbours on the same side would have dot at least \((89/90)/A-1/90>1/2\). Thus at most two are possible.
+
+The surviving representative has triangles \(045,253,354\), quadrilateral \(0521\) and pentagon \(01234\). Put hub 5 at the north pole. The three successive rim gaps from 0 through 4 and 3 to 2 lie in $\left[\arccos(7/16),H\right]$, where $H=\arccos(1/9)$. They sum to more than \(\pi\), with complementary gap \(G\) between \(2\pi-3H\) and \(\pi\). The ray 1 has height at most \(1/3\) and short pairs to 0 and 2. Its azimuth must be within \(\phi=\arccos(1/(4\sqrt2))\) of each end: its longitude cosine relative to either end is at least \((1/6)/\sqrt{8/9}\). Because \(G>\phi\) and the other arc exceeds \(2\phi\), ray 1 is in the complementary angular arc. Its azimuthal separations from 3 and 4 are at least \(2\pi-2H-\phi\) and at most \(H+\phi<\pi\). Put \(\xi=\cos(2\pi-2H-\phi)<0\). For rim height \(y\in[1/3,1/2]\) its dot with a ray of height \(z\le1/3\) in this angle range is bounded above by \(zy+\xi\sqrt{1-y^2}\sqrt{1-z^2}\), convex in \(z\). The endpoint \(z=-1\) gives at most \(-1/3\), and at \(z=1/3\) the expression increases in \(y\), giving at most \(1/6+\sqrt{2/3}\,\xi<-0.15\). Thus the extra lenses \(13,14\) have the small prices used in the gate.
+
+The quadrilateral is on the small area branch: the radius-\(R\) sector identity and nonnegative pentagon free area force pentagon area at least \([3\pi(1-\cos R)-(5/2)L_0]/\cos R\). Together with three triangular areas this already exceeds the entire complement allowed for a large quadrilateral. The small quadrilateral therefore has area at least \(2A_{\rm iso}\) by Corollary~\ref{cor:actual}. If \(02\) has an active lens, its diagonal is internal to this quadrilateral. All four vertices lie in the open hemisphere centred at the sum of 0 and 2, since both remaining vertices are short to both endpoints. Projecting from the sphere centre into the tangent plane maps the small quadrilateral to a bounded planar quadrilateral. If diagonal \(02\) were exterior, 1 or 5 would lie inside the minor triangle on 0, 2 and the other vertex. With total barycentric weight \(A\) on 0 and 2, a convex combination in this triangle has squared norm at least \((3/8)A^2+(2/3)A(1-A)+(1-A)^2\ge19/51>1/4\), since the base dot is above \(-1/4\) and both other sides are short. This contradicts separation from the triangle vertices. The lens \(02\) therefore supplies no pentagon debit. The remaining nonshort pairs \(03,24\) are flip pairs, and \(15\) is incident only to the quadrilateral. Hence the pentagon need only pay the two small lenses already bounded.
+
+Let \(W_q\) be the sum of dot deficits on quadrilateral edges \(01,12,25,05\). Put \(c=1/r\) and \(P_q=4\arccos(1/2-W_q/4)\), an upper perimeter bound by concavity. The radius-\(R\) quadrilateral free-area bound is
+
+\[
+ (\cos R)Q_4(P_q)-2\pi(1-\cos R)+(2-3W_q)L_0.
+\]
+
+The spherical neighborhood estimate applies inside the same face because any path of length less than \(\alpha-R\) beginning in its actual \(\alpha\)-free set stays outside all \(R\)-caps and cannot cross a short side. For the pentagon, edges \(25,05\) lie in two actual triangular faces. The negative derivative of triangular area with respect to a dot product is above \(1/5\) on the short-edge cube. Indeed with \(\Delta=1+2xyz-x^2-y^2-z^2\) and \(S=1+x+y+z\), it is \(2(\sqrt\Delta+S(x-yz)/\sqrt\Delta)/(S^2+\Delta)\), with \(\Delta\ge1/2\), \(x-yz>0\) and \(S^2+\Delta=2(1+x)(1+y)(1+z)\le27/4\). Multiplication by \(c>3/5\) retains more than \(3/25\) of each of these two deficits in the pentagon area bound. For edges \(01,12\) the half-lens derivative is greater than \(1/2\) because \(L'_\alpha>1\) on \([1/3,1/2]\). Thus the pentagon free area is at most
+
+\[
+ c(4\pi-3A_0-2A_{\rm iso})-3\pi(1-c)+\tfrac52L_\alpha(1/2)+2L_\alpha(-0.15)-\tfrac3{25}W_q.
+\] The sum of this estimate and the neighbourhood bound for the
+quadrilateral is evaluated in Section~\ref{sec:paid-six}.
+
+\subsection{Zero or one distortion without a degree-five hub}\label{sec:few-distortions}
+
+With at most one distortion, each of the skip pairs spans a pivot of degree four whose complementary arc contains three consecutive triangular sectors. A single distorted edge can meet at most two of these three triangles. At least one angle at the pivot is therefore the equilateral value \(\theta=\arccos(1/3)\), and the other two are at most \(H=\arccos(1/9)\), the short-triangle bound. Each of the three is strictly larger than \(\pi/3\). Thus the smaller bearing angle of the skip pair is at least \(2\pi-2H-\theta>\pi/2\). The dot product of the skip pair is at most
+
+\[
+\tfrac14+\tfrac34\cos(2H+\theta)<-0.149.
+\]
+
+Here the pivot heights of the two rays are at most \(1/2\) and their horizontal factors have product at least \(3/4\). Using the improved dot bound for all skip pairs in the same sector estimate gives prices below \(1.813\). The path's single remaining nonshort pair still uses the dot bound zero.
+
+\textbf{Quadrilateral and pentagon.} Use the surviving rotation system with hub 5, rim path \(0,4,3,2\), and bridge \(0,1,2\). Ray 1 sits on the complementary azimuthal arc from 0 to 2 in the sense of the existing face proof, so its two bearing gaps sum to the missing gap \(G\). Its height \(z\) is at most \(1/3\), and endpoint heights \(h\) of the rim lie in \([1/3,1/2]\). If the bridge dot is \(p\), its bearing cosine is
+
+\[
+(p-hz)/\sqrt{(1-h^2)(1-z^2)}.
+\]
+
+For \(1/3\le p\le1/2\) this decreases with \(z\) up to \(1/3\), since the derivative has sign \(pz-h<0\). At \(z=1/3\) it decreases with \(h\le1/2\), since the derivative has sign \(ph-1/3<0\). Accordingly a contact bridge gives bearing at most \(\phi_1=\arccos\sqrt{1/6}\), and a short bridge at most \(\phi_2=\arccos\sqrt{1/24}\).
+
+Zero or one distorted slot is impossible. With just one bridge distortion, the three rim gaps are all \(\theta\), and \(G=2\pi-3\theta>\phi_1+\phi_2\). With no distortion or with just a spoke distortion, the rim gaps are all at most \(\theta\), because a decreased spoke height at fixed rim dot \(1/2\) decreases its bearing angle. The two bridges remain contacts. With just a rim distortion, at most one rim gap exceeds \(\theta\), and it is at most \(H\). Thus \(G\ge2\pi-2\theta-H>2\phi_1\) in that last case, also impossible. Both strict angular gates are checked.
+
+\section{The exposed area at degree six}\label{sec:paid-six}
+
+Take the cap radius \(\alpha=\arccos(1/r)\) with \(r=1.58731\).
+A short pair of contact directions has dot product \(p>1/3\).
+Its distortion \(w=1/2-p\) measures how far it is from an exact
+contact. Write \(e\) for the number of short pairs and \(W\) for
+the sum of their distortions. Section~\ref{sec:six-graph} gives
+\(e\le10\) and describes the faces when there are nine short edges.
+At a site of degree six, write \(P=A_{\rm con}/6\) for the exposed
+area per missing contact before allowing for hidden disks. Let
+\(I\) be the area assigned to the site by the rule in
+Section~\ref{sec:assembly}. We will show
+
+\[
+P-I/6<1.9026< B,\qquad B=1.9026161.
+\tag{$\ast$}\label{eq:paid-six}
+\]
+
+The ordered endpoint disks are shared over their actual common contacts
+as in Section~\ref{sec:six-allocation}. The physical debit in
+Section~\ref{sec:assembly} includes each disk once.
+
+\subsection{Eight short pairs}
+
+If a slot has distortion \(0<w\le1/8\), the intermediate-cap price bound with cosine \(0.7906\), minus one credit \(C(1/8)\), gives the upper bound \(1.901842160\). If a slot has \(w\ge1/8\), its dot product is at most \(3/8\). The same intermediate cap admits at most ten overlap pairs, now bounded by seven lenses at dot \(1/2\), one at \(3/8\), and two at \(1/3\). This gives price at most \(1.866620235\) even before taking the credit.
+
+For the undistorted case use the larger intermediate cap \(s_2=\arccos(63/80)\), and put \(q=6/25\). All eight short pairs are exact contacts. Two rays have at most two common exact contacts. If they are independent, intersect the two dot-product planes with the sphere. If they are dependent and distinct, they are antipodal and have no such contacts. This graph must contain a triangle. To see this, suppose it were triangle-free and take a maximum-degree vertex. Degree five permits only five edges. At degree four its neighbors are independent, and eight edges require the sole remaining vertex to meet all four, violating the common-contact bound. At degree three there are three independent neighbors and two remaining vertices. If the latter pair is an edge, neither of the three neighbors can meet both, giving at most \(3+3+1=7\) edges. If the pair is absent, eight edges force one remaining vertex to meet all three neighbors, also impossible. Maximum degree at most two gives at most six edges. A pair of \(s_2\)-caps overlaps in positive area only if its dot product is greater than \(2(63/80)^2-1>q\). We first bound the number of pairs with dot product greater than \(q\).
+
+Their shorter spherical arcs give a simple planar graph on six vertices. At a crossing of edges with distinct endpoints there would be two positively collinear convex combinations of the endpoint rays. Their norms are each greater than \(\sqrt{(1+q)/2}\), so their inner product is greater than \(1/2\), while distinct rays have pairwise dot product at most \(1/2\). An arc through a different ray gives the same contradiction by taking the dot product of its convex combination with that ray. Hence the arcs embed the graph. When the graph has at least eleven edges it is connected and biconnected by the planar edge counts on six vertices. Every triangular face lies on the minor side of its boundary. No different ray can be in the minor triangle, since a convex combination of its three vertices has norm at least \(\sqrt{(1+2q)/3}>1/2\). If the major side were the face, all other vertices would have to be on the minor side. Thus each triangular face is a genuine minor triangle.
+
+Twelve edges would give a triangulation. An angle in any of its triangles is at most
+
+\[
+A_{\max}=\arccos((q-1/4)/(3/4)).
+\]
+
+For its bearing formula the numerator is at least \(q-1/4<0\) and the denominator is at least \(3/4\), giving the stated lower bound for the cosine. A triangle angle opposite an exact contact edge is at most \(\arccos(1/4)\), as its numerator is at least \(1/4\) and its denominator at most one. Since \(3A_{\max}<2\pi\), every vertex would have degree at least four, and the degree sum forces all degrees to be four. At the third vertex of a triangular face incident to an exact contact edge, the total angle would be at most \(3A_{\max}+\arccos(1/4)<2\pi\), a contradiction.
+
+Eleven edges would give six triangular faces and one quadrilateral. For triangle dots \(x,y,z\) in \([q,1/2]\) the Gram determinant \(1+2xyz-x^2-y^2-z^2\) is separately concave. Its minimum over the box is at a corner and is at least \(1/2\), as the exact verifier checks. It is at most one by Hadamard's inequality. The area formula \(2\arctan\big(\sqrt{\det G}/(1+x+y+z)\big)\) thus gives area at least the equilateral area \(A_0=3\arccos(1/3)-\pi\), using \(1+x+y+z\le5/2\), and area less than \(\pi/2\), using \(1+x+y+z>1\). The quadrilateral perimeter is at most \(4\arccos q\). Spherical isoperimetry bounds either its area or its complement by the small branch
+
+\[
+Q_4=2\pi-\sqrt{4\pi^2-16(\arccos q)^2}.
+\]
+
+Here \(Q_4<\pi\) and \(Q_4<6A_0\), both certified. The small branch leaves the sum of all face areas below \(4\pi\), and the large branch makes the complement too small for the six triangles. Thus the \(q\)-graph has at most ten edges.
+
+It remains to subtract the triple intersection of the equilateral contact triangle's caps. Four \(s_2\)-caps cannot meet because \(\cos^2s_2>1/2\). Four contact directions in such a cap would have positive heights whose pair products exceed \(1/2\), so their azimuthal directions would have pairwise negative dot products. Four points on a circle have two consecutive directions with angle at most \(\pi/2\). A direction exactly at the cap axis would have dot greater than \(1/2\) with the other directions and is excluded as well. Thus inclusion--exclusion of these six caps terminates after triples.
+
+Write \(c=\cos s_2\), \(\theta=\arccos(1/3)\),
+
+\[
+\delta=\arccos\!\left(\frac{c}{\sqrt{3(1-c^2)}}\right),
+\qquad
+\beta=\arccos\!\left(\frac{1/2-c^2}{1-c^2}\right).
+\]
+
+On the boundary of any one of the three equilateral caps, the other two caps cut out azimuthal intervals of half-width \(\delta\) whose midpoints are separated by \(\theta\). This follows by writing a boundary point as \(c u+\sqrt{1-c^2}\,v\) with \(v\) tangent at the cap center \(u\), and projecting the other two centers onto that tangent plane. The resulting arc has azimuthal length \(2\delta-\theta>0\). The convex triple intersection has three such arcs. Their endpoints are intersections of two boundaries and are distinct, since the only directions with all three center dots equal have those dots \(\pm\sqrt{2/3}\), whereas \(c=63/80\). At a vertex the exterior angle is \(\beta\), by the dot product of the two tangent inward normals. The geodesic curvature integral on each arc is \(c(2\delta-\theta)\). Gauss--Bonnet therefore gives the triple area \(2\pi-3\beta-3c(2\delta-\theta)\).
+
+Subtract that area from the two-term upper bound for uncovered area
+\(4\pi-6C_{s_2}+8L_{s_2}(1/2)+2L_{s_2}(1/3)\), where \(C_{s_2}\) is the single-cap area. Apply the spherical enlargement comparison from \(s_2\) to \(\alpha\). The checker gives price at most \(1.901688256\). This completes the undistorted branch.
+
+\subsection{Nine short pairs}
+
+If \(W\ge71/200\), the existing chord bound gives an unpaid price at most \(1.902537470\). At a degree-five hub with \(W<7/20\), the estimate in Section~\ref{sec:open-wheel} gives price at most \(1.895483655\). For the remaining open wheels with \(7/20\le W<71/200\), use the chord bound at \(7/20\) and one distorted-pair credit \(C(1/6)\), giving price at most \(1.900678494\).
+
+The remaining embeddings consist of the two no-hub hexagon cases and the quadri\-lateral--pentagon case. The former have price below \(1.813\) for zero or one distortion, and the latter have no such configurations, by Section~\ref{sec:few-distortions}. With exactly two distortions totaling \(W\ge6/25\), each distorted pair has dot at most \(2/3-6/25\). The intermediate cap of cosine \(0.7906\) now has at most seven lenses at dot \(1/2\), two at \(2/3-6/25\), and one at \(1/3\). Subtracting \(2C(1/6)\) from the associated price gives at most \(1.900617422\).
+
+For the other cases sharpen the credit using convexity. Write \(F(w)=a(\sqrt{1+2w})\) for one disk area. It is decreasing and convex on the interval considered. Convexity follows directly from the formula
+
+\[
+F(w)=2\pi r^2\left(1-\frac{\sqrt{1+2w}+\sqrt{(3-2w)(r^2-1)}}{2r}\right).
+\]
+
+The bound \(k\le5\) pays at least \(F(w)/15\) in price units. Thus two distorted slots of total below \(6/25\) pay at least \(2F(3/25)/15\) by convexity and monotonicity.
+
+For at least three slots with total \(W<71/200\), use any three. Put \(w_0=31/450\), the threshold \(1+2w_0=(16/15)^2\). Slots with \(w\ge w_0\) pay at least \(F(w)/12\). Let \(c_0=C(1/6)\). The three slots together pay at least the minimum of the following four numbers.
+
+\begin{center}\begin{tabular}{@{}p{0.48\textwidth}l@{}}
+\toprule
+Case & Lower credit \\
+\midrule
+All three at or above \(w_0\) & \(3F((71/200)/3)/12\) \\
+At least two below \(w_0\) & \(2F(w_0)/15+c_0\) \\
+Exactly one below \(w_0\), with that one at most \(3/50\) & \(F(3/50)/15+2c_0\) \\
+Exactly one below \(w_0\), with that one greater than \(3/50\) & \(F(w_0)/15+2F((71/200-3/50)/2)/12\) \\
+\bottomrule
+\end{tabular}\end{center}
+
+In the last row the two large distortions have total at most \(71/200-3/50\), so Jensen's inequality applies to the fixed divisor-four estimates. The first row also uses Jensen, now on all three.
+
+Use these credits with the no-hub bounds of Section~\ref{sec:no-hub-hexagon}. The two-distortion and at-least-three-distortion net prices are at most \(1.901143061\) and \(1.896032614\). For the quadrilateral and pentagon use the sector inequality of Section~\ref{sec:quad-pentagon} with \(W_q\), the sum of the four quadrilateral-side distortions. For exactly two slots totaling below \(6/25\) check \(W_q\le6/25\). For three or more slots totaling below \(71/200\) check \(W_q\le71/200\). The checker evaluates the same formula on intervals of width \(1/200\), yielding net prices at most \(1.902202837\) and \(1.902350704\). These intervals do not change the geometric argument behind the sector inequality.
+
+The at-most-seven and ten-short-pair cases use the price bounds from Sections~\ref{sec:six-chord} and~\ref{sec:complete-wheel} \(1.856698454\) and \(1.898\). All cases now give \eqref{eq:paid-six}.
+
+\section{Refinements of the local prices}\label{sec:refinements}
+
+This appendix proves the prices
+\[b^\star=(1.89035,\ 1.89,\ 1.873010,\ 1.832564,\ 1.832552,\ 1.8824)\]
+of \eqref{eq:review-price}. All estimates bound the physical exposed
+area per missing contact, after the credits of the one disk allocation
+of Section~\ref{sec:wheel-sharing}. The baseline prices of
+Section~\ref{sec:paid-six} and Table~\ref{tab:prices} (with \(B=1.9026161\)) are the starting
+point; the refinements change only which credits and geometric losses
+are charged in each configuration, never the allocation. The transfer from the area bound to every
+cardinality is not repeated here: it is Section~\ref{sec:finite-core}
+applied with the final prices \eqref{eq:review-price}, and its finite endpoint margins are
+verified in the replay (Section~\ref{sec:verification}). The replay also records intermediate price vectors
+including \(B=1.89284\), which gives a coefficient greater than
+\(4.0556\). The main theorem uses the final vector.
+
+The entries of \(b^\star\) are proved as follows.
+\begin{itemize}
+\tightlist
+\item
+  \(b_6^\star=1.89035\): Section~\ref{sec:ref-six} and Table~\ref{tab:six-prices}. The binding case is nine short edges with total distortion \(0.35\le W\le0.38\).
+\item
+  \(b_7^\star=1.89\): Section~\ref{sec:ref-seven}, with the credit ledger of Lemma~\ref{lem:credit-ledger} and the branch prices of Table~\ref{tab:seven-prices}.
+\item
+  \(b_8^\star,b_9^\star,b_{10}^\star\) and the zero price at degree twelve: unchanged from the baseline, Section~\ref{sec:ref-unchanged}.
+\item
+  \(b_{11}^\star=1.8824\): Section~\ref{sec:ref-eleven}.
+\end{itemize}
+These sections use the tools of Section~\ref{sec:ref-tools}: intermediate caps with disk credits, the area loss of exact contact triangles, and distorted rims with the faces beside them.
+
+\subsection{Common tools}\label{sec:ref-tools}
+
+\subsubsection{Intermediate caps and disk credits}\label{sec:ref-caps}
+
+Apply the deletion procedure and let \(Y\) be the remaining six-core. Retain the radius \(r=1.58731\) in doubled coordinates and the contact-cap angle \(\alpha=\arccos(1/r)\). At a site \(o\) let \(A_{\rm con}(o)\) be the area left by its contact caps and \(I(o)\) its total share of noncontact disks. An eligible pair has distance \(\rho\in(1,7/6]\). The two endpoint disks have area \(a_{\rm disk}(\rho)\) each. The allocation of Section~\ref{sec:wheel-sharing} assigns equal shares of both disks among all their actual common contacts.
+
+For two contact directions with dot product \(p\) write \(w=1/2-p\); the pair's squared distance is \(1+2w\). Write \(F(w)=a_{\rm disk}(\sqrt{1+2w})\). The function \(F\) is decreasing by Section~\ref{sec:wheel-sharing}.
+It is convex because the two square roots in
+\(q(\sqrt{1+2w})=(\sqrt{1+2w}+\sqrt{(3-2w)(r^2-1)})/(2r)\)
+are concave in \(w\). A distorted short pair has \(0<w<1/6\). At a degree-six site the two endpoint disks supply a credit \(F(w)/(3m)\) per missing contact, where \(m\) is the pair's number of common contacts. The bounds \(m\le5\) and \(m\le4\) at and above \(\rho=16/15\) give lower credits \(F(w)/15\) for \(w<z\) and \(F(w)/12\) for \(w\ge z\), with \(z=31/450\). Write \(C(u)\) for the guaranteed lower bound of Section~\ref{sec:six-allocation} on the credit on a distorted slot with \(w\le u\). A nonshort pair with dot \(p\ge23/72\) is eligible, since \(p\le1/3\) and \(2-2p\le49/36\); it corresponds to \(w=1/2-p\le13/72\) and has at most four common contacts. All credits below are parts of this one allocation.
+
+For \(c\in(1/r,1)\) put \(s_c=\arccos c\). Write \(L_c(p)\) for the area of the intersection of two caps of radius \(s_c\) whose centres have dot product \(p\) (Section~\ref{sec:six-chord}). It is zero for \(p\le2c^2-1\) and increasing in \(p\). The \(\alpha\)-free set enlarged by open angular radius \(\alpha-s_c\) is contained in the \(s_c\)-free set. We can therefore apply the neighbourhood comparison \(\Phi\) of Section~\ref{sec:six-chord} and Lemma~\ref{lem:inverse} with the increment \(\alpha-s_c\). Prices below are obtained from a bound on the \(s_c\)-free area in this way.
+
+\subsubsection{Area loss of exact contact triangles}\label{sec:ref-triangle}
+
+\begin{lemma}[Area loss of a contact triangle]\label{lem:triangle-loss}
+Let \(x,y,z'\in[1/3,1/2]\) be the dots of a minor triangle and \(\Delta=1+2xyz'-x^2-y^2-(z')^2\). The derivative of its spherical area with respect to decreasing the dot \(x\) is
+\[
+ g=\frac{1+x-y-z'}{(1+x)\sqrt{\Delta}}.
+\]
+Then:
+\begin{enumerate}
+\item[(a)] \(g\ge3/(4\sqrt5)>1/3\);
+\item[(b)] \(g\ge1/(4\sqrt\Delta)>2/7\), and the excess area of the triangle over the equilateral one is at least \(2/7\) times the sum of its three distortions;
+\item[(c)] \(g>0.44\) for \(x\in[0.4818,0.5]\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The Gram determinant \(\Delta\) decreases in each dot and its maximum is \(20/27<(7/8)^2\). Since \(y+z'\le1\) the numerator of \(g\) is at least \(x\), and \(x/(1+x)\ge1/4\). This gives \(g\ge1/(4\sqrt\Delta)>2/7\), the first claim of (b). For the second claim move from the equilateral dots to the actual dots one coordinate at a time inside the cube. Every intermediate Gram matrix is positive definite, and the continuation stays on the minor triangle branch. Since the bound on \(g\) holds on the whole cube, the order of the coordinates is immaterial. This inequality holds simultaneously for all three sides of a triangle.
+
+For (a), the derivative of \(g\) with respect to \(y\) has the sign of \((1+x-y-z')(y-xz')-\Delta\), which is negative by \((5/6)(7/18)<1/2\le\Delta\). The same holds in \(z'\). At \(y=z'=1/2\) the derivative is \(x/((1+x)\sqrt{1/2+x/2-x^2})\), increasing in \(x\) on \([1/3,1/2]\). Hence \(g\ge3/(4\sqrt5)>1/3\). The same monotonicity gives (c), as checked by squaring the inequality at \(x=0.4818,y=z'=1/2\).
+\end{proof}
+
+At a six-contact site the sector formula at the physical radius converts the area penalty of Lemma~\ref{lem:triangle-loss}(b) to \(rw/21\) per missing contact. The sum of that penalty and the applicable disk share exceeds \(0.012\) for every \(0<w<1/6\). The exact check cuts the distortion interval at \(z\) and uses panels of width at most \(1/10000\). It evaluates the increasing linear penalty at the lower endpoint and the decreasing disk area at the upper endpoint.
+
+\subsubsection{Distorted rims and neighbouring faces}\label{sec:ref-rim}
+
+Let \(h\) be a hub with five rim neighbours (the wheel of Section~\ref{sec:wheel} at degree seven, or a triangular hub at degree eleven). Denote the five cyclic rim turns about the hub by \(\phi_i\), the spoke dots by \(p_i\) and the rim dots by \(q_i\). The short-wheel admission (Section~\ref{sec:wheel}) gives \(p_i,q_i\in(1/3,1/2]\), \(0<\phi_i<\pi\) and \(\sum_i\phi_i=2\pi\). The turn cosine \[
+ C(p_i,p_{i+1},q_i)=
+ \frac{q_i-p_i p_{i+1}}{\sqrt{(1-p_i^2)(1-p_{i+1}^2)}}
+\] decreases in either spoke dot because the derivative has the sign of \(p_iq_i-p_{i+1}<0\), with the symmetric formula for the other spoke. Hence \(C\le C(1/3,1/3,1/2)=7/16\), so each turn exceeds \(\pi/3\), and \(C\ge C(1/2,1/2,q_i)\), so the actual turn opposite a rim dot \(q\) is at most \(\arccos((4q-1)/3)\). Each path between nonconsecutive rim vertices contains at least two turns. The smaller angular separation of their projections therefore exceeds \(2\pi/3\); their actual dot product is less than \(1/4-(3/4)/2=-1/8\). The five diagonals of the wheel thus have zero \(s_c\)-lens area whenever \(2c^2-1>-1/8\). Since the five actual turns sum to \(2\pi\), one rim dot is at most \[
+ \frac{1+3\cos(2\pi/5)}4=\frac{1+3\sqrt5}{16}<0.4818.
+\] This rim side therefore has dot deficit at least \(0.0182\).
+
+\paragraph{Faces beside a distorted rim edge.}
+At degree eleven the baseline estimate of \(b_{11}=1.893539\) (Table~\ref{tab:prices}) is largest for the face list \((4,6)\), a quadrilateral and a hexagon. The other face lists, the simple global bound and the curved \(A_4\ge8/5\) part of that row all give area below \(1.857055\). For the rest of the row we use the following.
+
+The nontriangular walks contain at most ten distinct vertices, so some vertex \(h\) touches only triangular faces. The angle bounds of Section~\ref{sec:actualgraph} imply that five minor triangles meet there. Use only this hub in the corner-area payment of Theorem~\ref{thm:joint}. If \(t=\arccos(1/3)\), \(\eta=2\pi-5t\), and \(T_{\min}=3t-\pi\), the twelve triangular faces therefore occupy at least \(12 T_{\min}+h_{\rm pay}(\eta)\). Write \(S=4\pi-12T_{\min}-h_{\rm pay}(\eta)\) and \(a_4=2E(\pi/3,\pi/3,t)\), the quadrilateral area floor of Theorem~\ref{thm:quad4}.
+
+By the turn estimate above, the hub has a rim side with deficit at least \(0.0182\). By Lemma~\ref{lem:triangle-loss}(c) and the change of variables of \eqref{eq:variation}, a triangle containing this side has area at least \(0.44\cdot0.0182=0.008008\) more than the minimum, even if the other sides take their minimum allowed lengths. Look at the face on the other side of this rim edge.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Triangle.} This is a different minor triangle and does not contain the hub. Its area exceeds \(T_{\min}\) by at least \(0.008008\). This triangle was outside the five triangles used for the chosen hub's corner payment. Use \(A_4+A_6\le S-0.008008\).
+\item
+  \textbf{Quadrilateral.} The fixed-side diagonal minimization in the proof of Theorem~\ref{thm:quad4} preserves the distorted side. At the minimizing endpoint one diagonal has length \(t\). Cut along it and apply Lemma~\ref{lem:triangle-loss}(c) to the triangle containing the distorted side. This gives \(A_4\ge a_4+0.008008\). For a major quadrilateral the same bound follows from \(A_4\ge2\pi\).
+\item
+  \textbf{Hexagon.} The distorted side is one of its six boundary occurrences. The distorted side has dot at most \((1+3\sqrt5)/16<0.4818\). The hexagon loses at least half the difference between the lens at an exact contact and the lens at dot \(0.4818\). Subtract this difference from the hexagon's affine free-area bound. This covers a repeated edge as well, since only the specified occurrence is used.
+\end{itemize}
+
+In all cases with \(A_4\le8/5\), use the affine face bound \(\gamma A_m-(m-2)\pi(1-\gamma)+mL_0/2\) of Section~\ref{sec:scalar}, including the reduction above when the opposite face is the hexagon. The neighbourhood inverse \(\Phi\) is increasing and convex on the relevant arguments. First increase \(A_6\) to the allowed total minus \(A_4\). The sum of the two resulting \(\Phi\)-bounds is convex in \(A_4\). Its maximum on the interval from the applicable quadrilateral floor to \(8/5\) occurs at an endpoint. The three resulting endpoint bounds, one for each case above, are used in Section~\ref{sec:ref-eleven}.
+
+\subsection{Six contacts}\label{sec:ref-six}
+
+Section~\ref{sec:six-graph} gives at most ten short pairs. A short slot with dot \(p\in(1/3,1/2)\) has distortion \(w=1/2-p\), \(W\) is the total distortion of the short pairs at the site, and \(e\) is their number. The credits \(F\), \(C(u)\) and the breakpoint \(z\) are those of Section~\ref{sec:ref-caps}. Table~\ref{tab:six-prices} at the end of this section collects the final bound for every case and the subsection that proves it.
+
+\subsubsection{At most seven short pairs}\label{sec:ref-six-le7}
+
+The unpaid price \(1.856698454\) of Section~\ref{sec:six-chord} covers at most seven short pairs.
+
+\subsubsection{Eight short pairs}\label{sec:ref-six-eight}
+
+We use two intermediate-cap comparisons and physical face sectors on the remaining graph classes.
+
+For a distorted slot use the intermediate cosine \(0.7906\) of Section~\ref{sec:paid-six}. On a panel \([L,U]\) below or above \(z\), put \(1/2-L\) into the corresponding lens and deduct the slot credit computed at \(U\). There are at most two further overlapping nonshort pairs. Their eligibility cutoff is \(p_0=23/72\). An eligible pair uses lens bound \(L_s(1/3)\) and pays \(F(13/72)/12\); an ineligible pair uses \(L_s(p_0)\). The price is below \(1.889398\).
+
+For eight undistorted pairs take cosine \(c=0.779\) and use the graph of dots exceeding \(q=0.21\). The same spherical planarity argument as for \(q=6/25\) in Section~\ref{sec:paid-six} applies. The exact checks give \(q<2c^2-1<p_0\), the triangle angle comparison \(3\arccos((q-1/4)/(3/4))+\arccos(1/4)<2\pi\), and both quadrilateral exclusions of Section~\ref{sec:paid-six} with this \(q\). The determinant bound \(\Delta\ge1/2\) for the \(q\)-cube follows from separate concavity and its eight corners. These are the conditions in the ten-overlap argument of Section~\ref{sec:paid-six}. Thus at most two further pairs have positive intermediate-cap overlap.
+
+\textbf{The contact graph has at least two triangles.} Two distinct directions have at most two common exact contacts, by intersecting their two dot-product planes with the unit sphere. The antipodal case has none. An exhaustive census of the \(\binom{15}{8}=6435\) labelled eight-edge graphs on six vertices, after this codegree test, leaves just one isomorphism class with at most one triangle. It has the edge set \[
+ \{03,04,05,12,13,15,23,24\}.
+\] The exact checker compares the entire surviving set with the 360 distinct labelled permutations of this graph.
+
+To exclude this graph geometrically, let \(u_i\) denote the direction with label \(i\) and put \(x=u_0\cdot u_1\). The two distinct common exact contacts \(u_3,u_5\) are symmetric about \((u_0+u_1)/(2(1+x))\). Their dot is \(1/(1+x)-1=-x/(1+x)\). Both diagonals are nonedges with dots at most \(1/3\), so \(-1/4\le x\le1/3\). The identical argument using \(u_0,u_2\) and common contacts \(u_3,u_4\) bounds \(u_0\cdot u_2\) on the same interval.
+
+Around the axis \(u_3\), the three directions \(u_0,u_1,u_2\) all have height \(1/2\), and \(u_1,u_2\) have azimuthal separation \(t=\arccos(1/3)\). The azimuthal distances of \(u_0\) to both are in \([\ell,h]=[\arccos(1/9),\arccos(-2/3)]\). If the two bearings from \(u_0\) run in the same direction, their difference is at most \(h-\ell<t\). If they run in opposite directions, their sum is in \([2\ell,2h]\), strictly between \(t\) and \(2\pi-t\). Both cases contradict the given azimuthal separation. This rules out the only graph in the census.
+
+Subtract two equilateral triple intersections. These are disjoint up to null sets because there is no fourfold intersection at \(c^2>1/2\). For either triple, the boundary has three equal spherical small-circle arcs. The Gauss--Bonnet formula of Section~\ref{sec:paid-six} applies at this \(c\), with its positive-width condition checked exactly. Among the two further lens slots, each eligible pair uses dot \(1/3\) and pays a credit \(F(13/72)/12\). The other slots use dot \(p_0\). The resulting price in all cases is below \(1.887885\).
+
+\subsubsection{Nine or ten short pairs: wheels}\label{sec:ref-six-wheels}
+
+Both wheel types have a distortion. In the complete wheel the five all-contact turns would sum to less than \(2\pi\). In the open wheel, if all five spokes and four present rim edges are contacts, the missing rim dot is \(11/27>1/3\), contradicting the missing-edge hypothesis; equivalently, if all spokes are exact the four occupied rim gaps are at least \(t=\arccos(1/3)\), while the missing edge requires its gap to be at least \(\arccos(1/9)\), and \(4t+\arccos(1/9)>2\pi\).
+
+\emph{Complete wheel.} If there is exactly one distortion, it lies on the rim and has distortion \(5/54\) (squared length \(32/27\)). Rotate the cyclic rim labels so that this is the closing gap. The five rim heights are all \(1/2\), the first four gaps are \(t\), and the closing gap is \(2\pi-4t\). The exact longitude integral with these specified gaps, less \(C(5/54)\), gives price at most \(1.886976888539\).
+
+For exactly two distortions, the two-distortion five-wheel argument of Section~\ref{sec:wheel-sharing} supplies a raw disk credit of at least \(\beta_2=0.04725\) to the centre \(o\) of the six-contact star. That argument uses just the actual wheel and the common-contact bound. In particular it applies when the wheel is the whole six-contact star. Divide by six to express it in price units. With three or more distortions use \(3C(1/6)\). Together with the unpaid price \(1.898\) of Section~\ref{sec:complete-wheel}, these cases give price at most \(1.890125000001\).
+
+\emph{Open wheel.} With two or more distorted slots and \(W<0.35\), subtract \(2C(1/6)\) from the open-wheel price \(1.895483655\) of Section~\ref{sec:open-wheel}, obtaining at most \(1.889727104985\).
+
+With exactly one distortion all four occupied rim dots are \(1/2\). The checker treats all five possible positions of the varying spoke and uses its three height bands (Section~\ref{sec:open-wheel}). For each band the four occupied gaps are bounded at their height endpoints, using monotonicity in both heights. An upper bound for the closing gap is \(2\pi\) minus the four lower gaps. If that is below the lower missing gap from dot \(1/3\) the band is infeasible. In the other bands use each upper gap in the longitude integral. At each of 192 vertical panels use the smallest of the four endpoint widths for the varying height band, or the two endpoint widths when the height is exact. The width formula and its endpoint property are the same as in the open-wheel argument (Section~\ref{sec:open-wheel}). For a gap only its two endpoint caps are needed for the upper bound on the uncovered length. Hence independent gap upper bounds are safe even when they cannot all occur together. This direct check gives the unpaid price \(1.887433932731\).
+
+\subsubsection{Nine short pairs: hexagon, quadrilateral and pentagon, large distortion}\label{sec:ref-six-nine}
+
+\emph{No-hub hexagon.} All nine short edges meet at least one of the four minor triangles. Thus their total triangle area rises by at least \((2/7)W\) (Lemma~\ref{lem:triangle-loss}(b)). Insert this loss into the physical hexagon sector formula of Section~\ref{sec:no-hub-hexagon}. With at least two distortions the joint credit and triangle payment lower the sector price to below \(1.884661\). The bound \(1.813\) of Section~\ref{sec:few-distortions} covers zero or one distortion.
+
+\emph{Quadrilateral and pentagon.} Zero and one distortion are excluded by Section~\ref{sec:few-distortions}. All short slots except the two between those faces meet at least one triangle. Counting each triangle's three distortions (Lemma~\ref{lem:triangle-loss}(a)) gives a loss at least \(w/(3r)\) in the pentagon free-area bound of Section~\ref{sec:quad-pentagon} for every such slot. For either slot between the two exceptional faces the half-lens bound of Section~\ref{sec:quad-pentagon} gives a loss of at least \(w/2\), which is larger. Thus the price paid by all distortions together is at least \(rW/18\). The checker starts with the unpenalized sector bound to which this loss applies.
+
+On each panel \([L,U]\) for \(W\), all four quadrilateral-side distortions sum to at most \(U\). Use the running maximum from the exact quadrilateral panels through \(U\) for the sector bound. Subtract \(rL/18\). For the disk credit use two or three distinct distorted slots with total at most \(U\). If all are above \(z\), convexity supplies \(kF(\min(1/6,U/k))/12\) for \(k\) slots. For two slots both below \(z\), use \(2F(\min(z,U/2))/15\). For three slots with at least two below \(z\), use \(2F(z)/15+C(1/6)\). If exactly one is below \(z\) and is on a panel \([s,t']\), use \[
+ F(t')/15+(k-1)F\!\left(\min\bigl(1/6,(U-s)/(k-1)\bigr)\right)/12.
+\] Take the minimum over these cases and panels. This gives prices below \(1.888648\) for two distortions and \(W<0.18\), and below \(1.890028\) for at least three with \(W<0.35\).
+
+For exactly two distortions with \(W\ge0.18\) stay with the intermediate cap instead of the sector formula. At fixed \(W\), convexity of the two lens terms in the dot products puts their maximum at distortions \((1/6,W-1/6)\). On a total panel \([L,U]\) the two lens upper dots are therefore \(1/3\) and \(2/3-L\). Two slots above \(z\) pay \(2F(U/2)/12\). A mixed pair of slots is allowed through \(L\le z+1/6\) and pays \(F(z)/15+F(1/6)/12\). Two slots below \(z\) are impossible. Together with the disk credit above, the price is below \(1.888603\).
+
+\emph{Nine short edges with \(W\ge0.35\).} There are at least three distinct distorted slots, since two contribute less than \(1/3\). Use the chord estimate of Section~\ref{sec:six-chord} at \(0.35\) in the range \(0.35\le W\le0.38\) and at \(0.38\) for \(W\ge0.38\). In the first range cap the total of any three distortions at \(0.38\). Three slots above the breakpoint \(z=31/450\) supply \(3F(0.38/3)/12\) by convexity. If exactly one is below \(z\), they supply \(F(z)/15\) plus two minimum short-pair credits. If at least two are below \(z\), they supply \(2F(z)/15\) plus one minimum credit. Subtract the smallest of these three credits from the chord estimate at \(0.35\). For \(W\ge0.38\) use three minimum credits and the chord at \(0.38\). These are the cases of \texttt{nine\_pairs} in \texttt{verify\_\allowbreak 406.py}. The bounds are \(1.890334771154\) and \(1.888807880878\).
+
+\begin{table}[ht]
+\caption{Six-contact prices. The first nine rows come from \texttt{wheel\_six} and \texttt{nine\_pairs} in \texttt{verify\_\allowbreak 406.py}.
+Rows 10--12 come from \texttt{verify\_\allowbreak 405.py} and rows 13--14 from
+\texttt{verify\_\allowbreak 40306.py}.}\label{tab:six-prices}
+\centering
+\small
+\begin{tabular}{p{6.4cm}lp{2.6cm}}
+\toprule
+Six-contact branch & Price upper bound & Proved in\\
+\midrule
+Complete wheel, at least two distortions & 1.890125000001 & \ref{sec:ref-six-wheels}\\
+Open wheel, at least two distortions, \(W<0.35\) & 1.889727104985 & \ref{sec:ref-six-wheels}\\
+Complete wheel, one distorted rim & 1.886976888539 & \ref{sec:ref-six-wheels}\\
+Open wheel, one distorted spoke & 1.887433932731 & \ref{sec:ref-six-wheels}\\
+Nine short edges, \(0.35\le W\le0.38\) & 1.890334771154 & \ref{sec:ref-six-nine}\\
+Nine short edges, \(W\ge0.38\) & 1.888807880878 & \ref{sec:ref-six-nine}\\
+Quadrilateral and pentagon, at least three distortions, \(W<0.35\) & 1.890027919295 & \ref{sec:ref-six-nine}\\
+Quadrilateral and pentagon, two distortions, \(W<0.18\) & 1.888647216562 & \ref{sec:ref-six-nine}\\
+Quadrilateral and pentagon, two distortions, \(W\ge0.18\) & 1.888602132053 & \ref{sec:ref-six-nine}\\
+\midrule
+Eight exact short pairs, at most two eligible extras & 1.887884839561 & \ref{sec:ref-six-eight}\\
+Eight short pairs with a distortion & 1.889397622847 & \ref{sec:ref-six-eight}\\
+No-hub hexagon, at least two distortions & 1.884660554527 & \ref{sec:ref-six-nine}\\
+At most seven short pairs & 1.856698454 & \ref{sec:ref-six-le7}\\
+No-hub hexagon, zero or one distortion & 1.813 & Section~\ref{sec:few-distortions}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All values are below \(b_6^\star=B_\star=1.89035\). The binding case is nine short edges with \(0.35\le W\le0.38\). Its slack is \(1.89035-1.890334771154=0.000015228846\). The next smallest slack, for the complete wheel with at least two distortions, is \(0.000224999999\).
+
+\subsection{Seven contacts}\label{sec:ref-seven}
+
+At degree seven, use the global estimate for \(e\le11\).
+For \(e\ge12\) use either the unmarked facial estimates or the
+marked wheel of Section~\ref{sec:wheel}. The unmarked facial estimates are those of Table~\ref{tab:prices}, at most \(1.885154452\).
+
+\subsubsection{Global branch}\label{sec:ref-seven-global}
+
+In the global branch there are at most eleven short pairs. Take \(c=0.810\). With \(e\le11\) short pairs and \(j\) eligible nonshort pairs, the two-term Bonferroni bound on the \(s_c\)-free area is \[
+ G_c\le4\pi-14\pi(1-c)+eL_c(1/2)+jL_c(1/3)+(21-e-j)L_c(23/72).
+\] Indeed there are twenty-one pairs in total and each nonshort pair has dot product at most \(1/3\), and at most \(23/72\) unless it is eligible. After neighbourhood inversion the eligible pairs supply raw physical credit \(jF(13/72)/2\). The checker sweeps the full actual pair-count range \(0\le j\le21-e\). The global price is at most \(1.887389718641\).
+
+\subsubsection{Marked wheel}\label{sec:ref-seven-marked}
+
+For the marked wheel take \(c=0.808\). By Section~\ref{sec:ref-rim} the five wheel diagonals have zero \(s_c\)-lens area, since \(2(0.808)^2-1>-1/8\). There are twelve short pairs, leaving at most four other pairs with nonzero nonshort lens area. Among these four let \(j\) be the number eligible; the eligible ones use dot \(1/3\) and the other \(4-j\) use dot \(23/72\).
+
+For the rim loss put \(t=\arccos(1/3)\), \(\eta=2\pi-5t\) and \(x_i=\arccos((4q_i-1)/3)-t\). By the monotonicity in the spokes (Section~\ref{sec:ref-rim}), \(\sum_i x_i\ge\eta\). With \(p(x)=(1+3\cos(t+x))/4\), define \(H(x)=L_c(1/2)-L_c(p(x))\). Differentiating the equal-cap lens formula gives \[
+ H'(x)=\frac{\sqrt{2(1+2p(x))(1+p(x)-2c^2)}}{1+p(x)}.
+\] This is nonnegative and decreases with \(x\): both \((1+2p)/(1+p)\) and \((1+p-2c^2)/(1+p)\) are positive and increase with \(p\), whereas \(p(x)\) decreases. Thus \(H\) is increasing and concave with \(H(0)=0\). Choose \(0\le y_i\le x_i\) summing to \(\eta\). The secant bound on \([0,\eta]\) gives \(\sum_i H(x_i)\ge H(\eta)\). Since \(p(\eta)=11/27\), the Bonferroni bound becomes \[
+ G_c\le4\pi-14\pi(1-c)+11L_c(1/2)+L_c(11/27)+jL_c(1/3)+(4-j)L_c(23/72).
+\] All multiple overlaps are covered by the two-term inequality. Use the wheel credit \(\beta=0.0443915125\) of Section~\ref{sec:wheel-sharing} for either marked class, and the eligible credit \(jF(13/72)/2\) in raw area. Neighbourhood inversion gives net price at most \(1.892831565985\) for the marked wheel (replay, \texttt{verify\_\allowbreak 405.py}). The branch analysis below lowers this to \(b_7^\star=1.89\).
+
+\subsubsection{Credit ledger}\label{sec:ref-seven-ledger}
+
+\begin{lemma}[Credit ledger]\label{lem:credit-ledger}
+Write \(\rho_{xz}=\|z-x\|\). Let \(I(o)=\sum_{(x,z)}a(\rho_{xz})/|C_{xz}|\), the sum over ordered eligible pairs with \(o\in C_{xz}\), as defined in Section~\ref{sec:wheel-sharing}. In every branch of every local price at a site \(o\) in this appendix, the credit used is at most \(I(o)\). Within one branch, each ordered pair is used at most once. Summing the credits over all sites gives at most \(T_Y=\sum_{(x,z)}a(\|z-x\|)\).
+\end{lemma}
+
+\begin{proof}
+At degree six, each selected distorted slot represents one
+unordered pair and uses the two shares at \(o\) from its two orientations.
+The lower bounds in Section~\ref{sec:ref-six} apply to distinct slots.
+Where eligible nonshort slots are used, they lie outside the short
+graph. Averaging the disk bounds by convexity only bounds the sum
+for those same slots. A triangle area gain or a reduction in lens area
+changes the bound on \(A_{\rm con}\) and uses no disk share.
+
+At degree seven the global branch uses only eligible nonshort pairs,
+and the unmarked facial estimates require no credit. In the marked
+branch, the ten wheel pairs, the two outside short pairs and the four
+remaining nonshort pairs other than wheel diagonals are disjoint.
+The five diagonals are unused. The wheel allowance is a lower bound
+on the sum of shares for the wheel alone. When a spoke supplies
+\(2F(0.02)/5\), it replaces the wheel allowance. Any additional
+outside short-pair credit comes from a separate pair. The remaining
+degrees use no disk credit in this appendix. Thus the total at each
+site is at most \(I(o)\).
+
+Now sum over sites. For a fixed ordered pair \((x,z)\) with
+\(C_{xz}\ne\emptyset\), each member of \(C_{xz}\) receives the share
+\(a(\rho_{xz})/|C_{xz}|\) and every other site receives zero.
+The shares sum to \(a(\rho_{xz})\). If \(C_{xz}=\emptyset\), every
+share is zero. Hence \(\sum_o I(o)\le T_Y\), as required.
+\end{proof}
+
+\subsubsection{Branch prices of the marked wheel}\label{sec:ref-seven-branches}
+
+The wheel part of the marked estimate is bounded by the following branches.
+
+\begin{itemize}
+\tightlist
+\item
+  With a single wheel distortion, it is the rim between the ends of the four consecutive exact gaps. If either of the two other short edges is distorted, pay its separate disk credit, at least \(6C(1/6)\) in raw area. The price is then below \(1.889378\).
+\item
+  If the same single-distortion wheel has both outside short edges exact, its seventh ray touches two rim rays. The hub already has exactly its five rim neighbours. Write the wheel rays as \(v_0,\dots,v_4\) with azimuths \(it\) and hub dot \(1/2\). For anchors \(v_i,v_j\) with mutual dot \(p\), the seventh ray is the reflection of the hub \(h\) across their span, namely \((v_i+v_j)/(1+p)-h\). This is the other solution of the two contact plane equations on the sphere. The checker generates \(\cos(kt)\) by recurrence with \(\cos t=1/3\). Five of ten anchor pairs violate separation. For the other five, all four remaining nonanchor dots lie below the lens threshold \(2(0.808)^2-1\). Thus those lenses vanish and the price is below \(1.889154\).
+\item
+  If at least two slots in the wheel are distorted with all spokes exact, the sum of the five angular rim distortions is \(\eta=2\pi-5t\). Each angular distortion is at least \(4w/3\) by differentiating \(\arccos(1/3-4w/3)\). Hence every rim distortion is at most \(3\eta/4<0.1\) and two slots pay the credit at this upper value.
+\item
+  If there is a distorted spoke with \(w\le0.02\), that spoke supplies at least \(2F(0.02)/5\) in raw area. If a distorted spoke has \(w\ge0.02\), retain the wheel credit \(\beta\) and subtract the lens loss \(L_c(1/2)-L_c(0.48)\), in addition to the guaranteed loss on the rims. The spoke lens occurs outside the rim sum used in Section~\ref{sec:ref-seven-marked}.
+\end{itemize}
+
+The five marked-wheel branches and the global branch have the price upper bounds of Table~\ref{tab:seven-prices}. The first five bounds are printed by \texttt{wheel\_seven}
+in \texttt{verify\_\allowbreak 406.py}. The global bound comes from
+\texttt{seven\_contacts} in \texttt{verify\_\allowbreak 405.py}. In \texttt{wheel\_seven}, each of the last four marked branches also adds the eligible nonshort credit, \(\mathrm{count}\) times \(F(1/2-23/72)/2\), and takes the worst case over \(\mathrm{count}=0,\dots,4\). All of these credits are divided by five.
+
+\begin{table}[ht]
+\caption{Degree-seven branch prices.}\label{tab:seven-prices}
+\centering
+\small
+\begin{tabular}{p{4.6cm}p{4.4cm}l}
+\toprule
+Branch & Physical credit & Price bound\\
+\midrule
+One wheel distortion, two exact outside edges & \(\beta\) & 1.889153100290\\
+One wheel distortion, one outside distortion & \(\beta\) plus \(6C(1/6)\) & 1.889377635975\\
+At least two distortions, exact spokes & \(12C(0.1)\) & 1.885283028722\\
+Spoke distortion \(\le0.02\) & \(2F(0.02)/5\), instead of \(\beta\) & 1.888147606244\\
+Spoke distortion \(\ge0.02\) & \(\beta\) (lens loss applied before inversion) & 1.885293305782\\
+\midrule
+Global or unmarked facial & \(jF(13/72)/2\) globally, zero for facial bounds & 1.887389718641\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All six values are below \(b_7^\star=1.89\). The five wheel diagonals are not used. Two points about the credits need care. In the branch with spoke distortion at most \(0.02\), the spoke credit \(2F(0.02)/5\) replaces the wheel credit \(\beta\). It is not added to it. In the branch with spoke distortion at least \(0.02\), the credit \(\beta\) is kept and the lens penalty is subtracted. The outside-distortion credit \(6C(1/6)\) comes from a different pair, one of the two outside short edges, and not from the wheel. By Lemma~\ref{lem:credit-ledger} no pair is used twice in any branch. The eligible nonshort pair credits are kept separate from the short-edge credits in all branches.
+
+\subsection{Eleven contacts}\label{sec:ref-eleven}
+
+Take the setting of Section~\ref{sec:ref-rim}: the face list \((4,6)\) with \(A_4\le8/5\), a hub \(h\) touching only triangular faces, and a rim side of the hub with dot deficit at least \(0.0182\). The triangle or quadrilateral opposite this distorted rim then has extra area at least \(0.44\cdot0.0182=0.008008\) by Lemma~\ref{lem:triangle-loss}(c) (here \(x\in[0.4818,0.5]\)), and the hexagon loses half the lens difference at the distorted dot. The endpoint tests of Section~\ref{sec:ref-rim} give upper bounds
+\(1.882297317268\) for either the triangle or the quadrilateral
+and \(1.881863884010\) for the hexagon. The other degree-eleven cases (the other face lists, the global bound and the curved part of the \((4,6)\) row) are below \(1.857055\). Hence \(b_{11}^\star=1.8824\).
+
+\subsection{Degrees eight to ten and twelve}\label{sec:ref-unchanged}
+
+The prices \(b_8^\star,b_9^\star,b_{10}^\star=1.873010,\,1.832564,\,1.832552\) are the baseline prices (Table~\ref{tab:prices}, Section~\ref{sec:scalar}), and a site of degree twelve contributes zero exposed area. Summing the local inequalities with the once-counted disk debit of Section~\ref{sec:assembly} gives \eqref{eq:review-price}.
+
+\section{A separate large-packing improvement by normal flux}\label{sec:flux}
+
+\begin{theorem}[Normal-flux bound]\label{thm:flux}
+Let \(f_3(N)\) be the maximum number of unit-distance pairs in a set of \(N\) points in \(\R^3\) with mutual distances at least one. Let \(r=1.58731\), \(S=4\pi r^2\), \(v_F=4\sqrt2\), \(v_D=\sqrt{13000-5800\sqrt5}\) and \(k=(r^3-1.259^3)/(3r^2)\). Let \(b_j=b_j^\star\) and \(B=B_\star\) be the final prices of \eqref{eq:review-price}, put \(p=b_{11}^\star=1.8824\) and \(\beta=p-p^2/S\), and for real \(\ell\ge7\) put
+\[
+ H_\ell=\beta+\frac{3r}{2\ell}\sqrt{B^2-\beta^2},\qquad
+ C_\ell=13(v_F-v_D)+2B\Bigl(\frac{9\ell}{35}-k\Bigr).
+\]
+\begin{enumerate}
+\item[(a)] \(\displaystyle\liminf_{N\to\infty}\frac{6N-f_3(N)}{N^{2/3}}\ \ge\ \frac{(144\pi)^{1/3}}{\beta}=4.335894167360996\ldots\)
+\item[(b)] For every finite set \(X\subset\R^3\) with distinct points at distance at least one, every \(\ell\ge7\), and \(N=|X|\), \(D=D(X)=6N-E(X)\),
+\[
+ v_F N\le C_\ell D+\frac{(2H_\ell D)^{3/2}}{\sqrt{36\pi}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Part (b) is the boxed inequality of Section~\ref{flux-a-finite-inequality-via-convolution}. Part (a) follows from (b) as in Section~\ref{flux-what-the-bound-gives}. The proof is given below. The first two subsections are written with larger (weaker) prices \((b_6,\ldots,b_{11})\) and \(B=1.89284\), which dominate the final prices. The paragraph ``Using the final prices'' at the end of the appendix gives the constants of the theorem.
+
+\subsection{Area bounds give a smaller bound on total patch flux}\label{flux-area-bounds-give-a-smaller-bound-on-total-patch-flux}
+
+Repeatedly delete sites of current degree at most five and call the remainder \(Y\). Put \(M=|Y|\) and \(d=D(Y)\). Then \(D\ge N-M+d\), because each deletion reduces the deficit by at least one. In doubled coordinates let \(U=\bigcup_{y\in Y}
+B(2y,r)\), where \(r=1.58731\), and write \(A=\operatorname{Per}(U)\) and \(V=|U|\). Except for a set of area zero made of sphere intersections, the boundary is the union of the exposed spherical patches \(P_i\) on the balls of \(Y\).
+
+Suppose \(Y\) is nonempty. Its positive volume and the usual isoperimetric inequality give \(A>0\). Let \(n_j\) count sites of degree \(j\). Since the final prices \eqref{eq:review-price} (Appendix~\ref{sec:refinements}) are at most the larger prices below, the area bound gives \(A\le \sum_{j=6}^{11} b_j(12-j)n_j=2db\), where \[
+ \begin{gathered}(b_6,\ldots,b_{11})=(1.89284,1.89284,1.873010,1.832564,1.832552,1.88615),\\
+ \quad w_j=\frac{(12-j)n_j}{2d},\quad b=\sum_jw_jb_j.\end{gathered}
+\] Here \(d>0\) by the area bound, and the \(w_j\) sum to one. A degree-twelve site contributes no exposed area. Thus at most \(2d\tau\) patches have positive area, where \(\tau=\sum_j w_j/(12-j)\).
+
+Put \(a_i=|P_i|\), \(m_i=\int_{P_i}\nu\,dS\), \(F=\sum_i|m_i|\) and \(S=4\pi r^2\). For a fixed area on a sphere, the largest integral of the normal component in a given direction comes from a cap about that direction. This follows by ordering the points by their height in that direction. Taking the direction of \(m_i\) and integrating the cap height gives \[
+ |m_i|\le a_i-a_i^2/S.
+\] By Cauchy--Schwarz, \(\sum_i a_i^2\ge A^2/(2d\tau)\). The upper bound \(A-A^2/(2dS\tau)\) increases up to \(A=dS\tau\). Since \(b\le B=1.89284<S/12\) and \(\tau\ge1/6\), the upper area endpoint \(2db\) is in that range. It follows that \[
+ F\le 2d \left(b-\frac{b^2}{S\tau}\right).
+\] For \(p=b_{11}=1.88615\), completing the square gives \[
+ b-\frac{b^2}{S\tau}\le (1-2p/S)b+(p^2/S)\tau .
+\] The right side is linear in the degree weights. Its largest vertex is \(j=11\), as verified by the five exact comparisons in the checker. We have therefore obtained a uniform bound on the true patch flux \[
+ F\le 2d\beta,\qquad \beta=p-p^2/S=1.7737880966\ldots .
+\] This estimate uses the original total area allocation and the count of positive patches. It requires no individual paid area bound on a site receiving or contributing disk credit.
+
+\subsection{A finite inequality via convolution}\label{flux-a-finite-inequality-via-convolution}
+
+Convolve \(\mathbf 1_U\) with the uniform probability density \(\eta_\ell\) on the ball of radius \(\ell\), and let \(f=\mathbf 1_U*\eta_\ell\). This compactly supported function is in \(W^{1,1}\). Indeed \(U\) has finite perimeter and \(-\nabla f=(\nu\,dS)*\eta_\ell\) as a convolution of a finite vector measure with an integrable density.
+
+For a finite-perimeter set \(W\), the directional translation bound is \[
+ \|\mathbf 1_W(\cdot-h)-\mathbf 1_W\|_1
+ \le\int_{\partial^*W}|h\cdot\nu|\,dS.
+\] It follows by integration along lines for smooth approximations and passage to the directional bounded-variation limit. On a ball this gives \(\|\eta_\ell(\cdot-h)-\eta_\ell\|_1\le3|h|/(2\ell)\), since the integral of \(|\nu\cdot h|/|h|\) on the ball's sphere is \(2\pi\ell^2\).
+
+Use the area centroid \(z_i\) of each positive-area patch as the centre of its translated kernel. The patch sphere has radius \(r\), so its variance around \(z_i\) is \[
+ a_i^{-1}\int_{P_i}|x-z_i|^2\,dS
+   =r^2(1-|m_i|^2/a_i^2).
+\] The contribution of the centred kernel has norm at most \(|m_i|\). The translation bound and Cauchy--Schwarz bound the remaining contribution by \(3r\sqrt{a_i^2-|m_i|^2}/(2\ell)\). Summing, and using concavity of \(t\mapsto\sqrt{1-t^2}\) for the ratios \(|m_i|/a_i\), gives \[
+ \|\nabla f\|_1\le F+\frac{3r}{2\ell}\sqrt{A^2-F^2}.
+\] First increase \(A\) to \(2Bd\). With that value fixed the expression is increasing in \(F\) through \(2\beta d\) when \(\ell\ge7\). The checker verifies the derivative condition at \(\ell=7\), which suffices for all larger \(\ell\). Thus if \[
+ H_\ell=\beta+\frac{3r}{2\ell}\sqrt{B^2-\beta^2},
+\] we have \(\|\nabla f\|_1\le 2H_\ell d\).
+
+For the volume term, \(0\le f\le1\) and \(\int f=V\), so \[
+ V-\int f^{3/2}\le\int f(1-f)
+ =\tfrac12\,\mathbb E\|\mathbf 1_U(\cdot-Z)
+                       -\mathbf 1_U(\cdot-Z')\|_1,
+\] where \(Z,Z'\) are independent uniform radius-\(\ell\) ball points. The directional translation bound estimates this by \((9/35)\ell A\). To see the constant, project a unit-ball point onto a unit direction. Its cumulative distribution on \([-1,1]\) is \(G(t)=1/2+3t/4-t^3/4\). The mean absolute difference of two projections, divided by two, is \(\int_{-1}^1 G(t)(1-G(t))\,dt=9/35\). Rotational invariance lets us apply the same bound for every normal.
+
+The finite-core argument (Section~\ref{sec:finite-core}) gives \(V-kA\ge v_F M-13(v_F-v_D)d\), where \[
+ v_F=4\sqrt2,\quad v_D=\sqrt{13000-5800\sqrt5},\quad
+ k=\frac{r^3-1.259^3}{3r^2}.
+\] Here the count of cells outside the protected set is at most \(13d\) by the degree-resolved incidence estimate. Define \(C_\ell=13(v_F-v_D)+2B(9\ell/35-k)\). Then \(\int f^{3/2}\ge v_F M-C_\ell d\) since \(9\ell/35-k>0\). Coarea, Euclidean isoperimetry on the superlevel sets of \(f\), and the integral triangle inequality in \(L^{3/2}\) give \[
+ \|\nabla f\|_1\ge (36\pi)^{1/3}\left(\int f^{3/2}\right)^{2/3}.
+\] Combining upper and lower bounds gives \(v_F M\le C_\ell d+(2H_\ell d)^{3/2}/\sqrt{36\pi}\). The same inequality is trivial for an empty core. The exact check \(C_7\ge v_F\) also holds for every \(\ell\ge7\). Add \(v_F(N-M)\) and apply \(D\ge N-M+d\) to obtain the finite inequality \[
+ \boxed{\displaystyle
+   v_F N \le C_\ell D+\frac{(2H_\ell D)^{3/2}}{\sqrt{36\pi}}
+   \quad\text{for every }\ell\ge7.}
+\]
+
+\subsection{What the bound gives}\label{flux-what-the-bound-gives}
+
+If \(D\le aN^{2/3}\) and \(N\ge n_0^3\), a contradiction follows whenever \(v_F-C_\ell a/n_0>0\) and \((2aH_\ell)^3<36\pi(v_F-C_\ell a/n_0)^2\). The exact replay verifies the following sufficient thresholds. The coefficients are strict at and above the stated thresholds.
+For the table the checker uses \(B=1.89284\) and \(p=1.88615\).
+First decrease \(p\) to \(1.8824\) at fixed \(B\).
+This decreases \(\beta\) since \(p<S/2\). Moreover
+\[
+ \frac{\partial H_\ell}{\partial\beta}
+ =1-\frac{3r}{2\ell}\frac{\beta}{\sqrt{B^2-\beta^2}}>0
+\]
+throughout this step. The subtracted term is largest at the initial
+\(\beta\) and \(\ell=7\), exactly the derivative test above.
+Next decrease \(B\) to \(B_\star\) at fixed final \(p\).
+The square root stays real and positive, and \(H_\ell\) decreases
+again. Also \(C_\ell\) is independent of \(p\) and increases with
+\(B\) since \(9\ell/35-k>0\). The two strict tests therefore remain
+valid for the final prices.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Coefficient & Sufficient threshold \(N\) & \(\ell\)\\
+\midrule
+4.06 & 74,088,000 & 27\\
+4.10 & 205,379,000 & 32\\
+4.20 & 7,414,875,000 & 58\\
+4.25 & 157,464,000,000 & 97\\
+4.30 & 79,507,000,000,000 & 274\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+Along any sequence with bounded normalized deficit choose \(\ell=N^{1/6}\) for sufficiently large \(N\). Then \(C_\ell D/N\to0\) and \(H_\ell\to\beta\). Dividing the finite inequality by \(N\) gives the lower bound \(\kappa_3\ge (144\pi)^{1/3}/\beta\). Sequences with unbounded normalized deficit pose no obstruction to the liminf, because a finite liminf can always be tested on a bounded subsequence.
+
+\par\medskip\noindent\textbf{Using the final prices.}
+Take \(b_j=b_j^\star\) from \eqref{eq:review-price}, with
+\(B=B_\star\) and \(p=b_{11}^\star=1.8824\). The replay verifies
+\(B<S/12\) and that \(j=11\) still uniquely maximizes the tangent bound.
+It also checks the derivative condition and \(C_7\ge v_F\) with these
+constants, so the same finite inequality applies with the new
+\(H_\ell\) and \(C_\ell\). The resulting asymptotic lower bound is
+\[
+ \kappa_3\ge
+ \frac{(144\pi)^{1/3}}{p-p^2/S}
+ =4.33589416736099626460\ldots .
+\]
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

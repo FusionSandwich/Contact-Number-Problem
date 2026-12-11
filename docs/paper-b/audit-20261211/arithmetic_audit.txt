@@ -1,0 +1,17 @@
+baseline d=7: global=1.900522123, facial=1.885154452, shape=[5], case-index=1; exact rational ceilings PASS
+  global-rational=950261061021761993447/500000000000000000000; facial-rational=471288612827945592887/250000000000000000000
+baseline d=8: global=1.862519740, facial=1.873009744, shape=[6], case-index=0; exact rational ceilings PASS
+  global-rational=745007895836737123033/400000000000000000000; facial-rational=93650487194704995757/50000000000000000000
+baseline d=9: global=1.832563378, facial=1.822823521, shape=[6], case-index=0; exact rational ceilings PASS
+  global-rational=549769013269888194323/300000000000000000000; facial-rational=54684705604392348199/30000000000000000000
+baseline d=10: global=1.832551132, facial=1.787078658, shape=[6], case-index=0; exact rational ceilings PASS
+  global-rational=366510226297744954007/200000000000000000000; facial-rational=357415731559754496137/200000000000000000000
+baseline d=11: global=1.848560148, facial=1.893538210, shape=[4, 6], case-index=0; exact rational ceilings PASS
+  global-rational=11553500924186076351/6250000000000000000; facial-rational=189353820916353999529/100000000000000000000
+census: facial rows=35, piece-products=136, endpoint-occurrences=652; PASS
+degree-eleven inherited alternatives: exact bill maximum ceiling=1.857054381521 < 1.857055; PASS
+beta2 identity, three-slot income, 13^(2/3)c_B>22, c_B^3<135/2, and both printed slacks: exact rational PASS (using receipt coefficient endpoints)
+independent Decimal Machin c_B= 4.060958642955035853942011429093438780633167122880219396260651986630904922271808743865
+independent Decimal 13^(2/3)c_B= 22.45212586456133381116005189734278418886689386633909492903360284504218204107931128960
+independent Decimal 3*(5/2)^(1/3)= 4.071626424892359857277134204519233807207661654233645435926548164204962834493148774232
+Decimal checks are numerical cross-checks, not replacement rigorous certificates.

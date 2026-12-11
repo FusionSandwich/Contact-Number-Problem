@@ -1,0 +1,38 @@
+Chain3D/PaperBCapIntegration.lean: +import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+PaperBCompletion/ActualRegionalMeshRank.lean: +import Mathlib.Algebra.Field.ZMod
+PaperBCompletion/ActualTraceAuxiliaryRank.lean: +import Mathlib.Algebra.Field.ZMod
+PaperBUniform/CompleteWheelNorth.lean: +import PaperBCompletion.ActualFaceEnvelopeCosine
+PaperBUniform/CompleteWheelNorth.lean: -open Set Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/CompleteWheelNorth.lean: +open Classical Set Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/CompleteWheelPanelCertificate.lean: +import PaperBUniform.FiveGapPositivePart
+PaperBUniform/CompleteWheelPanelCertificate.lean: +open Classical
+PaperBUniform/CompleteWheelPanelCertificate.lean: +set_option maxRecDepth 20000 in
+PaperBUniform/CompleteWheelPanelCertificate.lean: +set_option maxRecDepth 20000 in
+PaperBUniform/CompleteWheelPanelTransfer.lean: -open Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/CompleteWheelPanelTransfer.lean: +open Classical Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/CompleteWheelPrice.lean: +open Classical
+PaperBUniform/OpenWheelManyTransfer.lean: +open Classical
+PaperBUniform/OpenWheelPanelTransfer.lean: -open Set Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/OpenWheelPanelTransfer.lean: +open Classical Set Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/OpenWheelPanelWidths.lean: +import Mathlib.Analysis.Real.Pi.Bounds
+PaperBUniform/OpenWheelSingleSpoke.lean: +open Classical
+PaperBUniform/SixEightExactTriangles.lean: +import PaperBUniform.Packing
+PaperBUniform/SixEightExactTriangles.lean: -open Finset Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/SixEightExactTriangles.lean: +open Classical Finset Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/SixHexagonCensus.lean: +open Classical
+PaperBUniform/SixHexagonLensBudget.lean: +open Classical in
+PaperBUniform/SixHexagonPrice.lean: +open Classical
+PaperBUniform/SixHexagonTriangleArea.lean: +import PaperBUniform.ShortDistortionChord
+PaperBUniform/SixHexagonTriangleArea.lean: +open Classical
+PaperBUniform/SixHexagonTriangleCensus.lean: +open Classical
+PaperBUniform/SixNineIntermediateChord.lean: +import PaperBUniform.ShortDistortionChord
+PaperBUniform/SixNineIntermediatePrice.lean: +open Classical
+PaperBUniform/SixQuadPentagonBridgeAngles.lean: +import Mathlib.Analysis.Real.Pi.Bounds
+PaperBUniform/SixQuadPentagonLowDistortion.lean: +open Classical
+PaperBUniform/SixQuadPentagonScalarWindows.lean: +end
+PaperBUniform/StarShortDiskScalars.lean: +end
+PaperBUniform/UniformFromNine.lean: +open Classical
+PaperBUniform/UniformFromNineTen.lean: +open Classical in
+PaperBUniform/WheelBearings.lean: +import PaperBCompletion.ActualSortedWheelEligible
+PaperBUniform/WheelSouthBand.lean: -open Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion
+PaperBUniform/WheelSouthBand.lean: +open Classical Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion

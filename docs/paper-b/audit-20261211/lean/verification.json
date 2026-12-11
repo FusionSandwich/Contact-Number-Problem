@@ -1,0 +1,110 @@
+{
+  "status": "validated",
+  "normalized_archive_sha256": "43bb2fe4725ea73f7b10f56e06afe49a37ee6ab2f4fb95e4de33dc1fa8034d0d",
+  "compiler": "Lean 4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "architecture": "x86_64-unknown-linux-gnu",
+  "toolchain_file_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+  "manifest_sha256": "b41efdd30c75815aa68ed6e8f371606503bf786bfe74374b51108aa4ed178ab5",
+  "protocol": "Clean source tree. No prebuilt project oleans. Pinned dependency cache, default Lake target, explicit endpoint audit and postbuild source integrity checks.",
+  "compiler_distribution_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+  "run_started_utc": "2026-12-11T22:08:56.092337+00:00",
+  "elapsed_seconds": 1383.8691999912262,
+  "exit_code": 0,
+  "clean_project": true,
+  "source_archive_base": "b775096229347568d858207aaf8ce34aa9a58252",
+  "inputs_rechecked": 560,
+  "cache_files": 9117,
+  "fresh_build_lines_matched_to_lean_modules": 556,
+  "modules_with_new_oleans": 556,
+  "lake_jobs": 8546,
+  "warning_lines": 1640,
+  "module_system_warnings": 584,
+  "endpoint_reports": [
+    {
+      "theorem": "Erdos1084.PaperBUniform.uniform_ballUnion_isoperimetric",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Erdos1084.PaperBUniform.uniform_coefficient",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "Erdos1084.PaperBUniform.uniform_coefficient_weak",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "revision": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+    },
+    {
+      "name": "importGraph",
+      "revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    {
+      "name": "aesop",
+      "revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+    },
+    {
+      "name": "Qq",
+      "revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+    },
+    {
+      "name": "batteries",
+      "revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+    },
+    {
+      "name": "Cli",
+      "revision": "50810f72af7618bee62fe9800dc26e806c188703"
+    }
+  ],
+  "logs": [
+    {
+      "text": "lake-build.txt",
+      "sha256_text": "908379d53becade6fa4f8129f73055be29a468e34b49c30b73811fddae02f3c6",
+      "remote_bytes": 728140,
+      "remote_sha256": "56f8ad6b30fae9ac9b90f8a6e44e25f9cf248899bdd5dfa04cec57ffa559c05f",
+      "original": "lake-build.txt.gz"
+    },
+    {
+      "text": "cache-get.txt",
+      "sha256_text": "5ef0c92c50ed6ff25e4a685394cc3fc8da7744dc94d3dc1aa96629a6d1facf2b",
+      "remote_bytes": 28038,
+      "remote_sha256": "0c7d25d3561a03f546f3fce9cb1d54346cbee942c45aec6b1d6031a77dce3056",
+      "original": "cache-get.txt.gz"
+    },
+    {
+      "text": "endpoint.txt",
+      "sha256_text": "24a79e58611292a5c2f8b29235cee383f5492b0cd86b849204d4e73c368b86fc",
+      "remote_bytes": 332,
+      "remote_sha256": "24a79e58611292a5c2f8b29235cee383f5492b0cd86b849204d4e73c368b86fc"
+    }
+  ]
+}

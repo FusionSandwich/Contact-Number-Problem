@@ -1,0 +1,37 @@
+[
+  {
+    "file": "Chain3D/PaperBHalesAdmission.lean",
+    "line": 9,
+    "term": "axiom",
+    "context": "comment",
+    "text": "not an axiom or a theorem proved by this file. From that one input we derive"
+  },
+  {
+    "file": "Chain3D/PaperBHalesAdmission.lean",
+    "line": 160,
+    "term": "axiom",
+    "context": "comment",
+    "text": "not an axiom or an internally proved published theorem. -/"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshStep.lean",
+    "line": 6,
+    "term": "axiom",
+    "context": "comment",
+    "text": "No mesh or boundary-incidence axiom is introduced. -/"
+  },
+  {
+    "file": "PaperBCompletion/ActualGlobalHoleAdmission.lean",
+    "line": 14,
+    "term": "axiom",
+    "context": "comment",
+    "text": "This proposition is an external published/classical input, not an axiom or"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkPerimeterInput.lean",
+    "line": 6,
+    "term": "axiom",
+    "context": "comment",
+    "text": "This declaration is a Prop definition, NOT a declared axiom or a claim that"
+  }
+]

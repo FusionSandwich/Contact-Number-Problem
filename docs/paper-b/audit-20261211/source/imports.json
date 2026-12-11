@@ -1,0 +1,2417 @@
+{
+  "Chain3D.ContactPeeling": [
+    "Chain3D.PaperBContactLedger"
+  ],
+  "Chain3D.PaperBArccosCompat": [
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"
+  ],
+  "Chain3D.PaperBAssemblyLedger": [
+    "Chain3D.PaperBDiskDebit"
+  ],
+  "Chain3D.PaperBBallDecomposition": [
+    "Chain3D.PaperBCellUnion"
+  ],
+  "Chain3D.PaperBCapConeCore": [
+    "Chain3D.PaperBSolidAngle"
+  ],
+  "Chain3D.PaperBCapIntegration": [
+    "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup",
+    "Chain3D.PaperBPhysicalDisks",
+    "Chain3D.PaperBNativeMeasure",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+  ],
+  "Chain3D.PaperBCellUnion": [
+    "Chain3D.PaperBNativeAdmission",
+    "Mathlib.Analysis.Normed.Module.Ball.Pointwise",
+    "Mathlib.MeasureTheory.Measure.Real"
+  ],
+  "Chain3D.PaperBCircleCertificate": [
+    "Chain3D.PaperBCommonContactCredit",
+    "Chain3D.PaperBCircleKernel",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Reflection"
+  ],
+  "Chain3D.PaperBCircleKernel": [
+    "Chain3D.Statement",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "Chain3D.PaperBCommonContactCredit": [
+    "Chain3D.PaperBAssemblyLedger",
+    "Chain3D.PaperBCommonHubsCore"
+  ],
+  "Chain3D.PaperBCommonHubsCore": [
+    "Chain3D.PaperBContactLedger"
+  ],
+  "Chain3D.PaperBContactLedger": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "Chain3D.Statement",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Push"
+  ],
+  "Chain3D.PaperBCylindricalKernel": [
+    "Chain3D.PaperBCapConeCore",
+    "Mathlib.Analysis.SpecialFunctions.PolarCoord"
+  ],
+  "Chain3D.PaperBDiskDebit": [
+    "Chain3D.PaperBCapIntegration",
+    "Chain3D.PaperBPhysicalArea",
+    "Chain3D.PaperBGeometry"
+  ],
+  "Chain3D.PaperBEligiblePairsCore": [
+    "Chain3D.PaperBCommonHubsCore"
+  ],
+  "Chain3D.PaperBFaceAdmission": [
+    "Chain3D.PaperBFaceScalar"
+  ],
+  "Chain3D.PaperBFaceEndpoints": [
+    "Chain3D.PaperBFaceNumerics"
+  ],
+  "Chain3D.PaperBFaceNumerics": [
+    "Chain3D.PaperBFaceAdmission",
+    "Mathlib.Analysis.Real.Pi.Bounds"
+  ],
+  "Chain3D.PaperBFaceRows": [
+    "Chain3D.PaperBFaceEndpoints"
+  ],
+  "Chain3D.PaperBFaceScalar": [
+    "Chain3D.PaperBLensEvaluation",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Pow"
+  ],
+  "Chain3D.PaperBFaceShapeAdmission": [
+    "Chain3D.PaperBFaceAdmission",
+    "Lean.Elab.Tactic.Omega"
+  ],
+  "Chain3D.PaperBGeometry": [
+    "Chain3D.Statement",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Push",
+    "Mathlib.Tactic.Abel"
+  ],
+  "Chain3D.PaperBHalesAdmission": [
+    "Chain3D.PaperBProtectedCount",
+    "Mathlib.Tactic.Abel"
+  ],
+  "Chain3D.PaperBHubIncome": [
+    "Chain3D.PaperBCircleCertificate",
+    "Chain3D.PaperBEligiblePairsCore",
+    "Mathlib.Analysis.Real.Pi.Bounds"
+  ],
+  "Chain3D.PaperBLensCalculus": [
+    "Chain3D.PaperBLensIntegral",
+    "PaperBCompletion.WheelLensLossScalar",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+  ],
+  "Chain3D.PaperBLensCylindrical": [
+    "Chain3D.PaperBLensCalculus",
+    "Chain3D.PaperBCylindricalKernel",
+    "Mathlib.Analysis.SpecialFunctions.PolarCoord"
+  ],
+  "Chain3D.PaperBLensEvaluation": [
+    "Chain3D.PaperBLensCylindrical",
+    "Chain3D.PaperBArccosCompat",
+    "Mathlib.Analysis.Convex.Deriv"
+  ],
+  "Chain3D.PaperBLensIntegral": [
+    "Chain3D.PaperBCapIntegration",
+    "Chain3D.PaperBGeometry",
+    "PaperBCompletion.PairAxisIsometry"
+  ],
+  "Chain3D.PaperBMeasureRealCompat": [
+    "Chain3D.PaperBCellUnion",
+    "Mathlib.MeasureTheory.Measure.Real"
+  ],
+  "Chain3D.PaperBNativeAdmission": [
+    "Chain3D.PaperBNativeMeasure",
+    "Chain3D.PaperBHalesAdmission"
+  ],
+  "Chain3D.PaperBNativeCells": [
+    "Chain3D.PaperBGeometry",
+    "PaperBCompletion.PairAxisIsometry"
+  ],
+  "Chain3D.PaperBNativeMeasure": [
+    "Chain3D.PaperBNativeVolume",
+    "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+    "Mathlib.MeasureTheory.Group.Prod"
+  ],
+  "Chain3D.PaperBNativeVolume": [
+    "Chain3D.PaperBNativeCells",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Integral",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+  ],
+  "Chain3D.PaperBPerimeterCaps": [
+    "Chain3D.PaperBBallDecomposition"
+  ],
+  "Chain3D.PaperBPhysicalArea": [
+    "Chain3D.PaperBPerimeterCaps",
+    "Chain3D.PaperBSolidAngle",
+    "Chain3D.PaperBMeasureRealCompat",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls"
+  ],
+  "Chain3D.PaperBPhysicalDisks": [
+    "Chain3D.PaperBCapConeCore",
+    "PaperBCompletion.PairAxisIsometry"
+  ],
+  "Chain3D.PaperBProtectedCount": [
+    "Chain3D.PaperBProtectedPeeling"
+  ],
+  "Chain3D.PaperBProtectedPeeling": [
+    "Chain3D.ContactPeeling"
+  ],
+  "Chain3D.PaperBSolidAngle": [
+    "Chain3D.PaperBCellUnion",
+    "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls"
+  ],
+  "Chain3D.Statement": [
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "EndpointAudit": [
+    "PaperBUniform.UniformFromNine"
+  ],
+  "PaperBCompletion.ActualAngleOrder": [
+    "PaperBCompletion.ActualRotationAngles",
+    "Mathlib.Data.Finset.Sort"
+  ],
+  "PaperBCompletion.ActualArctanLowerNineteen": [
+    "PaperBCompletion.TriangleCalculus",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+  ],
+  "PaperBCompletion.ActualAuxiliaryTraceCapCone": [
+    "PaperBCompletion.ActualLensRegionAssignmentCone"
+  ],
+  "PaperBCompletion.ActualAuxiliaryTraceCapLocal": [
+    "PaperBCompletion.ActualTraceSubdivisionStrictEdge",
+    "PaperBCompletion.ActualTraceSubdivisionIncidence",
+    "PaperBCompletion.FiniteProperMeshAnglesNeighborhood"
+  ],
+  "PaperBCompletion.ActualAuxiliaryTraceCapMain": [
+    "PaperBCompletion.ActualAuxiliaryTraceCapLocal",
+    "PaperBCompletion.ActualAuxiliaryTraceCapRegions"
+  ],
+  "PaperBCompletion.ActualAuxiliaryTraceCapMeasure": [
+    "PaperBCompletion.ActualAuxiliaryTraceCapCone",
+    "Chain3D.PaperBCapIntegration"
+  ],
+  "PaperBCompletion.ActualAuxiliaryTraceCapRegions": [
+    "PaperBCompletion.ActualAuxiliaryTraceCapWitness",
+    "PaperBCompletion.ActualAuxiliaryTraceCapMeasure"
+  ],
+  "PaperBCompletion.ActualAuxiliaryTraceCapWitness": [
+    "PaperBCompletion.ActualAuxiliaryTraceCapCone"
+  ],
+  "PaperBCompletion.ActualCapSectorMeasure": [
+    "PaperBCompletion.ActualCapSectorMeasureCone",
+    "PaperBCompletion.SphericalTriangleMeasureIsometry",
+    "PaperBCompletion.OrientedTangentFrame"
+  ],
+  "PaperBCompletion.ActualCapSectorMeasureCone": [
+    "PaperBCompletion.ActualCapSectorMeasureSolid"
+  ],
+  "PaperBCompletion.ActualCapSectorMeasureDisk": [
+    "PaperBCompletion.ActualCapSectorMeasurePolar"
+  ],
+  "PaperBCompletion.ActualCapSectorMeasurePolar": [
+    "Chain3D.PaperBCylindricalKernel",
+    "Chain3D.PaperBCapIntegration",
+    "Mathlib.MeasureTheory.Function.SpecialFunctions.Basic"
+  ],
+  "PaperBCompletion.ActualCapSectorMeasureSolid": [
+    "PaperBCompletion.ActualCapSectorMeasureDisk"
+  ],
+  "PaperBCompletion.ActualComplementaryArc": [
+    "PaperBCompletion.IncidentArcs",
+    "Mathlib.Topology.Separation.Basic"
+  ],
+  "PaperBCompletion.ActualComplementaryFinite": [
+    "PaperBCompletion.ActualComplementaryFiniteNormals"
+  ],
+  "PaperBCompletion.ActualComplementaryFiniteChambers": [
+    "PaperBCompletion.ActualComplementaryRegions",
+    "Mathlib.Topology.Baire.Lemmas",
+    "Mathlib.Analysis.Convex.Topology"
+  ],
+  "PaperBCompletion.ActualComplementaryFiniteNormals": [
+    "PaperBCompletion.ActualComplementaryFiniteChambers"
+  ],
+  "PaperBCompletion.ActualComplementaryRegions": [
+    "PaperBCompletion.ActualComplementaryTrace",
+    "Mathlib.Topology.Bases",
+    "Mathlib.MeasureTheory.Measure.NullMeasurable"
+  ],
+  "PaperBCompletion.ActualComplementaryTrace": [
+    "PaperBCompletion.ActualComplementaryArc",
+    "PaperBCompletion.ActualDartOrbits",
+    "PaperBCompletion.SphericalTriangleMeasureArcs",
+    "Chain3D.PaperBDiskDebit",
+    "Mathlib.Geometry.Manifold.Instances.Sphere"
+  ],
+  "PaperBCompletion.ActualConeClipEmitter": [
+    "PaperBCompletion.ActualConeClipEmitterCore",
+    "PaperBCompletion.ActualConeClipping"
+  ],
+  "PaperBCompletion.ActualConeClipEmitterCore": [
+    "PaperBCompletion.ActualConeClippingZero",
+    "Mathlib.Data.List.Basic"
+  ],
+  "PaperBCompletion.ActualConeClipping": [
+    "PaperBCompletion.ActualConeClippingCore",
+    "PaperBCompletion.SphericalTriangleMeasureGeometry"
+  ],
+  "PaperBCompletion.ActualConeClippingCore": [
+    "Mathlib.Algebra.Module.LinearMap.Defs",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Module",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "PaperBCompletion.ActualConeClippingZero": [
+    "PaperBCompletion.ActualConeClippingCore"
+  ],
+  "PaperBCompletion.ActualConnectedEdgeDeficit": [
+    "PaperBCompletion.ActualDartRegionInjectiveAssembly",
+    "PaperBCompletion.ActualOrbitLengthLowerBound",
+    "PaperBCompletion.AllTriangularOrbitDegree"
+  ],
+  "PaperBCompletion.ActualContactStarRestriction": [
+    "PaperBCompletion.ActualShortGraph",
+    "Mathlib.Combinatorics.SimpleGraph.Operations"
+  ],
+  "PaperBCompletion.ActualCornerReserveNumerics": [
+    "PaperBCompletion.ActualArctanLowerNineteen",
+    "PaperBCompletion.ActualFaceEnvelopeConstants",
+    "PaperBCompletion.ActualDenseTrianglePayment"
+  ],
+  "PaperBCompletion.ActualCyclicAngleAccounting": [
+    "PaperBCompletion.ActualRegionGeometricEnvelope"
+  ],
+  "PaperBCompletion.ActualDartOrbits": [
+    "PaperBCompletion.ActualRotationSystem",
+    "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "Mathlib.Data.Fintype.Quotient"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveArcHalfspaces": [
+    "PaperBCompletion.ActualDartRegionInjectiveMeshSkeleton"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveAssembly": [
+    "PaperBCompletion.ActualMeshAuxRegionSurjective",
+    "PaperBCompletion.ActualTraceAuxiliaryRank",
+    "PaperBCompletion.ActualTraceSubdivisionMain",
+    "PaperBCompletion.ActualRotationEulerBound",
+    "PaperBCompletion.ActualDartRegionSurjectiveConnected"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveBoundaryConforming": [
+    "PaperBCompletion.ActualDartRegionInjectivePairCuts",
+    "PaperBCompletion.ActualDartRegionInjectiveRestrictedFaces"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveBoundaryCuts": [
+    "PaperBCompletion.ActualProperConeSplitSignedVertices"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveChamberChart": [
+    "PaperBCompletion.ActualDartRegionInjectivePlanes"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveChamberTriangles": [
+    "PaperBCompletion.ActualDartRegionInjectiveInitialPartition",
+    "PaperBCompletion.ActualConeClipEmitter"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveCommonFacesLinear": [
+    "PaperBCompletion.ActualProperConeSplitLinear"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveCrossParent": [
+    "PaperBCompletion.ActualDartRegionInjectiveBoundaryConforming",
+    "PaperBCompletion.ActualDartRegionInjectiveBoundaryCuts",
+    "PaperBCompletion.ActualProperConeSplitConformingCore"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveExposedFaces": [
+    "PaperBCompletion.ActualDartRegionInjectiveFaceSupport"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveFaceSupport": [
+    "PaperBCompletion.ActualProperConeSplitLinear",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveInitialArea": [
+    "PaperBCompletion.ActualDartRegionInjectiveInitialPartition",
+    "PaperBCompletion.HemisphereLensGeneralEvaluation"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveInitialConforming": [
+    "PaperBCompletion.ActualDartRegionInjectiveFaceSupport",
+    "PaperBCompletion.ActualDartRegionInjectiveInitialProper"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveInitialMesh": [
+    "PaperBCompletion.ActualDartRegionInjectiveMeshStep",
+    "PaperBCompletion.ActualDartRegionInjectiveInitialConforming"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveInitialOctants": [
+    "PaperBCompletion.ActualDartRegionInjectiveVertexPlanes"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveInitialPartition": [
+    "PaperBCompletion.ActualDartRegionInjectiveInitialOctants"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveInitialProper": [
+    "PaperBCompletion.ActualDartRegionInjectiveInitialArea"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveMeshIteration": [
+    "PaperBCompletion.ActualDartRegionInjectiveInitialMesh",
+    "PaperBCompletion.ActualDartRegionInjectiveChamberTriangles"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveMeshKeys": [
+    "PaperBCompletion.ActualDartRegionInjectiveRefinementStep",
+    "PaperBCompletion.ActualProperConeSplitConformingDistinct"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveMeshOriginalVertices": [
+    "PaperBCompletion.ActualDartRegionInjectiveMeshSkeleton"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveMeshSkeleton": [
+    "PaperBCompletion.ActualDartRegionInjectiveMeshIteration",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveMeshStep": [
+    "PaperBCompletion.ActualDartRegionInjectiveMeshKeys"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveOctantInvariants": [
+    "PaperBCompletion.ActualDartRegionInjectiveChamberChart"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveOriginalArcPlanes": [
+    "PaperBCompletion.ActualDartRegionInjectiveArcHalfspaces",
+    "PaperBCompletion.ActualDartRegionInjectiveMeshOriginalVertices"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveOriginalArcSubcomplex": [
+    "PaperBCompletion.ActualDartRegionInjectiveOriginalArcPlanes"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectivePairCuts": [
+    "PaperBCompletion.ActualDartRegionInjectiveFaceSupport",
+    "PaperBCompletion.ActualProperConeSplitSignedVertices"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectivePlanes": [
+    "PaperBCompletion.ActualDartRegionSurjectiveConnected"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveRefinementStep": [
+    "PaperBCompletion.ActualDartRegionInjectiveCrossParent"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveRestrictedFaces": [
+    "PaperBCompletion.ActualDartRegionInjectiveExposedFaces"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveTraceSubcomplex": [
+    "PaperBCompletion.ActualDartRegionInjectiveOriginalArcSubcomplex"
+  ],
+  "PaperBCompletion.ActualDartRegionInjectiveVertexPlanes": [
+    "PaperBCompletion.ActualDartRegionInjectiveOctantInvariants"
+  ],
+  "PaperBCompletion.ActualDartRegionSurjective": [
+    "PaperBCompletion.ActualDartRegionSurjectiveCoverage"
+  ],
+  "PaperBCompletion.ActualDartRegionSurjectiveChart": [
+    "PaperBCompletion.ActualDartRegionSurjectiveFrontier"
+  ],
+  "PaperBCompletion.ActualDartRegionSurjectiveConnected": [
+    "PaperBCompletion.ActualDartRegionSurjective",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+  ],
+  "PaperBCompletion.ActualDartRegionSurjectiveCoverage": [
+    "PaperBCompletion.ActualDartRegionSurjectiveGaps"
+  ],
+  "PaperBCompletion.ActualDartRegionSurjectiveFrontier": [
+    "PaperBCompletion.ActualDartRightTransportSuccessor",
+    "PaperBCompletion.ActualRegionHoleAdmissionTrace",
+    "Mathlib.Analysis.Normed.Module.Connected",
+    "Mathlib.Topology.Connected.Clopen"
+  ],
+  "PaperBCompletion.ActualDartRegionSurjectiveGaps": [
+    "PaperBCompletion.ActualDartRegionSurjectiveChart",
+    "Mathlib.Data.Finset.Max"
+  ],
+  "PaperBCompletion.ActualDartRightTransportCross": [
+    "PaperBCompletion.ActualDartRightTransportWide"
+  ],
+  "PaperBCompletion.ActualDartRightTransportEndpoints": [
+    "PaperBCompletion.ActualDartRightTransportIndices"
+  ],
+  "PaperBCompletion.ActualDartRightTransportIndices": [
+    "PaperBCompletion.ActualDartRightTransportPhase"
+  ],
+  "PaperBCompletion.ActualDartRightTransportMidpoint": [
+    "PaperBCompletion.ActualDartRightTransportCross"
+  ],
+  "PaperBCompletion.ActualDartRightTransportPhase": [
+    "PaperBCompletion.ActualDartRightTransportTangentPhase",
+    "PaperBCompletion.ActualRightCrossOrientation"
+  ],
+  "PaperBCompletion.ActualDartRightTransportPhaseScalar": [
+    "PaperBCompletion.ActualDartRightTransportMidpoint"
+  ],
+  "PaperBCompletion.ActualDartRightTransportSuccessor": [
+    "PaperBCompletion.ActualDartRightTransportEndpoints"
+  ],
+  "PaperBCompletion.ActualDartRightTransportTangentPhase": [
+    "PaperBCompletion.ActualDartRightTransportPhaseScalar",
+    "PaperBCompletion.ActualDartRightTransportWideSectors"
+  ],
+  "PaperBCompletion.ActualDartRightTransportWide": [
+    "PaperBCompletion.ActualDartSidesCyclic"
+  ],
+  "PaperBCompletion.ActualDartRightTransportWideSectors": [
+    "PaperBCompletion.ActualDartRightTransportWide"
+  ],
+  "PaperBCompletion.ActualDartSidesAngular": [
+    "PaperBCompletion.ActualDartSidesRadial"
+  ],
+  "PaperBCompletion.ActualDartSidesCyclic": [
+    "PaperBCompletion.ActualDartSidesWrap"
+  ],
+  "PaperBCompletion.ActualDartSidesGaps": [
+    "PaperBCompletion.ActualDartSidesAngular"
+  ],
+  "PaperBCompletion.ActualDartSidesGnomonic": [
+    "PaperBCompletion.ActualDartSidesLocalStar"
+  ],
+  "PaperBCompletion.ActualDartSidesLocalStar": [
+    "PaperBCompletion.ActualComplementaryFinite"
+  ],
+  "PaperBCompletion.ActualDartSidesRadial": [
+    "PaperBCompletion.ActualDartSidesGnomonic"
+  ],
+  "PaperBCompletion.ActualDartSidesSectors": [
+    "PaperBCompletion.ActualDartSidesGaps"
+  ],
+  "PaperBCompletion.ActualDartSidesWrap": [
+    "PaperBCompletion.ActualDartSidesSectors"
+  ],
+  "PaperBCompletion.ActualDenseBudgetNumerics": [
+    "PaperBCompletion.ActualCornerReserveNumerics"
+  ],
+  "PaperBCompletion.ActualDenseFacePricesData": [
+    "PaperBCompletion.ActualDenseFacePricesRows",
+    "PaperBCompletion.ActualDenseSharedRationalBudget",
+    "PaperBCompletion.ActualSortedNontriangularFaces",
+    "PaperBCompletion.ActualRationalFaceAreaFloors",
+    "PaperBCompletion.ActualRationalFaceEnvelopes"
+  ],
+  "PaperBCompletion.ActualDenseFacePricesMain": [
+    "PaperBCompletion.ActualDenseFacePricesData",
+    "PaperBCompletion.ActualNontriangularHoleBank"
+  ],
+  "PaperBCompletion.ActualDenseFacePricesRows": [
+    "PaperBCompletion.ActualDenseBudgetNumerics",
+    "PaperBCompletion.ActualFaceAreaFloorNumerics",
+    "Chain3D.PaperBFaceRows",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBCompletion.ActualDenseOrbitShapes": [
+    "PaperBCompletion.ActualDartRegionInjectiveAssembly",
+    "PaperBCompletion.ActualOrbitLengthLowerBound",
+    "Chain3D.PaperBFaceShapeAdmission",
+    "Mathlib.Data.Multiset.Sort"
+  ],
+  "PaperBCompletion.ActualDenseRowAdmission": [
+    "PaperBCompletion.ActualDenseOrbitShapes",
+    "PaperBCompletion.ActualConnectedEdgeDeficit",
+    "PaperBCompletion.ActualDenseBudgetNumerics"
+  ],
+  "PaperBCompletion.ActualDenseSharedRationalBudget": [
+    "PaperBCompletion.ActualDenseRowAdmission",
+    "PaperBCompletion.ActualDenseTriangleBudget"
+  ],
+  "PaperBCompletion.ActualDenseTriangleBudget": [
+    "PaperBCompletion.ActualDenseTriangleGoodVertices",
+    "PaperBCompletion.ActualDenseTriangleJoint",
+    "PaperBCompletion.ActualFiniteHoleAccounting"
+  ],
+  "PaperBCompletion.ActualDenseTriangleCounts": [
+    "PaperBCompletion.ActualDenseOrbitShapes"
+  ],
+  "PaperBCompletion.ActualDenseTriangleGoodVertices": [
+    "PaperBCompletion.ActualDenseTriangleCounts",
+    "PaperBCompletion.ActualDenseTrianglePayment",
+    "PaperBCompletion.ActualTriangularHubDegree"
+  ],
+  "PaperBCompletion.ActualDenseTriangleJoint": [
+    "PaperBCompletion.ActualDenseTriangleCounts",
+    "PaperBCompletion.ActualDenseTrianglePayment"
+  ],
+  "PaperBCompletion.ActualDenseTrianglePayment": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBCompletion.ActualFourDartCornerBank",
+    "PaperBCompletion.ActualThreeDartTriangleOrbit",
+    "PaperBCompletion.WheelLensLossParameters",
+    "PaperBCompletion.CornerAccounting"
+  ],
+  "PaperBCompletion.ActualDisconnectedElevenArea": [
+    "PaperBCompletion.ActualIsolatedCapException",
+    "PaperBCompletion.ActualWholeWalkCoarseLens",
+    "PaperBCompletion.TriangleCalculus"
+  ],
+  "PaperBCompletion.ActualDisconnectedElevenExclusion": [
+    "PaperBCompletion.ActualDisconnectedElevenArea",
+    "PaperBCompletion.ActualIsolatedCapNumerics",
+    "PaperBCompletion.ActualWholeWalkPerimeterMain"
+  ],
+  "PaperBCompletion.ActualDisconnectedShortGraphBounds": [
+    "PaperBCompletion.ActualShortComponentCounts",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+  ],
+  "PaperBCompletion.ActualFaceAreaFloorNumerics": [
+    "PaperBCompletion.ActualFaceEnvelopeIntercepts"
+  ],
+  "PaperBCompletion.ActualFaceEnvelopeConstants": [
+    "PaperBCompletion.ActualFaceEnvelopeCosine",
+    "PaperBCompletion.ActualWholeWalkLensPerimeter"
+  ],
+  "PaperBCompletion.ActualFaceEnvelopeCosine": [
+    "PaperBCompletion.ActualSparseLocalPricesCosine"
+  ],
+  "PaperBCompletion.ActualFaceEnvelopeIntercepts": [
+    "PaperBCompletion.ActualFaceEnvelopeConstants",
+    "Mathlib.Tactic.IntervalCases"
+  ],
+  "PaperBCompletion.ActualFiniteHoleAccounting": [
+    "PaperBCompletion.ActualRegionHoleAdmission",
+    "PaperBCompletion.ActualComplementaryFinite"
+  ],
+  "PaperBCompletion.ActualFiveFanClosure": [
+    "PaperBCompletion.FiveSortedPrincipalClosure",
+    "PaperBCompletion.ActualRotationSystem",
+    "PaperBCompletion.ActualShortValence"
+  ],
+  "PaperBCompletion.ActualFiveFanLoss": [
+    "PaperBCompletion.ActualFiveFanClosure",
+    "PaperBCompletion.WheelLensLossFan"
+  ],
+  "PaperBCompletion.ActualFiveFanRotation": [
+    "PaperBCompletion.ActualFiveFanClosure"
+  ],
+  "PaperBCompletion.ActualFourDartArea": [
+    "PaperBCompletion.ActualFourDartMinorArea",
+    "PaperBCompletion.ActualFourDartQuadGirard",
+    "PaperBCompletion.ActualFourDartOrbitEnumeration"
+  ],
+  "PaperBCompletion.ActualFourDartCornerBank": [
+    "PaperBCompletion.ActualFourDartCyclicAngles",
+    "PaperBCompletion.ActualWholeWalkWeights"
+  ],
+  "PaperBCompletion.ActualFourDartCycle": [
+    "PaperBCompletion.ActualFourDartTriangleExclusion",
+    "PaperBCompletion.ActualThreeDartTriangleCycle"
+  ],
+  "PaperBCompletion.ActualFourDartCyclicAngles": [
+    "PaperBCompletion.ActualShortTriangleRegionsAngles"
+  ],
+  "PaperBCompletion.ActualFourDartDiagonal": [
+    "PaperBCompletion.ActualFourDartCycle"
+  ],
+  "PaperBCompletion.ActualFourDartDistinct": [
+    "PaperBCompletion.ActualFourDartRotation",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBCompletion.ActualFourDartMinorArea": [
+    "PaperBCompletion.ActualFourDartDiagonal",
+    "PaperBCompletion.SphericalQuadrilateralMeasureActual"
+  ],
+  "PaperBCompletion.ActualFourDartOrbitEnumeration": [
+    "PaperBCompletion.ActualFourDartCornerBank",
+    "PaperBCompletion.ActualFourDartCycle",
+    "PaperBCompletion.ActualWholeWalkGaussBonnet"
+  ],
+  "PaperBCompletion.ActualFourDartPeriod": [
+    "PaperBCompletion.ActualOrbitLengthLowerBound",
+    "PaperBCompletion.ActualThreeDartTriangleRotation",
+    "Mathlib.Data.Fintype.Perm",
+    "Mathlib.Data.Fin.VecNotation"
+  ],
+  "PaperBCompletion.ActualFourDartPlanarAngles": [
+    "PaperBCompletion.TriangleArea"
+  ],
+  "PaperBCompletion.ActualFourDartQuadAngles": [
+    "PaperBCompletion.ActualFourDartPlanarAngles",
+    "PaperBCompletion.SphericalQuadrilateralMeasureActual",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBCompletion.ActualFourDartQuadGirard": [
+    "PaperBCompletion.ActualFourDartQuadAngles",
+    "PaperBCompletion.ActualProperTriangleMeasureAngles"
+  ],
+  "PaperBCompletion.ActualFourDartRotation": [
+    "PaperBCompletion.ActualFourDartPeriod"
+  ],
+  "PaperBCompletion.ActualFourDartTriangleExclusion": [
+    "PaperBCompletion.ActualFourDartDistinct",
+    "PaperBCompletion.ActualTriangularHubGeometry"
+  ],
+  "PaperBCompletion.ActualGlobalHoleAdmission": [
+    "PaperBCompletion.ActualGlobalHoleAdmissionGeometry",
+    "PaperBCompletion.ActualShortEdgeCount"
+  ],
+  "PaperBCompletion.ActualGlobalHoleAdmissionAngles": [
+    "Chain3D.PaperBFaceNumerics",
+    "PaperBCompletion.ActualRCapAccounting",
+    "Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic"
+  ],
+  "PaperBCompletion.ActualGlobalHoleAdmissionGeometry": [
+    "PaperBCompletion.ActualGlobalHoleAdmissionAngles",
+    "Chain3D.PaperBAssemblyLedger"
+  ],
+  "PaperBCompletion.ActualIsolatedCapException": [
+    "PaperBCompletion.ActualIsolatedCapOrbitShape",
+    "PaperBCompletion.ActualDisconnectedShortGraphBounds"
+  ],
+  "PaperBCompletion.ActualIsolatedCapFace": [
+    "PaperBCompletion.ActualIsolatedCapRestriction",
+    "PaperBCompletion.ActualThreeDartTriangleOrbit",
+    "PaperBCompletion.ActualDartRegionInjectiveAssembly"
+  ],
+  "PaperBCompletion.ActualIsolatedCapGeometry": [
+    "PaperBCompletion.ActualRegionHoleAdmissionPath"
+  ],
+  "PaperBCompletion.ActualIsolatedCapNumerics": [
+    "PaperBCompletion.ActualFaceEnvelopeIntercepts",
+    "PaperBCompletion.TriangleCalculus"
+  ],
+  "PaperBCompletion.ActualIsolatedCapOrbitShape": [
+    "PaperBCompletion.ActualIsolatedCapFace",
+    "PaperBCompletion.ActualDenseOrbitShapes"
+  ],
+  "PaperBCompletion.ActualIsolatedCapRestriction": [
+    "PaperBCompletion.ActualIsolatedCapGeometry",
+    "PaperBCompletion.ActualContactStarRestriction",
+    "PaperBCompletion.ActualRegionCapShortPairs"
+  ],
+  "PaperBCompletion.ActualLensHalfMeasure": [
+    "PaperBCompletion.ActualLensHalfMeasureGeometry"
+  ],
+  "PaperBCompletion.ActualLensHalfMeasureGeometry": [
+    "Chain3D.PaperBLensEvaluation",
+    "PaperBCompletion.SphericalTriangleMeasureIsometry"
+  ],
+  "PaperBCompletion.ActualLensRegionAssignment": [
+    "PaperBCompletion.ActualLensRegionAssignmentRegions"
+  ],
+  "PaperBCompletion.ActualLensRegionAssignmentCone": [
+    "PaperBCompletion.ActualLensHalfMeasure",
+    "PaperBCompletion.ActualComplementaryFiniteChambers"
+  ],
+  "PaperBCompletion.ActualLensRegionAssignmentMidpoint": [
+    "PaperBCompletion.ActualLensRegionAssignmentTrace"
+  ],
+  "PaperBCompletion.ActualLensRegionAssignmentRegions": [
+    "PaperBCompletion.ActualLensRegionAssignmentWitness"
+  ],
+  "PaperBCompletion.ActualLensRegionAssignmentTrace": [
+    "PaperBCompletion.ActualLensRegionAssignmentCone",
+    "PaperBCompletion.ActualDartRightTransportSuccessor"
+  ],
+  "PaperBCompletion.ActualLensRegionAssignmentWitness": [
+    "PaperBCompletion.ActualLensRegionAssignmentMidpoint"
+  ],
+  "PaperBCompletion.ActualMarkedGlobalLens": [
+    "PaperBCompletion.ActualMarkedHexagonHub",
+    "PaperBCompletion.ActualTraceSubdivisionOriginalEdges",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+  ],
+  "PaperBCompletion.ActualMarkedHexagonHub": [
+    "PaperBCompletion.ActualDenseTriangleGoodVertices",
+    "PaperBCompletion.ActualTriangularHub",
+    "PaperBCompletion.ActualShortEdgeCount"
+  ],
+  "PaperBCompletion.ActualMeasuredWheelLoss": [
+    "PaperBCompletion.ActualFiveFanLoss",
+    "Chain3D.PaperBLensEvaluation"
+  ],
+  "PaperBCompletion.ActualMeshAuxCellTopology": [
+    "PaperBCompletion.ActualMeshAuxPointLabels",
+    "PaperBCompletion.ActualProperTriangleMeasure"
+  ],
+  "PaperBCompletion.ActualMeshAuxComponents": [
+    "PaperBCompletion.ActualMeshAuxEdges",
+    "PaperBCompletion.FiniteProperMeshStarInjectiveActual",
+    "PaperBCompletion.FiniteProperMeshDualEndpoints",
+    "PaperBCompletion.FiniteDualComponentRank"
+  ],
+  "PaperBCompletion.ActualMeshAuxDual": [
+    "PaperBCompletion.ActualDartRegionInjectiveTraceSubcomplex",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+  ],
+  "PaperBCompletion.ActualMeshAuxDualVertexLink": [
+    "PaperBCompletion.ActualMeshAuxDual",
+    "PaperBCompletion.FiniteProperMeshVertexLink"
+  ],
+  "PaperBCompletion.ActualMeshAuxEdges": [
+    "PaperBCompletion.ActualMeshAuxDual",
+    "PaperBCompletion.FiniteProperMeshEdgeCountingCore"
+  ],
+  "PaperBCompletion.ActualMeshAuxFreeFacets": [
+    "PaperBCompletion.ActualMeshAuxDual",
+    "PaperBCompletion.FiniteProperMeshAnglesNullity"
+  ],
+  "PaperBCompletion.ActualMeshAuxPointLabels": [
+    "PaperBCompletion.ActualMeshAuxDualVertexLink",
+    "PaperBCompletion.FiniteProperMeshCommonFace"
+  ],
+  "PaperBCompletion.ActualMeshAuxRegionSurjective": [
+    "PaperBCompletion.ActualMeshAuxCellTopology",
+    "PaperBCompletion.ActualMeshAuxFreeFacets",
+    "PaperBCompletion.ActualComplementaryFinite",
+    "Mathlib.SetTheory.Cardinal.Finite"
+  ],
+  "PaperBCompletion.ActualNontriangularHoleBank": [
+    "PaperBCompletion.ActualFiniteHoleAccounting",
+    "PaperBCompletion.ActualThreeDartTriangleOrbit",
+    "PaperBCompletion.ActualDenseOrbitShapes"
+  ],
+  "PaperBCompletion.ActualOrbitLengthLowerBound": [
+    "PaperBCompletion.ActualOrbitLengthLowerBoundCore"
+  ],
+  "PaperBCompletion.ActualOrbitLengthLowerBoundCore": [
+    "PaperBCompletion.ActualRotationEulerBound",
+    "Mathlib.Data.Fintype.Perm"
+  ],
+  "PaperBCompletion.ActualOrientedAngleOrder": [
+    "PaperBCompletion.ActualOrientedAngles"
+  ],
+  "PaperBCompletion.ActualOrientedAngles": [
+    "PaperBCompletion.OrientedTangentFrame",
+    "PaperBCompletion.ActualAngleOrder"
+  ],
+  "PaperBCompletion.ActualOriginalFaceFrontierMain": [
+    "PaperBCompletion.ActualOriginalFaceFrontierStrict"
+  ],
+  "PaperBCompletion.ActualOriginalFaceFrontierStrict": [
+    "PaperBCompletion.ActualOriginalFaceFrontierVertex"
+  ],
+  "PaperBCompletion.ActualOriginalFaceFrontierVertex": [
+    "PaperBCompletion.ActualStrictArcSideLabelsMain",
+    "PaperBCompletion.ActualWholeWalkWeights",
+    "PaperBCompletion.ActualDartRegionSurjective"
+  ],
+  "PaperBCompletion.ActualPlaneEdgeCut": [
+    "PaperBCompletion.IncidentArcs"
+  ],
+  "PaperBCompletion.ActualProperConeSplit": [
+    "PaperBCompletion.ActualProperConeSplitGeometry"
+  ],
+  "PaperBCompletion.ActualProperConeSplitConforming": [
+    "PaperBCompletion.ActualProperConeSplitConformingCore"
+  ],
+  "PaperBCompletion.ActualProperConeSplitConformingCore": [
+    "PaperBCompletion.ActualProperConeSplitSignedVertices",
+    "PaperBCompletion.ActualProperConeSplitIntersections",
+    "PaperBCompletion.ActualDartRegionInjectiveFaceSupport"
+  ],
+  "PaperBCompletion.ActualProperConeSplitConformingDistinct": [
+    "PaperBCompletion.ActualProperConeSplitConforming"
+  ],
+  "PaperBCompletion.ActualProperConeSplitEmitter": [
+    "PaperBCompletion.ActualProperConeSplit",
+    "PaperBCompletion.ActualConeClipEmitterCore"
+  ],
+  "PaperBCompletion.ActualProperConeSplitGeometry": [
+    "PaperBCompletion.ActualProperConeSplitLinear",
+    "PaperBCompletion.ActualPlaneEdgeCut"
+  ],
+  "PaperBCompletion.ActualProperConeSplitIntersections": [
+    "PaperBCompletion.ActualDartRegionInjectiveCommonFacesLinear",
+    "PaperBCompletion.ActualProperConeSplitSphere"
+  ],
+  "PaperBCompletion.ActualProperConeSplitLinear": [
+    "PaperBCompletion.ActualConeClippingZero",
+    "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBCompletion.ActualProperConeSplitSignedVertices": [
+    "PaperBCompletion.ActualProperConeSplitVertices"
+  ],
+  "PaperBCompletion.ActualProperConeSplitSphere": [
+    "PaperBCompletion.ActualProperConeSplitEmitter",
+    "PaperBCompletion.SphericalTriangleMeasureIsometry",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+  ],
+  "PaperBCompletion.ActualProperConeSplitSphericalFaces": [
+    "PaperBCompletion.ActualProperConeSplitIntersections"
+  ],
+  "PaperBCompletion.ActualProperConeSplitVertices": [
+    "PaperBCompletion.ActualProperConeSplitEmitter"
+  ],
+  "PaperBCompletion.ActualProperTriangleCapThreshold": [
+    "PaperBCompletion.ActualProperTriangleMeasureAngles"
+  ],
+  "PaperBCompletion.ActualProperTriangleCapWedge": [
+    "PaperBCompletion.ActualProperTriangleCapThreshold"
+  ],
+  "PaperBCompletion.ActualProperTriangleCornerCap": [
+    "PaperBCompletion.ActualProperTriangleCornerCapCanonical"
+  ],
+  "PaperBCompletion.ActualProperTriangleCornerCapCanonical": [
+    "PaperBCompletion.ActualProperTriangleCapWedge",
+    "PaperBCompletion.ProperTangentAzimuth"
+  ],
+  "PaperBCompletion.ActualProperTriangleMeasure": [
+    "PaperBCompletion.ActualProperTriangleMeasureGeometry"
+  ],
+  "PaperBCompletion.ActualProperTriangleMeasureAngles": [
+    "PaperBCompletion.ActualProperTriangleMeasure",
+    "PaperBCompletion.TriangleJointComplete"
+  ],
+  "PaperBCompletion.ActualProperTriangleMeasureGeometry": [
+    "PaperBCompletion.ActualProperConeSplitSphere",
+    "PaperBCompletion.SphericalTriangleMeasureRegistration",
+    "PaperBCompletion.SphericalTriangleMeasureLongDiagonal"
+  ],
+  "PaperBCompletion.ActualRCapAccounting": [
+    "PaperBCompletion.ActualRCapAccountingGeometry",
+    "PaperBCompletion.ActualRCapAccountingFinite",
+    "Mathlib.Data.Fintype.Card"
+  ],
+  "PaperBCompletion.ActualRCapAccountingFinite": [
+    "PaperBCompletion.SphericalTriangleMeasureAccounting",
+    "Mathlib.MeasureTheory.Measure.AEDisjoint",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Tactic.Ring"
+  ],
+  "PaperBCompletion.ActualRCapAccountingGeometry": [
+    "PaperBCompletion.ActualShortGraph",
+    "Chain3D.PaperBLensEvaluation",
+    "Mathlib.Data.Finset.Card"
+  ],
+  "PaperBCompletion.ActualRationalFaceAreaFloors": [
+    "PaperBCompletion.ActualFaceAreaFloorNumerics",
+    "PaperBCompletion.ActualFourDartArea"
+  ],
+  "PaperBCompletion.ActualRationalFaceEnvelopes": [
+    "PaperBCompletion.ActualFaceEnvelopeIntercepts",
+    "Chain3D.PaperBFaceNumerics"
+  ],
+  "PaperBCompletion.ActualRegionAuxCellEquality": [
+    "PaperBCompletion.ActualDartRegionInjectiveAssembly"
+  ],
+  "PaperBCompletion.ActualRegionCapAccounting": [
+    "PaperBCompletion.ActualComplementaryFinite",
+    "PaperBCompletion.ActualGlobalHoleAdmissionGeometry"
+  ],
+  "PaperBCompletion.ActualRegionCapSectors": [
+    "PaperBCompletion.ActualRegionCapSectorsPlacement"
+  ],
+  "PaperBCompletion.ActualRegionCapSectorsAzimuth": [
+    "PaperBCompletion.ActualCapSectorMeasure"
+  ],
+  "PaperBCompletion.ActualRegionCapSectorsGaps": [
+    "PaperBCompletion.ActualDartRegionSurjectiveCoverage"
+  ],
+  "PaperBCompletion.ActualRegionCapSectorsMeasure": [
+    "PaperBCompletion.ActualRegionCapSectorsVolume",
+    "PaperBCompletion.ActualOrientedAngles"
+  ],
+  "PaperBCompletion.ActualRegionCapSectorsPlacement": [
+    "PaperBCompletion.ActualRegionCapSectorsMeasure",
+    "PaperBCompletion.ActualRegionCapSectorsGaps"
+  ],
+  "PaperBCompletion.ActualRegionCapSectorsVolume": [
+    "PaperBCompletion.ActualRegionCapSectorsAzimuth"
+  ],
+  "PaperBCompletion.ActualRegionCapShortPairs": [
+    "PaperBCompletion.ActualRegionCapAccounting"
+  ],
+  "PaperBCompletion.ActualRegionGeometricEnvelope": [
+    "PaperBCompletion.ActualRegionLensAccounting",
+    "PaperBCompletion.ActualRegionCapSectors",
+    "PaperBCompletion.ActualFiniteHoleAccounting"
+  ],
+  "PaperBCompletion.ActualRegionHoleAdmission": [
+    "PaperBCompletion.ActualRegionHoleAdmissionPath"
+  ],
+  "PaperBCompletion.ActualRegionHoleAdmissionPath": [
+    "PaperBCompletion.ActualRegionHoleAdmissionTrace"
+  ],
+  "PaperBCompletion.ActualRegionHoleAdmissionTrace": [
+    "PaperBCompletion.ActualGlobalHoleAdmission",
+    "PaperBCompletion.ActualComplementaryFinite"
+  ],
+  "PaperBCompletion.ActualRegionLensAccounting": [
+    "PaperBCompletion.ActualRegionCapShortPairs",
+    "PaperBCompletion.ActualLensRegionAssignment"
+  ],
+  "PaperBCompletion.ActualRegionalAuxiliaryCornerBank": [
+    "PaperBCompletion.ActualRegionalCornerBank",
+    "PaperBCompletion.ActualAuxiliaryTraceCapMain"
+  ],
+  "PaperBCompletion.ActualRegionalBoundaryIncidence": [
+    "PaperBCompletion.ActualRegionalMeshEndpoints",
+    "PaperBCompletion.ActualTraceSubdivisionMain"
+  ],
+  "PaperBCompletion.ActualRegionalCornerBank": [
+    "PaperBCompletion.FiniteProperMeshUniformCornerCaps",
+    "PaperBCompletion.ActualRegionalMeasure",
+    "PaperBCompletion.ActualSmallCapCornerBank"
+  ],
+  "PaperBCompletion.ActualRegionalCounts": [
+    "PaperBCompletion.ActualRegionalMeshEndpoints",
+    "Mathlib.Data.Fintype.Card"
+  ],
+  "PaperBCompletion.ActualRegionalEulerEquality": [
+    "PaperBCompletion.ActualRegionalCounts",
+    "PaperBCompletion.ActualRegionalMeshRank",
+    "PaperBCompletion.ActualDartRegionInjectiveAssembly",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+  ],
+  "PaperBCompletion.ActualRegionalGirard": [
+    "PaperBCompletion.ActualRegionalGirardAngles",
+    "PaperBCompletion.ActualRegionalEulerEquality"
+  ],
+  "PaperBCompletion.ActualRegionalGirardAngles": [
+    "PaperBCompletion.ActualRegionalMeasure",
+    "PaperBCompletion.ActualRegionalBoundaryIncidence"
+  ],
+  "PaperBCompletion.ActualRegionalMeasure": [
+    "PaperBCompletion.ActualRegionalMeshData",
+    "PaperBCompletion.ActualRegionAuxCellEquality",
+    "PaperBCompletion.FiniteProperMeshAnglesNullity"
+  ],
+  "PaperBCompletion.ActualRegionalMeshConnected": [
+    "PaperBCompletion.ActualRegionalMeshEndpoints"
+  ],
+  "PaperBCompletion.ActualRegionalMeshData": [
+    "PaperBCompletion.ActualMeshAuxComponents",
+    "PaperBCompletion.ActualMeshAuxDualVertexLink"
+  ],
+  "PaperBCompletion.ActualRegionalMeshEndpoints": [
+    "PaperBCompletion.ActualRegionalMeshData"
+  ],
+  "PaperBCompletion.ActualRegionalMeshRank": [
+    "PaperBCompletion.ActualRegionalMeshConnected",
+    "PaperBCompletion.FiniteProperMeshLocalRank",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Algebra.Field.ZMod"
+  ],
+  "PaperBCompletion.ActualRegionalWeightedSubdivisionCorners": [
+    "PaperBCompletion.ActualWholeWalkWeights",
+    "PaperBCompletion.ActualRegionalGirardAngles",
+    "PaperBCompletion.ActualRegionalAuxiliaryCornerBank",
+    "PaperBCompletion.ActualStrictArcSideLabelsMain"
+  ],
+  "PaperBCompletion.ActualRegionalWeightedSubdivisionEdges": [
+    "PaperBCompletion.ActualWholeWalkWeights",
+    "PaperBCompletion.ActualRegionalBoundaryIncidence",
+    "PaperBCompletion.ActualRegionAuxCellEquality",
+    "PaperBCompletion.ActualTraceMeshEdgeHalfRegions",
+    "PaperBCompletion.ActualStrictArcSideLabelsMain"
+  ],
+  "PaperBCompletion.ActualRightCrossOrientation": [
+    "PaperBCompletion.ActualRightCrossOrientationCore",
+    "PaperBCompletion.ActualOrientedAngles"
+  ],
+  "PaperBCompletion.ActualRightCrossOrientationCore": [
+    "PaperBCompletion.ActualDartRightTransportCross",
+    "Mathlib.LinearAlgebra.Determinant"
+  ],
+  "PaperBCompletion.ActualRotationAngles": [
+    "PaperBCompletion.IncidentArcs",
+    "PaperBCompletion.PairAxisIsometry",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Arg"
+  ],
+  "PaperBCompletion.ActualRotationEulerBound": [
+    "PaperBCompletion.GraphRotationEulerBound",
+    "PaperBCompletion.ActualDartOrbits",
+    "Mathlib.GroupTheory.Perm.Fin"
+  ],
+  "PaperBCompletion.ActualRotationSystem": [
+    "PaperBCompletion.ActualOrientedAngleOrder",
+    "Mathlib.Combinatorics.SimpleGraph.Dart",
+    "Mathlib.Logic.Equiv.Fin.Rotate"
+  ],
+  "PaperBCompletion.ActualShortComponentCounts": [
+    "PaperBCompletion.ActualShortComponentDeficit",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+    "Mathlib.Data.Fintype.Card"
+  ],
+  "PaperBCompletion.ActualShortComponentDeficit": [
+    "PaperBCompletion.ActualConnectedEdgeDeficit",
+    "PaperBCompletion.ActualContactStarRestriction"
+  ],
+  "PaperBCompletion.ActualShortEdgeCount": [
+    "PaperBCompletion.ActualRCapAccounting",
+    "PaperBCompletion.ActualRotationSystem",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum"
+  ],
+  "PaperBCompletion.ActualShortGraph": [
+    "Chain3D.PaperBGeometry",
+    "Chain3D.PaperBContactLedger",
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Fintype.Card"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegions": [
+    "PaperBCompletion.ActualShortTriangleRegionsTrace"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsAngles": [
+    "PaperBCompletion.ActualShortTriangleRegionsEndpoints"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsBoundary": [
+    "PaperBCompletion.ActualShortTriangleRegionsCone"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsCone": [
+    "PaperBCompletion.ActualShortTriangleRegionsCoordinates",
+    "PaperBCompletion.ActualLensRegionAssignmentCone"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsCoordinates": [
+    "PaperBCompletion.SphericalTriangleMeasureActual",
+    "PaperBCompletion.ActualShortGraph",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsCornerRegistration": [
+    "PaperBCompletion.ActualShortTriangleRegionsAngles"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsCyclic": [
+    "PaperBCompletion.ActualShortTriangleRegionsWedge",
+    "PaperBCompletion.ActualDartRegionSurjectiveCoverage"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsEndpoints": [
+    "PaperBCompletion.ActualShortTriangleRegionsCyclic"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsTrace": [
+    "PaperBCompletion.ActualShortTriangleRegionsBoundary"
+  ],
+  "PaperBCompletion.ActualShortTriangleRegionsWedge": [
+    "PaperBCompletion.ActualShortTriangleRegions",
+    "PaperBCompletion.TriangleExcess"
+  ],
+  "PaperBCompletion.ActualShortValence": [
+    "PaperBCompletion.CircleDegreeCertificate",
+    "PaperBCompletion.ActualOrientedAngles"
+  ],
+  "PaperBCompletion.ActualSmallCapCornerBank": [
+    "PaperBCompletion.ActualSmallCapSectorCoverage"
+  ],
+  "PaperBCompletion.ActualSmallCapSectorCoverage": [
+    "PaperBCompletion.ActualSmallCapSectors"
+  ],
+  "PaperBCompletion.ActualSmallCapSectors": [
+    "PaperBCompletion.ActualRegionCapSectors"
+  ],
+  "PaperBCompletion.ActualSortedNontriangularFaces": [
+    "PaperBCompletion.ActualDenseOrbitShapes",
+    "Mathlib.Data.Finset.Dedup",
+    "Mathlib.Data.List.NodupEquivFin"
+  ],
+  "PaperBCompletion.ActualSortedWheelEligible": [
+    "PaperBCompletion.ActualFiveFanClosure",
+    "PaperBCompletion.WheelEligiblePairs",
+    "Mathlib.Data.Fin.Tuple.Basic"
+  ],
+  "PaperBCompletion.ActualSortedWheelFunded": [
+    "Chain3D.PaperBHubIncome",
+    "PaperBCompletion.ActualSortedWheelEligible"
+  ],
+  "PaperBCompletion.ActualSparseLocalPrices": [
+    "PaperBCompletion.ActualSparseLocalPricesNumerics",
+    "PaperBCompletion.ActualGlobalHoleAdmission",
+    "Chain3D.PaperBFaceRows"
+  ],
+  "PaperBCompletion.ActualSparseLocalPricesCosine": [
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "PaperBCompletion.ActualSparseLocalPricesNumerics": [
+    "PaperBCompletion.ActualSparseLocalPricesCosine",
+    "Chain3D.PaperBLensEvaluation",
+    "Mathlib.Analysis.Real.Pi.Bounds"
+  ],
+  "PaperBCompletion.ActualStrictArcSideLabelsConstant": [
+    "PaperBCompletion.ActualStrictArcSideLabelsPoint"
+  ],
+  "PaperBCompletion.ActualStrictArcSideLabelsMain": [
+    "PaperBCompletion.ActualStrictArcSideLabelsMidpoint"
+  ],
+  "PaperBCompletion.ActualStrictArcSideLabelsMidpoint": [
+    "PaperBCompletion.ActualStrictArcSideLabelsNormal"
+  ],
+  "PaperBCompletion.ActualStrictArcSideLabelsNormal": [
+    "PaperBCompletion.ActualStrictArcSideLabelsConstant",
+    "PaperBCompletion.ActualLensRegionAssignmentRegions"
+  ],
+  "PaperBCompletion.ActualStrictArcSideLabelsPoint": [
+    "PaperBCompletion.ActualStrictArcSideLabelsShared"
+  ],
+  "PaperBCompletion.ActualStrictArcSideLabelsShared": [
+    "PaperBCompletion.ActualAuxiliaryTraceCapMain",
+    "Mathlib.Topology.LocallyConstant.Basic"
+  ],
+  "PaperBCompletion.ActualThreeDartTriangle": [
+    "PaperBCompletion.ActualThreeDartTriangleCycle"
+  ],
+  "PaperBCompletion.ActualThreeDartTriangleCycle": [
+    "PaperBCompletion.ActualThreeDartTriangleRotation"
+  ],
+  "PaperBCompletion.ActualThreeDartTriangleMeasure": [
+    "PaperBCompletion.ActualShortTriangleRegions",
+    "PaperBCompletion.SphericalTriangleMeasureFinal"
+  ],
+  "PaperBCompletion.ActualThreeDartTriangleOrbit": [
+    "PaperBCompletion.ActualThreeDartTriangle",
+    "PaperBCompletion.ActualThreeDartTrianglePeriod",
+    "PaperBCompletion.ActualThreeDartTriangleMeasure",
+    "PaperBCompletion.ActualTriangularHubGeometry"
+  ],
+  "PaperBCompletion.ActualThreeDartTrianglePeriod": [
+    "PaperBCompletion.ActualDartOrbits",
+    "Mathlib.Data.Fintype.Perm"
+  ],
+  "PaperBCompletion.ActualThreeDartTriangleRotation": [
+    "PaperBCompletion.ActualShortTriangleRegionsCornerRegistration",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+  ],
+  "PaperBCompletion.ActualTraceAuxiliaryRank": [
+    "PaperBCompletion.FiniteProperMeshAuxiliaryRank",
+    "PaperBCompletion.ActualMeshAuxComponents",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Algebra.Field.ZMod"
+  ],
+  "PaperBCompletion.ActualTraceMeshEdgeHalfRegions": [
+    "PaperBCompletion.FiniteProperMeshEdgeHalfCaps",
+    "PaperBCompletion.ActualAuxiliaryTraceCapMain",
+    "PaperBCompletion.ActualTraceSubdivisionEdgeParts",
+    "PaperBCompletion.ActualMeshAuxRegionSurjective",
+    "PaperBCompletion.ActualRegionalMeshData"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionArcCount": [
+    "PaperBCompletion.ActualTraceSubdivisionArcEdges"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionArcEdges": [
+    "PaperBCompletion.ActualTraceSubdivisionConsecutive",
+    "PaperBCompletion.ActualTraceSubdivisionFiniteOrder"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionConsecutive": [
+    "PaperBCompletion.ActualTraceSubdivisionStrictEdge"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionEdgeParts": [
+    "PaperBCompletion.ActualTraceSubdivisionOriginalEdges"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionFiniteOrder": [
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Tactic"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionIncidence": [
+    "PaperBCompletion.ActualTraceSubdivisionParameters"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionMain": [
+    "PaperBCompletion.ActualTraceSubdivisionVertexParts",
+    "PaperBCompletion.ActualTraceSubdivisionEdgeParts",
+    "PaperBCompletion.FiniteProperMeshStarInjectiveActual"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionOrder": [
+    "PaperBCompletion.ActualTraceSubdivisionParameters"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionOriginalEdges": [
+    "PaperBCompletion.ActualTraceSubdivisionArcCount",
+    "PaperBCompletion.ActualShortEdgeCount"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionParameters": [
+    "PaperBCompletion.ActualDartRegionInjectiveTraceSubcomplex",
+    "PaperBCompletion.FiniteProperMeshAngleCounting"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionStrictEdge": [
+    "PaperBCompletion.ActualTraceSubdivisionOrder",
+    "PaperBCompletion.ActualTraceSubdivisionIncidence",
+    "PaperBCompletion.ActualMeshAuxEdges"
+  ],
+  "PaperBCompletion.ActualTraceSubdivisionVertexParts": [
+    "PaperBCompletion.ActualTraceSubdivisionOriginalEdges"
+  ],
+  "PaperBCompletion.ActualTriangularHub": [
+    "PaperBCompletion.ActualTriangularHubDegree",
+    "PaperBCompletion.ActualSortedWheelFunded",
+    "PaperBCompletion.ActualMeasuredWheelLoss"
+  ],
+  "PaperBCompletion.ActualTriangularHubDegree": [
+    "PaperBCompletion.ActualTriangularHubGeometry",
+    "PaperBCompletion.ActualCyclicAngleAccounting",
+    "PaperBCompletion.CornerAccounting",
+    "PaperBCompletion.ActualFiveFanRotation"
+  ],
+  "PaperBCompletion.ActualTriangularHubGeometry": [
+    "PaperBCompletion.ActualShortTriangleRegionsCornerRegistration"
+  ],
+  "PaperBCompletion.ActualWholeWalkCoarseLens": [
+    "PaperBCompletion.ActualWholeWalkFreeArea",
+    "PaperBCompletion.ActualSparseLocalPricesNumerics",
+    "PaperBCompletion.ActualOrbitLengthLowerBound"
+  ],
+  "PaperBCompletion.ActualWholeWalkDartLens": [
+    "PaperBCompletion.ActualWholeWalkCoarseLens"
+  ],
+  "PaperBCompletion.ActualWholeWalkFreeArea": [
+    "PaperBCompletion.ActualWholeWalkGaussBonnet",
+    "PaperBCompletion.ActualSmallCapCornerBank"
+  ],
+  "PaperBCompletion.ActualWholeWalkGaussBonnet": [
+    "PaperBCompletion.ActualRegionalWeightedSubdivisionCorners",
+    "PaperBCompletion.ActualRegionalWeightedSubdivisionEdges",
+    "PaperBCompletion.ActualRegionalGirard"
+  ],
+  "PaperBCompletion.ActualWholeWalkLensPerimeter": [
+    "PaperBCompletion.ActualWholeWalkDartLens",
+    "PaperBCompletion.ActualWholeWalkPerimeterMain",
+    "Chain3D.PaperBFaceAdmission"
+  ],
+  "PaperBCompletion.ActualWholeWalkPerimeterBounds": [
+    "PaperBCompletion.ActualWholeWalkPerimeterInput"
+  ],
+  "PaperBCompletion.ActualWholeWalkPerimeterInput": [
+    "PaperBCompletion.ActualOriginalFaceFrontierMain",
+    "PaperBCompletion.ActualGlobalHoleAdmission"
+  ],
+  "PaperBCompletion.ActualWholeWalkPerimeterMain": [
+    "PaperBCompletion.ActualWholeWalkPerimeterBounds"
+  ],
+  "PaperBCompletion.ActualWholeWalkWeights": [
+    "PaperBCompletion.ActualTraceSubdivisionOriginalEdges",
+    "PaperBCompletion.ActualDartRegionInjectiveAssembly",
+    "PaperBCompletion.ActualRegionGeometricEnvelope",
+    "Mathlib.Data.Fintype.BigOperators"
+  ],
+  "PaperBCompletion.AllTriangularOrbitDegree": [
+    "PaperBCompletion.ActualThreeDartTriangleOrbit",
+    "PaperBCompletion.ActualTriangularHubDegree"
+  ],
+  "PaperBCompletion.CircleDegreeCertificate": [
+    "Chain3D.PaperBCircleKernel",
+    "PaperBCompletion.TriangleArea",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "PaperBCompletion.CornerAccounting": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "Mathlib.Analysis.Convex.Function",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Lean.Elab.Tactic.Omega"
+  ],
+  "PaperBCompletion.FiniteDualComponentRank": [
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.Data.Fintype.Quotient",
+    "Mathlib.Logic.Relation"
+  ],
+  "PaperBCompletion.FiniteProperMeshAngleCounting": [
+    "PaperBCompletion.FiniteProperMeshAngles"
+  ],
+  "PaperBCompletion.FiniteProperMeshAngles": [
+    "PaperBCompletion.FiniteProperMeshAnglesNullity",
+    "PaperBCompletion.FiniteProperMeshAnglesNeighborhood",
+    "PaperBCompletion.ActualProperTriangleCornerCap",
+    "Chain3D.PaperBCapIntegration"
+  ],
+  "PaperBCompletion.FiniteProperMeshAnglesNeighborhood": [
+    "PaperBCompletion.FiniteProperMeshAnglesSupport",
+    "PaperBCompletion.ActualProperTriangleCapThreshold"
+  ],
+  "PaperBCompletion.FiniteProperMeshAnglesNullity": [
+    "PaperBCompletion.FiniteProperMeshAnglesSupport"
+  ],
+  "PaperBCompletion.FiniteProperMeshAnglesSupport": [
+    "PaperBCompletion.ActualProperConeSplitConformingCore",
+    "PaperBCompletion.ActualProperTriangleMeasure",
+    "Mathlib.Analysis.InnerProductSpace.Dual",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension"
+  ],
+  "PaperBCompletion.FiniteProperMeshAuxiliaryRank": [
+    "PaperBCompletion.FiniteProperMeshStarFunctional",
+    "PaperBCompletion.FiniteProperMeshStarInjective",
+    "PaperBCompletion.FiniteProperMeshEuler"
+  ],
+  "PaperBCompletion.FiniteProperMeshCommonFace": [
+    "PaperBCompletion.FiniteProperMeshEdgeUniquenessReorder",
+    "PaperBCompletion.FiniteProperMeshAnglesNullity",
+    "PaperBCompletion.ActualProperConeSplitSphericalFaces"
+  ],
+  "PaperBCompletion.FiniteProperMeshDualEndpoints": [
+    "PaperBCompletion.FiniteProperMeshEdgeCounting"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeCounting": [
+    "PaperBCompletion.FiniteProperMeshEdgeCountingCore"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeCountingCore": [
+    "PaperBCompletion.FiniteProperMeshEdgeUniqueness"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeExistence": [
+    "PaperBCompletion.FiniteProperMeshEdgeNeighborhood",
+    "PaperBCompletion.ActualDartRegionInjectiveExposedFaces"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeHalfCaps": [
+    "PaperBCompletion.FiniteProperMeshDualEndpoints",
+    "PaperBCompletion.FiniteProperMeshEdgeNeighborhood",
+    "PaperBCompletion.FiniteProperMeshEdgeUniquenessReorder"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeIncidenceSupport": [
+    "PaperBCompletion.FiniteProperMeshAnglesNeighborhood"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeNeighborhood": [
+    "PaperBCompletion.FiniteProperMeshEdgeIncidenceSupport"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeUniqueness": [
+    "PaperBCompletion.FiniteProperMeshEdgeUniquenessReorder",
+    "PaperBCompletion.FiniteProperMeshEdgeExistence",
+    "Lean.Elab.Tactic.Omega"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeUniquenessCore": [
+    "PaperBCompletion.FiniteProperMeshAnglesSupport",
+    "PaperBCompletion.ActualProperConeSplitSphere"
+  ],
+  "PaperBCompletion.FiniteProperMeshEdgeUniquenessReorder": [
+    "PaperBCompletion.FiniteProperMeshEdgeUniquenessCore"
+  ],
+  "PaperBCompletion.FiniteProperMeshEuler": [
+    "PaperBCompletion.FiniteProperMeshEdgeCounting",
+    "PaperBCompletion.FiniteProperMeshAngleCounting",
+    "PaperBCompletion.ActualDartRegionInjectiveMeshIteration"
+  ],
+  "PaperBCompletion.FiniteProperMeshLocalRank": [
+    "PaperBCompletion.FiniteProperMeshAuxiliaryRank"
+  ],
+  "PaperBCompletion.FiniteProperMeshPrimalConnected": [
+    "PaperBCompletion.FiniteProperMeshPrimalConnectedCore",
+    "PaperBCompletion.FiniteProperMeshEdgeCounting",
+    "PaperBCompletion.FiniteProperMeshAngleCounting",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+  ],
+  "PaperBCompletion.FiniteProperMeshPrimalConnectedCore": [
+    "PaperBCompletion.FiniteProperMeshCommonFace",
+    "PaperBCompletion.FiniteProperMeshVertexLinkFinite",
+    "Mathlib.Analysis.Normed.Module.Connected"
+  ],
+  "PaperBCompletion.FiniteProperMeshStarBoundary": [
+    "PaperBCompletion.FiniteProperMeshEdgeCountingCore",
+    "Mathlib.Algebra.CharP.Two"
+  ],
+  "PaperBCompletion.FiniteProperMeshStarCycles": [
+    "PaperBCompletion.FiniteProperMeshStarBoundary",
+    "PaperBCompletion.FiniteDualComponentRank"
+  ],
+  "PaperBCompletion.FiniteProperMeshStarFunctional": [
+    "PaperBCompletion.FiniteProperMeshStarCycles"
+  ],
+  "PaperBCompletion.FiniteProperMeshStarInjective": [
+    "PaperBCompletion.FiniteProperMeshPrimalConnected",
+    "PaperBCompletion.FiniteProperMeshStarBoundary"
+  ],
+  "PaperBCompletion.FiniteProperMeshStarInjectiveActual": [
+    "PaperBCompletion.FiniteProperMeshStarInjective",
+    "PaperBCompletion.ActualMeshAuxEdges",
+    "PaperBCompletion.ActualDartRegionInjectiveMeshOriginalVertices"
+  ],
+  "PaperBCompletion.FiniteProperMeshUniformCornerCaps": [
+    "PaperBCompletion.FiniteProperMeshAngles"
+  ],
+  "PaperBCompletion.FiniteProperMeshVertexLink": [
+    "PaperBCompletion.FiniteProperMeshVertexLinkFinite",
+    "PaperBCompletion.FiniteProperMeshVertexLinkMeets"
+  ],
+  "PaperBCompletion.FiniteProperMeshVertexLinkCommon": [
+    "PaperBCompletion.FiniteProperMeshAnglesNeighborhood"
+  ],
+  "PaperBCompletion.FiniteProperMeshVertexLinkFinite": [
+    "Mathlib.Topology.Connected.Basic",
+    "Mathlib.Logic.Relation"
+  ],
+  "PaperBCompletion.FiniteProperMeshVertexLinkMeets": [
+    "PaperBCompletion.FiniteProperMeshVertexLinkPatch",
+    "PaperBCompletion.FiniteProperMeshVertexLinkCommon"
+  ],
+  "PaperBCompletion.FiniteProperMeshVertexLinkPatch": [
+    "PaperBCompletion.ActualDartRegionSurjectiveChart"
+  ],
+  "PaperBCompletion.FiveSortedPrincipalClosure": [
+    "PaperBCompletion.TriangleExcess",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBCompletion.GraphRotationEulerBound": [
+    "PaperBCompletion.PermutationEulerConnected",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+  ],
+  "PaperBCompletion.HemisphereLensAzimuth": [
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "PaperBCompletion.HemisphereLensCylindrical": [
+    "Chain3D.PaperBCylindricalKernel",
+    "PaperBCompletion.HemisphereLensAzimuth"
+  ],
+  "PaperBCompletion.HemisphereLensEvaluation": [
+    "PaperBCompletion.HemisphereLensCylindrical"
+  ],
+  "PaperBCompletion.HemisphereLensGeneralAzimuth": [
+    "PaperBCompletion.HemisphereLensEvaluation"
+  ],
+  "PaperBCompletion.HemisphereLensGeneralEvaluation": [
+    "PaperBCompletion.HemisphereLensGeneralAzimuth"
+  ],
+  "PaperBCompletion.IncidentArcs": [
+    "PaperBCompletion.ActualShortGraph"
+  ],
+  "PaperBCompletion.OrientedTangentFrame": [
+    "PaperBCompletion.ActualRotationAngles",
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional"
+  ],
+  "PaperBCompletion.PairAxisIsometry": [
+    "Chain3D.Statement",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "PaperBCompletion.PermutationEulerConnected": [
+    "PaperBCompletion.PermutationEulerCycles"
+  ],
+  "PaperBCompletion.PermutationEulerCycles": [
+    "PaperBCompletion.PermutationEulerLinearAlgebra",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "Mathlib.Data.Fintype.Quotient"
+  ],
+  "PaperBCompletion.PermutationEulerLinearAlgebra": [
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+    "Mathlib.Tactic.Abel"
+  ],
+  "PaperBCompletion.ProperTangentAzimuth": [
+    "PaperBCompletion.ProperTangentAzimuthCore",
+    "PaperBCompletion.ActualRegionCapSectorsMeasure"
+  ],
+  "PaperBCompletion.ProperTangentAzimuthCore": [
+    "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+  ],
+  "PaperBCompletion.QuadrilateralActualRegistration": [
+    "PaperBCompletion.QuadrilateralSameSign",
+    "PaperBCompletion.QuadrilateralCanonicalFloor",
+    "PaperBCompletion.TriangleIsosceles"
+  ],
+  "PaperBCompletion.QuadrilateralAreaAdditivity": [
+    "PaperBCompletion.QuadrilateralRegistration"
+  ],
+  "PaperBCompletion.QuadrilateralAreaFlip": [
+    "PaperBCompletion.QuadrilateralPhaseGeometry",
+    "PaperBCompletion.QuadrilateralAtanAddition"
+  ],
+  "PaperBCompletion.QuadrilateralAtanAddition": [
+    "PaperBCompletion.QuadrilateralAreaAdditivity"
+  ],
+  "PaperBCompletion.QuadrilateralCalculus": [
+    "PaperBCompletion.QuadrilateralFamily",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+    "Mathlib.Analysis.Convex.Deriv"
+  ],
+  "PaperBCompletion.QuadrilateralCanonicalFloor": [
+    "PaperBCompletion.QuadrilateralNaturalEndpoint",
+    "PaperBCompletion.QuadrilateralAreaFlip",
+    "PaperBCompletion.TriangleArea"
+  ],
+  "PaperBCompletion.QuadrilateralEndpoint": [
+    "PaperBCompletion.QuadrilateralCalculus"
+  ],
+  "PaperBCompletion.QuadrilateralFamily": [
+    "PaperBCompletion.StrictCap",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Order.LocalExtr",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan"
+  ],
+  "PaperBCompletion.QuadrilateralNaturalEndpoint": [
+    "PaperBCompletion.QuadrilateralEndpoint"
+  ],
+  "PaperBCompletion.QuadrilateralPhaseGeometry": [
+    "PaperBCompletion.QuadrilateralAreaAdditivity"
+  ],
+  "PaperBCompletion.QuadrilateralRegistration": [
+    "PaperBCompletion.PairAxisIsometry",
+    "PaperBCompletion.QuadrilateralFamily",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBCompletion.QuadrilateralSameSign": [
+    "PaperBCompletion.QuadrilateralAreaFlip"
+  ],
+  "PaperBCompletion.SphericalQuadrilateralMeasureActual": [
+    "PaperBCompletion.SphericalQuadrilateralMeasureCanonical"
+  ],
+  "PaperBCompletion.SphericalQuadrilateralMeasureCanonical": [
+    "PaperBCompletion.SphericalTriangleMeasureLongDiagonal",
+    "PaperBCompletion.SphericalTriangleMeasureRegistration"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureAccounting": [
+    "Mathlib.MeasureTheory.Measure.Typeclasses.Finite",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Tauto",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureActual": [
+    "PaperBCompletion.SphericalTriangleMeasureRegistration"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureArcs": [
+    "PaperBCompletion.SphericalTriangleMeasureNormals"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureBasic": [
+    "PaperBCompletion.SphericalTriangleMeasureGeometry",
+    "Chain3D.PaperBSolidAngle",
+    "Chain3D.PaperBCapConeCore",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureFinal": [
+    "PaperBCompletion.SphericalTriangleMeasureNormals",
+    "PaperBCompletion.SphericalTriangleMeasureJoint",
+    "PaperBCompletion.HemisphereLensEvaluation"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureGeneralNormals": [
+    "PaperBCompletion.SphericalTriangleMeasureNormals",
+    "PaperBCompletion.TriangleGeneralAngles"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureGeometry": [
+    "PaperBCompletion.TriangleArea",
+    "PaperBCompletion.QuadrilateralRegistration",
+    "PaperBCompletion.SphericalTriangleMeasureAccounting"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureIsometry": [
+    "PaperBCompletion.SphericalTriangleMeasureBasic"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureJoint": [
+    "PaperBCompletion.SphericalTriangleMeasureActual",
+    "PaperBCompletion.TriangleJointComplete"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureLongDiagonal": [
+    "PaperBCompletion.SphericalTriangleMeasureGeneralNormals",
+    "PaperBCompletion.HemisphereLensGeneralEvaluation"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureNormals": [
+    "PaperBCompletion.SphericalTriangleMeasureBasic",
+    "PaperBCompletion.TriangleExcess"
+  ],
+  "PaperBCompletion.SphericalTriangleMeasureRegistration": [
+    "PaperBCompletion.SphericalTriangleMeasureIsometry",
+    "PaperBCompletion.QuadrilateralActualRegistration"
+  ],
+  "PaperBCompletion.StrictCap": [
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "PaperBCompletion.TriangleArea": [
+    "PaperBCompletion.TriangleCalculus",
+    "PaperBCompletion.QuadrilateralCalculus",
+    "PaperBCompletion.IncidentArcs",
+    "Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "PaperBCompletion.TriangleCalculus": [
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+    "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FunProp"
+  ],
+  "PaperBCompletion.TriangleExcess": [
+    "PaperBCompletion.TriangleArea"
+  ],
+  "PaperBCompletion.TriangleGeneralAngles": [
+    "PaperBCompletion.TriangleExcess"
+  ],
+  "PaperBCompletion.TriangleIsosceles": [
+    "PaperBCompletion.TriangleExcess"
+  ],
+  "PaperBCompletion.TriangleJoint": [
+    "PaperBCompletion.TriangleExcess"
+  ],
+  "PaperBCompletion.TriangleJointComplete": [
+    "PaperBCompletion.TriangleJointTwoHigh"
+  ],
+  "PaperBCompletion.TriangleJointTwoHigh": [
+    "PaperBCompletion.TriangleJoint",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv"
+  ],
+  "PaperBCompletion.WheelEligiblePairs": [
+    "Chain3D.PaperBEligiblePairsCore",
+    "PaperBCompletion.WheelOriginalPairBridge",
+    "PaperBCompletion.WheelLensLossAlternatives"
+  ],
+  "PaperBCompletion.WheelLensLossAlternatives": [
+    "PaperBCompletion.WheelLensLossDistortion"
+  ],
+  "PaperBCompletion.WheelLensLossCaseGeometry": [
+    "PaperBCompletion.WheelLensLossGeometry",
+    "PaperBCompletion.WheelLensLossCases"
+  ],
+  "PaperBCompletion.WheelLensLossCases": [
+    "PaperBCompletion.WheelLensLossParameters",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "PaperBCompletion.WheelLensLossCurve": [
+    "PaperBCompletion.WheelLensLossScalar",
+    "PaperBCompletion.WheelLensLossParameters",
+    "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "PaperBCompletion.WheelLensLossDistortion": [
+    "PaperBCompletion.WheelLensLossFan",
+    "PaperBCompletion.WheelLensLossCaseGeometry",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.SplitIfs"
+  ],
+  "PaperBCompletion.WheelLensLossFan": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBCompletion.WheelLensLossGeometry",
+    "PaperBCompletion.WheelLensLossCurve",
+    "PaperBCompletion.CornerAccounting",
+    "Mathlib.Algebra.BigOperators.Ring.Finset"
+  ],
+  "PaperBCompletion.WheelLensLossGeometry": [
+    "PaperBCompletion.TriangleArea"
+  ],
+  "PaperBCompletion.WheelLensLossParameters": [
+    "PaperBCompletion.TriangleCalculus",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "PaperBCompletion.WheelLensLossScalar": [
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "PaperBCompletion.WheelOriginalPairBridge": [
+    "PaperBCompletion.ActualShortGraph",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Abel",
+    "Lean.Elab.Tactic.Omega"
+  ],
+  "PaperBSplitWheel.Coefficient": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring"
+  ],
+  "PaperBUniform.ActualTriangleLoss": [
+    "PaperBCompletion.SphericalTriangleMeasureFinal",
+    "PaperBUniform.TriangleAreaTransfer"
+  ],
+  "PaperBUniform.BallUnionGeometry": [
+    "Chain3D.PaperBAssemblyLedger",
+    "PaperBUniform.ContactCountGeometry"
+  ],
+  "PaperBUniform.BarycentricVariance": [
+    "Chain3D.Statement",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Tactic"
+  ],
+  "PaperBUniform.CapBonferroni": [
+    "PaperBCompletion.ActualRCapAccountingFinite",
+    "Chain3D.PaperBMeasureRealCompat"
+  ],
+  "PaperBUniform.CapTwoTriangleCorrection": [
+    "PaperBUniform.CapBonferroni"
+  ],
+  "PaperBUniform.CompleteWheelNorth": [
+    "PaperBUniform.WheelLatitudeGeometry",
+    "PaperBUniform.WheelBearings",
+    "PaperBCompletion.ActualSparseLocalPricesCosine",
+    "PaperBCompletion.ActualFaceEnvelopeCosine"
+  ],
+  "PaperBUniform.CompleteWheelPanelCertificate": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.CompleteWheelPanelGrid",
+    "PaperBUniform.CompleteWheelPrice",
+    "PaperBUniform.FiveGapPositivePart"
+  ],
+  "PaperBUniform.CompleteWheelPanelGrid": [
+    "Init.Data.List.Nat.Range",
+    "Init.Data.Int.Pow"
+  ],
+  "PaperBUniform.CompleteWheelPanelTransfer": [
+    "PaperBUniform.WheelSouthBand",
+    "PaperBUniform.CompleteWheelNorth"
+  ],
+  "PaperBUniform.CompleteWheelPrice": [
+    "PaperBUniform.CompleteWheelPanelTransfer",
+    "PaperBUniform.SixCompleteWheelGeometry",
+    "PaperBUniform.MarkedSingleRim",
+    "PaperBUniform.WheelCreditSubsum",
+    "PaperBCompletion.ActualProperTriangleMeasureAngles"
+  ],
+  "PaperBUniform.ContactCountGeometry": [
+    "Chain3D.PaperBContactLedger",
+    "PaperBUniform.Normalize"
+  ],
+  "PaperBUniform.CyclicLongitudeInterval": [
+    "PaperBUniform.SignedLatitudeBand"
+  ],
+  "PaperBUniform.DegreeElevenWheel": [
+    "PaperBCompletion.ActualDenseFacePricesMain",
+    "PaperBCompletion.ActualDenseTriangleGoodVertices",
+    "PaperBCompletion.ActualTriangularHub",
+    "PaperBUniform.LocalPriceCases"
+  ],
+  "PaperBUniform.DegreeResolvedArea": [
+    "Chain3D.PaperBCommonContactCredit",
+    "PaperBUniform.BallUnionGeometry"
+  ],
+  "PaperBUniform.DensePrices": [
+    "PaperBCompletion.ActualDenseFacePricesData",
+    "PaperBCompletion.ActualNontriangularHoleBank",
+    "PaperBCompletion.ActualDisconnectedShortGraphBounds",
+    "PaperBUniform.DenseScalarPrices",
+    "PaperBUniform.SparsePrices"
+  ],
+  "PaperBUniform.DenseScalarPrices": [
+    "Chain3D.PaperBFaceRows"
+  ],
+  "PaperBUniform.DiskCreditLowerBounds": [
+    "Chain3D.PaperBCircleCertificate",
+    "PaperBUniform.LocalPriceCases"
+  ],
+  "PaperBUniform.DodecahedralVolume": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.ExposedSector",
+    "PaperBUniform.BarycentricVariance"
+  ],
+  "PaperBUniform.ExactTripleCapLower": [
+    "PaperBCompletion.ActualProperTriangleMeasure",
+    "PaperBCompletion.ActualSparseLocalPricesCosine",
+    "Mathlib.Analysis.Real.Pi.Bounds"
+  ],
+  "PaperBUniform.ExactWheelAnchorCensus": [
+    "PaperBUniform.TwoAnchorReflection"
+  ],
+  "PaperBUniform.ExposedSector": [
+    "PaperBUniform.VolumeFloors"
+  ],
+  "PaperBUniform.FarPairCommonNeighbors": [
+    "PaperBCompletion.PairAxisIsometry",
+    "PaperBCompletion.ActualDartRegionInjectiveVertexPlanes"
+  ],
+  "PaperBUniform.FinitePairRelabel": [
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "PaperBUniform.FiveGapPositivePart": [
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "PaperBUniform.FourWheelRays": [
+    "PaperBUniform.FourWheelTurns",
+    "PaperBCompletion.ActualShortValence",
+    "PaperBCompletion.ActualFaceEnvelopeCosine",
+    "Mathlib.Analysis.Real.Pi.Bounds"
+  ],
+  "PaperBUniform.FourWheelTurns": [
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "PaperBUniform.GapSimplex": [
+    "PaperBUniform.FiveGapPositivePart",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.Ring"
+  ],
+  "PaperBUniform.IntermediateArcs": [
+    "Chain3D.PaperBGeometry"
+  ],
+  "PaperBUniform.IntermediateCapAccounting": [
+    "PaperBCompletion.ActualGlobalHoleAdmission",
+    "PaperBUniform.CapBonferroni"
+  ],
+  "PaperBUniform.IntermediateLensClosedForm": [
+    "PaperBUniform.IntermediateLensDerivative"
+  ],
+  "PaperBUniform.IntermediateLensDerivative": [
+    "PaperBUniform.SevenPairCensus",
+    "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv"
+  ],
+  "PaperBUniform.IntermediateRimLoss": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.IntermediateLensDerivative",
+    "PaperBCompletion.WheelLensLossFan"
+  ],
+  "PaperBUniform.Lens081Constants": [
+    "PaperBUniform.LensTaylorUpper"
+  ],
+  "PaperBUniform.Lens808Constants": [
+    "PaperBUniform.IntermediateLensClosedForm",
+    "PaperBUniform.IntermediateCapAccounting",
+    "PaperBCompletion.ActualFaceEnvelopeCosine"
+  ],
+  "PaperBUniform.LensTaylorUpper": [
+    "PaperBUniform.SevenPairCensus",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+  ],
+  "PaperBUniform.LocalPriceCases": [
+    "PaperBUniform.DodecahedralVolume"
+  ],
+  "PaperBUniform.MarkedOutsideCredit": [
+    "PaperBUniform.WheelCreditSubsum",
+    "PaperBUniform.MarkedOutsideGeometry"
+  ],
+  "PaperBUniform.MarkedOutsideGeometry": [
+    "PaperBUniform.MarkedWheelCapAccounting",
+    "PaperBUniform.MarkedSingleRim",
+    "PaperBUniform.IntermediateRimLoss",
+    "PaperBUniform.Lens808Constants"
+  ],
+  "PaperBUniform.MarkedSingleRim": [
+    "PaperBUniform.MarkedWheelGeometry"
+  ],
+  "PaperBUniform.MarkedWheelCapAccounting": [
+    "PaperBUniform.MarkedWheelGeometry"
+  ],
+  "PaperBUniform.MarkedWheelCreditCases": [
+    "PaperBUniform.MarkedOutsideCredit"
+  ],
+  "PaperBUniform.MarkedWheelGeometry": [
+    "PaperBCompletion.ActualMarkedHexagonHub",
+    "PaperBUniform.WheelBearings"
+  ],
+  "PaperBUniform.MarkedWheelPrice": [
+    "PaperBUniform.Lens808Constants",
+    "PaperBUniform.MarkedSingleRim",
+    "PaperBUniform.MarkedWheelCapAccounting",
+    "PaperBUniform.DegreeResolvedArea"
+  ],
+  "PaperBUniform.MarkedWheelRemainingPrices": [
+    "PaperBUniform.MarkedWheelPrice",
+    "PaperBUniform.MarkedWheelCreditCases"
+  ],
+  "PaperBUniform.Normalize": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.Packing"
+  ],
+  "PaperBUniform.OpenWheelGapGeometry": [
+    "PaperBUniform.WheelBearings",
+    "PaperBUniform.OpenWheelPanelWidths",
+    "PaperBCompletion.ActualFaceEnvelopeCosine"
+  ],
+  "PaperBUniform.OpenWheelManyCost": [
+    "PaperBUniform.OpenWheelManyGeometry",
+    "PaperBUniform.CompleteWheelPanelTransfer",
+    "PaperBUniform.GapSimplex"
+  ],
+  "PaperBUniform.OpenWheelManyGeometry": [
+    "PaperBUniform.OpenWheelManyGrid",
+    "PaperBUniform.OpenWheelGapGeometry"
+  ],
+  "PaperBUniform.OpenWheelManyGrid": [
+    "PaperBUniform.CompleteWheelPanelGrid",
+    "Init.Data.List.OfFn"
+  ],
+  "PaperBUniform.OpenWheelManyTransfer": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.OpenWheelManyCost",
+    "PaperBUniform.OpenWheelSingleSpoke"
+  ],
+  "PaperBUniform.OpenWheelPanelGrid": [
+    "PaperBUniform.CompleteWheelPanelGrid",
+    "Init.Data.List.OfFn"
+  ],
+  "PaperBUniform.OpenWheelPanelTransfer": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.OpenWheelPanelWidths",
+    "PaperBUniform.CompleteWheelPanelTransfer"
+  ],
+  "PaperBUniform.OpenWheelPanelWidths": [
+    "PaperBUniform.OpenWheelPanelGrid",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "PaperBUniform.WheelLatitudeGeometry",
+    "PaperBCompletion.ActualSparseLocalPricesCosine"
+  ],
+  "PaperBUniform.OpenWheelSingleSpoke": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.OpenWheelGapGeometry",
+    "PaperBUniform.OpenWheelPanelTransfer",
+    "PaperBUniform.CompleteWheelPanelCertificate",
+    "PaperBUniform.SixDistortionPrices",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum"
+  ],
+  "PaperBUniform.Packing": [
+    "PaperBUniform.Scalar",
+    "Chain3D.Statement",
+    "Mathlib.Tactic.Cases"
+  ],
+  "PaperBUniform.ParametricLensAngle": [
+    "PaperBUniform.ParametricLensIntegral",
+    "PaperBUniform.IntermediateCapAccounting",
+    "Chain3D.PaperBArccosCompat"
+  ],
+  "PaperBUniform.ParametricLensIntegral": [
+    "Chain3D.PaperBLensCylindrical"
+  ],
+  "PaperBUniform.PhysicalActiveDiagonal": [
+    "PaperBUniform.PhysicalLensRegions"
+  ],
+  "PaperBUniform.PhysicalActiveTriangle": [
+    "PaperBUniform.PhysicalActiveDiagonal",
+    "PaperBCompletion.SphericalTriangleMeasureIsometry"
+  ],
+  "PaperBUniform.PhysicalCapFrontier": [
+    "PaperBUniform.PhysicalLensRegions",
+    "PaperBCompletion.ActualOriginalFaceFrontierVertex",
+    "Mathlib.Tactic.Module"
+  ],
+  "PaperBUniform.PhysicalCapSectors": [
+    "PaperBUniform.PhysicalLensRegions",
+    "PaperBCompletion.ActualSmallCapCornerBank"
+  ],
+  "PaperBUniform.PhysicalContactFree": [
+    "PaperBCompletion.ActualRCapAccounting",
+    "Chain3D.PaperBAssemblyLedger",
+    "Chain3D.PaperBMeasureRealCompat"
+  ],
+  "PaperBUniform.PhysicalHalfLens": [
+    "PaperBCompletion.ActualLensHalfMeasureGeometry"
+  ],
+  "PaperBUniform.PhysicalLensRegions": [
+    "PaperBUniform.PhysicalHalfLens",
+    "PaperBCompletion.ActualLensRegionAssignmentRegions"
+  ],
+  "PaperBUniform.PhysicalRegionFree": [
+    "PaperBUniform.CapBonferroni",
+    "PaperBUniform.FinitePairRelabel",
+    "PaperBUniform.PhysicalCapSectors",
+    "PaperBUniform.PhysicalContactFree",
+    "PaperBCompletion.ActualWholeWalkGaussBonnet"
+  ],
+  "PaperBUniform.PhysicalSpokeTriangleInterior": [
+    "PaperBUniform.PhysicalActiveTriangle",
+    "PaperBUniform.PhysicalCapFrontier",
+    "PaperBCompletion.SphericalTriangleMeasureActual",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.Tactic.Module"
+  ],
+  "PaperBUniform.ProtectedVolume": [
+    "PaperBUniform.DegreeResolvedArea"
+  ],
+  "PaperBUniform.RemainingPriceCases": [
+    "PaperBCompletion.ActualDisconnectedElevenExclusion",
+    "PaperBCompletion.ActualDenseFacePricesMain",
+    "PaperBUniform.DegreeElevenWheel",
+    "PaperBUniform.DensePrices",
+    "PaperBUniform.SparseSevenPrice"
+  ],
+  "PaperBUniform.Scalar": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBSplitWheel.Coefficient",
+    "Mathlib.Analysis.Convex.Jensen",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Pow",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBUniform.SevenPairCensus": [
+    "PaperBUniform.ParametricLensAngle",
+    "PaperBUniform.DiskCreditLowerBounds"
+  ],
+  "PaperBUniform.ShortClique": [
+    "PaperBUniform.BarycentricVariance",
+    "Mathlib.LinearAlgebra.Dimension.Finite"
+  ],
+  "PaperBUniform.ShortDistortionChord": [
+    "PaperBUniform.SevenPairCensus",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Deriv"
+  ],
+  "PaperBUniform.ShortDistortionCredit": [
+    "Chain3D.PaperBHubIncome",
+    "PaperBCompletion.WheelOriginalPairBridge"
+  ],
+  "PaperBUniform.ShortFlipPair": [
+    "PaperBCompletion.PairAxisIsometry",
+    "PaperBCompletion.ActualDartRegionInjectiveVertexPlanes"
+  ],
+  "PaperBUniform.ShortTriangleOrbitAdmission": [
+    "PaperBUniform.SixHexagonTriangleCensus",
+    "PaperBCompletion.ActualFourDartRotation"
+  ],
+  "PaperBUniform.ShortTriangleTurns": [
+    "PaperBCompletion.ActualThreeDartTriangleRotation",
+    "PaperBCompletion.ActualDartRightTransportIndices",
+    "PaperBCompletion.ActualFiveFanClosure",
+    "PaperBUniform.SixHexagonSkipDot",
+    "PaperBUniform.SixHexagonTriangleArea"
+  ],
+  "PaperBUniform.SignedLatitudeBand": [
+    "PaperBCompletion.ActualRegionCapSectorsMeasure",
+    "PaperBCompletion.ActualLensHalfMeasureGeometry"
+  ],
+  "PaperBUniform.SixCompleteWheelGeometry": [
+    "PaperBUniform.SixSingleQuadrilateralExclusion",
+    "PaperBCompletion.ActualMarkedHexagonHub"
+  ],
+  "PaperBUniform.SixDenseFaceCensus": [
+    "PaperBCompletion.ActualDenseRowAdmission",
+    "PaperBCompletion.ActualDisconnectedShortGraphBounds"
+  ],
+  "PaperBUniform.SixDistortionPrices": [
+    "PaperBUniform.ShortDistortionChord",
+    "PaperBUniform.WheelCreditSubsum",
+    "PaperBUniform.SparseSixPrice"
+  ],
+  "PaperBUniform.SixEightDistorted": [
+    "PaperBUniform.SixEightNumerics",
+    "PaperBUniform.StarPairFunding",
+    "PaperBUniform.WheelCreditSubsum",
+    "PaperBUniform.SixOverlapBound"
+  ],
+  "PaperBUniform.SixEightExact": [
+    "PaperBUniform.SixEightExactNumerics",
+    "PaperBUniform.SixEightExactTriangles",
+    "PaperBUniform.ExactTripleCapLower",
+    "PaperBUniform.CapTwoTriangleCorrection",
+    "PaperBUniform.SixEightDistorted"
+  ],
+  "PaperBUniform.SixEightExactGeometry": [
+    "PaperBUniform.ShortClique",
+    "PaperBUniform.TwoAnchorReflection"
+  ],
+  "PaperBUniform.SixEightExactNumerics": [
+    "PaperBUniform.SixEightNumerics",
+    "PaperBUniform.SevenPairCensus"
+  ],
+  "PaperBUniform.SixEightExactTriangles": [
+    "PaperBUniform.Packing",
+    "PaperBUniform.SixEightGraphCounts",
+    "PaperBUniform.SixEightExactGeometry",
+    "PaperBCompletion.ActualShortGraph"
+  ],
+  "PaperBUniform.SixEightGraphCounts": [
+    "Mathlib.Combinatorics.SimpleGraph.Clique",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "PaperBUniform.SixEightNumerics": [
+    "PaperBUniform.IntermediateLensClosedForm",
+    "PaperBUniform.IntermediateCapAccounting",
+    "PaperBCompletion.ActualFaceEnvelopeCosine",
+    "Chain3D.PaperBHubIncome"
+  ],
+  "PaperBUniform.SixHexagonCapCorrection": [
+    "PaperBUniform.CapTwoTriangleCorrection",
+    "PaperBUniform.SixHexagonIncidenceGrid"
+  ],
+  "PaperBUniform.SixHexagonCensus": [
+    "PaperBUniform.SixHexagonCensusGrid",
+    "PaperBUniform.SixHexagonTriangleCensus",
+    "PaperBUniform.FourWheelRays",
+    "PaperBUniform.CompleteWheelPanelTransfer",
+    "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+    "Mathlib.Data.Finset.Powerset"
+  ],
+  "PaperBUniform.SixHexagonCensusGrid": [
+    "Init.Data.Nat.Bitwise",
+    "Init.Data.List.Nat.Range"
+  ],
+  "PaperBUniform.SixHexagonCredit": [
+    "PaperBUniform.SixEightNumerics",
+    "PaperBUniform.ShortDistortionCredit",
+    "PaperBUniform.SixDistortionPrices",
+    "PaperBUniform.WheelCreditSubsum"
+  ],
+  "PaperBUniform.SixHexagonIncidenceGrid": [
+    "PaperBUniform.SixHexagonCensusGrid",
+    "Init.Data.List.OfFn"
+  ],
+  "PaperBUniform.SixHexagonLensBudget": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.PhysicalContactFree",
+    "PaperBUniform.SixHexagonCapCorrection",
+    "PaperBUniform.SixHexagonTriangleArea",
+    "PaperBUniform.SixHexagonTriangleOverlap",
+    "Chain3D.PaperBAssemblyLedger"
+  ],
+  "PaperBUniform.SixHexagonPhysicalBearing": [
+    "PaperBCompletion.ActualShortTriangleRegionsCone"
+  ],
+  "PaperBUniform.SixHexagonPhysicalCorner": [
+    "PaperBUniform.PhysicalHalfLens",
+    "PaperBUniform.SixHexagonPhysicalBearing",
+    "PaperBCompletion.ActualProperTriangleCornerCapCanonical"
+  ],
+  "PaperBUniform.SixHexagonPhysicalLensNumerics": [
+    "PaperBUniform.IntermediateLensClosedForm",
+    "PaperBCompletion.ActualFaceEnvelopeCosine",
+    "PaperBCompletion.TriangleCalculus"
+  ],
+  "PaperBUniform.SixHexagonPrice": [
+    "PaperBUniform.SixHexagonLensBudget",
+    "PaperBUniform.SixHexagonPhysicalLensNumerics",
+    "PaperBUniform.SixHexagonCredit",
+    "PaperBUniform.ShortFlipPair",
+    "PaperBUniform.ShortTriangleTurns"
+  ],
+  "PaperBUniform.SixHexagonSkipDot": [
+    "PaperBCompletion.TriangleArea"
+  ],
+  "PaperBUniform.SixHexagonTriangleArea": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.ShortDistortionChord",
+    "PaperBUniform.SixHexagonCensus",
+    "PaperBUniform.SixHexagonIncidenceGrid",
+    "PaperBUniform.ActualTriangleLoss",
+    "PaperBCompletion.ActualDenseTriangleBudget",
+    "PaperBCompletion.ActualMarkedHexagonHub"
+  ],
+  "PaperBUniform.SixHexagonTriangleCensus": [
+    "PaperBCompletion.ActualDenseTriangleCounts",
+    "PaperBCompletion.ActualThreeDartTriangleOrbit",
+    "PaperBCompletion.ActualShortTriangleRegions",
+    "PaperBCompletion.ActualDisconnectedShortGraphBounds",
+    "PaperBUniform.ShortClique",
+    "Mathlib.Combinatorics.SimpleGraph.Clique",
+    "Mathlib.Data.Sym.Card"
+  ],
+  "PaperBUniform.SixHexagonTriangleOverlap": [
+    "PaperBUniform.SixHexagonPhysicalCorner",
+    "PaperBUniform.CapBonferroni",
+    "PaperBCompletion.ActualThreeDartTriangleMeasure",
+    "PaperBCompletion.ActualShortTriangleRegionsTrace"
+  ],
+  "PaperBUniform.SixNineHighDistortionCredit": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.StarShortDiskScalars",
+    "PaperBUniform.SixDistortionPrices"
+  ],
+  "PaperBUniform.SixNineIntermediateChord": [
+    "PaperBUniform.SixEightDistorted",
+    "PaperBUniform.IntermediateLensDerivative",
+    "PaperBUniform.ShortDistortionChord"
+  ],
+  "PaperBUniform.SixNineIntermediatePrice": [
+    "PaperBUniform.SixNineIntermediateChord",
+    "PaperBUniform.SixQuadPentagonWindowCredit"
+  ],
+  "PaperBUniform.SixOverlapBound": [
+    "PaperBUniform.SixOverlapFourNeighbors",
+    "PaperBUniform.FourWheelRays",
+    "PaperBUniform.ShortClique"
+  ],
+  "PaperBUniform.SixOverlapDegrees": [
+    "PaperBUniform.SixOverlapWitness",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "PaperBUniform.SixOverlapFourNeighbors": [
+    "PaperBUniform.SixOverlapDegrees"
+  ],
+  "PaperBUniform.SixOverlapWitness": [
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Fin.Basic",
+    "Mathlib.Data.Fintype.Prod"
+  ],
+  "PaperBUniform.SixQuadPentagonBridge": [
+    "PaperBUniform.ShortTriangleTurns",
+    "PaperBUniform.SixQuadPentagonWalks",
+    "PaperBUniform.SixQuadPentagonBridgeAngles"
+  ],
+  "PaperBUniform.SixQuadPentagonBridgeAngles": [
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "PaperBUniform.FourWheelTurns",
+    "PaperBCompletion.ActualFaceEnvelopeCosine",
+    "PaperBCompletion.TriangleArea"
+  ],
+  "PaperBUniform.SixQuadPentagonCensus": [
+    "PaperBUniform.SixQuadPentagonCensusGrid",
+    "PaperBUniform.SixHexagonCensus",
+    "PaperBUniform.ShortTriangleOrbitAdmission",
+    "PaperBUniform.ShortFlipPair",
+    "PaperBUniform.FarPairCommonNeighbors"
+  ],
+  "PaperBUniform.SixQuadPentagonCensusGrid": [
+    "PaperBUniform.SixHexagonCensusGrid"
+  ],
+  "PaperBUniform.SixQuadPentagonDiagonal": [
+    "PaperBUniform.SixQuadPentagonLenses",
+    "PaperBUniform.PhysicalSpokeTriangleInterior"
+  ],
+  "PaperBUniform.SixQuadPentagonFewDistortions": [
+    "PaperBUniform.SixQuadPentagonBridge"
+  ],
+  "PaperBUniform.SixQuadPentagonLenses": [
+    "PaperBUniform.PhysicalCapFrontier",
+    "PaperBUniform.SixHexagonPhysicalLensNumerics",
+    "PaperBUniform.SixQuadPentagonRRegion",
+    "PaperBUniform.ShortFlipPair",
+    "PaperBUniform.SixQuadPentagonBridge",
+    "PaperBUniform.PhysicalActiveDiagonal"
+  ],
+  "PaperBUniform.SixQuadPentagonLowDistortion": [
+    "PaperBUniform.SixQuadPentagonWindowCredit"
+  ],
+  "PaperBUniform.SixQuadPentagonPentagonExposure": [
+    "PaperBUniform.PhysicalRegionFree",
+    "PaperBUniform.SixQuadPentagonDiagonal",
+    "PaperBUniform.SixQuadPentagonTriangleArea",
+    "PaperBCompletion.ActualNontriangularHoleBank"
+  ],
+  "PaperBUniform.SixQuadPentagonRRegion": [
+    "PaperBUniform.SixQuadPentagonWalks",
+    "PaperBUniform.SixSingleQuadrilateralExclusion",
+    "PaperBUniform.ShortDistortionChord",
+    "PaperBCompletion.ActualWholeWalkDartLens",
+    "PaperBCompletion.ActualRegionHoleAdmission",
+    "PaperBCompletion.ActualSparseLocalPricesNumerics",
+    "Mathlib.Analysis.Convex.Jensen"
+  ],
+  "PaperBUniform.SixQuadPentagonScalarWindows": [
+    "PaperBUniform.SixQuadPentagonPentagonExposure",
+    "PaperBCompletion.ActualSparseLocalPricesNumerics",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+  ],
+  "PaperBUniform.SixQuadPentagonTriangleArea": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.SixQuadPentagonWalks",
+    "PaperBUniform.ActualTriangleLoss",
+    "PaperBCompletion.ActualDenseTriangleBudget",
+    "PaperBCompletion.ActualFourDartArea",
+    "PaperBCompletion.ActualThreeDartTriangleMeasure"
+  ],
+  "PaperBUniform.SixQuadPentagonWalkGrid": [
+    "PaperBUniform.SixQuadPentagonCensusGrid"
+  ],
+  "PaperBUniform.SixQuadPentagonWalks": [
+    "PaperBUniform.SixQuadPentagonCensus",
+    "PaperBUniform.SixQuadPentagonWalkGrid",
+    "PaperBUniform.ShortTriangleOrbitAdmission",
+    "PaperBCompletion.ActualOrbitLengthLowerBoundCore"
+  ],
+  "PaperBUniform.SixQuadPentagonWindowCredit": [
+    "Mathlib.Algebra.BigOperators.Field",
+    "PaperBUniform.SixQuadPentagonScalarWindows",
+    "PaperBUniform.SixNineHighDistortionCredit"
+  ],
+  "PaperBUniform.SixSingleQuadrilateralExclusion": [
+    "PaperBUniform.SixDenseFaceCensus",
+    "PaperBCompletion.ActualDenseFacePricesData"
+  ],
+  "PaperBUniform.SparseIntermediatePrices": [
+    "PaperBUniform.Lens081Constants",
+    "PaperBUniform.SparseSixPrice"
+  ],
+  "PaperBUniform.SparsePrices": [
+    "PaperBCompletion.ActualSparseLocalPrices",
+    "PaperBUniform.LocalPriceCases"
+  ],
+  "PaperBUniform.SparseSevenPrice": [
+    "PaperBUniform.SparsePrices"
+  ],
+  "PaperBUniform.SparseSixPrice": [
+    "PaperBUniform.SparsePrices"
+  ],
+  "PaperBUniform.StarPairFunding": [
+    "PaperBUniform.SevenPairCensus"
+  ],
+  "PaperBUniform.StarShortDiskCredit": [
+    "PaperBUniform.StarPairFunding",
+    "PaperBUniform.ShortDistortionCredit",
+    "PaperBUniform.ShortDistortionChord"
+  ],
+  "PaperBUniform.StarShortDiskScalars": [
+    "PaperBUniform.StarShortDiskCredit",
+    "Mathlib.Analysis.Convex.Jensen"
+  ],
+  "PaperBUniform.TriangleAreaTransfer": [
+    "PaperBUniform.TriangleLoss",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv"
+  ],
+  "PaperBUniform.TriangleLoss": [
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity"
+  ],
+  "PaperBUniform.TwoAnchorReflection": [
+    "PaperBCompletion.PairAxisIsometry",
+    "PaperBCompletion.ActualDartRegionInjectiveVertexPlanes"
+  ],
+  "PaperBUniform.UniformFromNine": [
+    "PaperBUniform.UniformFromNineTen",
+    "PaperBUniform.CompleteWheelPanelCertificate",
+    "PaperBUniform.OpenWheelManyTransfer",
+    "PaperBCompletion.ActualShortValence",
+    "PaperBUniform.SixHexagonPrice",
+    "PaperBUniform.SixQuadPentagonLowDistortion",
+    "PaperBUniform.SixQuadPentagonFewDistortions",
+    "PaperBUniform.SixNineIntermediatePrice"
+  ],
+  "PaperBUniform.UniformFromNineTen": [
+    "PaperBUniform.UniformFromSixAndMarkedWheel",
+    "PaperBUniform.SixEightExact"
+  ],
+  "PaperBUniform.UniformFromSixAndMarkedWheel": [
+    "PaperBUniform.RemainingPriceCases",
+    "PaperBUniform.SparseIntermediatePrices",
+    "PaperBUniform.SixSingleQuadrilateralExclusion",
+    "PaperBUniform.MarkedWheelRemainingPrices",
+    "PaperBUniform.SixDistortionPrices"
+  ],
+  "PaperBUniform.VolumeFloors": [
+    "PaperBUniform.ProtectedVolume"
+  ],
+  "PaperBUniform.WheelBearings": [
+    "PaperBCompletion.ActualFiveFanClosure",
+    "PaperBCompletion.ActualSortedWheelEligible",
+    "PaperBUniform.IntermediateCapAccounting",
+    "PaperBUniform.ExactWheelAnchorCensus"
+  ],
+  "PaperBUniform.WheelCreditSubsum": [
+    "PaperBUniform.DiskCreditLowerBounds",
+    "PaperBCompletion.WheelEligiblePairs",
+    "Chain3D.PaperBHubIncome"
+  ],
+  "PaperBUniform.WheelLatitudeGeometry": [
+    "PaperBUniform.SignedLatitudeBand",
+    "PaperBCompletion.ActualDartRightTransportCross",
+    "PaperBCompletion.ActualShortValence",
+    "Mathlib.Analysis.Convex.Function",
+    "Mathlib.Analysis.Convex.Segment"
+  ],
+  "PaperBUniform.WheelSouthBand": [
+    "PaperBUniform.WheelLatitudeGeometry",
+    "PaperBUniform.WheelBearings",
+    "PaperBUniform.CyclicLongitudeInterval"
+  ],
+  "lakefile": [
+    "Lake"
+  ]
+}
