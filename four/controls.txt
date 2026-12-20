@@ -1,0 +1,4 @@
+PASS endpoint cubes, extension cubes, interior minima, integer patches 680 792 45 50
+PASS two sets of 66 polynomial tests
+PASS five analytical selected-row sign changes and 13 integer blocks
+PASS 34 bands, 32 panels, 14 tail cutoffs, joins and strict rounding
