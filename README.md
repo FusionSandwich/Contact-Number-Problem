@@ -8,7 +8,7 @@ $$
 6N-E > 5.261\,N^{2/3}\ \text{(analytical)},\qquad 6N-E > 6.136\,N^{2/3}\ \text{(computer-assisted)}.
 $$
 
-The directory [four](four/README.md) contains the exact programs for the second bound and Lean files that check **conditional arithmetic** for both. Lean does not check the geometry of the current bounds.
+The directory [paper-b-v4.3](paper-b-v4.3/README.md) contains the exact programs and expected transcripts for both bounds. The directory [four](four/README.md) contains Lean files that check **conditional arithmetic** for both. Lean does not check the geometry of the current bounds.
 
 ## Earlier bound
 
