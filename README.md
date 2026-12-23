@@ -2,7 +2,17 @@
 
 Supplementary material for *Contact deficits in finite sphere packings in three dimensions* by Joshua Smandych.
 
-Let $X$ consist of $N$ points in Euclidean three-space with pairwise distances at least one. Let $E$ count unordered pairs at distance one. For every $N\ge 1$, the finite bound is
+Let $X$ consist of $N\ge 2$ points in Euclidean three-space with pairwise distances at least one. Let $E$ count unordered pairs at distance one. The paper proves
+
+$$
+6N-E > 5.261\,N^{2/3}\ \text{(analytical)},\qquad 6N-E > 6.136\,N^{2/3}\ \text{(computer-assisted)}.
+$$
+
+The directory [four](four/README.md) contains the exact programs for the second bound and Lean files that check **conditional arithmetic** for both. Lean does not check the geometry of the current bounds.
+
+## Earlier bound
+
+The rest of this page concerns an earlier and weaker result, which has its own Lean formalization. For every $N\ge 1$,
 
 $$
 6N-E > c_B N^{2/3},\qquad c_B=\frac{(1152\pi)^{1/3}}{2(37807/20000)}=4.060958642955\ldots .
@@ -10,7 +20,7 @@ $$
 
 The [analytical proofs](proofs/analytical.tex) give the finite argument and a separate normal-flux bound. The [review report](docs/paper-b/REVIEW_REPORT.md) maps the results to formal declarations, exact computations and external theorems.
 
-## Lean
+## Lean formalization of the earlier bound
 
 The [strict and weak endpoints](lean/PaperBUniform/UniformFromNine.lean) are
 `Erdos1084.PaperBUniform.uniform_coefficient` and `uniform_coefficient_weak`.
