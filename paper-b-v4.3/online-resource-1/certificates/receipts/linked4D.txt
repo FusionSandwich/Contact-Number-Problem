@@ -1,0 +1,28 @@
+D bands [(10160, 269), (10360, 247), (10514, 224), (10515, 195), (10700, 197), (10900, 213), (11100, 151), (11300, 133), (11500, 112), (11700, 85), (11900, 60), (12000, 42), (12100, 28), (12150, 23), (12200, 18), (12250, 14), (12300, 10), (12350, 9), (12400, 8), (12450, 7), (12500, 6), (12550, 3), (12580, 1), (12600, 0)]
+Fan extensions and upper areas [5, 30] [339829459, 256356665]
+Configurations and triples [42, 2072]
+Neighbour, maps, surviving shells 2 8 1
+Neighbour, maps, surviving shells 3 8 1
+Neighbour, maps, surviving shells 6 8 1
+Neighbour, maps, surviving shells 7 8 1
+Conflict 2 6 squared distance 6 /18
+Conflict 3 7 squared distance 6 /18
+Seam upper dot product 57268437
+p cap square discounted maximum j k i z slots 0 123464370 493947149 493699920 123464363 8 1 2414 2000000 7
+p cap square discounted maximum j k i z slots 4 123582370 494420954 494173100 123582049 8 1 2414 2000000 7
+p cap square discounted maximum j k i z slots 10 123759370 495131661 494882872 123758578 8 1 2414 2000000 7
+p cap square discounted maximum j k i z slots 40 124672370 498685194 498431728 124665835 7 0 3335 -3000000 5
+Limit times 1e9 strictly between 6217691120 6217691121
+Tail 10077696 6092
+Tail 134217728 6150
+Tail 387420489 6165
+Tail 1000000000 6175
+Tail 5159780352 6190
+Tail 512000000000 6207
+Tail 19683000000000 6212
+Tail 1953125000000000 6215
+Tail 134217728000000000 6216
+Fixed target times 1e9, ninth root times 1e6, sufficient N 6216562392 54432823 4195152231361755
+Fixed target times 1e9, ninth root times 1e6, sufficient N 6216672500 57250006 6606627621356382
+Fixed target times 1e9, ninth root times 1e6, sufficient N 6217691120 68220366563 32005634233838735405132612315106272577628232
+PASS D

@@ -1,0 +1,24 @@
+D bands [(10160, 269), (10360, 247), (10514, 224), (10515, 195), (10700, 197), (10900, 213), (11100, 151), (11300, 133), (11500, 112), (11700, 85), (11900, 60), (12000, 42), (12100, 28), (12150, 23), (12200, 18), (12250, 14), (12300, 10), (12350, 9), (12400, 8), (12450, 7), (12500, 6), (12550, 3), (12580, 1), (12600, 0)]
+Neighbour, maps, surviving shells 2 8 1
+Neighbour, maps, surviving shells 3 8 1
+Neighbour, maps, surviving shells 6 8 1
+Neighbour, maps, surviving shells 7 8 1
+Conflict 2 6 squared distance 6 /18
+Conflict 3 7 squared distance 6 /18
+Endpoint, ceiling, checked maximum, j k i 0 123484600 123484570 8 1 2564
+Endpoint, ceiling, checked maximum, j k i 4 123604600 123604339 8 1 2564
+Endpoint, ceiling, checked maximum, j k i 10 123790600 123789613 8 1 2564
+Endpoint, ceiling, checked maximum, j k i 40 124800600 124798036 7 2 2909
+Limit times 1e9 strictly between 6216672500 6216672501
+Tail 10077696 6092
+Tail 134217728 6150
+Tail 387420489 6165
+Tail 1000000000 6175
+Tail 5159780352 6190
+Tail 512000000000 6207
+Tail 19683000000000 6212
+Tail 1953125000000000 6215
+Tail 134217728000000000 6216
+Fixed target times 1e9, ninth root times 1e6, sufficient N 6216562392 173083976 139415726871607211667
+Fixed target times 1e9, ninth root times 1e6, sufficient N 6216672500 72088641932 52577701429950932103974261086294817644571224
+PASS D
