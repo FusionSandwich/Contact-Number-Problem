@@ -1,0 +1,19 @@
+Six contacts, eight short pairs, small distortion: 1.900142984616 < 38003/20000
+Six contacts, eight short pairs, large distortion: 1.873489548800 < 38003/20000
+Six contacts, eight exact pairs with an eligible pair: 1.899414342193 < 38003/20000
+Six contacts, eight exact pairs with no eligible pair: 1.895644180896 < 38003/20000
+Six contacts, nine short pairs with large total distortion: 1.894921943271 < 38003/20000
+Six contacts, no-hub hexagon, two distortions: 1.899542358352 < 38003/20000
+Six contacts, no-hub hexagon, at least three distortions: 1.894034899954 < 38003/20000
+Six contacts, quadrilateral and pentagon, two distortions, both below the breakpoint: 1.893107709211 < 38003/20000
+Six contacts, quadrilateral and pentagon, two distortions, one below the breakpoint: 1.900099208462 < 38003/20000
+Six contacts, quadrilateral and pentagon, two distortions, both above the breakpoint: 1.899685663438 < 38003/20000
+Six contacts, quadrilateral and pentagon, at least three distortions: 1.899719321304 < 38003/20000
+Six contacts, two distortions totaling at least 6/25: 1.895509932137 < 38003/20000
+Seven contacts, marked wheel: 1.898756672314 < 18989/10000
+Seven contacts, global branch: 1.897876681318 < 18989/10000
+Transfer n=38, first-floor weight=1: margin >= 0.000095522916
+Transfer n=38, first-floor weight=11/20: margin >= 0.002004738585
+Transfer n=105/2, first-floor weight=11/20: margin >= 0.000029611076
+Transfer n=105/2, first-floor weight=0: margin >= 0.000025627404
+PASS: unrestricted all-cardinality coefficient in (4.04001429924482384, 4.04001429924482385)

@@ -1,0 +1,242 @@
+{
+  "scope": "Exact numerical/certificate checks; analytical geometry reviewed separately",
+  "controls": [
+    {
+      "name": "omitted_global",
+      "rejected": true,
+      "reason": "Missing or duplicate global/marked row"
+    },
+    {
+      "name": "duplicate_global",
+      "rejected": true,
+      "reason": "Missing or duplicate global/marked row"
+    },
+    {
+      "name": "omitted_facial_row",
+      "rejected": true,
+      "reason": "Missing/duplicate degree-shape row"
+    },
+    {
+      "name": "short_coordinate",
+      "rejected": true,
+      "reason": "Coordinate vectors do not match face shape"
+    },
+    {
+      "name": "wrong_target",
+      "rejected": true,
+      "reason": "Wrong common B"
+    },
+    {
+      "name": "negative_multiplier",
+      "rejected": true,
+      "reason": "Invalid shared multiplier"
+    },
+    {
+      "name": "false_empty_product",
+      "rejected": true,
+      "reason": "False empty product"
+    },
+    {
+      "name": "missing_piece_product",
+      "rejected": true,
+      "reason": "Piece products missing"
+    },
+    {
+      "name": "unpaid_endpoint_with_valid_bill",
+      "rejected": true,
+      "reason": "Unpaid actual endpoint (7, (4,), 'affine', Fraction(8, 5))"
+    },
+    {
+      "name": "gap_in_piece_cover",
+      "rejected": true,
+      "reason": "Gap in piece coverage"
+    },
+    {
+      "name": "wrong_envelope_slope",
+      "rejected": true,
+      "reason": "Slope/sign"
+    },
+    {
+      "name": "zero_denominator",
+      "rejected": true
+    },
+    {
+      "name": "negative_square_root",
+      "rejected": true
+    },
+    {
+      "name": "acos_outside_domain",
+      "rejected": true
+    },
+    {
+      "name": "optimized_scalar",
+      "rejected": true,
+      "exit_code": 1
+    },
+    {
+      "name": "optimized_native",
+      "rejected": true,
+      "exit_code": 1
+    }
+  ],
+  "scalar": {
+    "status": "PASS_ACTUAL_FORMULA_TO_SCALAR_CERTIFICATES",
+    "scope": "Ordinary analytical admission plus exact outward arithmetic; no Lean bridge claimed.",
+    "source_certificate_sha256": "5546d21af29869fb89216e192c30828c11dc5b7b96a67f51d8748d621fc5fe77",
+    "coefficient_checks": 8,
+    "facial_rows": 35,
+    "piece_products": 136,
+    "endpoint_checks_with_multiplicity": 652,
+    "global_and_marked_rows": 6,
+    "largest_nonmarked_facial_price_upper_fraction": "189353820916353999529/100000000000000000000",
+    "disconnected_degree11_quad_free_interval": [
+      "0.958833819243636815",
+      "0.958833819243636816"
+    ],
+    "isolated_cap_interval": [
+      "1.152985986532130094",
+      "1.152985986532130095"
+    ],
+    "B": "19026161/10000000",
+    "beta": "189/4000",
+    "geometry_proof": "GRAPH_AND_FACE_ADMISSION.tex and triangle_quad/TRIANGLE_QUAD_PROOFS.tex",
+    "geometry_inferred_from_scalar_pass": false
+  },
+  "coefficient": {
+    "lower": "4034777783447775947286097/1000000000000000000000000",
+    "upper": "2017388891723887973643049/500000000000000000000000",
+    "exact_cubing_pass": true
+  },
+  "wheel": {
+    "status": "PASS_EXACT_SCALAR_GATES_ONLY",
+    "count": 41,
+    "gates": [
+      "theta_lower",
+      "theta_upper",
+      "weak_rim_angle_lower",
+      "largest_rim_angle_upper",
+      "spoke_normal_angle_upper",
+      "spoke_rim_angle_upper",
+      "all_rims_contact_cannot_close",
+      "two_weak_rims_cannot_close",
+      "incident_weak_spoke_rim_cannot_close",
+      "nonincident_weak_spoke_rim_cannot_close",
+      "four_theta_identity",
+      "one_rim_product",
+      "one_rim_squared_length",
+      "all_distorted_short_pairs_are_eligible",
+      "five_common_contacts_excluded_at_split",
+      "disk_area_monotonicity_domain",
+      "disk_32/27_sqrt_upper",
+      "disk_32/27_second_sqrt_upper",
+      "disk_32/27_cos_upper_le_one",
+      "disk_32/27_area_floor",
+      "disk_5/4_sqrt_upper",
+      "disk_5/4_second_sqrt_upper",
+      "disk_5/4_cos_upper_le_one",
+      "disk_5/4_area_floor",
+      "disk_4/3_sqrt_upper",
+      "disk_4/3_second_sqrt_upper",
+      "disk_4/3_cos_upper_le_one",
+      "disk_4/3_area_floor",
+      "disk_256/225_sqrt_upper",
+      "disk_256/225_second_sqrt_upper",
+      "disk_256/225_cos_upper_le_one",
+      "disk_256/225_area_floor",
+      "tight_disk_floor_equals_twice_beta",
+      "small_pair_full_beta",
+      "small_pair_strong_floor",
+      "small_pair_ordinary_floor",
+      "two_distortion_income",
+      "three_distortion_income",
+      "strong_floor_is_increment",
+      "twenty_distinct_directed_slots",
+      "counterfeit_beta_rejected"
+    ],
+    "beta": "3551321/80000000",
+    "external_premises": [
+      "3.14 < pi < 22/7",
+      "3.14159265358979323846 < pi",
+      "C6(z) <= cos(z) <= C8(z) for z>=0"
+    ],
+    "not_certified": [
+      "actual embedding admission",
+      "global P*",
+      "the whole analytic proof",
+      "a transcendental price interval"
+    ]
+  },
+  "native": {
+    "status": "PASS_EXACT_NATIVE_SIX",
+    "grid_n": 64,
+    "results": [
+      {
+        "star": "FCC",
+        "grid_n": 64,
+        "cells": 24576,
+        "subsets": 924,
+        "maximiser": [
+          0,
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "uncovered_fixed_integer": "490826474328408439149519078532197263957329880404069703332561324785412368050792",
+        "dyadic_scale_exponent": 256,
+        "price_upper_fraction": "1545829166990500239175041120213339935009754501276654644784476467315654891141079528261989/868440669279871465676782387565159308899524884992304230295931880059348472299520000000000",
+        "price_upper_decimal_outward": "1.780005499135",
+        "threshold": "1811/1000",
+        "exact_threshold_pass": true,
+        "below_grid_bound_17_over_10_rejected": true
+      },
+      {
+        "star": "HCP",
+        "grid_n": 64,
+        "cells": 24576,
+        "subsets": 924,
+        "maximiser": [
+          0,
+          4,
+          5,
+          6,
+          8,
+          11
+        ],
+        "uncovered_fixed_integer": "490848565042628024649621749653174499332246704844306557359243995527702120774870",
+        "dyadic_scale_exponent": 256,
+        "price_upper_fraction": "412239664106160588476300039351749977265219869274897721464540669110838900018244197694269/231584178474632390847141970017375815706539969331281128078915168015826259279872000000000",
+        "price_upper_decimal_outward": "1.780085612159",
+        "threshold": "1811/1000",
+        "exact_threshold_pass": true,
+        "below_grid_bound_17_over_10_rejected": true
+      }
+    ],
+    "malformed_ray_rejected": true,
+    "source_sha256": {
+      "verify_native_six_exact.py": "3e090e93f9477a6f8821a0011e4515ac07140a61451d1696448a346c8c827bf7",
+      "code/pb_native6.py": "956dc16119052a88d5942f1a206801f31f7745a5496109a817e0739496315933",
+      "code/pb_interval.py": "2a7e167c177fa60720edd355c2f4bf741f8797469d895d609880570757c1bf83"
+    },
+    "scope": "Exact geometric-grid certificate; analytical coverage argument remains in manuscript"
+  },
+  "source_sha256": {
+    "certificates/face_duals_20261115.json": "5546d21af29869fb89216e192c30828c11dc5b7b96a67f51d8748d621fc5fe77",
+    "verify_actual_scalar_admission.py": "d7f1959901d8efb3a3b84c35aff3c688ef97239e3176c736a01c7359ad4db98e",
+    "verify_native_six_exact.py": "3e090e93f9477a6f8821a0011e4515ac07140a61451d1696448a346c8c827bf7",
+    "referee_checks.py": "72f8950eb40187e3bf600619c1b6eefef93dc8d964c8aff877c732849bc7761c",
+    "code/emit_face_duals_20261115.py": "c116f9cd5ef9513c38f214de326af2d0dcff7ddd5ee59974b2d12a0e674a155a",
+    "code/pb_best_candidate.py": "3d261dca9f1d582a3291b5a1f0470635b6d86f4b8c67af829bcae091b18dcec1",
+    "code/pb_degree11.py": "39a2b9aea8255208d5567f3e0779b703ccde2ca27a7fc20a86cb0e85cca817b1",
+    "code/pb_geometry.py": "b4d7d47d3ac6f4b017f0f98991e632cd5d82ad1dfc398457aad55fcdb38630e1",
+    "code/pb_interval.py": "2a7e167c177fa60720edd355c2f4bf741f8797469d895d609880570757c1bf83",
+    "code/pb_native6.py": "956dc16119052a88d5942f1a206801f31f7745a5496109a817e0739496315933",
+    "code/pb_rows.py": "535ba8c5780992e7704d5c2bc4c1d74d49f0db44886276fa8c01a71883137e42",
+    "code/pb_transfer.py": "bd49ab4a02e6ede9d22b84bb6ca6f7f0c2dae3ba79a8856106174556d856d052",
+    "code/pb_wheel.py": "f729e57b53203c67dca62b84476c751c58fa42be69e808fc1755a6b1d3c75522",
+    "wheel/verify_wheel_gates.py": "3c1bfe0232abf76a12fe8579e74a6aedf474d434a74ec8719343085ee72d7b18"
+  },
+  "status": "PASS_REFEREE_EXACT_CHECKS",
+  "negative_control_count": 16
+}

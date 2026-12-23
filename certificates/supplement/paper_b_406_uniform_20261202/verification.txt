@@ -1,0 +1,22 @@
+Complete wheel with at least two distortions: 1.890125000001 < 37807/20000
+Open wheel with at least two distortions: 1.889727104985 < 37807/20000
+Complete wheel with one distorted rim: 1.886976888539 < 37807/20000
+Open wheel with one distorted spoke: 1.887433932731 < 37807/20000
+Nine short edges with .35 <= W <= .38: 1.890334771154 < 37807/20000
+Nine short edges with W >= .38: 1.888807880878 < 37807/20000
+Quadrilateral and pentagon, at least three distortions: 1.890027919295 < 37807/20000
+Quadrilateral and pentagon, two distortions with W < .18: 1.888647216562 < 37807/20000
+Two distortions with W >= .18: 1.888602132053 < 37807/20000
+Marked wheel, one distortion and two exact outside edges: 1.889153100290 < 189/100
+One wheel distortion and one outside distortion: 1.889377635975 < 189/100
+At least two distortions, exact spokes: 1.885283028722 < 189/100
+A spoke distortion at most .02: 1.888147606244 < 189/100
+A spoke distortion at least .02: 1.885293305782 < 189/100
+Eleven contacts, rim opposite a triangle: 1.882297317268 < 2353/1250
+Eleven contacts, rim opposite a quadrilateral: 1.882297317268 < 2353/1250
+Eleven contacts, rim opposite a hexagon: 1.881863884010 < 2353/1250
+Transfer n=38, first-floor weight=1: margin >= 0.000095522916
+Transfer n=38, first-floor weight=11/20: margin >= 0.003017708180
+Transfer n=46, first-floor weight=11/20: margin >= 0.001786954872
+Transfer n=46, first-floor weight=0: margin >= 0.000257049928
+PASS: unrestricted all-cardinality coefficient in (4.06095864295503585394, 4.06095864295503585395)

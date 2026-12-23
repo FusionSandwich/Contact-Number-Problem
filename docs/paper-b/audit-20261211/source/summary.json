@@ -1,0 +1,108 @@
+{
+  "timestamp_utc": "2026-12-11T22:18:38.931928+00:00",
+  "old": "dec3/lean",
+  "new": "lean",
+  "files_old": 557,
+  "files_new": 558,
+  "added": [
+    "EndpointAudit.lean"
+  ],
+  "removed": [],
+  "selftests": [
+    {
+      "name": "same theorem name altered conclusion",
+      "passed": true
+    },
+    {
+      "name": "same theorem name added hypothesis",
+      "passed": true
+    },
+    {
+      "name": "changed def RHS",
+      "passed": true
+    },
+    {
+      "name": "changed structure field",
+      "passed": true
+    },
+    {
+      "name": "proof body intentionally excluded",
+      "passed": true
+    },
+    {
+      "name": "nested comments intentionally excluded",
+      "passed": true
+    },
+    {
+      "name": "string content retained",
+      "passed": true
+    },
+    {
+      "name": "section hypothesis retained",
+      "passed": true
+    },
+    {
+      "name": "anonymous example header",
+      "passed": true
+    },
+    {
+      "name": "where definition body",
+      "passed": true
+    },
+    {
+      "name": "indented theorem after other theorem",
+      "passed": true
+    },
+    {
+      "name": "attributed theorem header",
+      "passed": true
+    },
+    {
+      "name": "unicode subtype delimiters and ignored proof",
+      "passed": true
+    }
+  ],
+  "raw_changed_files": 197,
+  "declaration_counts": {
+    "old:context": 6174,
+    "old:theorem": 3556,
+    "old:inductive": 4,
+    "old:def": 800,
+    "old:abbrev": 61,
+    "old:instance": 16,
+    "old:structure": 12,
+    "new:context": 6210,
+    "new:theorem": 3560,
+    "new:inductive": 4,
+    "new:def": 800,
+    "new:abbrev": 61,
+    "new:instance": 16,
+    "new:example": 3,
+    "new:structure": 12
+  },
+  "declaration_deltas": 65,
+  "context_deltas": 0,
+  "forbidden_hits": 5,
+  "active_forbidden_hits": 0,
+  "set_option_occurrences": 324,
+  "indented_candidates": 10,
+  "discovery": {
+    "roots": [
+      "Chain3D",
+      "PaperBCompletion",
+      "PaperBSplitWheel",
+      "PaperBUniform"
+    ],
+    "covered_count": 556,
+    "uncovered": [
+      "EndpointAudit"
+    ],
+    "endpoint_local_closure_count": 555,
+    "endpoint_closure_uncovered": [
+      "EndpointAudit"
+    ],
+    "unknown_imports": [],
+    "lakefile_identical": true,
+    "lakefile_normalized_identical": true
+  }
+}

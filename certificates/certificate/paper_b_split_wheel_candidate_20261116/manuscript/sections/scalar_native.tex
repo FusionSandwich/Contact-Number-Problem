@@ -1,0 +1,260 @@
+\section{From actual faces to the finite certificates}\label{sec:scalar}
+Use $H$ and the clipped function $\Phi$ of Section~\ref{sec:caps}.
+Every application below has argument strictly below $4\pi$.
+Lemma~\ref{lem:inverse} proves the increasing convex behaviour on that
+domain. Since $\Phi$ is zero on $(-\infty,f_0]$,
+$\Phi(\max(0,f))=\Phi(f)$ for every $f<4\pi$.
+
+\subsection{Actual face bounds and one shared budget}
+By Lemma~\ref{lem:lens}, the lens lies below its endpoint chord:
+$L(\ell)\le L_0(t-\ell)/(t-s)$. For a face walk of length $m$, write
+$P=\sum_j\ell_j$. Its edges have lengths in $[s,t)$, so $P\ge ms$.
+For completeness, this comparison also follows directly from spherical
+neighbourhood isoperimetry~\cite{LevyNotes}, without assuming a simple
+boundary curve. If an open set $G\subset S^2$ has frontier covered by
+finitely many minor arcs of total length $P$, subdivide those arcs at
+their endpoints and crossings, and complete their supporting great
+circles to a finite cell arrangement, identifying coincident circles
+and treating zero-length arcs as vertices. Let $G_h$ denote the
+geodesic $h$-neighbourhood of $G$. Membership in $G$ is constant
+on each open two-cell. Outside the given arcs, the two cells adjacent
+to a subdivided edge have the same membership. Along a covered edge,
+at most one adjacent side contributes positive area to $G_h\setminus G$;
+if both sides belong to $G$, a possible omitted slit has zero area.
+The area of a one-sided strip of length $\ell$ and width $h$ is at
+most $\ell\sin h$, apart from $O(h^2)$ contributions near the finitely
+many vertices. Consequently
+\[
+ \limsup_{h\downarrow0}\frac{\sigma(G_h)-\sigma(G)}h\le P.
+\]
+The neighbourhood theorem bounds the same quotient below, in the
+limit, by $H(\sigma(G))$, the boundary length of a cap of area
+$\sigma(G)$. The cases of area zero or $4\pi$ are immediate.
+Overlaps and repeated arcs only increase $P$. In particular a facial
+walk may count a slit twice; $P\ge H(A)$ holds for every actual walk,
+including major faces.
+Thus, writing $\lambda=L_0/[2(t-s)]$ and using the exact facial identity,
+\[
+ f_F\le F_m(A)=\gamma A-(m-2)\pi(1-\gamma)
+       +\lambda\{mt-\max(ms,H(A))\}. \tag{F}
+\]
+Indeed its lens term is at most $\lambda(mt-P)$, and
+$P\ge\max(ms,H(A))$. This proves (F) for every actual facial walk.
+Since $f_F\ge0$, the simpler affine envelope gives the floor
+\[
+ A\ge\max\!\left(0,
+ \frac{(m-2)\pi(1-\gamma)-mL_0/2}{\gamma}\right).
+\]
+For $m=4$ strengthen it to $2A_{\rm iso}$ by the preceding theorem.
+
+For a facial length list $(m_i)$ the joint triangle argument gives
+the single budget
+\[
+ \sum_i A_i\le4\pi-TT_{\min}-Ih(\eta),\quad
+ T=2d-4-\sum_i(m_i-2),\quad I=\max(0,d-\sum_i m_i).
+ \tag{B}
+\]
+No independent copy of this budget is used for different faces.
+
+\begin{lemma}[Shared affine certificate]\label{lem:dual}
+Let $\psi_i$ be convex on $[l_i,u_i]$.
+If $q\ge0$, $\psi_i(l_i)\le ql_i+c_i$,
+$\psi_i(u_i)\le qu_i+c_i$, and $q b+\sum c_i\le t_0$,
+then $\sum\psi_i(A_i)\le t_0$ whenever
+$A_i\in[l_i,u_i]$ and $\sum A_i\le b$.
+\end{lemma}
+\begin{proof}
+Jensen bounds $\psi_i(A_i)$ by $qA_i+c_i$. Sum and use $q\ge0$.
+This includes corners with unused budget and allows negative
+intercepts. No coordinatewise monotonicity or saturation is assumed.
+\end{proof}
+
+For transparency, the machine data use rational envelopes
+\[
+ \widehat F_m(A)=gA+C-kH(A),\quad
+ g\ge\gamma,\ k\ge0.
+\]
+Both affine and curved formulas are global upper envelopes of (F).
+For the affine formula $k=0$ and
+$C\ge-(m-2)\pi(1-\gamma)+mL_0/2$.
+For the curved formula $k\le\lambda$ and
+$C\ge-(m-2)\pi(1-\gamma)+\lambda mt$.
+These componentwise comparisons are valid for $A\ge0$ and $H(A)\ge0$.
+Every chosen rational interval can therefore use its specified
+envelope; its cut need not coincide with a transcendental kink.
+Since $-kH$ is convex, so is $\max(0,\widehat F_m)$.
+On each certificate piece the two endpoint image bounds are at most
+$12<4\pi$, and convexity gives that bound on the whole piece.
+The increasing convex function of Lemma~\ref{lem:inverse} can therefore
+be composed with this envelope: $\Phi(\max(0,\widehat F_m(A)))$ is convex.
+This argument never crosses the saturation endpoint $4\pi$.
+
+To make the passage from geometry to a row explicit, let $H_F$ be the
+$\alpha$-free set in a face of a connected short graph. Triangular faces
+have no such directions by Lemma~\ref{lem:embed}; all graph edges are
+$R$-covered and hence $\alpha$-covered. Up to area-zero graph boundaries,
+\begin{equation}\label{eq:actual-to-row}
+ A_{\rm con}(y)
+ =r^2\sum_{\text{nontriangular }F}\sigma(H_F)
+ \le r^2\sum_i\Phi\bigl(\max(0,\widehat F_{m_i}(A_i))\bigr).
+\end{equation}
+The shared affine certificate bounds this one sum using the single
+budget (B), not separate copies of that budget for its coordinates.
+The constants in (B) are matched exactly: for
+$\eta=2\pi-5t$, $\cos(t+\eta)=17/81$ and
+$\sin(t+\eta)=56\sqrt2/81$, whence
+$h(\eta)=2\arctan(14\sqrt2/65)-T_{\min}$, the formula used by the checker.
+
+The complete nontriangular length lists are the partitions of the face
+defect $k$ after adding three to each part:
+\[
+\begin{array}{c|l}
+k&\text{length lists}\\\hline
+1&(4)\\
+2&(5),\ (4,4)\\
+3&(6),\ (5,4),\ (4,4,4)\\
+4&(7),\ (6,4),\ (5,5),\ (5,4,4),\ (4,4,4,4).
+\end{array}
+\]
+Degrees seven through ten require the first six lists, and degree eleven
+requires all eleven: there are $4\cdot6+11=35$ rows. In a global branch,
+inclusion--exclusion and $L(\ell)\le L_0$ give directly
+\[
+ G_R\le4\pi-dC_R+eL_0,\qquad
+ A_{\rm con}(y)\le r^2\Phi(4\pi-dC_R+eL_0).
+\]
+Use $e\le3d-10$ for $d\le10$ and $e\le3d-11$ for $d=11$.
+These five global arguments and the improved marked argument below are
+strictly less than $4\pi$, as checked by their rational enclosures.
+
+The supplied verifier checks outward enclosures of every constant
+in the actual formulas, every area floor and shared budget, and the
+endpoint inequalities in Lemma~\ref{lem:dual}. It checks all 35
+facial rows, all 136 interval products and 652 endpoint occurrences,
+as well as five global rows and the improved marked row.
+Individual ceilings are derived from the same budget and the other
+floors. Piece coverage and exact row identities are checked explicitly.
+Table~\ref{tab:prices} gives outward upper bounds for the physical price
+divided by $12-d$. Every unmarked entry is strictly below $B$.
+The generic $(7,(6))$ row is included for coverage but is not used at
+price $B$; that genuine geometric branch is paid by the marked estimate.
+\begin{table}[ht]
+\caption{Certified upper prices. The degree-seven facial column omits its
+marked hexagon. Displayed decimals are rounded upwards from exact rational
+bills.}\label{tab:prices}
+\centering
+\begin{tabular}{cccc}
+\toprule
+$d$&Global branch&Largest unmarked facial price&Facial list\\
+\midrule
+7&1.900522123&1.885154452&$(5)$\\
+8&1.862519740&1.873009744&$(6)$\\
+9&1.832563378&1.822823521&$(6)$\\
+10&1.832551132&1.787078658&$(6)$\\
+11&1.848560148&1.893538210&$(4,6)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the marked degree-seven one-hexagon case the wheel theorem
+gives global free-area cap
+\[
+ G_*=4\pi-7C_R+11L_0+L(\arccos(11/27)).
+\]
+For $o\in M_2$, the actual-formula verifier proves
+\[
+ r^2\Phi(G_*)\le9.56033040420432577121
+             <5B+\beta_2=9.5603305. \tag{M2}
+\]
+
+For $o\in M_1$, let $T$ be the fan triangle containing the unique
+distorted rim edge. Its other two edges are contacts. Its side lengths
+are $s,s,\arccos(11/27)$, and its area is
+$E_*=2\arctan(14\sqrt2/65)$. The facial identity gives the $R$-free
+area of $T$ as
+\[
+ f_* =\gamma E_*-\pi(1-\gamma)+L_0+
+       \tfrac12L(\arccos(11/27))>\frac{59}{20000}. \tag{T}
+\]
+Indeed $T$ is a genuine minor triangular face with distinct vertices.
+Let $H$ be the full $\alpha$-free set. Every short edge lies in the
+open $R$-caps of its endpoints, and every triangular face is
+$\alpha$-covered. Thus $H$ lies in the unique nontriangular face $F$.
+For $p\in H$ and $d(p,q)<\varepsilon$, every point $z$ on a minimizing
+geodesic from $p$ to $q$ satisfies
+$d(z,u)>\alpha-\varepsilon=R$ for every contact direction $u$.
+The path avoids the short graph and stays in its complementary
+component $F$. Therefore the open $\varepsilon$-neighbourhood of $H$
+is disjoint from the $R$-free part of $T$. Its area is at most
+$G_*-f_*$. Spherical neighbourhood isoperimetry and exact interval
+arithmetic give
+\[
+ A_{\rm con}(o)\le r^2\Phi(G_*-f_*)
+ <9.553434849474<5B+\beta=9.5574720125. \tag{M1}
+\]
+The finite interval checks for (T), (M1), and (M2) are included in
+\texttt{verify\_split\_wheel.py}.
+
+Thus, using the partition $M=M_1\sqcup M_2$ of the genuine marked
+centres, the admitted degree-seven through eleven cases satisfy
+\[
+ A_{\rm con}(y)\le B(12-d_Y(y))+
+ \beta\mathbf1_{M_1}(y)+\beta_2\mathbf1_{M_2}(y). \tag{P}
+\]
+Here $A_{\rm con}$ is actual contact-only physical area.
+The definition of $M$ is geometric, namely the actual connected
+degree-seven branch with one hexagonal face; its partition uses the
+number of distortions of the chosen wheel, not a funding predicate.
+
+\subsection{Native degree six}
+At a protected residual degree-six site, the six actual directions
+are a subset of one of the two recognized original native shells.
+An orthogonal transformation preserves spherical measure and every cap
+condition. The shells in Lemma~\ref{lem:nativecell}, divided by two,
+are exactly the coordinate lists used by the checker. Enumerating their
+six-subsets therefore covers every possible residual shell here; no
+assumption about a general degree-six site is made.
+The following finite algorithm certifies, for every such subset,
+\[
+ r^2\sigma(\hbox{$\alpha$-uncovered directions})<6(1811/1000)<6B.
+ \tag{N6}
+\]
+Each cube face is parametrized by $q=(\pm n,x,y)$, with
+$x,y\in[-n,n]$, and radially projected to the sphere.
+Subdivide into squares of side two, so there are $6n^2$ cells.
+The cap condition is $\langle u,q\rangle\ge\|q\|/r$.
+This is a convex cone; if the four square corners satisfy it,
+the entire projected cell is covered by that ray's cap.
+
+Exact algebraic ray coordinates are enclosed in signed dyadic intervals.
+The corner dot product is bounded below, with every coordinate sign
+accounted for. Squaring is used only after positivity has been checked.
+The area Jacobian is $n/(n^2+x^2+y^2)^{3/2}$, so a cell has area at most
+$4n/D_{\min}^{3/2}$. These quantities have outward rational bounds.
+
+Give each cell the mask of the twelve rays guaranteed to cover it,
+and add its area upper bound to that mask's bin. For a selected
+six-subset $S$, only masks disjoint from $S$ may contribute uncovered
+area. The subset-zeta transform sums exactly those bins, since
+$M\cap S=\varnothing$ is equivalent to $M\subseteq S^c$.
+All $\binom{12}{6}=924$ subsets of each shell are tested.
+A fresh $n=64$ certificate proves (N6) with exact rational arithmetic;
+the source-bound receipt retains the exact dyadic area maxima and rational
+prices. Their outward decimal upper prices are $1.780005499135$ for FCC
+and $1.780085612159$ for HCP, each below $1811/1000$.
+The separate historical floating-point diagnostics are not used as enclosures.
+This grid has 24,576 cells per shell and suffices, so a finer
+historical grid is unnecessary for the theorem.
+
+\subsection{Degree twelve}
+Suppose a direction $w$ were contact-free at a site with twelve
+unit contact rays $u$. Then $w\cdot u\le1/r$.
+Put $a=2/r\in(1,63/50)$. The twelve rays and $aw$ form an auxiliary
+unit-separated set, since
+$\|aw-u\|^2\ge a^2+1-2a/r=1$.
+Input (H1) assigns total weight twelve to the rays and a strictly
+positive additional weight to $aw$, a contradiction.
+Thus contact-only area at degree twelve is zero. No native
+classification is used in this covering argument.
+Combining this case, (N6), and (P) completes the actual local prices
+on every protected residual.

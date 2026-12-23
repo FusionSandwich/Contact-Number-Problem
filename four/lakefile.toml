@@ -1,0 +1,6 @@
+name = "PaperBTransfers"
+defaultTargets = ["PaperBTransfers"]
+
+[[lean_lib]]
+name = "PaperBTransfers"
+roots = ["PaperBTransfers", "Patches"]

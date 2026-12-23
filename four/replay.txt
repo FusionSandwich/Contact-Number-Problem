@@ -1,0 +1,10 @@
+PASS normal check base
+PASS normal refine D C
+PASS normal profile3 D C
+PASS normal linked4 D C
+PASS normal linked5 D C
+PASS ['-O'] check base
+PASS ['-O'] refine D C
+PASS ['-O'] profile3 D C
+PASS ['-O'] linked4 D C
+PASS ['-O'] linked5 D C

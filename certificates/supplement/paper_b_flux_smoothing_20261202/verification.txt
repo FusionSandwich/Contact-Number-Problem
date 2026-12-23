@@ -1,0 +1,7 @@
+Leading coefficient in (4.32781863017691916350, 4.32781863017691916351)
+Strict coefficient 4.06 for N >= 420^3 = 74088000, with ell=27
+Strict coefficient 4.10 for N >= 590^3 = 205379000, with ell=32
+Strict coefficient 4.20 for N >= 1950^3 = 7414875000, with ell=58
+Strict coefficient 4.25 for N >= 5400^3 = 157464000000, with ell=97
+Strict coefficient 4.30 for N >= 43000^3 = 79507000000000, with ell=274
+Price threshold for coefficient 6 in (1.27943886178500867108, 1.27943886178500867109)

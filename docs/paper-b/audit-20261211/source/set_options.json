@@ -1,0 +1,1946 @@
+[
+  {
+    "file": "Chain3D/PaperBCircleCertificate.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000 in"
+  },
+  {
+    "file": "Chain3D/PaperBFaceShapeAdmission.lean",
+    "line": 48,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000 in"
+  },
+  {
+    "file": "PaperBCompletion/ActualArctanLowerNineteen.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualAuxiliaryTraceCapCone.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualAuxiliaryTraceCapLocal.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualAuxiliaryTraceCapRegions.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualConeClipEmitterCore.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualConeClipEmitterCore.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualConeClippingCore.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ActualConeClippingCore.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualConeClippingZero.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ActualConeClippingZero.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualConnectedEdgeDeficit.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualCornerReserveNumerics.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveArcHalfspaces.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveArcHalfspaces.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveAssembly.lean",
+    "line": 16,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveAssembly.lean",
+    "line": 17,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveBoundaryConforming.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveBoundaryConforming.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveBoundaryCuts.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveBoundaryCuts.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveCommonFacesLinear.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveCommonFacesLinear.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveCrossParent.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveCrossParent.lean",
+    "line": 15,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveExposedFaces.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveExposedFaces.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveFaceSupport.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveFaceSupport.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveInitialConforming.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveInitialConforming.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveInitialMesh.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveInitialMesh.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshIteration.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshIteration.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshKeys.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshKeys.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshOriginalVertices.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshOriginalVertices.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshSkeleton.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshSkeleton.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshStep.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveMeshStep.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveOriginalArcPlanes.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveOriginalArcPlanes.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveOriginalArcSubcomplex.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveOriginalArcSubcomplex.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectivePairCuts.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectivePairCuts.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveRefinementStep.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveRefinementStep.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveRestrictedFaces.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveRestrictedFaces.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveTraceSubcomplex.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDartRegionInjectiveTraceSubcomplex.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseBudgetNumerics.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 4000000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseFacePricesData.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseFacePricesMain.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseFacePricesRows.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseOrbitShapes.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseRowAdmission.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseSharedRationalBudget.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 4000000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleBudget.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleBudget.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleCounts.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleCounts.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleGoodVertices.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleGoodVertices.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleJoint.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTriangleJoint.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTrianglePayment.lean",
+    "line": 16,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDenseTrianglePayment.lean",
+    "line": 17,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualDisconnectedElevenArea.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDisconnectedElevenExclusion.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDisconnectedShortGraphBounds.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualDisconnectedShortGraphBounds.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualFaceAreaFloorNumerics.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFaceEnvelopeConstants.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFaceEnvelopeIntercepts.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartArea.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartArea.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartCornerBank.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartCornerBank.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartCycle.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartCycle.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartCyclicAngles.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartCyclicAngles.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartDiagonal.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartDiagonal.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartDistinct.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartDistinct.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartMinorArea.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartMinorArea.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartOrbitEnumeration.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartOrbitEnumeration.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartPeriod.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartPeriod.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartPlanarAngles.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartQuadAngles.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartQuadAngles.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartQuadGirard.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartQuadGirard.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartRotation.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartRotation.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartTriangleExclusion.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualFourDartTriangleExclusion.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualIsolatedCapException.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualIsolatedCapFace.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualIsolatedCapGeometry.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualIsolatedCapNumerics.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualIsolatedCapOrbitShape.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualIsolatedCapRestriction.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMarkedGlobalLens.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMarkedGlobalLens.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMarkedHexagonHub.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxCellTopology.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxCellTopology.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxComponents.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxComponents.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxDual.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxDual.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxDualVertexLink.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxDualVertexLink.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxEdges.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxEdges.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxFreeFacets.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxFreeFacets.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxPointLabels.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxPointLabels.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxRegionSurjective.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualMeshAuxRegionSurjective.lean",
+    "line": 15,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualNontriangularHoleBank.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualOrbitLengthLowerBound.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualOrbitLengthLowerBound.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualOrbitLengthLowerBoundCore.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualOrbitLengthLowerBoundCore.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualPlaneEdgeCut.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ActualPlaneEdgeCut.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 2048"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplit.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplit.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitConforming.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 700000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitConforming.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitConformingCore.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitConformingCore.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitConformingDistinct.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 700000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitConformingDistinct.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitEmitter.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 700000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitEmitter.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitGeometry.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitGeometry.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitLinear.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitLinear.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitSignedVertices.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 700000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitSignedVertices.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitSphere.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitSphere.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitVertices.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 700000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperConeSplitVertices.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperTriangleCapWedge.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperTriangleCornerCap.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualProperTriangleCornerCapCanonical.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRationalFaceAreaFloors.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRationalFaceEnvelopes.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionAuxCellEquality.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionAuxCellEquality.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalAuxiliaryCornerBank.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalAuxiliaryCornerBank.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalBoundaryIncidence.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalBoundaryIncidence.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalCornerBank.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalCornerBank.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalCounts.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalCounts.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalEulerEquality.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalEulerEquality.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalGirard.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalGirard.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalGirardAngles.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalGirardAngles.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeasure.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeasure.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshConnected.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshConnected.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshData.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshData.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshEndpoints.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshEndpoints.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshRank.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalMeshRank.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalWeightedSubdivisionCorners.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalWeightedSubdivisionCorners.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalWeightedSubdivisionEdges.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRegionalWeightedSubdivisionEdges.lean",
+    "line": 15,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRightCrossOrientation.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRightCrossOrientation.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualRightCrossOrientationCore.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ActualRightCrossOrientationCore.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualShortComponentCounts.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualShortComponentCounts.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualShortComponentDeficit.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualSmallCapCornerBank.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualSmallCapSectorCoverage.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualSmallCapSectors.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/ActualSortedNontriangularFaces.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualSortedNontriangularFaces.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualStrictArcSideLabelsMidpoint.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualStrictArcSideLabelsNormal.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualThreeDartTrianglePeriod.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxRecDepth 8192"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceAuxiliaryRank.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceMeshEdgeHalfRegions.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceMeshEdgeHalfRegions.lean",
+    "line": 15,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionArcCount.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionArcEdges.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionConsecutive.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionEdgeParts.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 700000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionEdgeParts.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionOrder.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionStrictEdge.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualTraceSubdivisionVertexParts.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkCoarseLens.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkDartLens.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkFreeArea.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkGaussBonnet.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkGaussBonnet.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkLensPerimeter.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkWeights.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ActualWholeWalkWeights.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/AllTriangularOrbitDegree.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/AllTriangularOrbitDegree.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteDualComponentRank.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAngleCounting.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAngles.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAngles.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAnglesNeighborhood.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAnglesNeighborhood.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAnglesNullity.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAnglesNullity.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAnglesSupport.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAnglesSupport.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshAuxiliaryRank.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshCommonFace.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshDualEndpoints.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeCounting.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeCounting.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeCountingCore.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeCountingCore.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeExistence.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeHalfCaps.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeHalfCaps.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeIncidenceSupport.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeNeighborhood.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeUniqueness.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeUniqueness.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeUniquenessCore.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeUniquenessCore.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeUniquenessReorder.lean",
+    "line": 8,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEdgeUniquenessReorder.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEuler.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 400000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshEuler.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshLocalRank.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshPrimalConnected.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshPrimalConnected.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshPrimalConnectedCore.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshPrimalConnectedCore.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshStarBoundary.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshStarCycles.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshStarFunctional.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshStarInjective.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 500000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshStarInjective.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshStarInjectiveActual.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshStarInjectiveActual.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBCompletion/FiniteProperMeshUniformCornerCaps.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBCompletion/ProperTangentAzimuth.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ProperTangentAzimuth.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 2048"
+  },
+  {
+    "file": "PaperBCompletion/ProperTangentAzimuthCore.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 300000"
+  },
+  {
+    "file": "PaperBCompletion/ProperTangentAzimuthCore.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxRecDepth 2048"
+  },
+  {
+    "file": "PaperBCompletion/QuadrilateralAreaAdditivity.lean",
+    "line": 31,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000 in"
+  },
+  {
+    "file": "PaperBCompletion/QuadrilateralAreaFlip.lean",
+    "line": 37,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000 in"
+  },
+  {
+    "file": "PaperBCompletion/QuadrilateralPhaseGeometry.lean",
+    "line": 19,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000 in"
+  },
+  {
+    "file": "PaperBCompletion/QuadrilateralPhaseGeometry.lean",
+    "line": 37,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1500000 in"
+  },
+  {
+    "file": "PaperBCompletion/QuadrilateralSameSign.lean",
+    "line": 45,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000 in"
+  },
+  {
+    "file": "PaperBCompletion/WheelEligiblePairs.lean",
+    "line": 101,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000 in"
+  },
+  {
+    "file": "PaperBCompletion/WheelLensLossDistortion.lean",
+    "line": 32,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000 in"
+  },
+  {
+    "file": "PaperBCompletion/WheelLensLossGeometry.lean",
+    "line": 29,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000 in"
+  },
+  {
+    "file": "PaperBCompletion/WheelLensLossScalar.lean",
+    "line": 35,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000 in"
+  },
+  {
+    "file": "PaperBUniform/CompleteWheelPanelCertificate.lean",
+    "line": 15,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/CompleteWheelPanelCertificate.lean",
+    "line": 276,
+    "context": "code",
+    "text": "set_option maxRecDepth 20000 in"
+  },
+  {
+    "file": "PaperBUniform/CompleteWheelPanelCertificate.lean",
+    "line": 319,
+    "context": "code",
+    "text": "set_option maxRecDepth 20000 in"
+  },
+  {
+    "file": "PaperBUniform/CompleteWheelPanelGrid.lean",
+    "line": 9,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBUniform/DensePrices.lean",
+    "line": 17,
+    "context": "code",
+    "text": "set_option maxHeartbeats 600000"
+  },
+  {
+    "file": "PaperBUniform/ExactWheelAnchorCensus.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 2500000"
+  },
+  {
+    "file": "PaperBUniform/FourWheelRays.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/IntermediateLensClosedForm.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/IntermediateLensDerivative.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 900000"
+  },
+  {
+    "file": "PaperBUniform/IntermediateRimLoss.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/Lens808Constants.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/LensTaylorUpper.lean",
+    "line": 149,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000 in"
+  },
+  {
+    "file": "PaperBUniform/MarkedOutsideCredit.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1100000"
+  },
+  {
+    "file": "PaperBUniform/MarkedOutsideGeometry.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/MarkedSingleRim.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 900000"
+  },
+  {
+    "file": "PaperBUniform/MarkedWheelCapAccounting.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 850000"
+  },
+  {
+    "file": "PaperBUniform/MarkedWheelCreditCases.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/MarkedWheelGeometry.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000"
+  },
+  {
+    "file": "PaperBUniform/MarkedWheelPrice.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/MarkedWheelRemainingPrices.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1100000"
+  },
+  {
+    "file": "PaperBUniform/OpenWheelManyGrid.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBUniform/OpenWheelManyGrid.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 2000000"
+  },
+  {
+    "file": "PaperBUniform/OpenWheelPanelGrid.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBUniform/OpenWheelPanelGrid.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000"
+  },
+  {
+    "file": "PaperBUniform/SevenPairCensus.lean",
+    "line": 116,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000 in"
+  },
+  {
+    "file": "PaperBUniform/ShortDistortionChord.lean",
+    "line": 12,
+    "context": "code",
+    "text": "set_option maxHeartbeats 900000"
+  },
+  {
+    "file": "PaperBUniform/SixDistortionPrices.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000"
+  },
+  {
+    "file": "PaperBUniform/SixEightDistorted.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1100000"
+  },
+  {
+    "file": "PaperBUniform/SixEightExact.lean",
+    "line": 15,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/SixEightNumerics.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  },
+  {
+    "file": "PaperBUniform/SixHexagonCensusGrid.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBUniform/SixHexagonCensusGrid.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000"
+  },
+  {
+    "file": "PaperBUniform/SixOverlapBound.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 950000"
+  },
+  {
+    "file": "PaperBUniform/SixQuadPentagonCensusGrid.lean",
+    "line": 10,
+    "context": "code",
+    "text": "set_option maxRecDepth 4096"
+  },
+  {
+    "file": "PaperBUniform/SixQuadPentagonCensusGrid.lean",
+    "line": 11,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1200000"
+  },
+  {
+    "file": "PaperBUniform/SixSingleQuadrilateralExclusion.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 800000"
+  },
+  {
+    "file": "PaperBUniform/WheelBearings.lean",
+    "line": 14,
+    "context": "code",
+    "text": "set_option maxHeartbeats 900000"
+  },
+  {
+    "file": "PaperBUniform/WheelCreditSubsum.lean",
+    "line": 13,
+    "context": "code",
+    "text": "set_option maxHeartbeats 1000000"
+  }
+]

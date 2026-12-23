@@ -1,0 +1,3 @@
+'Erdos1084.PaperBUniform.uniform_ballUnion_isoperimetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1084.PaperBUniform.uniform_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1084.PaperBUniform.uniform_coefficient_weak' depends on axioms: [propext, Classical.choice, Quot.sound]

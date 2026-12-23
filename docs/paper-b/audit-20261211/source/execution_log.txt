@@ -1,0 +1,11 @@
+Source audit using Python 3.12.10 and Node.js. Paths below are relative to the repository root.
+The previous source input is a byte-preserving export designated dec3/lean.
+The inventory identifies every input by relative name and SHA-256.
+The location fields in summary.json use the same relative designations.
+No prior checkout is required for the current-source substring scan.
+
+python3 -B docs/paper-b/audit-20261211/source/audit.py --old dec3/lean --new lean --out docs/paper-b/audit-20261211/source
+python3 -B docs/paper-b/audit-20261211/source/interpret.py
+node docs/paper-b/audit-20261211/source/supplement.mjs
+
+All three checks exited successfully. See summary.json, interpretation_receipt.json and supplement_hidden_mechanisms.json.

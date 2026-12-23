@@ -1,0 +1,112 @@
+PASS: graph_census
+PASS: inherited_exposure_geometry_gates
+PASS: ten_short_pair_wheel
+PASS: paid_six_star_and_first_transfer
+PASS: exact_coefficient_final
+PASS: optimized_final_rejected
+PASS: higher_degree_scalar_and_wheel_negative_controls
+PASS: marked_split_wheel_interval_bounds
+PASS: six-star face area exclusions
+PASS: individual degree-seven through degree-eleven prices
+PASS: 36 source hashes match before and after replay
+PASS: manifest SHA-256 aeab41d35594e378223bc77fa4304ff2e78285e4273b38ab66faf816e8623e61
+Replaying paper_b_cross_dimensional_improvement_20261202
+Six contacts, eight short pairs, small distortion: 1.900142984616 < 38003/20000
+Six contacts, eight short pairs, large distortion: 1.873489548800 < 38003/20000
+Six contacts, eight exact pairs with an eligible pair: 1.899414342193 < 38003/20000
+Six contacts, eight exact pairs with no eligible pair: 1.895644180896 < 38003/20000
+Six contacts, nine short pairs with large total distortion: 1.894921943271 < 38003/20000
+Six contacts, no-hub hexagon, two distortions: 1.899542358352 < 38003/20000
+Six contacts, no-hub hexagon, at least three distortions: 1.894034899954 < 38003/20000
+Six contacts, quadrilateral and pentagon, two distortions, both below the breakpoint: 1.893107709211 < 38003/20000
+Six contacts, quadrilateral and pentagon, two distortions, one below the breakpoint: 1.900099208462 < 38003/20000
+Six contacts, quadrilateral and pentagon, two distortions, both above the breakpoint: 1.899685663438 < 38003/20000
+Six contacts, quadrilateral and pentagon, at least three distortions: 1.899719321304 < 38003/20000
+Six contacts, two distortions totaling at least 6/25: 1.895509932137 < 38003/20000
+Seven contacts, marked wheel: 1.898756672314 < 18989/10000
+Seven contacts, global branch: 1.897876681318 < 18989/10000
+Transfer n=38, first-floor weight=1: margin >= 0.000095522916
+Transfer n=38, first-floor weight=11/20: margin >= 0.002004738585
+Transfer n=105/2, first-floor weight=11/20: margin >= 0.000029611076
+Transfer n=105/2, first-floor weight=0: margin >= 0.000025627404
+PASS: unrestricted all-cardinality coefficient in (4.04001429924482384, 4.04001429924482385)
+Replaying paper_b_pr_transfer_20261202
+Six contacts, eight short pairs, distorted: 1.893945448779 < 47453/25000
+Six contacts, eight exact pairs, eligible count capped at 0: 1.895644180896 < 47453/25000
+Six contacts, eight exact pairs, eligible count capped at 1: 1.896391884903 < 47453/25000
+Six contacts, eight exact pairs, eligible count capped at 2: 1.897140429227 < 47453/25000
+Six contacts, nine short pairs with large total distortion: 1.894921943271 < 47453/25000
+Six contacts, two distortions totaling at least .207: 1.897864146151 < 47453/25000
+Six contacts, no-hub hexagon, two distortions: 1.898114362364 < 47453/25000
+Six contacts, quadrilateral and pentagon, two distortions: 1.896065370430 < 47453/25000
+Six contacts, no-hub hexagon, at least three distortions: 1.894034899954 < 47453/25000
+Six contacts, quadrilateral and pentagon, at least three distortions: 1.894406738746 < 47453/25000
+Seven contacts, marked wheel with 0 eligible extra pairs: 1.893859206135 < 47447/25000
+Seven contacts, marked wheel with 1 eligible extra pairs: 1.892354654246 < 47447/25000
+Seven contacts, marked wheel with 2 eligible extra pairs: 1.890850250958 < 47447/25000
+Seven contacts, marked wheel with 3 eligible extra pairs: 1.889345996244 < 47447/25000
+Seven contacts, marked wheel with 4 eligible extra pairs: 1.887841890077 < 47447/25000
+Eleven contacts, inherited alternatives: 1.857054381521 < 236/125
+Eleven contacts, opposite the distorted rim is a triangle: 1.887687695641 < 236/125
+Eleven contacts, opposite the distorted rim is a quadrilateral: 1.887687695641 < 236/125
+Eleven contacts, opposite the distorted rim is a hexagon: 1.882818182048 < 236/125
+Transfer n=37, universal floor: margin >= 0.000607236888
+Transfer n=37, retained floor: margin >= 0.000559856022
+PASS: unrestricted all-cardinality coefficient in (4.04433501080545593877, 4.04433501080545593878)
+Replaying paper_b_405_unrestricted_20261202
+Eight-contact census: 360 labeled copies of the excluded one-triangle graph
+Six contacts, eight exact pairs, 0 eligible extras: 1.885515328819 < 47321/25000
+Six contacts, eight exact pairs, 1 eligible extras: 1.886699564964 < 47321/25000
+Six contacts, eight exact pairs, 2 eligible extras: 1.887884839561 < 47321/25000
+Six contacts, eight short pairs with a distortion: 1.889397622847 < 47321/25000
+Six contacts, complete wheel: 1.892243449985 < 47321/25000
+Six contacts, open wheel at W below .35: 1.892605379993 < 47321/25000
+Six contacts, nine short pairs, .35 <= W <= .361: 1.890334771154 < 47321/25000
+Six contacts, nine short pairs, W >= .361: 1.892679637866 < 47321/25000
+Each distorted slot pays more than .012 in the combined bound
+Six contacts, no-hub hexagon, at least two distortions: 1.884660554527 < 47321/25000
+Six contacts, quadrilateral and pentagon, two distortions and W below .18: 1.892662318842 < 47321/25000
+Six contacts, quadrilateral and pentagon, at least three distortions and W below .35: 1.891985908021 < 47321/25000
+Six contacts, two distortions and W at least .18: 1.891646588459 < 47321/25000
+Seven contacts, global branch: 1.887389718641 < 47321/25000
+Seven contacts, marked wheel: 1.892831565985 < 47321/25000
+Eleven contacts, rim opposite a triangle: 1.886127880964 < 37723/20000
+Eleven contacts, rim opposite a quadrilateral: 1.886127880964 < 37723/20000
+Eleven contacts, rim opposite a hexagon: 1.881863884010 < 37723/20000
+Transfer n=38, first-floor weight=1: margin >= 0.000095522916
+Transfer n=38, first-floor weight=11/20: margin >= 0.002041060550
+Transfer n=527/10, first-floor weight=11/20: margin >= 0.000059201526
+Transfer n=527/10, first-floor weight=0: margin >= 0.000054676819
+PASS: unrestricted all-cardinality coefficient in (4.05561651841151498621, 4.05561651841151498622)
+Replaying paper_b_406_uniform_20261202
+Complete wheel with at least two distortions: 1.890125000001 < 37807/20000
+Open wheel with at least two distortions: 1.889727104985 < 37807/20000
+Complete wheel with one distorted rim: 1.886976888539 < 37807/20000
+Open wheel with one distorted spoke: 1.887433932731 < 37807/20000
+Nine short edges with .35 <= W <= .38: 1.890334771154 < 37807/20000
+Nine short edges with W >= .38: 1.888807880878 < 37807/20000
+Quadrilateral and pentagon, at least three distortions: 1.890027919295 < 37807/20000
+Quadrilateral and pentagon, two distortions with W < .18: 1.888647216562 < 37807/20000
+Two distortions with W >= .18: 1.888602132053 < 37807/20000
+Marked wheel, one distortion and two exact outside edges: 1.889153100290 < 189/100
+One wheel distortion and one outside distortion: 1.889377635975 < 189/100
+At least two distortions, exact spokes: 1.885283028722 < 189/100
+A spoke distortion at most .02: 1.888147606244 < 189/100
+A spoke distortion at least .02: 1.885293305782 < 189/100
+Eleven contacts, rim opposite a triangle: 1.882297317268 < 2353/1250
+Eleven contacts, rim opposite a quadrilateral: 1.882297317268 < 2353/1250
+Eleven contacts, rim opposite a hexagon: 1.881863884010 < 2353/1250
+Transfer n=38, first-floor weight=1: margin >= 0.000095522916
+Transfer n=38, first-floor weight=11/20: margin >= 0.003017708180
+Transfer n=46, first-floor weight=11/20: margin >= 0.001786954872
+Transfer n=46, first-floor weight=0: margin >= 0.000257049928
+PASS: unrestricted all-cardinality coefficient in (4.06095864295503585394, 4.06095864295503585395)
+Replaying paper_b_flux_smoothing_20261202
+Leading coefficient in (4.32781863017691916350, 4.32781863017691916351)
+Strict coefficient 4.06 for N >= 420^3 = 74088000, with ell=27
+Strict coefficient 4.10 for N >= 590^3 = 205379000, with ell=32
+Strict coefficient 4.20 for N >= 1950^3 = 7414875000, with ell=58
+Strict coefficient 4.25 for N >= 5400^3 = 157464000000, with ell=97
+Strict coefficient 4.30 for N >= 43000^3 = 79507000000000, with ell=274
+Price threshold for coefficient 6 in (1.27943886178500867108, 1.27943886178500867109)
+Refined-price leading coefficient in (4.33589416736099626460, 4.33589416736099626461)

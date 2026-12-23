@@ -1,0 +1,100 @@
+\section{Spherical caps, lenses, and neighbourhood bounds}\label{sec:caps}
+Throughout the local analysis, set
+\begin{gather*}
+ s=\pi/3,\quad t=\arccos(1/3),\quad R=t/2,\quad
+ \gamma=\cos R=\sqrt{2/3},\\
+ \alpha=\arccos(1/r),\quad \varepsilon=\alpha-R.
+\end{gather*}
+Here $s$ is an angular separation, not an original point-pair length. In
+formulas for a noncontact pair we use $\rho=\|x-z\|$ for that length.
+The chosen rational $r$ satisfies $\sqrt2<r<\sqrt{8/3}$ and $r<12/7$;
+in particular $0<R<\alpha<\pi/2$ and $0<\varepsilon<\pi/2$.
+For $u\in S^2$, a cap of radius $a$ is
+$\mathcal C_a(u)=\{w:\operatorname{dist}_{S^2}(u,w)<a\}$ and has area
+$2\pi(1-\cos a)$. Put $C_R=2\pi(1-\gamma)$.
+For a finite set of contact directions $V$, write
+$G_R=\sigma(S^2\setminus\bigcup_{u\in V}\mathcal C_R(u))$ for its $R$-free area.
+
+\begin{lemma}[Equal-cap lens]\label{lem:lens}
+If the centres of two radius-$R$ caps have separation $\ell\in[s,t]$, their
+intersection has area
+\[
+ L(\ell)=2\pi-2\arccos(3\cos\ell-2)
+               -4\gamma\arccos(\sqrt2\tan(\ell/2)).
+\]
+This function is nonnegative, decreasing and convex on $[s,t]$, with
+$L(t)=0$ and $L_0:=L(s)=2\pi/3-4\gamma R$.
+\end{lemma}
+\begin{proof}
+For $s\le\ell<t$, join an intersection point of the two cap circles to
+their centres. The resulting spherical triangle has sides $R,R,\ell$,
+base angle $\zeta$ and opposite angle $\omega$ satisfying
+\[
+ \cos\zeta=\frac{\tan(\ell/2)}{\tan R}=\sqrt2\tan(\ell/2),\qquad
+ \cos\omega=\frac{\cos\ell-\cos^2R}{\sin^2R}=3\cos\ell-2.
+\]
+Each of the two lens arcs has length $2\zeta\sin R$ and geodesic curvature
+$\cot R$; each of the two exterior corner turns is $\omega$.
+Gauss--Bonnet therefore gives $L+4\gamma\zeta+2\omega=2\pi$.
+At $\ell=t$ the cap circles are tangent and the lens has area zero; the formula extends by
+continuity. At $\ell=s$, $\zeta=R$ and $\omega=2\pi/3$.
+On the interior,
+\[
+ L'(\ell)=-2\sin R\sqrt{\frac{3\cos\ell-1}{1+\cos\ell}}.
+\]
+The ratio $(3c-1)/(1+c)$ increases in $c$, while $c=\cos\ell$ decreases.
+Thus $L'$ is nonpositive and increasing, proving the assertions, including
+convexity at the endpoints by continuity.
+\end{proof}
+
+For $0\le A\le4\pi$, put $H(A)=\sqrt{A(4\pi-A)}$ and
+$f_0=2\pi(1-\cos\varepsilon)$. Define the clipped inverse on $f<4\pi$ by
+\[
+ \Phi(f)=\begin{cases}
+ 0,&f\le f_0,\\
+ 2\pi-(2\pi-f)\cos\varepsilon-H(f)\sin\varepsilon,&f_0<f<4\pi.
+ \end{cases}
+\]
+The second line is only used with positive $f$. We do not use this inverse
+at $f=4\pi$, where a neighbourhood may saturate the whole sphere.
+
+\begin{lemma}[Neighbourhood inversion and convexity]\label{lem:inverse}
+If a measurable $K\subset S^2$ has an open $\varepsilon$-neighbourhood of
+area at most $f<4\pi$, then $\sigma(K)\le\Phi(f)$. On every closed interval
+$[0,U]$ with $U<4\pi$, $\Phi$ is increasing and convex.
+\end{lemma}
+\begin{proof}
+If $\sigma(K)=0$ the conclusion is immediate. Otherwise write its area
+as $2\pi(1-\cos b)$ with $b>0$. Spherical neighbourhood isoperimetry
+compares its neighbourhood to the cap of radius $\min(\pi,b+\varepsilon)$.
+For the open-neighbourhood convention, apply the closed-neighbourhood
+theorem at radii below $\varepsilon$ and take the increasing limit.
+The hypothesis $f<4\pi$ excludes saturation, so
+$b+\varepsilon\le\arccos(1-f/(2\pi))$. Solving for $b$ gives the displayed
+formula. If $f<f_0$, any nonempty $K$ already contains a point whose
+$\varepsilon$-cap has area $f_0$, so $K$ must be empty. At equality the
+same comparison excludes positive area and gives the zero branch.
+
+On $f_0<f<4\pi$,
+\[
+ \Phi'(f)=\cos\varepsilon-\sin\varepsilon\frac{2\pi-f}{H(f)},\qquad
+ \Phi''(f)=\frac{4\pi^2\sin\varepsilon}{H(f)^3}>0.
+\]
+At $f_0$ the formula and its right derivative are zero. This proves the
+monotone convex gluing to the zero branch. Continuity handles the closed
+interval endpoints.
+\end{proof}
+
+An \emph{eligible ordered pair} is $(x,z)\in Y^2$ with
+$1<\rho=\|x-z\|\le7/6$; write $\mathcal P(Y)$ for the set of these pairs.
+For later use define
+\begin{align*}
+ \delta(\rho)&=\arccos(\rho/2)-\alpha,\\
+ q(\rho)&=\cos\delta(\rho)
+       =\frac{\rho+\sqrt{(4-\rho^2)(r^2-1)}}{2r},\\
+ a(\rho)&=2\pi r^2(1-q(\rho)).
+\end{align*}
+This is the physical area of the radius-$\delta(\rho)$ angular disk centred
+in direction $(z-x)/\rho$ on the sphere centred at $2x$.
+The disk is defined here; its simultaneous geometric debit is proved in
+Lemma~\ref{lem:debit}.

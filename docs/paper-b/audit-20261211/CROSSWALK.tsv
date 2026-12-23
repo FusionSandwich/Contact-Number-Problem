@@ -1,0 +1,92 @@
+section_or_label	claim	quoted_value	check_level	precise_pointer	result
+1, 6	main coefficient	4.06095864295503585394 < c_B < 4.06095864295503585395	RECEIPT+INDEPENDENT_DECIMAL	verify_406.py:all_sizes; exact-replay.txt final uniform coefficient	MATCH; independent numerical value 4.06095864295503585394201142909...
+2, F	two-distortion income	189/4000 = 0.04725	EXACT_RATIONAL	arithmetic_audit.py beta2 identity; verify_split_wheel.py beta2 assertion	PASS
+2, J	single-distortion allowance	443915125/10^10 = 0.0443915125	NESTED+SOURCE	verify_wheel_gates.py:run beta and disk_32/27_area_floor; verify_split_wheel.py g.disk_area(32/27)/2 > beta1	correct rational allowance supported by lower disk bound
+4	baseline b6 and common B	1.9026;1.9026161	NESTED+SOURCE	verify_uniform.py:SIX_PRICE,COMMON_PRICE; eight_short_checks,nine_short_checks; verify_split_wheel.py M1/M2 budgets	all baseline paid-six outputs below 1.9026; unmarked rational bills and M1/M2 allowances fit B
+4	baseline b11	1.893539	EXACT_RATIONAL+SOURCE	face_duals_20261115.json maximum d11 physical price=1.89353820916353999529	safe larger six-place price
+4, J	final b6	1.89035	RECEIPT+SOURCE	verify_406.py:B; wheel_six,nine_pairs; maximum displayed upper=1.890334771154	all final six branches below target
+4, J	final b7	1.89	RECEIPT+SOURCE	verify_406.py:b7; wheel_seven; maximum displayed marked upper=1.889377635975	all final marked/global/unmarked branches below target
+F	three ordinary pairs	0.05175	EXACT_RATIONAL	arithmetic_audit.py; 6*(69/8000)	PASS
+5	13^(2/3)c_B > 22	22.45212586456133381116...	EXACT_RATIONAL+INDEPENDENT_DECIMAL	verify_406.py:all_sizes; arithmetic_audit.py lo^3*13^2 > 22^3	PASS using certified lower coefficient endpoint
+5	3*(5/2)^(1/3) > c_B	4.07162642489235985727...	EXACT_RATIONAL+INDEPENDENT_DECIMAL	verify_406.py:all_sizes; arithmetic_audit.py hi^3 < 135/2	PASS using certified upper coefficient endpoint
+6	labelled nine-edge graph count	5005	NESTED+SOURCE	verify_census.py:main; verify_nine_short_graphs_exact.py; nested.txt graph_census	MATCH
+E	disconnected free area upper	0.958834	NESTED+SOURCE	verify_actual_scalar_admission.py:main quad_free.lt; referee_checks.py scalar positive check	asserted upper; absent as number in top-level receipt
+E	isolated cap lower	1.152985	NESTED+SOURCE	verify_actual_scalar_admission.py:main g.CAP_R.gt; referee_checks.py scalar positive check	asserted lower; absent as number in top-level receipt
+F	theta interval	1.23 < theta < 1.232	NESTED+SOURCE	verify_wheel_gates.py:run theta_lower/theta_upper; referee_checks.py:main wheel.run	correct rational Taylor directions; top replay prints only PASS
+F	weak rim lower angle	1.4	NESTED+SOURCE	verify_wheel_gates.py:run weak_rim_angle_lower	correct lower bound; top replay prints only PASS
+F	largest rim upper angle	1.46	NESTED+SOURCE	verify_wheel_gates.py:run largest_rim_angle_upper	correct upper bound; top replay prints only PASS
+F	spoke normal upper angle	1.172	NESTED+SOURCE	verify_wheel_gates.py:run spoke_normal_angle_upper	correct upper bound; top replay prints only PASS
+F	spoke rim upper angle	1.389	NESTED+SOURCE	verify_wheel_gates.py:run spoke_rim_angle_upper	correct upper bound; top replay prints only PASS
+F	disk at squared distance 32/27	2 beta = 0.088783025	NESTED+SOURCE	verify_wheel_gates.py:run disk_32/27_area_floor; rows[0]	correct lower bound using upper square-root enclosures and lower pi
+F	disk at squared distance 5/4	3/50	NESTED+SOURCE	verify_wheel_gates.py:run disk_5/4_area_floor; rows[1]	correct lower bound
+F	disk at squared distance 4/3	69/2000	NESTED+SOURCE	verify_wheel_gates.py:run disk_4/3_area_floor; rows[2]	correct lower bound
+F	disk at squared distance 256/225	111/1000	NESTED+SOURCE	verify_wheel_gates.py:run disk_256/225_area_floor; rows[3]	correct lower bound
+G	facial row count	35	EXACT_RATIONAL	face_duals_20261115.json rows; arithmetic_audit.py	PASS
+G	interval product count	136	EXACT_RATIONAL	face_duals_20261115.json sum len(row.cases); arithmetic_audit.py	PASS
+G	endpoint occurrence count	652	EXACT_RATIONAL	face_duals_20261115.json nonempty cases sum 2*len(shape); arithmetic_audit.py	PASS; top-level JSON endpoint_count=56 is distinct stored endpoints, not occurrence count
+tab:prices d7 global	baseline degree-seven global	1.900522123	EXACT_RATIONAL	face_duals_20261115.json global_contact_row_7 physical_area_upper / 5	ceil to 9 decimals PASS; not printed top-level
+tab:prices d7 facial	baseline degree-seven facial	1.885154452	EXACT_RATIONAL	face_duals_20261115.json degree 7 shape [5], cases[1], r^2*bill/5	maximum over unmarked cases and ceil PASS; not printed top-level
+tab:prices d8 global	baseline degree-eight global	1.862519740	EXACT_RATIONAL	face_duals_20261115.json global_contact_row_8 physical_area_upper / 4	ceil to 9 decimals PASS; not printed top-level
+tab:prices d8 facial	baseline degree-eight facial	1.873009744	EXACT_RATIONAL	face_duals_20261115.json degree 8 shape [6], cases[0], r^2*bill/4	maximum and ceil PASS; not printed top-level
+tab:prices d9 global	baseline degree-nine global	1.832563378	EXACT_RATIONAL	face_duals_20261115.json global_contact_row_9 physical_area_upper / 3	ceil to 9 decimals PASS; not printed top-level
+tab:prices d9 facial	baseline degree-nine facial	1.822823521	EXACT_RATIONAL	face_duals_20261115.json degree 9 shape [6], cases[0], r^2*bill/3	maximum and ceil PASS; not printed top-level
+tab:prices d10 global	baseline degree-ten global	1.832551132	EXACT_RATIONAL	face_duals_20261115.json global_contact_row_10 physical_area_upper / 2	ceil to 9 decimals PASS; not printed top-level
+tab:prices d10 facial	baseline degree-ten facial	1.787078658	EXACT_RATIONAL	face_duals_20261115.json degree 10 shape [6], cases[0], r^2*bill/2	maximum and ceil PASS; not printed top-level
+tab:prices d11 global	baseline degree-eleven global	1.848560148	EXACT_RATIONAL	face_duals_20261115.json global_contact_row_11 physical_area_upper	ceil to 9 decimals PASS; not printed top-level
+tab:prices d11 facial	baseline degree-eleven facial	1.893538210	EXACT_RATIONAL	face_duals_20261115.json degree 11 shape [4,6], cases[0], r^2*bill	maximum and ceil PASS; not printed top-level
+G	marked multiple-distortion physical bill	9.56033040420432577121	EXACT_RATIONAL+SOURCE	face_duals_20261115.json global_and_wheel_rows name marked_hexagon_contact_row physical_area_upper	exact rational bill MATCH; split-wheel receipt gives stronger 9.56033040211864547985; do not confuse the two
+G	marked multiple budget	9.5603305	EXACT_RATIONAL	5*(1.9026161)+189/4000	PASS; elementary identity
+G	triangle free-area lower	59/20000	NESTED+SOURCE	verify_split_wheel.py triangle_free > 0.002954289484; SPLIT_WHEEL_INTERVAL_RECEIPT.json triangle_R_free	lower bound 0.00295 is safe; top replay hides numeric output
+G	marked single-distortion physical bill	9.553434849474	NESTED+SOURCE	verify_split_wheel.py single_area.lt; SPLIT_WHEEL_INTERVAL_RECEIPT.json single_physical_upper=9.55343484947328660297	outward upper PASS; top replay hides numeric output
+G	marked single budget	9.5574720125	EXACT_RATIONAL	5*(1.9026161)+0.0443915125	PASS; elementary identity
+H	at most seven short pairs unpaid	1.856698454	NESTED+SOURCE	verify_40306.py:intermediate_checks At most seven short edges = 1.856698453648	ceil to 9 decimals PASS; top replay hides numeric output
+H	open-wheel unpaid price	1.895483655	NESTED+SOURCE	verify_40306.py:open_wheel_check = 1.895483654929	ceil to 9 decimals PASS; supports downstream hard-coded bound
+H	complete-wheel unpaid price	1.898	NESTED+SOURCE	verify_six_star.py:wheel_price and main = 1.896372256178 < 1.898	safe larger ceiling; top replay hides numeric output
+H	central-triangle hexagon unpaid	1.909886081	NESTED+SOURCE	verify_exposure.py:check_hexagon central-triangle = 1.909886080484	ceil to 9 decimals PASS
+H	triangle-path hexagon unpaid	1.908310438	NESTED+SOURCE	verify_exposure.py:check_hexagon triangle-path = 1.908310437560	ceil to 9 decimals PASS
+H	quad-pentagon extra lens dot	-0.15	NESTED+SOURCE	verify_exposure.py:check_quad_pentagon (1/6+GAM*cos_lower_turn).lt(-3/20)	upper dot bound correct; source assertion, not printed decimal
+H	improved skip-pair dot	-0.149	NESTED+SOURCE	verify_40306.py:other_hexagon_checks smaller_skip.lt(-149/1000)	upper dot bound correct; source assertion, not printed decimal
+H	zero/one distortion hexagons	1.813	NESTED+SOURCE	verify_40306.py:other_hexagon_checks central=1.765545128591; path=1.812083136298	both strictly below ceiling; top replay hides numeric output
+I	eight pairs small distortion	1.901842160	NESTED+SOURCE	verify_uniform.py:eight_short_checks one distortion at most 1/8 = 1.901842159353	ceil to 9 decimals PASS
+I	eight pairs large distortion	1.866620235	NESTED+SOURCE	verify_uniform.py:eight_short_checks one distortion at least 1/8 = 1.866620234343	ceil to 9 decimals PASS
+I	eight exact short pairs unpaid	1.901688256	NESTED+SOURCE	verify_uniform.py:eight_short_checks no distortion = 1.901688255159	ceil to 9 decimals PASS
+I	nine pairs large distortion baseline	1.902537470	NESTED+SOURCE	verify_uniform.py:nine_short_checks at least 71/200 = 1.902537469304	ceil to 9 decimals PASS
+I	open wheel transition baseline	1.900678494	NESTED+SOURCE	verify_uniform.py:nine_short_checks 7/20 to 71/200 = 1.900678493286	ceil to 9 decimals PASS
+I	two distortions baseline	1.900617422	NESTED+SOURCE	verify_uniform.py:nine_short_checks at least 6/25 = 1.900617421437	ceil to 9 decimals PASS
+I	no-hub two distortions baseline	1.901143061	NESTED+SOURCE	verify_uniform.py:nine_short_checks two distortions <6/25 = 1.901143060953	ceil to 9 decimals PASS
+I	no-hub three distortions baseline	1.896032614	NESTED+SOURCE	verify_uniform.py:nine_short_checks three or more = 1.896032613620	ceil to 9 decimals PASS
+I	quad-pentagon two distortions baseline	1.902202837	NESTED+SOURCE	verify_uniform.py:nine_short_checks two distortions <6/25 = 1.902202836690	ceil to 9 decimals PASS
+I	quad-pentagon three distortions baseline	1.902350704	NESTED+SOURCE	verify_uniform.py:nine_short_checks three or more = 1.902350703035	ceil to 9 decimals PASS
+J	intermediate coefficient checkpoint	4.0556	RECEIPT	verify_405.py:all_sizes; receipt interval (4.05561651841151498621, 4.05561651841151498622)	valid weaker checkpoint; not final coefficient
+J	joint slot payment lower	0.012	RECEIPT+SOURCE	verify_405.py:combined_slot_payment	printed exact gate Each distorted slot pays more than .012; lower direction correct
+J	degree-eleven alternatives	1.857055	RECEIPT+SOURCE	verify_transfer.py:eleven_contact_checks inherited alternatives = 1.857054381521	safe upper ceiling; verify_405/406 only assert inherited literal
+tab:six-prices row1	complete wheel >=2 distortions	1.890125000001	RECEIPT+SOURCE	verify_406.py:wheel_six first show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row2	open wheel >=2 distortions	1.889727104985	RECEIPT+SOURCE	verify_406.py:wheel_six second show_price; verify_40306.py:open_wheel_check upstream	MATCH; upstream hard-coded 1.895483655 safely rounded up
+tab:six-prices row3	complete wheel one rim distortion	1.886976888539	RECEIPT+SOURCE	verify_406.py:wheel_six third show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row4	open wheel one spoke distortion	1.887433932731	RECEIPT+SOURCE	verify_406.py:wheel_six fourth show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row5	nine pairs .35<=W<=.38	1.890334771154	RECEIPT+SOURCE	verify_406.py:nine_pairs first show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row6	nine pairs W>=.38	1.888807880878	RECEIPT+SOURCE	verify_406.py:nine_pairs second show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row7	quad-pentagon >=3 distortions	1.890027919295	RECEIPT+SOURCE	verify_406.py:nine_pairs third show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row8	quad-pentagon two W<.18	1.888647216562	RECEIPT+SOURCE	verify_406.py:nine_pairs fourth show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row9	two W>=.18	1.888602132053	RECEIPT+SOURCE	verify_406.py:nine_pairs fifth show_price	MATCH; upper Iv.dec(12)[1]
+tab:six-prices row10	eight exact pairs two eligible	1.887884839561	RECEIPT+SOURCE	verify_405.py:eight_pairs count=2	MATCH; upper Iv.dec(12)[1]; verify_406 only asserts literal
+tab:six-prices row11	eight pairs distorted	1.889397622847	RECEIPT+SOURCE	verify_405.py:eight_pairs max(distorted)	MATCH; upper Iv.dec(12)[1]; verify_406 only asserts literal
+tab:six-prices row12	no-hub >=2 distorted	1.884660554527	RECEIPT+SOURCE	verify_405.py:nine_pairs no-hub hexagon show_price	MATCH; upper Iv.dec(12)[1]; verify_406 only asserts literal
+tab:six-prices row13	at most seven short pairs	1.856698454	NESTED+SOURCE	verify_40306.py:intermediate_checks; only literal asserts in verify_405.py:nine_pairs and verify_406.py:nine_pairs	correct outward rounding; source identified in the table caption
+tab:six-prices row14	no-hub zero/one distortion	1.813	NESTED+SOURCE	verify_40306.py:other_hexagon_checks; only literal asserts in verify_405.py:nine_pairs and verify_406.py:nine_pairs	both branch outputs below ceiling; source identified in the table caption
+J	binding slack	0.000015228846	EXACT_RATIONAL	arithmetic_audit.py B minus printed row5	exact printed-bound difference PASS; not actual geometric slack equality
+J	second binding slack	0.000224999999	EXACT_RATIONAL	arithmetic_audit.py B minus printed row1	exact printed-bound difference PASS; not actual geometric slack equality
+tab:seven-prices row1	one wheel distortion exact outside	1.889153100290	RECEIPT+SOURCE	verify_406.py:wheel_seven first show_price	MATCH; upper Iv.dec(12)[1]
+tab:seven-prices row2	one wheel and outside distortion	1.889377635975	RECEIPT+SOURCE	verify_406.py:wheel_seven loop label One wheel distortion and one outside distortion	MATCH; upper Iv.dec(12)[1]
+tab:seven-prices row3	>=2 distortions exact spokes	1.885283028722	RECEIPT+SOURCE	verify_406.py:wheel_seven loop label At least two distortions exact spokes	MATCH; upper Iv.dec(12)[1]
+tab:seven-prices row4	spoke <=.02	1.888147606244	RECEIPT+SOURCE	verify_406.py:wheel_seven loop label A spoke distortion at most .02	MATCH; upper Iv.dec(12)[1]
+tab:seven-prices row5	spoke >=.02	1.885293305782	RECEIPT+SOURCE	verify_406.py:wheel_seven loop label A spoke distortion at least .02	MATCH; upper Iv.dec(12)[1]
+tab:seven-prices row6	global and unmarked	1.887389718641	RECEIPT+SOURCE	verify_405.py:seven_contacts first show_price; verify_406.py:wheel_seven final literal assertion	MATCH; global bound uses seven_contacts, the five marked bounds use wheel_seven
+J	intermediate marked seven	1.892831565985	RECEIPT+SOURCE	verify_405.py:seven_contacts second show_price	MATCH; upper Iv.dec(12)[1]
+J	final eleven price triangle	1.8824	RECEIPT+SOURCE	verify_406.py:eleven triangle upper 1.882297317268	strictly below price; correct upper direction
+J	final eleven price quadrilateral	1.8824	RECEIPT+SOURCE	verify_406.py:eleven quadrilateral upper 1.882297317268	strictly below price; correct upper direction
+J	final eleven price hexagon	1.8824	RECEIPT+SOURCE	verify_406.py:eleven hexagon upper 1.881863884010	strictly below price; correct upper direction
+J	final b8	1.873010	EXACT_RATIONAL+SOURCE	maximum baseline d8 global/facial exact bills; verify_manuscript_gates.py:main caps[8]	ceil above maximal bound 1.873009744; PASS
+J	final b9	1.832564	EXACT_RATIONAL+SOURCE	maximum baseline d9 global/facial exact bills; verify_manuscript_gates.py:main caps[9]	ceil above maximal bound 1.832563378; PASS
+J	final b10	1.832552	EXACT_RATIONAL+SOURCE	maximum baseline d10 global/facial exact bills; verify_manuscript_gates.py:main caps[10]	ceil above maximal bound 1.832551132; PASS
+5	four finite transfer tests	38:1;38:11/20;46:11/20;46:0	RECEIPT+SOURCE	verify_406.py:all_sizes; minimum margins 0.000095522916,0.003017708180,0.001786954872,0.000257049928	all positive; printed lower decimals correctly round down

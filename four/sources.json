@@ -1,0 +1,35 @@
+{
+  "companion": "FusionSandwich/Contact-Number-Problem",
+  "library": "b775096229347568d858207aaf8ce34aa9a58252",
+  "base": "371247835f431a4e98aa731caadb040ee4d2ff68",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_repository": "FusionSandwich/Math",
+  "historical_verification": {
+    "revision": "a2952a3227c8922972c6981a52ba24c23831a849",
+    "path": "erdos_1084/continuations/three_d/paper_b_submission_review_20261208/manuscript/sections/verification.tex"
+  },
+  "analytical": {
+    "revision": "36ae61bc4f12bb6b5d6a1d8d89410b5d55d5b2a1",
+    "path": "erdos_1084/continuations/three_d/paper_b_corner_finite_20261211/analytical_hole_transfer_20261220/SharedVolume.md",
+    "site_table_revision": "092471ab848a91b2d037eaed9fce457a5587dd32",
+    "site_table": "Uniform5229.md",
+    "method_limits_only": "d666e4464dbc6241fb206d1ff39d06939269813b"
+  },
+  "certified": {
+    "revision": "2d9f0c93c001bfd46614637e665668c50f4efe34",
+    "path": "erdos_1084/continuations/three_d/paper_b_corner_finite_20261211/linked/PolygonProfile.md",
+    "statement": "PolygonProfile.tex",
+    "verifier_git_blobs": {
+      "check.py": "5b57081a4bc05b276a9d3d99b2506b3c2b26aece",
+      "refine.py": "adf6bd4015295547dfc856454523455fe3cbde48",
+      "profile3.py": "88c521950896676b9953c9c347359f72413327d8",
+      "linked4.py": "566b49043c1e028a2f44b022407e5f44651330ef",
+      "linked5.py": "4a9b9baf7d7bc3a0d1a34b14bdb1a1a6ea05a2ec",
+      "replay.txt": "90f8d70f7556cedc5e2f2842e18989ad2eff0432",
+      "refined.txt": "0cbf51a67f71daf6c53f67fab93ac896aeb37630",
+      "profile3.txt": "66df061863fb5dc10bf03b8c0172520d0c9532b7",
+      "linked4.txt": "fdabb073460211301967cfe5d15b296b41831296",
+      "linked5.txt": "fc4ca936b69ddb4b9c3c98db5db7b5a1f0adfdff"
+    }
+  }
+}

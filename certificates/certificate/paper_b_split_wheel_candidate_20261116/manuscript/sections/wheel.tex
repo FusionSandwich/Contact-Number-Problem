@@ -1,0 +1,173 @@
+\section{The genuine marked wheel and its payment}\label{sec:wheel}
+Call a centre \emph{marked} precisely when it has contact degree seven
+and its actual short graph is connected with exactly one nontriangular
+facial walk, of length six. Let $M\subseteq Y$ be the set of these centres.
+Fix $o\in M$. Its graph has six triangular faces and twelve
+edges by Euler. The hexagonal facial walk visits at most six distinct
+vertices. Choose a graphical vertex $h$ outside it. Every sector at
+$h$ is a minor short triangle, so its positive angles sum to $2\pi$.
+Each is in $(\pi/3,\pi/2)$; consequently exactly five meet.
+Thus $h$ and its five cyclic neighbours $v_0,\ldots,v_4$ form an
+actual five-wheel of distinct contact neighbours of $o$.
+This argument includes repetitions or slits in the hexagonal walk.
+The paid original centre is $o$, distinct from graphical hub $h$.
+More explicitly, if $H,V_i\in N_Y(o)$ are the corresponding residual
+sites, the unit vectors in the following inner products are
+$h=H-o$ and $v_i=V_i-o$. Every wheel slot therefore represents an actual
+pair of residual sites, and $o$ is a common contact of both endpoints.
+
+\subsection{Rim-lens loss with variable spokes}
+Put $\theta=t$, $\eta=2\pi-5\theta$ and
+$p_i=h\cdot v_i$, $q_i=v_i\cdot v_{i+1}$.
+The projected fan angles satisfy
+\[
+ \cos\phi_i=C(p_i,p_{i+1},q_i)
+ \ge C(1/2,1/2,q_i)=(4q_i-1)/3.
+\]
+Here $C$ decreases in each spoke product; no variable spoke is
+replaced by a contact as an equality.
+For
+\[
+ x_i=\arccos((4q_i-1)/3)-\theta\ge0
+\]
+we therefore have $\sum_i x_i\ge\eta$.
+On $0\le x\le x_{\max}=\arccos(1/9)-\theta$ define
+\[
+ p(x)=\frac{1+3\cos(\theta+x)}4,\qquad
+ H_L(x)=L_0-L(\arccos p(x)).
+\]
+Differentiating the lens formula in Lemma~\ref{lem:lens} gives
+\[
+ H_L'(x)=\sqrt{2/3}\,
+ \frac{\sqrt{(1+2p)(3p-1)}}{1+p}\ge0,\qquad
+ \frac{d}{dp}\frac{6p^2+p-1}{(1+p)^2}
+       =\frac{11p+3}{(1+p)^3}>0.
+\]
+Since $p(x)$ decreases, $H_L$ is increasing and concave, with $H_L(0)=0$.
+We have $0<\eta<x_{\max}$: $\cos(4\theta)=17/81>1/9$ and
+$2\pi-4\theta\in(0,\pi)$.
+Choose $0\le y_i\le x_i$ summing to $\eta$.
+Then
+\[
+ \sum_i[L_0-L(\arccos q_i)]
+ =\sum_iH_L(x_i)\ge\sum_i\frac{y_i}{\eta}H_L(\eta)
+ =L_0-L(\arccos(11/27)).
+\]
+Triple $R$-cap overlaps are area-null by the equality argument
+already given. Global inclusion--exclusion, with twelve short edges,
+now gives
+\[
+ G_R\le4\pi-7C_R+11L_0+L(\arccos(11/27))=G_*,
+ \qquad C_R=2\pi(1-\gamma).
+\]
+The global $\varepsilon$-neighbourhood of the $\alpha$-free set lies
+in the $R$-free set. Spherical neighbourhood isoperimetry therefore
+gives $A_{\rm con}(o)\le r^2\Phi(G_*)$.
+
+\subsection{Every distortion pattern supplies actual eligible pairs}
+Call a wheel edge distorted when its product is strictly below $1/2$.
+Its endpoints are original contacts of $o$ at an actual mutual
+separation $1<\rho_e<\sqrt{4/3}<7/6$.
+All ten wheel slots are distinct unordered pairs.
+
+If every rim product is $1/2$, spoke monotonicity gives
+$\phi_i\le\theta$ for all $i$, contrary to $5\theta<2\pi$.
+Thus no all-contact wheel, one-spoke-only distortion or two-spoke-only
+distortion is possible.
+With exactly one distortion it must be a rim, the other four turns
+are $\theta$, and its product is
+$(1+3\cos4\theta)/4=11/27$. Its squared length is $32/27$.
+Choose one of the five-wheels constructed above at each marked centre,
+and let $M_1$ consist of
+the centres whose chosen wheel has one distortion; put $M_2=M\setminus M_1$.
+The latter wheels have at least two distortions.
+
+Suppose there are exactly two distortions, both with product at most
+$3/8$. If both are rims, the turn sum is at least
+$3\theta+2\arccos(1/6)>2\pi$, impossible.
+Otherwise there is one spoke and one rim. If incident, the sum is at most
+\[
+ 3\theta+\arccos\sqrt{5/33}
+               +\arccos\frac7{3\sqrt{165}}<2\pi;
+\]
+if nonincident, it is at most
+\[
+ 2\theta+2\arccos\sqrt{5/33}+\arccos(1/9)<2\pi.
+\]
+These follow by monotonicity of $C$ in its actual variable spokes
+and rim. All inequalities have rational Taylor certificates:
+\[
+ \begin{gathered}
+ 1.23<\theta<1.232,\quad \arccos(1/6)>1.4,\quad
+ \arccos(1/9)<1.46,\\
+ \arccos\sqrt{5/33}<1.172,\quad
+ \arccos(7/(3\sqrt{165}))<1.389.
+ \end{gathered}
+\]
+Bounds $C_6(z)\le\cos z\le C_8(z)$, obtained by successive
+integration of $1-z^2/2\le\cos z$, prove them by rational substitution.
+Hence one distorted pair has squared length less than $5/4$, and
+both have squared length less than $4/3$.
+With three or more distortions choose three distinct slots; their
+injective actual vertex labels give three distinct eligible pairs,
+each with squared length less than $4/3$.
+Every pair selected this way has $o$ as an actual common contact.
+
+\subsection{One allocation pays all marked centres}
+For an eligible pair $x,z$, put $\rho=\|x-z\|$ and let
+$C_{xz}=\{m\in Y:\|m-x\|=\|m-z\|=1\}$.
+These common contacts lie on a circle of radius
+$\rho_{\rm circ}=\sqrt{1-\rho^2/4}$ and are separated by at least one.
+Six are impossible by the adjacent-chord bound.
+Indeed six points on that circle have a cyclic gap at most $\pi/3$,
+and the corresponding chord is at most $\rho_{\rm circ}<\sqrt3/2<1$,
+where $\rho_{\rm circ}=\sqrt{1-\rho^2/4}$. The common-circle radius is
+strictly below $\sqrt3/2$ because $\rho>1$.
+For $\rho\ge16/15$, five would have an adjacent squared chord at most
+$(161/225)(5-\sqrt5)/2<1$, also impossible.
+Thus $|C_{xz}|\le5$, and at most four above that threshold.
+
+For every ordered eligible pair define the simultaneous credit
+\[
+ w_{m,xz}=\begin{cases}
+ a(\rho)/|C_{xz}|,&m\in C_{xz},\\
+ 0,&m\notin C_{xz}.
+ \end{cases}
+\]
+Capacities are nonnegative. Their sums over any marked subset are at
+most $a(\rho)$ for each ordered pair.
+The zero branch applies when $C_{xz}$ is empty, so no zero denominator
+is evaluated. Define the total income of $m$ by
+$I(m)=\sum_{(x,z)\in\mathcal P(Y)}w_{m,xz}$.
+The physical disk function decreases on $[1,7/6]$: differentiating gives
+$q'(\rho)=(1-\rho\sqrt{r^2-1}/\sqrt{4-\rho^2})/(2r)>0$
+because $r\rho<2$, and $a'=-2\pi r^2q'<0$.
+Its exact rational floors are
+\[
+\begin{array}{c|cccc}
+\rho^2&32/27&5/4&4/3&256/225\\ \hline
+a(\rho)\text{ at least}&2\beta&3/50&69/2000&111/1000.
+\end{array}
+\]
+These floors follow by upper rational enclosures of
+$\sqrt{\rho^2}$ and $\sqrt{(4-\rho^2)(r^2-1)}$, followed by the cap-area
+formula and a rational lower bound on $\pi$.
+They are independently checked in the wheel certificate.
+
+For a pair with squared length at most $32/27$, its two ordered
+occurrences pay $o$ at least $\beta$: use the four-contact divisor
+when $\rho\ge16/15$, and $2(111/1000)/5>\beta$ otherwise.
+For a strong pair $\rho^2\le5/4$ each occurrence pays at least $3/200$;
+for an ordinary pair $\rho^2\le4/3$ it pays at least $69/8000$.
+Indeed, when $\rho\ge16/15$ the divisor is at most four.
+When $\rho<16/15$, the divisor is at most five and the stronger
+floor gives $a(\rho)/|C_{xz}|\ge111/5000>3/200>69/8000$.
+The two-distortion case therefore pays at least
+$2(3/200)+2(69/8000)=0.04725>\beta$.
+Three distinct ordinary pairs pay at least
+$6(69/8000)=0.05175>\beta$.
+The strong floor replaces the ordinary floor on that occurrence;
+it is not an independent second purchase.
+The same ordered-pair capacities thus pay $I(o)\ge\beta$ for $o\in M_1$
+and $I(o)\ge\beta_2=189/4000$ for $o\in M_2$.
+All endpoints and common-contact sets belong to residual $Y$.

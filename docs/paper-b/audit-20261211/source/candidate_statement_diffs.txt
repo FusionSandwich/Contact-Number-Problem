@@ -1,0 +1,801 @@
+--- old/Chain3D/PaperBBallDecomposition.lean:22 (def ballUnion)
++++ new/Chain3D/PaperBBallDecomposition.lean:22
+@@ -1 +1 @@
+-def ballUnion (X : Finset Pt) (r : ℝ) : Set Pt := ⋃ x ∈ X, Metric.closedBall x r
++noncomputable def ballUnion (X : Finset Pt) (r : ℝ) : Set Pt := ⋃ x ∈ X, Metric.closedBall x r
+--- old/Chain3D/PaperBBallDecomposition.lean:24 (def clippedVoronoiCell)
++++ new/Chain3D/PaperBBallDecomposition.lean:24
+@@ -1,2 +1,2 @@
+-def clippedVoronoiCell (X : Finset Pt) (x : Pt) (r : ℝ) : Set Pt :=
++noncomputable def clippedVoronoiCell (X : Finset Pt) (x : Pt) (r : ℝ) : Set Pt :=
+   voronoiCell X x ∩ Metric.closedBall x r
+{
+  "file": "Chain3D/PaperBCapIntegration.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 1,
+      "kind": "context",
+      "name": "",
+      "comparison": "import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup",
+      "text": "import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup"
+    }
+  ]
+}
+--- old/Chain3D/PaperBCellUnion.lean:25 (def bisectorPlane)
++++ new/Chain3D/PaperBCellUnion.lean:25
+@@ -1,6 +1,6 @@
+ noncomputable def bisectorPlane (x y : Pt) : AffineSubspace ℝ Pt where
+   carrier := {p | ⟪p,y-x⟫ = (‖y‖^2-‖x‖^2)/2}
+-  smul_vsub_vadd_mem := by
++  smul_vsub_vadd_mem' := by
+     intro c p q r hp hq hr
+     change ⟪c • (p-q)+r,y-x⟫ = _
+     simp only [inner_add_left,real_inner_smul_left,inner_sub_left]
+--- old/Chain3D/PaperBCellUnion.lean:87 (def retainedBallUnion)
++++ new/Chain3D/PaperBCellUnion.lean:87
+@@ -1,2 +1,2 @@
+-def retainedBallUnion (Y : Finset Pt) : Set Pt :=
++noncomputable def retainedBallUnion (Y : Finset Pt) : Set Pt :=
+   ⋃ x ∈ Y, Metric.closedBall ((2 : ℝ) • x) (158731/100000)
+--- old/Chain3D/PaperBCellUnion.lean:221 (def unitRetainedBallUnion)
++++ new/Chain3D/PaperBCellUnion.lean:221
+@@ -1,2 +1,2 @@
+-def unitRetainedBallUnion (Y : Finset Pt) : Set Pt :=
++noncomputable def unitRetainedBallUnion (Y : Finset Pt) : Set Pt :=
+   ⋃ x ∈ Y, Metric.closedBall x (158731/200000)
+--- old/Chain3D/PaperBSolidAngle.lean:33 (abbrev UnitDirections)
++++ new/Chain3D/PaperBSolidAngle.lean:33
+@@ -1 +1 @@
+-abbrev UnitDirections := Metric.sphere (0 : Pt) 1
++noncomputable abbrev UnitDirections := Metric.sphere (0 : Pt) 1
+--- old/PaperBCompletion/ActualCapSectorMeasureCone.lean:21 (def capSectorUnit)
++++ new/PaperBCompletion/ActualCapSectorMeasureCone.lean:21
+@@ -1,3 +1,3 @@
+-def capSectorUnit (c theta : ℝ) : Set UnitDirections :=
++noncomputable def capSectorUnit (c theta : ℝ) : Set UnitDirections :=
+   unitCap (EuclideanSpace.single 0 1) c ∩
+     {p | capSectorSpatialArg (p:Pt)∈Icc (-theta/2) (theta/2)}
+--- old/PaperBCompletion/ActualCapSectorMeasureCone.lean:25 (def capSectorBody)
++++ new/PaperBCompletion/ActualCapSectorMeasureCone.lean:25
+@@ -1,3 +1,3 @@
+-def capSectorBody (c theta : ℝ) : Set Pt :=
++noncomputable def capSectorBody (c theta : ℝ) : Set Pt :=
+   unitCone (EuclideanSpace.single 0 1) c ∩
+     {p | capSectorSpatialArg p∈Icc (-theta/2) (theta/2)}
+--- old/PaperBCompletion/ActualComplementaryTrace.lean:18 (def complementarySphereArcPoint)
++++ new/PaperBCompletion/ActualComplementaryTrace.lean:18
+@@ -1,5 +1,5 @@
+ def complementarySphereArcPoint (u v : Pt) (hu : ‖u‖=1) (hv : ‖v‖=1)
+     (hc : (1/3 : ℝ)≤⟪u,v⟫) (t : ComplementaryArcInterval) : UnitDirections :=
+   ⟨complementaryArcPoint u v t,by
+-    simpa only [Metric.mem_sphere,dist_zero_right] using
+-      rayPoint_norm_one _ (complementaryArcVector_norm_pos u v hu hv hc t)⟩
++    rw [Metric.mem_sphere,dist_zero_right]
++    exact rayPoint_norm_one _ (complementaryArcVector_norm_pos u v hu hv hc t)⟩
+--- old/PaperBCompletion/ActualDartRightTransportIndices.lean:51 (theorem rightTransport_successor_neighbor)
++++ new/PaperBCompletion/ActualDartRightTransportIndices.lean:51
+@@ -2,4 +2,4 @@
+     (d : ActualStarDart X o) :
+     (⟨(actualFaceSuccessor hX d).snd,(actualFaceSuccessor hX d).adj⟩ :
+       ActualShortNeighbor (actualFaceSuccessor hX d).fst)=
+-      actualNeighborRotation hX d.snd ⟨d.fst,(contactShortGraph X o).symm d.adj⟩ := rfl
++      actualNeighborRotation hX d.snd ⟨d.fst,(contactShortGraph X o).adj_symm d.adj⟩ := rfl
+--- old/PaperBCompletion/ActualDartSidesCyclic.lean:92 (def actualDartTerminalRightSectorRegion)
++++ new/PaperBCompletion/ActualDartSidesCyclic.lean:92
+@@ -1,3 +1,3 @@
+ def actualDartTerminalRightSectorRegion {X : Finset Pt} {o : Pt} (hX : UnitSeparated X)
+     (d : ActualStarDart X o) : ActualComplementaryFace X o :=
+-  actualCyclicSectorRegion hX d.snd (actualNeighborIndexEquiv hX d.snd ⟨d.fst,(contactShortGraph X o).symm d.adj⟩)
++  actualCyclicSectorRegion hX d.snd (actualNeighborIndexEquiv hX d.snd ⟨d.fst,(contactShortGraph X o).adj_symm d.adj⟩)
+--- old/PaperBCompletion/ActualFourDartOrbitEnumeration.lean:36 (def fourDartOrbitEnumeration)
++++ new/PaperBCompletion/ActualFourDartOrbitEnumeration.lean:36
+@@ -3,4 +3,4 @@
+     (f : ActualDartOrbit (o:=o) hX) (hlen : actualDartOrbitLength hX f=4) (d : ActualOrbitDart hX f) :
+     Fin 4≃ActualOrbitDart hX f :=
+   Equiv.ofBijective (fourDartOrbitMap hX f d) ((Fintype.bijective_iff_injective_and_card _).mpr
+-    ⟨fourDartOrbitMap_injective hX hconn hfour f hlen d,by simpa only [Fintype.card_fin] using hlen.symm⟩)
++    ⟨fourDartOrbitMap_injective hX hconn hfour f hlen d,by rw [Fintype.card_fin]; exact hlen.symm⟩)
+--- old/PaperBCompletion/ActualLensHalfMeasureGeometry.lean:31 (def actualRLensHalfPos)
++++ new/PaperBCompletion/ActualLensHalfMeasureGeometry.lean:31
+@@ -1,2 +1,2 @@
+-def actualRLensHalfPos (u v n : Pt) : Set UnitDirections :=
++noncomputable def actualRLensHalfPos (u v n : Pt) : Set UnitDirections :=
+   unitLens u v (Real.sqrt (2/3)) ∩ {p|0≤⟪(p:Pt),n⟫}
+--- old/PaperBCompletion/ActualLensHalfMeasureGeometry.lean:34 (def actualRLensHalfNeg)
++++ new/PaperBCompletion/ActualLensHalfMeasureGeometry.lean:34
+@@ -1,2 +1,2 @@
+-def actualRLensHalfNeg (u v n : Pt) : Set UnitDirections :=
++noncomputable def actualRLensHalfNeg (u v n : Pt) : Set UnitDirections :=
+   unitLens u v (Real.sqrt (2/3)) ∩ {p|⟪(p:Pt),n⟫≤0}
+--- old/PaperBCompletion/ActualLensRegionAssignmentWitness.lean:20 (theorem assignment_terminal_midpoint_witness)
++++ new/PaperBCompletion/ActualLensRegionAssignmentWitness.lean:20
+@@ -3,15 +3,15 @@
+     (he0 : 0<Real.arctan eps) (he4 : |eps|≤1/4)
+     (hgap : Real.arctan eps<
+       dartCyclicSectorEnd d.snd (actualNeighborIndexEquiv hX d.snd
+-        ⟨d.fst,(contactShortGraph X o).symm d.adj⟩)-
++        ⟨d.fst,(contactShortGraph X o).adj_symm d.adj⟩)-
+       dartAngleIndexValue d.snd (actualNeighborIndexEquiv hX d.snd
+-        ⟨d.fst,(contactShortGraph X o).symm d.adj⟩)) :
++        ⟨d.fst,(contactShortGraph X o).adj_symm d.adj⟩)) :
+     ∃p : UnitDirections,
+       (p:Pt)=rayPoint (rightTransportMidpointVector (contactStarRay d.fst) (contactStarRay d.snd) eps) ∧
+       p∈(actualDartRightRegion hX d).val := by
+   let u := d.fst
+   let v := d.snd
+-  let vu : ActualShortNeighbor v := ⟨u,(contactShortGraph X o).symm d.adj⟩
++  let vu : ActualShortNeighbor v := ⟨u,(contactShortGraph X o).adj_symm d.adj⟩
+   let j := actualNeighborIndexEquiv hX v vu
+   have h0 : (1/3:ℝ)≤⟪contactStarRay u,contactStarRay v⟫ := d.adj.2.le
+   have h1 := contactStarRay_inner_le_half hX u v d.adj.1
+--- old/PaperBCompletion/ActualRegionCapSectorsMeasure.lean:8 (def regionAzimuthUnit)
++++ new/PaperBCompletion/ActualRegionCapSectorsMeasure.lean:8
+@@ -1,2 +1,2 @@
+-def regionAzimuthUnit (c : ℝ) (E : Set ℝ) : Set UnitDirections :=
++noncomputable def regionAzimuthUnit (c : ℝ) (E : Set ℝ) : Set UnitDirections :=
+   unitCap (EuclideanSpace.single 0 1) c∩{p|capSectorSpatialArg (p:Pt)∈E}
+--- old/PaperBCompletion/ActualRegionCapSectorsMeasure.lean:11 (def regionAzimuthBody)
++++ new/PaperBCompletion/ActualRegionCapSectorsMeasure.lean:11
+@@ -1,2 +1,2 @@
+-def regionAzimuthBody (c : ℝ) (E : Set ℝ) : Set Pt :=
++noncomputable def regionAzimuthBody (c : ℝ) (E : Set ℝ) : Set Pt :=
+   unitCone (EuclideanSpace.single 0 1) c∩{p|capSectorSpatialArg p∈E}
+{
+  "file": "PaperBCompletion/ActualRegionalMeshRank.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 4,
+      "kind": "context",
+      "name": "",
+      "comparison": "import Mathlib.Algebra.Field.ZMod",
+      "text": "import Mathlib.Algebra.Field.ZMod"
+    }
+  ]
+}
+--- old/PaperBCompletion/ActualShortTriangleRegionsCoordinates.lean:78 (def shortTriangleBasis)
++++ new/PaperBCompletion/ActualShortTriangleRegionsCoordinates.lean:78
+@@ -1,3 +1,3 @@
+ noncomputable def shortTriangleBasis {X : Finset Pt} {o : Pt}
+-    (hX : UnitSeparated X) (t : ActualShortTriangle X o) : Basis (Fin 3) ℝ Pt :=
++    (hX : UnitSeparated X) (t : ActualShortTriangle X o) : Module.Basis (Fin 3) ℝ Pt :=
+   basisOfLinearIndependentOfCardEqFinrank (actual_short_triangle_independent hX t) (by simp [Pt])
+{
+  "file": "PaperBCompletion/ActualTraceAuxiliaryRank.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 4,
+      "kind": "context",
+      "name": "",
+      "comparison": "import Mathlib.Algebra.Field.ZMod",
+      "text": "import Mathlib.Algebra.Field.ZMod"
+    }
+  ]
+}
+--- old/PaperBCompletion/QuadrilateralActualRegistration.lean:54 (def quadNormalReflection)
++++ new/PaperBCompletion/QuadrilateralActualRegistration.lean:54
+@@ -1,2 +1,2 @@
+ noncomputable def quadNormalReflection : QuadPt ≃ₗᵢ[ℝ] QuadPt :=
+-  reflection (ℝ ∙ (EuclideanSpace.single 2 1 : QuadPt))ᗮ
++  Submodule.reflection (ℝ ∙ (EuclideanSpace.single 2 1 : QuadPt))ᗮ
+--- old/PaperBCompletion/SphericalQuadrilateralMeasureCanonical.lean:10 (def canonicalNegativeSphericalTriangle)
++++ new/PaperBCompletion/SphericalQuadrilateralMeasureCanonical.lean:10
+@@ -1,2 +1,2 @@
+-def canonicalNegativeSphericalTriangle (x y z : ℝ) : Set TriangleMeasureDirections :=
++noncomputable def canonicalNegativeSphericalTriangle (x y z : ℝ) : Set TriangleMeasureDirections :=
+   sphericalMinorTriangle (quadCoord 1 0 0) (quadDiagonal z) (quadTip x y (-1) z)
+--- old/PaperBCompletion/SphericalQuadrilateralMeasureCanonical.lean:13 (def canonicalMinorQuadrilateral)
++++ new/PaperBCompletion/SphericalQuadrilateralMeasureCanonical.lean:13
+@@ -1,2 +1,2 @@
+-def canonicalMinorQuadrilateral (x y u v z : ℝ) : Set TriangleMeasureDirections :=
++noncomputable def canonicalMinorQuadrilateral (x y u v z : ℝ) : Set TriangleMeasureDirections :=
+   canonicalSphericalTriangle x y z ∪ canonicalNegativeSphericalTriangle u v z
+--- old/PaperBCompletion/SphericalTriangleMeasureGeometry.lean:13 (abbrev TriangleMeasureDirections)
++++ new/PaperBCompletion/SphericalTriangleMeasureGeometry.lean:13
+@@ -1 +1 @@
+-abbrev TriangleMeasureDirections := Metric.sphere (0 : QuadPt) 1
++noncomputable abbrev TriangleMeasureDirections := Metric.sphere (0 : QuadPt) 1
+{
+  "file": "PaperBUniform/CompleteWheelNorth.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 4,
+      "kind": "context",
+      "name": "",
+      "comparison": "import PaperBCompletion.ActualFaceEnvelopeCosine",
+      "text": "import PaperBCompletion.ActualFaceEnvelopeCosine"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/CompleteWheelNorth.lean",
+  "change": "replace",
+  "old": [
+    {
+      "line": 9,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Set Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Set Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ],
+  "new": [
+    {
+      "line": 10,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical Set Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Classical Set Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/CompleteWheelPanelCertificate.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 4,
+      "kind": "context",
+      "name": "",
+      "comparison": "import PaperBUniform.FiveGapPositivePart",
+      "text": "import PaperBUniform.FiveGapPositivePart"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/CompleteWheelPanelCertificate.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 12,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/CompleteWheelPanelCertificate.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 276,
+      "kind": "context",
+      "name": "",
+      "comparison": "set_option maxRecDepth 20000 in",
+      "text": "set_option maxRecDepth 20000 in"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/CompleteWheelPanelCertificate.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 319,
+      "kind": "context",
+      "name": "",
+      "comparison": "set_option maxRecDepth 20000 in",
+      "text": "set_option maxRecDepth 20000 in"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/CompleteWheelPanelTransfer.lean",
+  "change": "replace",
+  "old": [
+    {
+      "line": 9,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ],
+  "new": [
+    {
+      "line": 9,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Classical Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/CompleteWheelPrice.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 13,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+--- old/PaperBUniform/MarkedWheelGeometry.lean:111 (def MarkedWheel.enumeration)
++++ new/PaperBUniform/MarkedWheelGeometry.lean:111
+@@ -11,7 +11,7 @@
+   · obtain ⟨b,rfl⟩ | rfl := Fin.eq_castSucc_or_eq_last j
+     · exact congrArg Fin.castSucc (actualSortedWheelSites_injective hX W.hub W.degree
+         (by simpa [f] using H))
+-    · exact False.elim (W.outsideDistinct a (by simpa [f] using H.symm))
++    · exact False.elim (W.outsideDistinct a (by simpa [f,Fin.snoc,Fin.last] using H.symm))
+   · obtain ⟨b,rfl⟩ | rfl := Fin.eq_castSucc_or_eq_last j
+-    · exact False.elim (W.outsideDistinct b (by simpa [f] using H))
++    · exact False.elim (W.outsideDistinct b (by simpa [f,Fin.snoc,Fin.last] using H))
+     · rfl
+{
+  "file": "PaperBUniform/OpenWheelManyCost.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 134,
+      "kind": "theorem",
+      "name": "list_max_dominates_real",
+      "comparison": "private theorem list_max_dominates_real ( xs : List ℝ ) ( init : ℝ ) : init ≤ xs.foldl max init ∧ ∀ x ∈ xs , x ≤ xs.foldl max init",
+      "text": "private theorem list_max_dominates_real (xs : List ℝ) (init : ℝ) :\n    init ≤ xs.foldl max init ∧ ∀ x ∈ xs, x ≤ xs.foldl max init := by\n  induction xs generalizing init with\n  | nil => simp\n  | cons a tl ih =>\n    change init ≤ tl.foldl max (max init a) ∧ ∀ x ∈ a::tl, x ≤ tl.foldl max (max init a)\n    have H := ih (max init a)\n    refine ⟨(le_max_left _ _).trans H.1,?_⟩\n    intro x hx\n    rcases List.mem_cons.mp hx with rfl | ht\n    · exact (le_max_right _ _).trans H.1\n    · exact H.2 _ ht"
+    },
+    {
+      "line": 147,
+      "kind": "theorem",
+      "name": "mem_lift_nat",
+      "comparison": "private theorem mem_lift_nat ( l : List ℕ ) ( a : ℕ ) ( h : a ∈ l ) : ( a : ℝ ) ∈ ( do let x ← l ; pure ( x : ℝ ) : List ℝ )",
+      "text": "private theorem mem_lift_nat (l : List ℕ) (a : ℕ) (h : a ∈ l) :\n    (a:ℝ) ∈ (do let x ← l; pure (x:ℝ) : List ℝ) := by\n  simp only [bind_pure_comp]\n  exact List.mem_map_of_mem (f := fun x : ℕ => (x:ℝ)) h"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/OpenWheelManyTransfer.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 12,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+--- old/PaperBUniform/OpenWheelManyTransfer.lean:54 (theorem real_panel_length_sum)
++++ new/PaperBUniform/OpenWheelManyTransfer.lean:55
+@@ -1,7 +1,9 @@
+ private theorem real_panel_length_sum :
+-    (∑ i : Fin 96, realHi i-realLo i) = (13822:ℝ)/12800 := by
++    (∑ i : Fin 96, (realHi i-realLo i)) = (13822:ℝ)/12800 := by
+   simp_rw [real_panel_length]
+   rw [←Finset.sum_div,←Nat.cast_sum]
+   have h := weights_sum
+   rw [panel_indices,List.map_ofFn,panel_sum_ofFn_eq_finset_sum] at h
+-  rw [h]
++  have h' : (∑ x : Fin 96,weight x.val) = 13822 := h
++  rw [h']
++  norm_num
+{
+  "file": "PaperBUniform/OpenWheelManyTransfer.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 65,
+      "kind": "theorem",
+      "name": "foldl_max_cast_gen",
+      "comparison": "private theorem foldl_max_cast_gen ( l : List ℕ ) ( init : ℕ ) : ( ( l.foldl max init : ℕ ) : ℝ ) = ( l.map ( fun x : ℕ => ( x : ℝ ) ) ) . foldl max ( init : ℝ )",
+      "text": "private theorem foldl_max_cast_gen (l : List ℕ) (init : ℕ) :\n    ((l.foldl max init : ℕ):ℝ) = (l.map (fun x : ℕ => (x:ℝ))).foldl max (init:ℝ) := by\n  induction l generalizing init with\n  | nil => simp\n  | cons a t ih =>\n    simp only [List.foldl_cons,List.map_cons]\n    rw [←Nat.cast_max]\n    exact ih _"
+    },
+    {
+      "line": 74,
+      "kind": "theorem",
+      "name": "foldl_max_cast_zero",
+      "comparison": "private theorem foldl_max_cast_zero ( l : List ℕ ) : ( ( l.foldl max 0 : ℕ ) : ℝ ) = ( do let x ← l ; pure ( x : ℝ ) : List ℝ ) . foldl max 0",
+      "text": "private theorem foldl_max_cast_zero (l : List ℕ) :\n    ((l.foldl max 0 : ℕ):ℝ) = (do let x ← l; pure (x:ℝ) : List ℝ).foldl max 0 := by\n  have h := foldl_max_cast_gen l 0\n  rw [Nat.cast_zero] at h\n  rw [h]\n  simp only [bind_pure_comp]\n  rfl"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/OpenWheelPanelTransfer.lean",
+  "change": "replace",
+  "old": [
+    {
+      "line": 10,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Set Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Set Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ],
+  "new": [
+    {
+      "line": 10,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical Set Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Classical Set Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/OpenWheelPanelWidths.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 2,
+      "kind": "context",
+      "name": "",
+      "comparison": "import Mathlib.Analysis.Real.Pi.Bounds",
+      "text": "import Mathlib.Analysis.Real.Pi.Bounds"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/OpenWheelSingleSpoke.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 15,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+--- old/PaperBUniform/ParametricLensIntegral.lean:15 (def paramLensBody)
++++ new/PaperBUniform/ParametricLensIntegral.lean:15
+@@ -1,2 +1,2 @@
+-def paramLensBody (g b d : ℝ) : Set Pt :=
++noncomputable def paramLensBody (g b d : ℝ) : Set Pt :=
+   unitCone (EuclideanSpace.single 0 1) g ∩ unitCone (!₂[b,d,0]) g
+--- old/PaperBUniform/ParametricLensIntegral.lean:18 (def paramLensCoordinates)
++++ new/PaperBUniform/ParametricLensIntegral.lean:18
+@@ -1,2 +1,2 @@
+-def paramLensCoordinates (g b d : ℝ) : Set (ℝ × ℝ × ℝ) :=
++noncomputable def paramLensCoordinates (g b d : ℝ) : Set (ℝ × ℝ × ℝ) :=
+   triplePoint ⁻¹' paramLensBody g b d
+--- old/PaperBUniform/ParametricLensIntegral.lean:21 (def paramCartesianLens)
++++ new/PaperBUniform/ParametricLensIntegral.lean:21
+@@ -1,2 +1,2 @@
+-def paramCartesianLens (g b d : ℝ) : Set ((ℝ × ℝ) × ℝ) :=
++noncomputable def paramCartesianLens (g b d : ℝ) : Set ((ℝ × ℝ) × ℝ) :=
+   MeasurableEquiv.prodAssoc ⁻¹' paramLensCoordinates g b d
+--- old/PaperBUniform/PhysicalSpokeTriangleInterior.lean:116 (def activeSpokeBasis)
++++ new/PaperBUniform/PhysicalSpokeTriangleInterior.lean:117
+@@ -1,2 +1,2 @@
+-private def activeSpokeBasis (hX : UnitSeparated X) (t : ActualSpokeTriangle X o) : Basis (Fin 3) ℝ Pt :=
++private def activeSpokeBasis (hX : UnitSeparated X) (t : ActualSpokeTriangle X o) : Module.Basis (Fin 3) ℝ Pt :=
+   basisOfLinearIndependentOfCardEqFinrank (active_spoke_basis_independent hX t) (by simp [Pt])
+--- old/PaperBUniform/SixEightDistorted.lean:202 (theorem eight_paid_of_short_slot)
++++ new/PaperBUniform/SixEightDistorted.lean:205
+@@ -8,7 +8,7 @@
+     (hv : 2-2*starPairDot p≤v)
+     (hpay : ∀ x z : Pt, z∈nearNoncontacts X x → o∈pairCommonHubs X x z →
+       ‖z-x‖^2≤v → C/2 ≤ commonContactCredit X o x z)
+-    (hG0 : G0 ∈ Icc 0 12) (hG2 : G2 ∈ Icc 0 12)
++    (hG0 : G0 ∈ Set.Icc 0 12) (hG2 : G2 ∈ Set.Icc 0 12)
+     (hbase0 : (12*0.7906-8)*Real.pi+7*0.154239+L+2*0.022417 ≤ G0)
+     (hbase2 : (12*0.7906-8)*Real.pi+7*0.154239+L+2*0.029461 ≤ G2)
+     (h0 : (158731/100000:ℝ)^2*holePhi (intermediateEpsilon 0.7906) G0≤6*1.89035+C)
+@@ -22,6 +22,7 @@
+   have hI := eight_selected_and_eligible_credit hX ho p hp hδ v C hv hpay
+   have hj0 : 0≤j := by positivity
+   have hj2 : j≤2 := by
++    show ((starEligibleNonshortPairs X o).card : ℝ) ≤ 2
+     exact_mod_cast (show (starEligibleNonshortPairs X o).card≤2 by
+       have H := quarter_pair_count he hq
+       omega)
+{
+  "file": "PaperBUniform/SixEightExactTriangles.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 1,
+      "kind": "context",
+      "name": "",
+      "comparison": "import PaperBUniform.Packing",
+      "text": "import PaperBUniform.Packing"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixEightExactTriangles.lean",
+  "change": "replace",
+  "old": [
+    {
+      "line": 9,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Finset Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Finset Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ],
+  "new": [
+    {
+      "line": 10,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical Finset Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Classical Finset Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ]
+}
+--- old/PaperBUniform/SixHexagonCapCorrection.lean:20 (theorem cap_union_remainder_hexagon)
++++ new/PaperBUniform/SixHexagonCapCorrection.lean:20
+@@ -1,14 +1,14 @@
+ private theorem cap_union_remainder_hexagon (A : Fin 6 → Set α)
+     (hM : ∀ i, MeasurableSet (A i)) (central : Bool) :
+     (∑ k : Fin 4, μ.real (finiteCapIntersection A (hexagonTriangleVertices central k))) ≤
+-      capUnionRemainder μ A univ := by
++      capUnionRemainder μ A Finset.univ := by
+   let m (s : Finset (Fin 6)) := μ.real (finiteCapIntersection A s)
+   cases central
+   · let S₀ : Finset (Fin 6) := {0,1,5}
+     let S₁ := insert 2 S₀
+     let S₂ := insert 4 S₁
+     let S₃ := insert 3 S₂
+-    have hU : S₃ = univ := by decide
++    have hU : S₃ = Finset.univ := by decide
+     have h₀ := capUnionRemainder_one_triangle μ A hM S₀ S₀ (fun _ h => h) (by decide)
+     have h₁ := capUnionRemainder_insert_triangle μ A hM S₀
+       (t:=2) (i:=1) (j:=5) (by decide) (by decide) (by decide) (by decide)
+@@ -32,7 +32,7 @@
+     let S₁ := insert 0 S₀
+     let S₂ := insert 2 S₁
+     let S₃ := insert 4 S₂
+-    have hU : S₃ = univ := by decide
++    have hU : S₃ = Finset.univ := by decide
+     have h₀ := capUnionRemainder_one_triangle μ A hM S₀ S₀ (fun _ h => h) (by decide)
+     have h₁ := capUnionRemainder_insert_triangle μ A hM S₀
+       (t:=0) (i:=1) (j:=5) (by decide) (by decide) (by decide) (by decide)
+{
+  "file": "PaperBUniform/SixHexagonCensus.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 15,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixHexagonLensBudget.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 37,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical in",
+      "text": "open Classical in"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixHexagonPrice.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 12,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixHexagonTriangleArea.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 2,
+      "kind": "context",
+      "name": "",
+      "comparison": "import PaperBUniform.ShortDistortionChord",
+      "text": "import PaperBUniform.ShortDistortionChord"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixHexagonTriangleArea.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 16,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixHexagonTriangleCensus.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 16,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixNineIntermediateChord.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 3,
+      "kind": "context",
+      "name": "",
+      "comparison": "import PaperBUniform.ShortDistortionChord",
+      "text": "import PaperBUniform.ShortDistortionChord"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixNineIntermediatePrice.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 9,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixQuadPentagonBridgeAngles.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 1,
+      "kind": "context",
+      "name": "",
+      "comparison": "import Mathlib.Analysis.Real.Pi.Bounds",
+      "text": "import Mathlib.Analysis.Real.Pi.Bounds"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixQuadPentagonLowDistortion.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 9,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/SixQuadPentagonScalarWindows.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 165,
+      "kind": "context",
+      "name": "",
+      "comparison": "end",
+      "text": "end"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/StarShortDiskScalars.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 130,
+      "kind": "context",
+      "name": "",
+      "comparison": "end",
+      "text": "end"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/UniformFromNine.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 15,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical",
+      "text": "open Classical"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/UniformFromNineTen.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 12,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical in",
+      "text": "open Classical in"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/WheelBearings.lean",
+  "change": "insert",
+  "old": [],
+  "new": [
+    {
+      "line": 2,
+      "kind": "context",
+      "name": "",
+      "comparison": "import PaperBCompletion.ActualSortedWheelEligible",
+      "text": "import PaperBCompletion.ActualSortedWheelEligible"
+    }
+  ]
+}
+{
+  "file": "PaperBUniform/WheelSouthBand.lean",
+  "change": "replace",
+  "old": [
+    {
+      "line": 10,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ],
+  "new": [
+    {
+      "line": 10,
+      "kind": "context",
+      "name": "",
+      "comparison": "open Classical Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion",
+      "text": "open Classical Set MeasureTheory Chain3D Chain3D.PaperB PaperBCompletion"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": "analytical.tex",
+  "normalized_lf_sha256": "104b61fd6e3e3c77f23dc2c4ceed71cdad86461067a1625cd120febf7e02786f",
+  "source_matches_staging": true,
+  "pdf_sha256": "ea0ec6305aa2d7c5e76b9b351f8cb8f7de564dfdd01b1b09b96e21fd295c3918",
+  "pdf_output": "Output written on analytical.pdf (46 pages, 501963 bytes).",
+  "numbered_statements": 20,
+  "entries": 12,
+  "keys_cited": 12,
+  "keys_resolved": 12,
+  "missing": [],
+  "unused": [],
+  "final_errors_or_warnings": [],
+  "underfull_hbox": 0,
+  "underfull_vbox": 0,
+  "bibtex_diagnostics": false,
+  "repository_url_occurrences": 0,
+  "AI_exact_phrase_occurrences": 0,
+  "render_check": "46 pages, words outside page 0 []"
+}
