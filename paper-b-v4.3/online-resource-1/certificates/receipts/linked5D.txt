@@ -1,0 +1,36 @@
+D bands [(10160, 269), (10360, 247), (10514, 224), (10515, 195), (10700, 197), (10900, 213), (11100, 151), (11300, 133), (11500, 112), (11700, 85), (11900, 60), (12000, 42), (12100, 28), (12150, 23), (12200, 18), (12250, 14), (12300, 10), (12350, 9), (12400, 8), (12450, 7), (12500, 6), (12550, 3), (12580, 1), (12600, 0)]
+Fan extensions and upper areas [5, 30] [339829459, 256356665]
+Configurations and triples [42, 2072]
+Neighbour, maps, surviving shells 2 8 1
+Neighbour, maps, surviving shells 3 8 1
+Neighbour, maps, surviving shells 6 8 1
+Neighbour, maps, surviving shells 7 8 1
+Conflict 2 6 squared distance 6 /18
+Conflict 3 7 squared distance 6 /18
+Seam upper dot product 57268437
+Forced receipt at pole 6 squared distance 32/27
+Forced receipt at pole 7 squared distance 32/27
+Arcs, last perimeter index, last area upper 5 3333 527260782
+Arcs, last perimeter index, last area upper 7 3222 576774525
+Arcs, last perimeter index, last area upper 6 3259 562871922
+Possible seven-ray diagonal band pairs 44
+p cap square discounted maximum j k i z mult loss 0 123405740 493947149 493375275 123405728 9 0 1742 -8400000 7 0
+p cap square discounted maximum j k i z mult loss 4 123512940 494420954 493847638 123512690 8 2 1648 128604458 14 0
+p cap square discounted maximum j k i z mult loss 10 123673740 495131661 494556183 123673129 9 0 1742 -8400000 7 0
+p cap square discounted maximum j k i z mult loss 40 124545740 498685194 498098905 124487807 9 0 1742 -8400000 7 0
+Limit times 1e9 strictly between 6220645142 6220645143
+Fixed target, first N on tail 6150000000 40353607
+Fixed target, first N on tail 6170000000 116000487
+Fixed target, first N on tail 6175000000 185642678
+Fixed target, first N on tail 6180000000 313680366
+Fixed target, first N on tail 6185000000 567671333
+Fixed target, first N on tail 6190000000 1123421857
+Fixed target, first N on tail 6200000000 6677769928
+Fixed target, first N on tail 6210000000 109753582085
+Fixed target, first N on tail 6215000000 1910340462612
+Fixed target, first N on tail 6217691120 35265444482188
+Fixed target, first N on tail 6219000000 491552278554925
+Fixed target, first N on tail 6220000000 33208152286260135
+Fixed target, first N on tail 6220600000 5238306821295310834070
+Fixed target, first N on tail 6220645142 429015053883124723562109006296058089747518026
+PASS D

@@ -1,0 +1,7 @@
+Pole inequalities 69
+Through clean and unclean volume tests 125
+Through winding and strip tests 151
+Replacement charge and mixed long arc pass 163
+Through all ordinary and single-extra terminal bounds 432
+Through all volume, multiple-extra and lag endpoints 612
+Through initial faces, mixed lenses and reflection 667
