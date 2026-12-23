@@ -2,8 +2,16 @@
 
 Code, exact certificates and Lean 4 formalizations for contact-number bounds of finite sphere packings.
 
-The first result here is the three-dimensional bound of *Contact deficits in finite sphere packings in three dimensions* (Joshua Smandych): for every finite packing of `N >= 1` congruent balls with `E` contacts,
+They accompany *Contact deficits in finite sphere packings in three dimensions* (Joshua Smandych, in preparation). For every packing of `N >= 2` congruent balls in three-dimensional space with `E` contacts, the paper proves
 
-    6N - E > c_B N^{2/3},   c_B = (1152 pi)^{1/3} / (2 * 37807/20000) = 4.0609586429...
+    6N - E > 5.261 N^{2/3}     (analytical proof)
+    6N - E > 6.136 N^{2/3}     (computer-assisted proof)
 
-See `lean/` and `certificates/` once the formalization branch is merged.
+The limit inferior of the smallest deficit divided by `N^{2/3}` is at least 5.3215... and 6.2206..., respectively.
+
+## What Lean checks
+
+* The current bounds: conditional arithmetic only. The geometry is proved in the paper, not in Lean. See the branch `review/paper-b-four-transfers`, directory `four`.
+* An earlier and weaker bound, `6N - E > 4.0609586429... N^{2/3}`: a Lean theorem that takes six published results as hypotheses. See the branch `paper-b/lean-formalization`.
+
+These branches are under review and not yet merged.
