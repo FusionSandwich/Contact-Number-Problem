@@ -1,0 +1,14 @@
+Machin bounds and both exact limit brackets pass.
+5.261 transfer: 680 main endpoint cubes, 45 interior tests, 792 extension cubes and 50 integer joins pass.
+Two closed lower estimates pass on 66 endpoint rows each.
+Selected row, integer extension and real cutoff C_o 109843827 109844489
+Selected row, integer extension and real cutoff 5.30125 109855606 109856001
+Selected row, integer extension and real cutoff 5.31 2835869789 2835870953
+Selected row, integer extension and real cutoff 5.32 74492271222634 74492271230484
+Selected row, integer extension and real cutoff 5.321 9204571265743019 9204571265793266
+B5 strict demand vs fixed 6.220645142 115 147 148
+B5 strict demand vs fixed 6.220645142 8000 2455 2489
+34 B5 ranges, 7 + 32 recorded panels, 14 tail cutoffs and overlap pass.
+Scalar checks only. No geometry or formalization is certified by this output.
+All 66 endpoints, log derivative, active-row and join tests, and all competing rows for five permanent thresholds pass.
+Hand prefix through 27 passes.

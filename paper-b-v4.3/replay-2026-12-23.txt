@@ -1,0 +1,31 @@
+MATCH complete.txt
+MATCH geometry.txt
+linked5 ['D'] 10.750349567000058 2320
+linked5 ['C'] 34.615443282 4475
+match linked5 True
+linked4 ['D'] 6.560446161000073 1704
+linked4 ['C'] 35.36966627100003 4260
+match linked4 True
+check [] 12.086265659999981 2420
+match replay True
+refine ['D'] 4.565923968999982 1741
+refine ['C'] 18.57844521100003 3281
+match refined True
+profile3 ['D'] 5.143217507999907 1345
+profile3 ['C'] 18.14127747300006 3786
+match profile3 True
+MATCH check.txt
+MATCH linked4C.txt
+MATCH linked4D.txt
+MATCH linked5C.txt
+MATCH linked5D.txt
+MATCH profile3C.txt
+MATCH profile3D.txt
+MATCH refineC.txt
+MATCH refineD.txt
+All eleven outputs and five combined transcripts agree.
+
+real	2m27.031s
+user	2m26.411s
+sys	0m0.480s
+exit=0
