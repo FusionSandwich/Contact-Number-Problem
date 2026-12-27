@@ -7,13 +7,13 @@ import Mathlib.Order.LiminfLimsup
 import Mathlib.Tactic
 
 /-!
-# Contact deficits in finite sphere packings: companion to version 5.3
+# Contact deficits in finite sphere packings: companion to version 5.4
 
 What is proved here, with no extra axioms:
 
 * `cubic_average`        Lemma 2.6 of the article, for finite weighted samples.
 * `K_div_beta_bounds`    6.241165179 < (144π)^(1/3)/1.23 < 6.241165180.
-* `flow_constant_bounds` 6.349918607 < ϱK/1.23 < 6.349918608, the constant of Theorem 1.3.
+* `flow_constant_bounds` 6.374649043 < ϱK/1.23 < 6.374649044, the constant of Theorem 1.3.
 * `C_bounds`             5.321558240208 < C < 5.321558240209.
 * `ceiling_eq`, `ceiling_bounds`   the value in Proposition 5.1.
 * `Gtail_tendsto`, `Gtail_start`   the limit of G, and G > 6.2159 from 11^9 on.
@@ -29,7 +29,7 @@ the geometric part of the paper and are not formalized.
 
 open Filter Topology Real
 
-namespace PaperBv53
+namespace PaperBv54
 
 noncomputable section
 
@@ -279,14 +279,14 @@ theorem analytical_limit (h : AnalyticalProfile) : ((C : ℝ) : EReal) ≤ kappa
 
 /-! ## Theorem 1.3 -/
 
-/-- `ϱ = ((1+ε/4)²(1+ε))^(1/3)` with `ε = 0.035`. -/
-def rho : ℝ := ((1 + 0.035 / 4) ^ 2 * (1 + 0.035)) ^ (1 / 3 : ℝ)
+/-- `ϱ = ((1+ε/4)²(1+ε))^(1/3)` with `ε = 0.043`. -/
+def rho : ℝ := ((1 + 0.043 / 4) ^ 2 * (1 + 0.043)) ^ (1 / 3 : ℝ)
 lemma rho_pos : 0 < rho := rpow_pos_of_pos (by norm_num) _
-lemma rho_cube : rho ^ 3 = (1 + 0.035 / 4) ^ 2 * (1 + 0.035) := cube_root_cube (by norm_num)
+lemma rho_cube : rho ^ 3 = (1 + 0.043 / 4) ^ 2 * (1 + 0.043) := cube_root_cube (by norm_num)
 
 /-- The constant of Theorem 1.3. -/
 theorem flow_constant_bounds :
-    (6.349918607 : ℝ) < rho * K / 1.23 ∧ rho * K / 1.23 < 6.349918608 := by
+    (6.374649043 : ℝ) < rho * K / 1.23 ∧ rho * K / 1.23 < 6.374649044 := by
   have h1 := pi_gt_d20
   have h2 := pi_lt_d20
   constructor
@@ -474,22 +474,22 @@ theorem cubic_average {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x : ι → 
 
 end
 
-end PaperBv53
+end PaperBv54
 
-#print axioms PaperBv53.K_div_beta_bounds
-#print axioms PaperBv53.C_bounds
-#print axioms PaperBv53.S_bound
-#print axioms PaperBv53.W_fcc
-#print axioms PaperBv53.ceiling_eq
-#print axioms PaperBv53.ceiling_bounds
-#print axioms PaperBv53.Gtail_tendsto
-#print axioms PaperBv53.Gtail_start
-#print axioms PaperBv53.G_ge
-#print axioms PaperBv53.tail_transfer
-#print axioms PaperBv53.start_deficit
-#print axioms PaperBv53.assisted_uniform
-#print axioms PaperBv53.assisted_limit
-#print axioms PaperBv53.analytical_limit
-#print axioms PaperBv53.cubic_average
-#print axioms PaperBv53.flow_constant_bounds
-#print axioms PaperBv53.flow_limit
+#print axioms PaperBv54.K_div_beta_bounds
+#print axioms PaperBv54.C_bounds
+#print axioms PaperBv54.S_bound
+#print axioms PaperBv54.W_fcc
+#print axioms PaperBv54.ceiling_eq
+#print axioms PaperBv54.ceiling_bounds
+#print axioms PaperBv54.Gtail_tendsto
+#print axioms PaperBv54.Gtail_start
+#print axioms PaperBv54.G_ge
+#print axioms PaperBv54.tail_transfer
+#print axioms PaperBv54.start_deficit
+#print axioms PaperBv54.assisted_uniform
+#print axioms PaperBv54.assisted_limit
+#print axioms PaperBv54.analytical_limit
+#print axioms PaperBv54.cubic_average
+#print axioms PaperBv54.flow_constant_bounds
+#print axioms PaperBv54.flow_limit

@@ -1,6 +1,6 @@
 # The paper
 
-*Contact deficits in finite sphere packings in three dimensions*, Joshua Smandych, version 5.3, 26 December 2026.
+*Contact deficits in finite sphere packings in three dimensions*, Joshua Smandych, version 5.4, 26 December 2026.
 
 * [article.pdf](article.pdf), [supplement.pdf](supplement.pdf), and [both together](article-and-supplement.pdf)
 * `source/`: LaTeX source, one file per section. `assemble.py` joins the files.

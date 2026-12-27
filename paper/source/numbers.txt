@@ -98,6 +98,7 @@
 \newlabel{prop:reach}{{5.1}{37}{A ceiling for the method}{theorem.5.1}{}}
 \newlabel{eq:reach}{{26}{37}{A ceiling for the method}{equation.5.26}{}}
 \newlabel{rem:variants}{{5.2}{38}{}{theorem.5.2}{}}
+\newlabel{tab:worth}{{6}{39}{What single refinements are worth. The last column is roughly the constant for all $N$ that the same comparison gives when only this refinement is left out and the free parameters are chosen again. These values were computed in floating point. They are not proved and not used}{table.6}{}}
 \newlabel{decl:data}{{5}{39}{Data and code availability}{section*.14}{}}
 \newlabel{decl:code}{{5}{39}{Data and code availability}{section*.14}{}}
 \newlabel{app:pole}{{A}{40}{Proof of the strict pole estimate}{appendix.a.A}{}}
@@ -218,4 +219,4 @@
 \newlabel{tab:rows}{{S20}{115}{Triples settled by the search. The bound is that of \eqref {eq:rows}, rounded down}{table.sup.20}{}}
 \newlabel{audit:tails}{{F}{115}{Finite checks and reproducibility}{appendix.a.F}{}}
 \newlabel{sec:replay}{{F}{115}{Finite checks and reproducibility}{appendix.a.F}{}}
-\newlabel{tab:index}{{S21}{116}{Where each computed statement is checked. Files without a path are in \texttt {certificates/evidence}}{table.sup.21}{}}
+\newlabel{tab:index}{{S21}{117}{Where each computed statement is checked. Files without a path are in \texttt {certificates/evidence}}{table.sup.21}{}}

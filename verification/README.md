@@ -4,7 +4,7 @@
 * Prepared for submission to Discrete & Computational Geometry
 * Author: Joshua Smandych, Polytechnique Montréal, Montréal, Québec, Canada
 * Corresponding author: joshua.smandych@etud.polymtl.ca
-* Version 5.3, 26 December 2026
+* Version 5.4, 26 December 2026
 * Licence: MIT with a no-AI-training condition, see LICENSE
 
 This resource supplies the inputs, programs and expected output for the finite comparisons in the article. In the preprint the same files are the ancillary files. See Section 1 for the statements and Supplement F for the numerical conventions. No measured packing coordinates or external data are needed.
@@ -39,6 +39,15 @@ The three Markdown tables in `certificates/evidence` contain the rows consumed b
 
 The annulus, shell and truncated-cell theorems used in Section 4.1 are not proved by the programs.
 
+## Extra checks: the directory certificates/extra
+
+```
+python -IB certificates/extra/printed.py          # 813 inequalities printed in the analytical proof, about a second
+python -B certificates/extra/sensitivity.py       # what single refinements are worth, floating point, needs numpy and scipy
+```
+
+Neither is needed for the proofs. `printed.py` recomputes the numbers as printed and lists the thin margins with file and line in the LaTeX source. `--all` lists every entry. The rows of that table for the assisted proof were found by switching off one refinement at a time in an earlier version of `compare.py` with the same panels, and are not reproduced here.
+
 ## Theorem 1.3: the directory certificates/current
 
 These programs are separate from `run.py`. Run them in `certificates/current`.
@@ -48,10 +57,10 @@ python -IB unions.py                 # Lemma E.1, Lemma 4.2, exact, a few second
 python -IB verify_alternating.py     # Lemma 4.7, exact, needs a C++17 compiler
 python -B rows.py                    # Table S20 from the net tables, and net_tables.csv
 python -B check_receipts.py          # every part of the search is present
-python -B run_search.py OUT.txt      # repeats the whole search, one to two hours on two cores
+python -B run_search.py OUT.txt      # repeats the whole search, about two hours on two cores
 ```
 
-`python -B run_search.py OUT.txt 2 5,6,7` repeats single triples. Triples 5 to 34 take a few seconds together. The first five triples are split into 768 parts each. The arithmetic assumes IEEE double precision, so do not compile with fast-math options.
+`python -B run_search.py OUT.txt 2 9,10,11` repeats single triples. Triples 9 to 48 take a few minutes together. The first nine triples are split into 768 parts each. The arithmetic assumes IEEE double precision, so do not compile with fast-math options.
 
 ## Lean
 

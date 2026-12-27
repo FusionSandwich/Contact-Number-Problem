@@ -8,7 +8,7 @@ plt.rcParams.update({'font.family':'serif','font.serif':['Nimbus Roman','STIXGen
                      'pdf.fonttype':42,'axes.linewidth':0.6,'mathtext.fontset':'stix'})
 lower=[(0.926,'Bezdek–Reid\n(arbitrary)'),(3.665,'Bezdek–Reid\n(lattice)'),(5.261,'Thm 1.1(i)'),(5.3216,'Thm 1.1(ii)\nlimit'),
        (6.136,'Thm 1.2(i)'),(6.2412,'')]
-extra=(6.3499,'Thms 1.2(ii),\n1.3, limits')
+extra=(6.3746,'Thms 1.2(ii),\n1.3, limits')
 upper=[(7.5595,'FCC optimum\n$6\\,\\sqrt[3]{2}$ (Strachan)'),(7.862,'FCC octahedra\n$\\sqrt[3]{486}$ (Bezdek)')]
 fig,ax=plt.subplots(figsize=(6.3,1.9))
 ax.set_xlim(0,8.2); ax.set_ylim(-1.05,1.45); ax.axhline(0,color='0.2',lw=0.7)

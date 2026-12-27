@@ -2,7 +2,7 @@
 
 How many pairs of balls can touch in a packing of $N$ equal balls in three dimensions?
 
-This repository holds the paper *Contact deficits in finite sphere packings in three dimensions* by Joshua Smandych (Polytechnique Montréal), version 5.3 of 26 December 2026, together with every program and Lean file that belongs to it. The paper is a preprint and has not been peer reviewed yet.
+This repository holds the paper *Contact deficits in finite sphere packings in three dimensions* by Joshua Smandych (Polytechnique Montréal), version 5.4 of 26 December 2026, together with every program and Lean file that belongs to it. The paper is a preprint and has not been peer reviewed yet.
 
 ## Results
 
@@ -11,7 +11,7 @@ Let $E$ be the number of touching pairs. Each ball touches at most twelve others
 | Bound on $(6N-E)/N^{2/3}$ | For every $N\ge 2$ | As $N\to\infty$ |
 |---|---|---|
 | Proof by hand (Theorem 1.1) | more than **5.261** | at least **5.32155…** |
-| Computer-assisted (Theorems 1.2 and 1.3) | more than **6.136** | at least **6.34991…** |
+| Computer-assisted (Theorems 1.2 and 1.3) | more than **6.136** | at least **6.37464…** |
 
 For comparison, the published bound for arbitrary packings was 0.926 ([Bezdek and Reid, 2013](https://doi.org/10.1007/s00022-013-0156-4)). The best clusters known reach $6\sqrt[3]{2}=7.5595\ldots$, by a construction of [Strachan](https://arxiv.org/abs/2609.31331).
 
@@ -20,8 +20,8 @@ For comparison, the published bound for arbitrary packings was 0.926 ([Bezdek an
 | File | Contents |
 |---|---|
 | [Article](paper/article.pdf) | 41 pages. Results, ideas and main proofs |
-| [Supplement](paper/supplement.pdf) | 78 pages. Longer calculations, part of the proof |
-| [Both together](paper/article-and-supplement.pdf) | 118 pages, with working links between the parts |
+| [Supplement](paper/supplement.pdf) | 79 pages. Longer calculations, part of the proof |
+| [Both together](paper/article-and-supplement.pdf) | 119 pages, with working links between the parts |
 
 New to the subject? Start with Section 1.1 of the article, which explains the method without formulas. Table 1 shows what each theorem rests on. To see how the computer-assisted part works, read Supplement D.1, which follows one ball through the calculation with numbers.
 
@@ -33,6 +33,7 @@ You need Python 3.12 or later. The main check takes about a minute.
 cd verification
 python3 -B checkfiles.py            # all files are intact
 python3 -B certificates/run.py      # Theorem 1.2, and the arithmetic of Theorem 1.1
+python3 -IB certificates/extra/printed.py   # optional: 813 inequalities as printed in the proof by hand
 ```
 
 Theorem 1.3 also needs a C++17 compiler.
@@ -43,7 +44,7 @@ python3 -IB unions.py
 python3 -IB verify_alternating.py
 python3 -B rows.py
 python3 -B check_receipts.py        # the recorded search is complete
-python3 -B run_search.py OUT.txt    # optional: repeats the search, one to two hours on two cores
+python3 -B run_search.py OUT.txt    # optional: repeats the search, about two hours on two cores
 ```
 
 [verification/README.md](verification/README.md) says which program checks which statement. The table in Supplement F lists the exact routines.
@@ -56,7 +57,7 @@ lake exe cache get
 lake build
 ```
 
-The [Lean file](verification/lean/PaperBv53.lean) has no `sorry` and no added axioms. It proves the constants, the limits, the first orders and the step from the local bounds to the theorems. **It is not a formal proof of the theorems.** The geometric bounds are hypotheses in it. The [Lean README](verification/lean/README.md) lists what is proved and what is assumed.
+The [Lean file](verification/lean/PaperBv54.lean) has no `sorry` and no added axioms. It proves the constants, the limits, the first orders and the step from the local bounds to the theorems. **It is not a formal proof of the theorems.** The geometric bounds are hypotheses in it. The [Lean README](verification/lean/README.md) lists what is proved and what is assumed.
 
 ## What the proofs depend on
 
@@ -71,6 +72,10 @@ The [Lean file](verification/lean/PaperBv53.lean) has no `sorry` and no added ax
 | [paper](paper) | PDFs, LaTeX source and figure scripts |
 | [verification](verification) | Programs, tables, expected output and the Lean file for the present results |
 | [earlier](earlier/README.md) | Two older versions: the bound 4.0609… with its larger Lean library, and version 4.3 of this paper |
+
+## Versions
+
+Version 5.4 raises the limit in Theorem 1.3 from 6.3499… to 6.3746… by a longer run of the same search. It also adds Table 6, on what single refinements contribute, and `printed.py`. The other three bounds are those of version 5.3.
 
 ## Citing
 
