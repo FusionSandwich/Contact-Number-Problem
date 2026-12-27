@@ -1,0 +1,131 @@
+\section{Proof of Theorem~\ref{claim:A}}\label{sec:hand}
+The proof has four steps. We show that sites with twelve contacts cost nothing (Section~\ref{hand:pole}) and bound the exposed area at all other sites (Section~\ref{hand:exposure}). Volume and chord estimates for the same sites follow (Section~\ref{hand:moment}). The average over the deficient sites, weighted by their missing contacts, then gives the bounds (Section~\ref{hand:transfer}). The volume estimates bound the left side of \eqref{audit:translation} from below. The exposure and chord estimates bound its right side from above. Payments between sites sum to zero and only move charge to where there is room for it. If $D$ were too small, the two bounds would contradict each other. An induction on $N$ removes the sites of very low degree. Throughout, $T=2\pi$, $\tau=\arccos(1/3)$ and the radius is $r=16/9$.
+
+\subsection{Full sites and cell volumes}\label{hand:pole}
+A full site, one with twelve contacts, has zero weight in the average, so it must expose nothing, and its cell must still supply enough volume. Both facts rest on the following estimate for twelve contact directions.
+
+\begin{lemma}[Strict pole estimate]\label{lem:pole}
+Let $v_1,\ldots,v_{12}$ be unit vectors in $\R^3$ with $v_i\cdot v_j\le\tfrac12$ for $i\ne j$. Then for every unit vector $w$
+\[
+ \max_iw\cdot v_i>\tfrac9{16}.
+\]
+\end{lemma}
+The proof is in Supplement~\ref{app:pole}, and we only outline it here. Suppose that some direction $w$ violates the claim, and treat it as a thirteenth vertex. Join two of the thirteen vertices when their product exceeds $1/8$. These edges do not cross, and every three-cycle bounds an empty triangle whose area we can estimate. If all faces were triangles there would be $22$ of them, and $22$ equilateral triangles of side $\pi/3$ nearly fill the sphere. The remaining area is less than $0.4381$. Missing edges, distorted triangles and vertices of degree four or six all cost area, and in all but a few combinatorial cases they cost more than this. The remaining cases are excluded by a topological argument. In these cases one can roll the triangles over the faces of a regular icosahedron. A certain loop that can be contracted would bring the icosahedron back rotated, which is impossible.
+
+\subsubsection{Consequences for the packing}
+Every site has at most twelve unit contacts, since a thirteenth contact direction would violate the lemma for the other twelve. At a full site every noncontact site has original distance strictly greater than $9/8$. Indeed a site $qw$ at distance $q$ obeys $w\cdot v_i\le q/2$ by its separation from each contact $v_i$, and $q\le9/8$ would contradict the lemma. Finally, a full site has zero exposed area, since every point $rw$ on its enlarged sphere satisfies
+\[
+ |rw-2v_i|^2-r^2=4-4r(w\cdot v_i)<0
+\]
+for some $i$.
+
+\subsubsection{Cell volumes}
+We truncate the Voronoi cells, in doubled coordinates, at radius $s=\sqrt{3/2}$. Since $s<r$, a lower bound for the truncated cell is also a lower bound for $V_i$. Two edges of a face cannot meet inside this ball. Their intersection would be equidistant from four packing centers, whose circumradius is at least $s$. Each face therefore splits into sectors cut by at most one chord, and one can compare the volume of the cone over each sector with its solid angle.
+
+\begin{proposition}[Cell floors]\label{ana:floors}
+Through radius $s=\sqrt{3/2}$ the volume of each cell exceeds $5.3727$. At a full site it exceeds $5.5087$.
+\end{proposition}
+Call a full site \emph{clean} when no pair among its twelve contact neighbors has original distance in $(1,9/8]$.
+\begin{proposition}[Clean cell]\label{ana:clean}
+At a clean full site the cell has volume greater than $5.535$ through radius $s$.
+\end{proposition}
+At a clean site the caps removed by the twelve contacts overlap only in pairs, so their volume is given by inclusion and exclusion. All other cutters are farther than $9/8$ and compete for the small area that the contacts leave free. Supplement~\ref{ana:cells} proves both propositions. For comparison, the cells in the face-centered cubic lattice have volume $4\sqrt2=5.6568\ldots$. We shall use $5.535$ at every full site. If $H_f$ full sites are not clean, this overstates their total volume by at most $0.0263H_f$. The error will be covered in Section~\ref{hand:shared} by a saving in the payments, because a site that is not clean has two neighbors that are too close to each other.
+
+\subsection{How much surface can a deficient site expose?}\label{hand:exposure}
+Let a site have $j$ contacts and $m=12-j$ missing contacts, with $5\le j\le11$. Let $k$ count the \emph{extras}, the sites at original distances in $(1,9/8]$. An extra covers part of the exposed region. A pair of contact neighbors that nearly touch each other has the opposite effect. Their caps overlap almost as much as those of two touching neighbors, and a site can have more pairs of this kind than exact contacts among its neighbors. More overlap leaves more surface exposed. We therefore make such a pair pay the site. The two can afford it, since each is an extra of the other and exposes less.
+
+\textbf{Payments.} If $k=0$ and $6\le j\le9$, the site selects one pair of its contact neighbors at distance in $(1,9/8]$, if there is one. Each of the two sends $\lambda/2$ to the site, where $\lambda>0$ is a parameter. Write $\iota=1$ if the site receives a payment in this way and $\iota=0$ otherwise, and let $z_i$ be the total sent minus received at site $i$. A payment is measured in units of area. In \eqref{audit:translation} the exposed area $a_i$ will be replaced by $a_i+z_i$, so a site that receives is charged less and a site that sends is charged more. The two endpoints are extras of each other, so they are deficient by Lemma~\ref{lem:pole}. Hence the $z_i$ sum to zero over the deficient sites.
+
+\begin{proposition}[Exposure]\label{hand:exposed}
+At a deficient site with $5\le j\le11$ let $b$ be the entry of Table~\ref{tab:local} for $j$, $k$ and $\iota$. Then the exposed area satisfies $a_i\le mb$. Moreover, $u=a_i/(mb)$ has the following bounds.
+\begin{enumerate}
+\item[(a)] $u\le0.9931$ if $j=6$ and $k=\iota=0$.
+\item[(b)] $u\le\beta_j$ if $j\ge6$, $k=1$ and the extra is at distance at most $1.052$. Here $\beta_j=0.97$ for $j\le10$ and $\beta_{11}=0.90$.
+\item[(c)] If $k\ge2$ put $w=k+\tfrac14\#\{\text{extras at distance at most }1.052\}$. Then $w\le K_j$, and $w\le K_j-(K_j-2)u/\rho_j$ if $u>0$, with $\rho_5=1$ and $\rho_j=0.98$ for $j\ge6$. In particular $u\le\rho_j$.
+\end{enumerate}
+\end{proposition}
+\begin{table}[htbp]\caption{Exposure and volume bounds by degree and number of extras. A slash separates $\iota=0$ (left) from $\iota=1$ (right).}\label{tab:local}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{$k=0$} & \multicolumn{2}{c}{$k=1$} & \multicolumn{3}{c}{$k\ge2$}\\
+ $j$ & $b$ & $U_1$ & $b$ & $U_1$ & $b$ & $U_1$ & $K_j$ \\\midrule
+ 5 & 2.264 & 14.059 & 2.039 & 13.296 & 1.875 & 12.536 & 12.50 \\
+ 6 & 2.028 / 2.0875 & 12.333 / 12.498 & 1.882 & 11.873 & 1.753 & 11.255 & 11.00 \\
+ 7 & 1.848 / 1.909 & 10.907 / 11.052 & 1.729 & 10.569 & 1.612 & 10.020 & 9.50 \\
+ 8 & 1.719 / 1.775 & 9.710 / 9.820 & 1.575 & 9.372 & 1.441 & 8.837 & 8.00 \\
+ 9 & 1.620 / 1.676 & 8.647 / 8.733 & 1.459 & 8.345 & 1.221 & 7.727 & 6.50 \\
+ 10 & 1.534 & 7.654 & 1.333 & 7.381 & 0.909 & 6.695 & 5.00 \\
+ 11 & 1.407 & 6.660 & 1.079 & 6.405 & 0.400 & 5.781 & 3.50 \\
+\bottomrule\end{tabular}\end{table}
+
+The entry that determines the limit is $1.62$ at nine contacts. In the face-centered cubic lattice such a site, on a $(111)$ facet, has $a_i/m=1.280$ at this radius. We know of no packing with a larger value. So the entry $1.62$ leaves room, but improving it alone would raise the limit only to about $5.323$, because the entries at seven and eight contacts are almost as critical. The rest of this section explains the proof. The calculations are in Supplements~\ref{hand:start}--\ref{hand:winding}.
+
+\subsubsection{Growing the caps}
+Work on the unit sphere of directions. Each contact covers a cap of radius $\alpha=\arccos(9/16)$, and the exposed directions are those left free by all caps. Let the caps grow from the smaller radius $R=\tau/2$ to $\alpha$.
+
+\emph{The start.} At radius $R$ two caps overlap only if their centers are close to a unit distance apart, and three never overlap in more than a point when the centers are pairwise at distance one. Here $C_0$ is the area of one cap and $L$ bounds the area of one overlap. If $e$ pairs overlap, the free area is at most
+\[
+ \mathcal G(j,e)=2T-jC_0+eL,\qquad C_0=T(1-\cos R),\quad L=\tfrac T3-4R\cos R .
+\]
+The overlapping pairs form a planar graph with empty triangles, and Euler's formula bounds $e$. When $e$ is large, most of the sphere is covered by triangles and quadrilaterals. These are completely covered at the end, so only the free area in the one face that is not of this kind counts. Supplement~\ref{hand:start} turns this into explicit bounds $f_*$ for the free area at the start.
+
+\emph{The motion.} To prove $a_i\le mb$ we suppose that the free area $Y$ at the final radius $\alpha$ exceeds $mb/r^2$, and derive a contradiction. Let $y$ and $P$ be the free area and its perimeter at radius $v$. Then $y'=-P$. By Lemma~\ref{lem:motion}, while the union of the caps is connected, the quantity
+\[
+ \frac{T-y+P\cot v}{\theta(v)},\qquad \theta(v)=2\arcsin\frac1{2\sin v},
+\]
+does not increase. When all caps have the radius $v$, the number $\theta(v)$ is the smallest exterior angle at a corner of the free region. A long perimeter at the end would thus force an even longer one earlier. Since $y'=-P$, the area at the start would then exceed $f_*$. So a large final area $Y$ allows only a small final perimeter.
+
+\emph{The end.} Gauss--Bonnet now limits the number of boundary arcs of a free disk to five, or six when there is an extra. A disk with few arcs, bounded by circles that bulge inward, cannot have large area. Reflecting each arc in its chord adds a definite area to the disk and keeps the length of the boundary (Figure~\ref{fig:cap}). The isoperimetric inequality bounds the area of the new region, even if its boundary crosses itself. At six contacts we need slightly more. There we replace each arc by its chord and use Lemma~\ref{lem:closedpolygon}, which takes the number of sides into account. The result is below $mb/r^2$, a contradiction to $Y>mb/r^2$. With one extra the reflection argument applies to a family of caps of two sizes. With more extras the area at the start already suffices. Part (b) is the same test at the smaller area $\beta_jmb/r^2$, since a close extra removes more area at the start. Part (c) holds because every extra removes area at the start, so a larger exposed area leaves room for fewer extras. Supplement~\ref{hand:several} proves both parts.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\linewidth]{capfig.pdf}
+\caption{Cap growth and straightening in a gnomonic chart centered at the cap pole. The dashed arc marks an earlier radius. On the right the dashed segment represents the shorter great-circle path. Replacing the solid arc by it adds the shaded region to the free side. In this chart great circles are straight lines, while areas and lengths are distorted. The angle $q$ is the azimuth of the arc about the pole. Reflecting the solid arc across the dashed segment gains twice the shaded area.}\label{fig:cap}
+\end{figure}
+
+\subsubsection{Six contacts without a payment}
+At $j=6$, $k=\iota=0$ the perimeter argument leaves a narrow interval of areas just below $mb$. Part (a) closes this gap and needs a different idea (Figure~\ref{fig:wind}). Suppose $u>0.9931$. Then there is a free disk with exactly five boundary arcs. Each arc belongs to one of the six contacts, possibly with repetition, so at least one contact has no arc. Join the centers of successive arcs by great-circle segments. The turn at a corner measures the distance of two successive centers, and the bound on the total turn makes at least four of the five steps unit steps, that is, steps between centers at distance one. The closed walk is short, so it lies in an open hemisphere. Adding sectors and triangles to the disk shows that the walk winds around a contact direction $w$ whose cap carries none of the five arcs.
+
+Now look at the walk from $w$. A walk that winds around $w$ must change its azimuth about $w$ by a nonzero multiple of $T$ in total. A unit step between two directions whose products with $w$ are at most $1/2$ changes the azimuth by at most $\tau$, and $5\tau<T$. With one longer step the total change is again below $T$, or it lies strictly between $T$ and $2T$. In no case do five steps close up. Supplement~\ref{hand:winding} gives the details.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\linewidth]{windfig.pdf}
+\caption{Topology of the hypothetical five-arc disk (schematic). Adding sectors and turn triangles cancels the interior edges and leaves the center walk. The second panel illustrates winding in projection perpendicular to $w$. Only the axis is marked, since $w$ and $-w$ project to the same point. The proof allows repeated centers.}\label{fig:wind}
+\end{figure}
+
+\subsection{Volume, chords and shared payments}\label{hand:moment}
+The average needs two more estimates at each deficient site, for the same exposed patch and with the same $u=a_i/(mb)$.
+
+\emph{Volume.} The more surface a site exposes, the larger is its cell, because cutters that leave much of the sphere free also leave more room inside. Integrating the neighborhood estimate of Section~\ref{common:patch} gives
+\[
+ V_i\ge U(u)=U_0+(U_1-U_0)u .
+\]
+Here $U_1$ is in Table~\ref{tab:local} and $U_0=5.372$ for $k\le1$. For $k\ge2$ and $j=5,\ldots,11$ use $U_0=4.914$, $5.063$, $5.184$, $5.275$, $5.275$, $5.335$, $5.335$.
+
+\emph{Chords.} Let $\ell$ be the displacement radius and $M=mb/r^2$. Write $\xi$ for the ratio $r/\ell$, called $h$ in Section~\ref{common:patch}, and let $\mathcal K_i$ be the double integral of $1-\tfrac43\xi\delta+\tfrac13\xi^4\delta^4$ over the patch, divided by $M^2$. The simplest lower bound for $\mathcal K_i$ is $(1-16\xi/9)u^2$, by Section~\ref{common:patch}. It is what an evenly spread patch would give. A patch of small perimeter has shorter chords. We measure this with \eqref{common:cross} and with Lemma~\ref{lem:cube}, which shows that one further term has a known sign. Since $u^2\ge2u-1$, all bounds can be taken affine in $u$,
+\begin{equation}\label{eq:Kaffine}
+ \mathcal K_i\ge Q_0-\xi Q_1,\quad Q_0=2u-1,\quad Q_1=
+ \begin{cases}
+ 16Q_0/9 &(\text{any }u),\\
+ (8Q_0-4(I-P'(1-u)))/3 &(u\ge0.94).
+ \end{cases}
+\end{equation}
+The second line is available for $k=0$, $5\le j\le8$ and for $k=1$, $5\le j\le7$. The constants $I,P'$ are in Table~\ref{tab:lags} of Supplement~\ref{ana:chords}, which also proves the volume bound.
+
+\subsubsection{Using the same pair twice}\label{hand:shared}
+Let $S=39.716>4\pi r^2$ and $A=5.535$. For each full site that is not clean mark one pair of its contact neighbors at distance in $(1,9/8]$. Let $\mu_i$ count the marks at the endpoint $i$. Both endpoints are deficient by Lemma~\ref{lem:pole}, so $\sum\mu_i=2H_f$.
+
+Consider a fixed pair at distance in $(1,9/8]$. Every site that selects it, and every full site that marks it, is a common contact of its two endpoints. These common contacts lie on a circle. There are at most five of them, and at most four if the distance exceeds $1.052$. An endpoint sends $\lambda/2$ for each site that selects the pair. A full site never selects, so each full site that marks the pair takes one of these five or four places without being paid. Hence each mark reduces the largest possible payment by $\lambda/2$. An endpoint with one extra lies in one such pair and so sends at most $5\lambda/2$, or $2\lambda$ if the extra is farther than $1.052$. An endpoint with $k\ge2$ extras has at most $4w$ places in all, with $w$ as in Proposition~\ref{hand:exposed}(c), and so sends at most $2\lambda w$. Together with Proposition~\ref{hand:exposed} this gives, for $j\ge5$,
+\[\begin{gathered}z_i\le z(u_i)-\lambda\mu_i/2,\qquad\\
+ z(u)/\lambda=
+ \begin{cases}
+ -\iota,& k=0,\\
+ 5/2,& k=1,\ j=5\text{ or }u\le\beta_j\text{ at }j\ge6,\\
+ 2,& k=1,\ j\ge6,\ u>\beta_j,\\
+ 2(K_j-(K_j-2)u/\rho_j),& k\ge2 .
+ \end{cases} \qquad (\mathrm{Z})\end{gathered}\]
+The actual payments still sum to zero. A mark makes no new payment.
+
+Let $\widehat V$ be the sum of $A$ over the full sites and of $U(u_i)$ over the deficient ones. Then $V\ge\widehat V-0.0263H_f$, and since $V/N>5.3727$ and $W'<1$ from there upward,
+\[
+ W(V/N)\ge W(\widehat V/N)-0.0263H_f/N .
+\]
+On the right of \eqref{audit:translation}, divided by $2N^{2/3}$, the marks save $\lambda H_f/(2N^{2/3})$ by (Z). This is larger, since $\lambda N^{1/3}/2>0.0263$ in every case below. We may therefore use $\widehat V$ and the bound $z(u)$ together, as if every full site were clean.

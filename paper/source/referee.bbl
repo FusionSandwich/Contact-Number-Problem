@@ -1,0 +1,309 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{17}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Harborth}{1974}]{Harborth}
+\begin{barticle}
+\bauthor{\bsnm{Harborth}, \binits{H.}}:
+\batitle{L{\"o}sung zu {P}roblem 664{A}}.
+\bjtitle{Elemente der Mathematik}
+\bvolume{29}(\bissue{1}),
+\bfpage{14}--\blpage{15}
+(\byear{1974})
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Bezdek and Khan}{2018}]{BK}
+\begin{bchapter}
+\bauthor{\bsnm{Bezdek}, \binits{K.}},
+\bauthor{\bsnm{Khan}, \binits{M.A.}}:
+\bctitle{Contact numbers for sphere packings}.
+In: \beditor{\bsnm{Ambrus}, \binits{G.}},
+\beditor{\bsnm{B{\'a}r{\'a}ny}, \binits{I.}},
+\beditor{\bsnm{B{\"o}r{\"o}czky}, \binits{K.J.}},
+\beditor{\bsnm{Fejes~T{\'o}th}, \binits{G.}},
+\beditor{\bsnm{Pach}, \binits{J.}} (eds.)
+\bbtitle{New Trends in Intuitive Geometry}.
+\bsertitle{Bolyai Society Mathematical Studies},
+vol. \bseriesno{27},
+pp. \bfpage{25}--\blpage{47}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2018}).
+\doiurl{10.1007/978-3-662-57413-3_2}
+\end{bchapter}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Bezdek}{2012}]{Bezdek2012}
+\begin{barticle}
+\bauthor{\bsnm{Bezdek}, \binits{K.}}:
+\batitle{Contact numbers for congruent sphere packings in {Euclidean} 3-space}.
+\bjtitle{Discrete \& Computational Geometry}
+\bvolume{48}(\bissue{2}),
+\bfpage{298}--\blpage{309}
+(\byear{2012})
+\doiurl{10.1007/s00454-012-9405-9}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Bezdek and Reid}{2013}]{BR}
+\begin{barticle}
+\bauthor{\bsnm{Bezdek}, \binits{K.}},
+\bauthor{\bsnm{Reid}, \binits{S.}}:
+\batitle{Contact graphs of unit sphere packings revisited}.
+\bjtitle{Journal of Geometry}
+\bvolume{104}(\bissue{1}),
+\bfpage{57}--\blpage{83}
+(\byear{2013})
+\doiurl{10.1007/s00022-013-0156-4}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Strachan}{2026}]{Strachan}
+\begin{botherref}
+\oauthor{\bsnm{Strachan}, \binits{C.}}:
+The number of touching pairs of congruent sphere packings in {Euclidean}
+  3-space.
+\href{https://arxiv.org/abs/2609.31331v1}{arXiv:2609.31331v1}
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Lieb and Loss}{2001}]{LiebLoss}
+\begin{bbook}
+\bauthor{\bsnm{Lieb}, \binits{E.H.}},
+\bauthor{\bsnm{Loss}, \binits{M.}}:
+\bbtitle{Analysis},
+\bedition{2nd} edn.
+\bsertitle{Graduate Studies in Mathematics},
+vol. \bseriesno{14}.
+\bpublisher{American Mathematical Society},
+\blocation{Providence, RI}
+(\byear{2001}).
+\doiurl{10.1090/gsm/014}
+\end{bbook}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Cesaroni and Novaga}{2018}]{CesaroniNovaga}
+\begin{barticle}
+\bauthor{\bsnm{Cesaroni}, \binits{A.}},
+\bauthor{\bsnm{Novaga}, \binits{M.}}:
+\batitle{The isoperimetric problem for nonlocal perimeters}.
+\bjtitle{Discrete and Continuous Dynamical Systems, Series S}
+\bvolume{11}(\bissue{3}),
+\bfpage{425}--\blpage{440}
+(\byear{2018})
+\end{barticle}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Schmidt}{1948}]{Schmidt}
+\begin{barticle}
+\bauthor{\bsnm{Schmidt}, \binits{E.}}:
+\batitle{{Die Brunn--Minkowskische Ungleichung und ihr Spiegelbild sowie die
+  isoperimetrische Eigenschaft der Kugel in der euklidischen und
+  nichteuklidischen Geometrie I}}.
+\bjtitle{Mathematische Nachrichten}
+\bvolume{1}(\bissue{2--3}),
+\bfpage{81}--\blpage{157}
+(\byear{1948})
+\doiurl{10.1002/mana.19480010202}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Figiel et~al.}{1977}]{FLM}
+\begin{barticle}
+\bauthor{\bsnm{Figiel}, \binits{T.}},
+\bauthor{\bsnm{Lindenstrauss}, \binits{J.}},
+\bauthor{\bsnm{Milman}, \binits{V.D.}}:
+\batitle{The dimension of almost spherical sections of convex bodies}.
+\bjtitle{Acta Mathematica}
+\bvolume{139},
+\bfpage{53}--\blpage{94}
+(\byear{1977})
+\doiurl{10.1007/BF02392234}
+\end{barticle}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Schoenberg}{1942}]{Schoenberg}
+\begin{barticle}
+\bauthor{\bsnm{Schoenberg}, \binits{I.J.}}:
+\batitle{Positive definite functions on spheres}.
+\bjtitle{Duke Mathematical Journal}
+\bvolume{9}(\bissue{1}),
+\bfpage{96}--\blpage{108}
+(\byear{1942})
+\doiurl{10.1215/S0012-7094-42-00908-6}
+\end{barticle}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Hales}{2012}]{HalesLocal}
+\begin{botherref}
+\oauthor{\bsnm{Hales}, \binits{T.C.}}:
+A proof of {Fejes T{\'o}th}'s conjecture on sphere packings with kissing number
+  twelve.
+\href{https://arxiv.org/abs/1209.6043v1}{arXiv:1209.6043v1}
+(2012)
+\end{botherref}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Hales et~al.}{2017}]{Flyspeck}
+\begin{botherref}
+\oauthor{\bsnm{Hales}, \binits{T.}},
+\oauthor{\bsnm{Adams}, \binits{M.}},
+\oauthor{\bsnm{Bauer}, \binits{G.}},
+\oauthor{\bsnm{Dang}, \binits{T.D.}},
+\oauthor{\bsnm{Harrison}, \binits{J.}},
+\oauthor{\bsnm{Hoang}, \binits{L.T.}},
+\oauthor{\bsnm{Kaliszyk}, \binits{C.}},
+\oauthor{\bsnm{Magron}, \binits{V.}},
+\oauthor{\bsnm{McLaughlin}, \binits{S.}},
+\oauthor{\bsnm{Nguyen}, \binits{T.T.}},
+\oauthor{\bsnm{Nguyen}, \binits{Q.T.}},
+\oauthor{\bsnm{Nipkow}, \binits{T.}},
+\oauthor{\bsnm{Obua}, \binits{S.}},
+\oauthor{\bsnm{Pleso}, \binits{J.}},
+\oauthor{\bsnm{Rute}, \binits{J.}},
+\oauthor{\bsnm{Solovyev}, \binits{A.}},
+\oauthor{\bsnm{Ta}, \binits{T.H.A.}},
+\oauthor{\bsnm{Tran}, \binits{N.T.}},
+\oauthor{\bsnm{Trieu}, \binits{T.D.}},
+\oauthor{\bsnm{Urban}, \binits{J.}},
+\oauthor{\bsnm{Vu}, \binits{K.}},
+\oauthor{\bsnm{Zumkeller}, \binits{R.}}:
+A formal proof of the {Kepler} conjecture.
+Forum of Mathematics, Pi
+\textbf{5 e2}
+(2017)
+\doiurl{10.1017/fmp.2017.1}
+\end{botherref}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Hales}{2012}]{HalesBook}
+\begin{bbook}
+\bauthor{\bsnm{Hales}, \binits{T.C.}}:
+\bbtitle{Dense Sphere Packings: A Blueprint for Formal Proofs}.
+\bsertitle{London Mathematical Society Lecture Note Series},
+vol. \bseriesno{400}.
+\bpublisher{Cambridge University Press},
+\blocation{Cambridge}
+(\byear{2012}).
+\doiurl{10.1017/CBO9781139193894}
+\end{bbook}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Hales}{2013}]{HalesFields}
+\begin{bchapter}
+\bauthor{\bsnm{Hales}, \binits{T.C.}}:
+\bctitle{The strong dodecahedral conjecture and {Fejes T{\'o}th}'s conjecture
+  on sphere packings with kissing number twelve}.
+In: \beditor{\bsnm{Bezdek}, \binits{K.}},
+\beditor{\bsnm{Deza}, \binits{A.}},
+\beditor{\bsnm{Ye}, \binits{Y.}} (eds.)
+\bbtitle{Discrete Geometry and Optimization}.
+\bsertitle{Fields Institute Communications},
+vol. \bseriesno{69},
+pp. \bfpage{121}--\blpage{132}.
+\bpublisher{Springer},
+\blocation{Heidelberg}
+(\byear{2013}).
+\doiurl{10.1007/978-3-319-00200-2_8}
+\end{bchapter}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Hales and McLaughlin}{2010}]{Dodec}
+\begin{barticle}
+\bauthor{\bsnm{Hales}, \binits{T.C.}},
+\bauthor{\bsnm{McLaughlin}, \binits{S.}}:
+\batitle{The dodecahedral conjecture}.
+\bjtitle{Journal of the American Mathematical Society}
+\bvolume{23}(\bissue{2}),
+\bfpage{299}--\blpage{344}
+(\byear{2010})
+\doiurl{10.1090/S0894-0347-09-00647-X}
+\end{barticle}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Brenier}{1991}]{Brenier}
+\begin{barticle}
+\bauthor{\bsnm{Brenier}, \binits{Y.}}:
+\batitle{Polar factorization and monotone rearrangement of vector-valued
+  functions}.
+\bjtitle{Communications on Pure and Applied Mathematics}
+\bvolume{44}(\bissue{4}),
+\bfpage{375}--\blpage{417}
+(\byear{1991})
+\doiurl{10.1002/cpa.3160440402}
+\end{barticle}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{McCann}{1997}]{McCann}
+\begin{barticle}
+\bauthor{\bsnm{McCann}, \binits{R.J.}}:
+\batitle{A convexity principle for interacting gases}.
+\bjtitle{Advances in Mathematics}
+\bvolume{128}(\bissue{1}),
+\bfpage{153}--\blpage{179}
+(\byear{1997})
+\doiurl{10.1006/aima.1997.1634}
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}

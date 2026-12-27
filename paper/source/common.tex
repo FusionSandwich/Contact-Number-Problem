@@ -1,0 +1,272 @@
+\section{A common geometric reduction}\label{audit:common}
+This section collects what both proofs use: a bound for the translation loss, the averaging scheme, estimates for the volume and the chords of one exposed patch, and two facts of spherical geometry. Section~\ref{sec:profiles} defines the two profiles of Theorems~\ref{claim:A} and~\ref{claim:C}. Write $n=N^{1/3}$ and $c=D/n^2$ for the given packing. Table~\ref{tab:notation} collects the notation. Thus $d_3(N)$ is the minimum of $c$ at order $N$.
+Figure~\ref{fig:union} shows the objects of this section in a planar analogue.
+\begin{figure}[tbp]
+\centering
+\includegraphics{union.pdf}
+\caption{A planar analogue of the reduction (schematic): disks of radius $r=16/9$ about doubled centers of a piece of the triangular lattice. The shaded region is the union $U$, thin lines bound the cells, and the outer arcs are exposed. The marked site $i$ on the top face has two missing contacts. Dashed lines join it to the two empty lattice positions (open circles), and the thickest arc is its exposed part. Interior sites have no exposed boundary.}\label{fig:union}
+\end{figure}
+
+\subsection{Translation loss, patch by patch}\label{audit:chord}
+We first bound the volume of $U$ by a sum of contributions of the individual spheres. Label the points of $X$ as $x_1,\dots,x_N$, and let $r>1$ be the enlarged radius of Section~\ref{sec:idea}. Ball $i$ is $\overline B(2x_i,r)$. Write $U=\bigcup_{x\in X}\overline B(2x,r)$, $V=|U|$ and $S_r=4\pi r^2$.
+Let $V_i$ be the volume of the part of ball $i$ in its own Voronoi cell
+among the doubled centers. Thus $\sum_i V_i=V$. Let $F_i$ be the set of unit directions of the exposed part of sphere $i$, and let $\sigma$ be the area measure on the unit sphere. Put $a_i=r^2\sigma(F_i)$. The exposed part is called a patch, and its vector area is $\mathbf a_i=r^2\int_{F_i}u\,d\sigma(u)$.
+
+We translate $U$ by a random vector of length at most $\ell$. Fix $\ell\ge2r$ and put $h=r/\ell$. The next quantity is the share of one patch in the mean volume lost. For a measurable set $F$ of directions define
+\begin{equation}\label{eq:patchterm}
+ \mathcal L(F)=\frac{2}{3\pi\ell}\int_{\R^3}\left|\int_F r^2\,u\cdot k(y-ru)\,d\sigma(u)\right|dy,\qquad
+ k(z)=\Bigl(\frac1{|z|^3}-\frac1{\ell^3}\Bigr)z
+\end{equation}
+for $0<|z|<\ell$ and $k(z)=0$ otherwise.
+\begin{proposition}[Translation loss]\label{audit:loss}
+For every finite unit-separated $X$,
+\begin{equation}\label{eq:patchwise}
+ (36\pi)^{1/3}V^{2/3}\le\frac{2\pi\ell^2}{9}+\sum_i\mathcal L(F_i).
+\end{equation}
+For every $F$, with $\delta=|u-v|$,
+\begin{equation}\label{eq:chordbound}
+ \mathcal L(F)\le r^2\sigma(F)-\frac{r^4}{S_r}\iint_{F^2}
+ \bigl(1-\tfrac43 h\delta+\tfrac13 h^4\delta^4\bigr)\,d\sigma(u)\,d\sigma(v).
+\end{equation}
+In particular
+\begin{equation}\label{audit:translation}
+ (36\pi)^{1/3}V^{2/3}\le \frac{2\pi\ell^2}{9}+
+ \sum_i\left[a_i-\frac{r^4}{S_r}\iint_{F_i^2}
+ (1-\tfrac43 h\delta+\tfrac13 h^4\delta^4)\,d\sigma(u)\,d\sigma(v)\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $Z$ be uniform in the ball of radius $\ell$ about the origin and $s=|Z|$. We estimate the mean loss $\Lambda=\mathbb E|U\setminus(U+Z)|$ from both sides.
+
+\emph{Lower bound.} Riesz rearrangement, applied to two indicators of $U$ and that of the displacement ball, shows that $\Lambda$ is smallest when $U$ is a ball of volume $V$ \cite[Theorem~3.7]{LiebLoss}. Let $R_V$ be the radius of that ball. Up to the diameter, $s\le2R_V$, its loss at distance $s$ equals $\pi R_V^2s-\pi s^3/12$. Beyond the diameter the loss is $V$. This is the largest value of the cubic for $s\ge0$, attained at $s=2R_V$, so the loss is at least the cubic for every $s$. Since $\mathbb Es=3\ell/4$ and $\mathbb Es^3=\ell^3/2$, multiplication by $4/\mathbb Es$, together with $4\pi R_V^2=(36\pi)^{1/3}V^{2/3}$, gives
+\begin{equation}\label{eq:losslower}
+ (36\pi)^{1/3}V^{2/3}-\frac{2\pi\ell^2}9\le\frac4{\mathbb Es}\,\Lambda .
+\end{equation}
+
+\emph{Splitting the loss.} For almost all $y$ and $Z$ the segment from $y-Z$ to $y$ crosses the boundary of $U$ at finitely many interior points of patches, transversally. Hence $1_U(y)-1_U(y-Z)=\sum_i g_i(y,Z)$, where $g_i$ counts the entries of this directed segment into $U$ through patch $i$ and subtracts the exits through it. Put $w_i(y)=\mathbb E\,g_i(y,Z)$.  The segment crosses at the point $2x_i+ru$ when $\tau Z=y-2x_i-ru$ for some
+$\tau\in(0,1)$. Put $z=y-2x_i-ru$, so that $Z=z/\tau$. The map
+$(u,\tau)\mapsto Z$ has volume element
+$r^2|u\cdot z|\,\tau^{-4}\,d\sigma(u)\,d\tau$, the density of $Z$ is
+$3/(4\pi\ell^3)$, and $|Z|<\ell$ means $\tau>|z|/\ell$. Entries have
+$u\cdot z<0$ and exits have $u\cdot z>0$. Hence
+\[
+ w_i(y)=-\int_{F_i}r^2\,u\cdot\kappa(y-2x_i-ru)\,d\sigma(u),\qquad
+ \kappa(z)=\frac{3}{4\pi\ell^3}\,z\int_{|z|/\ell}^1\frac{d\tau}{\tau^4}=\frac{k(z)}{4\pi}
+\]
+for $|z|<\ell$, and $\kappa=0$ otherwise. This kernel is odd, so $\int w_i=0$. Therefore
+\[
+ \Lambda=\mathbb E\int_U\bigl(1_U(y)-1_U(y-Z)\bigr)dy=\sum_i\int_Uw_i\le\sum_i\frac12\int_{\R^3}|w_i| .
+\]
+The inequality holds because $\int w_i=0$. Multiply by $4/\mathbb Es=16/(3\ell)$ and shift $y$ by $2x_i$. The $i$th term becomes $\mathcal L(F_i)$, and \eqref{eq:losslower} gives \eqref{eq:patchwise}.
+
+\emph{Chords.} Figure~\ref{fig:chord} shows the idea. Take any set $F$ on one sphere, and define $g$ and $w=\mathbb Eg$ for it as
+above. Then $\mathcal L(F)=(4/\mathbb Es)\cdot\frac12\int|w|$. Moving the
+absolute value inside the expectation gives
+$\int|w|\le\mathbb E\int|g(y,Z)|\,dy$. A line in the direction of $Z$ that meets the sphere enters at a point $p$ and leaves at a point $q$, at distance $r\delta$. On this line $g$ is the indicator of the segment of length $s$ starting at $p$, present if $p\in F$, minus that of the segment of length $s$ starting at $q$, present if $q\in F$. Let $u$ and $v$ be the outer unit normals at $p$ and $q$. If only one of the two points lies in $F$ then $|g|$ has integral $s$. If both do, the integral is $2s-2(s-r\delta)_+$. In both cases the integral is $s(1_F(u)+1_F(v))-2(s-r\delta)_+1_F(u)1_F(v)$. Lines of a uniformly random direction $\omega$ that enter the sphere through an area element $dA$ have mean measure $dA/4$, and the same holds for lines that leave through it. The lines through two area elements $dA(p),dA(q)$, in this order, have measure
+$|u\cdot\omega|\,|v\cdot\omega|\,dA(p)\,dA(q)/(4\pi|p-q|^2)$, where $\omega$ is the direction of the chord. On a sphere both projection factors equal $\delta/2$, so this is $dA(p)\,dA(q)/(4S_r)$. The direction and length of $Z$ are independent. Integrating over the lines therefore gives
+\[
+ \frac4{\mathbb Es}\cdot\frac12\,\mathbb E\int|g|\le r^2\sigma(F)-\frac{r^4}{S_r}\iint_{F^2}\frac{\mathbb E(s-r\delta)_+}{\mathbb Es}\,d\sigma\,d\sigma .
+\]
+The left side is at least $\mathcal L(F)$. Since $r\delta\le2r\le\ell$, the quotient of expectations is $1-\tfrac43h\delta+\tfrac13h^4\delta^4$.
+\end{proof}
+The mean loss $\Lambda$ is a nonlocal perimeter of $U$, with the uniform density of a ball as its kernel. The first step of the proof is the known isoperimetric inequality for such perimeters~\cite{CesaroniNovaga}, with the value for the ball bounded by a cubic. What we need in addition is the splitting into one term per sphere, with a term that is smaller than the exposed area.
+
+As $h\to0$ the right side of \eqref{eq:chordbound} tends to $a-a^2/S_r$ for a patch of area $a$, whatever its shape. The isoperimetric inequality would charge the full area $a$. The analytical proof uses \eqref{audit:translation} at every site.
+
+The quantity $\mathcal L(F)$ itself can be smaller still. At distances much larger than $r$ the inner integral in \eqref{eq:patchterm} is close to $\mathbf a\cdot k(y)$, and the integral of $|\mathbf a\cdot k|$ times $2/(3\pi\ell)$ is exactly $|\mathbf a|$. The next lemma, proved in Supplement~\ref{ca:vector}, gives an explicit error.
+\begin{lemma}[Long translations]\label{lem:vectorarea}
+Let $r>0$ and $0<h=r/\ell\le1/144$. Let $F$ be a measurable set of directions with area $a=r^2\sigma(F)>0$ and vector area $\mathbf a\ne0$. Put $S=4\pi r^2$. Then
+\[
+\begin{aligned}
+ \mathcal L(F)\le|\mathbf a|+h\biggl[&\frac{80}3\Bigl(a-\frac{a^2}S-|\mathbf a|\Bigr)+\frac{16a^2}{9S}+0.403\,a\\
+ &+\frac{a^2}{|\mathbf a|}\Bigl(0.270+4.04\,h\ln\frac1h\Bigr)+16.5\,ha+53334\,h^3|\mathbf a|\biggr].
+\end{aligned}
+\]
+In particular $\mathcal L(F)\to|\mathbf a|$ as $\ell\to\infty$.
+\end{lemma}
+Among patches of area $a$ the vector area is longest for a round cap, where it equals $a-a^2/S_r$. For other shapes entries on one side of the patch cancel exits on the other. The assisted proof uses this at one exceptional kind of site.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\linewidth]{chordfig.pdf}
+\caption{Chords of one patch (schematic). Left: a line enters and leaves one sphere at exposed points with directions $u,v$, so the chord has length $r\delta$. Right: the chord (original) and its copy shifted by $s>r\delta$ (translated). Only the length $r\delta$ is lost. Counting $s$ at the entry overestimates this by $s-r\delta$ (saving).}\label{fig:chord}
+\end{figure}
+
+\subsection{Averaging}\label{audit:average}
+A site is \emph{full} if it has twelve contacts and \emph{deficient} otherwise.
+Let $j_i\le12$ be the number of contacts of site $i$ and put $m_i=12-j_i$. Suppose that full sites have no exposed part. Then $D>0$. Indeed, take a generic unit vector $w$ and the point $x\in X$ with the largest $w\cdot x$. The part of its sphere near the direction $w$ is exposed, so this site is deficient. The weights $m_i/(2D)$ on the deficient sites sum to one. A site may also pay an amount to a neighbor in contact with it. Let $z_i$ be what site $i$ pays minus what it receives, so that $\sum z_i=0$. 
+
+Dividing the left side of \eqref{audit:translation} by $2n^2$ gives
+exactly $W(V/N)$, where $W(v)=(9\pi v^2/2)^{1/3}$. The function $W$ is
+increasing and concave. Hence, if numbers $v_i$ attached to the deficient
+sites have weighted mean at most $V/N$, then the weighted mean of
+$W(v_i)$ is at most $W(V/N)$. On the right of \eqref{audit:translation}
+we call the term in brackets the charge of site $i$. After division by
+$2n^2$ the volume bounds and the charges must refer to the same sites and
+the same transfers. The two proofs use different radii and different payments.
+
+\paragraph{Spherical isoperimetry.}\phantomsection\label{input:iso}For the classical spherical isoperimetric inequalities see \cite{Schmidt} and \cite[Theorem~2.1]{FLM}. Put $T=2\pi$. A set of area $y>0$ on the unit sphere has perimeter at least $H(y)=\sqrt{y(2T-y)}$. Its open neighborhood of radius $b$ has area at least that of the same neighborhood of a round cap of area $y$. As long as this neighborhood is not the whole sphere, its area is $T-(T-y)\cos b+H(y)\sin b$. Afterwards its area is $2T$, so the expression is still a lower bound. For a set bounded by finitely many smooth arcs, the perimeter bound follows from the neighborhood bound as $b\to0$.
+
+\subsection{Volume and chords of one exposed patch}\label{common:patch}
+\subsubsection{Volume}
+A site that exposes much surface also has a large cell. We bound the cell volume $V_i$ from below in terms of the exposed angular area. The bisecting plane between $2x_i$ and another doubled center is called a cutter. Move inward from the outer sphere. Each cutter stays fixed, so the set of directions that it excludes is a cap that shrinks. We need a lower bound on how many directions become free, even when many caps overlap.
+
+Original distances are those in $X$, before the centers are doubled. A site at original distance $q$ has its cutter at distance $q$ in doubled coordinates. At radius $t'>q$ it excludes a cap of angular radius $\arccos(q/t')$. Put
+\[
+ \Delta(t')=\arccos(1/r)-\arccos(1/t') .
+\]
+\begin{lemma}[Volume from exposure]\label{lem:volume}
+Let $1\le s<r$, let $y=\sigma(F_i)>0$ be the angular area of the patch, and let $L_s$ be a lower bound for the volume of the part of the cell within distance $s$ of $2x_i$. Then
+\[
+ V_i\ge L_s+T(I_0-I_1)+I_1y+I_2H(y),
+\]
+where $I_0,I_1,I_2$ are the integrals of $1$, $\cos\Delta(t')$ and $\sin\Delta(t')$ against $(t')^2\,dt'$ from $s$ to $r$. With $d=r^2-1$, $w=s^2-1$, $l=(d-w)/2$ and $b_0=(d^{3/2}-w^{3/2})/3$ they are
+\[
+ I_0=(r^3-s^3)/3,\qquad I_1=(l+\sqrt d\,b_0)/r,\qquad I_2=(\sqrt d\,l-b_0)/r .
+\]
+The bound is concave in $y$.
+\end{lemma}
+\begin{proof}
+For a cutter with $q<t'<r$ the excluded angular radius decreases from radius $r$ to radius $t'$ by
+\[
+ \arccos(q/r)-\arccos(q/t')\ge\Delta(t').
+\]
+Indeed the derivative of the left side in $q$ is $1/\sqrt{(t')^2-q^2}-1/\sqrt{r^2-q^2}>0$, so it is smallest at $q=1$. Cutters with $q\ge t'$ exclude no area at radius $t'$. Hence the open $\Delta(t')$-neighborhood of $F_i$ lies inside the cell at radius $t'$, up to null boundaries. Insert the neighborhood bound of Section~\ref{audit:average} and integrate.
+\end{proof}
+Figure~\ref{fig:shell} shows one cutter. The same angle $\Delta(t')$ works for all cutters at once, so we expand the patch only once. When $y=0$ we use a separate volume bound.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{shell.pdf}
+\caption{A contact cutter in a radial plane through the doubled center $O$. The solid ray reaches $A$ at radius $r$, the dashed ray reaches $B$ at $t'$. Their angles to the contact direction are $\alpha=\arccos(1/r)$ and $\arccos(1/t')$. On the right the gray arc has length $\Delta(t')$ on the unit sphere. The black arc shows directions already free of this cutter, and there $A$ and $B$ denote the directions of the points $A$ and $B$. A contact cutter ($q=1$) is the worst case.}\label{fig:shell}
+\end{figure}
+
+\subsubsection{Chords}
+By \eqref{eq:chordbound} a patch is cheaper when its chords are short. The first estimate holds for every patch.
+\begin{lemma}[Mean chord]\label{lem:chord}
+Let $X,X'$ be independent draws from a probability law on the unit sphere with mean $\nu$, and put $\delta=|X-X'|$. Then
+\[
+ \mathbb E\delta\le\tfrac43-\tfrac45|\nu|^2,\qquad \mathbb E\delta^4\ge\tfrac{16}3-8|\nu|^2 .
+\]
+Hence for $0<h\le3/8$
+\[
+ \mathbb E\bigl(1-\tfrac43h\delta+\tfrac13h^4\delta^4\bigr)\ge\omega_h,\qquad \omega_h=1-\tfrac{16}9h+\tfrac{16}9h^4 .
+\]
+\end{lemma}
+\begin{proof}
+Let $\mu$ be the law and $\sigma_1$ the uniform probability on the sphere. The signed measure $\eta$ with density $1+3\nu\cdot x$ with respect to $\sigma_1$ has the same mass and the same mean as $\mu$. The kernel $\sqrt{2-2x\cdot y}$ has nonpositive energy on signed measures of mass zero. Indeed all coefficients of $s^k$ with $k\ge1$ in $\sqrt{1-s}$ are negative and summable, and each power of $x\cdot y$ has nonnegative energy, since this energy is the squared norm of a tensor moment. Integration of $1$ and $s$ against $\sqrt{2-2s}\,ds/2$ over $[-1,1]$ gives $4/3$ and $-4/15$. So the potential of $\eta$ is $\tfrac43-\tfrac45\nu\cdot x$. Since $\mu-\eta$ has mass zero,
+\[
+ \mathbb E\delta\le2\iint\delta\,d\mu\,d\eta-\iint\delta\,d\eta\,d\eta=\tfrac43-\tfrac45|\nu|^2 .
+\]
+Let $\Sigma$ be the second moment matrix. Then $\mathbb E\delta^4=4(1-2|\nu|^2+\operatorname{tr}\Sigma^2)$, and $\operatorname{tr}\Sigma=1$ gives $\operatorname{tr}\Sigma^2\ge1/3$. Inserting both bounds gives $\omega_h$ plus the term $h(\tfrac{16}{15}-\tfrac83h^3)|\nu|^2\ge0$.
+\end{proof}
+Write $\mathcal K_i$ for the double integral in \eqref{audit:translation} divided by $M^2$, where $M$ bounds $y$, and put $u=y/M$ and $h=r/\ell$. Lemma~\ref{lem:chord} gives
+\begin{equation}\label{common:basic}
+ \mathcal K_i\ge\omega_hu^2 .
+\end{equation}
+
+The second estimate uses the perimeter. It applies to a larger set $F^+\supset F_i$, called the parent. This is the set left free at the final radius by some of the caps only, possibly made smaller.
+\begin{lemma}[Chords and perimeter]\label{lem:cross}
+Let $F_i\subset F^+$ have areas $y\le Y$, and let $F^+$ be bounded by finitely many circular arcs of total length $P$. Let $\Theta\ge0$ be a function of the angle $t$ between two directions. Then for $0\le b\le\pi$
+\begin{equation}\label{common:cross}
+ \iint_{F_i^2}\Theta\,d\sigma\,d\sigma\ge T\int_0^b\Theta(t)\sin t\,(2y-Y-tP/\pi)\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a great-circle segment of length $t$, with its starting point measured by area and a uniformly random bearing. The number of times it crosses the boundary of $F^+$, averaged over the bearing and integrated over the starting point, is $2tP/\pi$. Indeed the moving frame preserves measure and the mean absolute normal velocity is $2/\pi$. This is a change of variables on the boundary arcs, counted with multiplicity, where tangencies and endpoints form a null set. A segment with exactly one endpoint in $F^+$ must cross the boundary. By symmetry of the two ends, the segments that start in $F^+$ and end outside have measure at most $tP/\pi$. So both endpoints lie in $F^+$ on a set of measure at least $Y-tP/\pi$. Passing from $F^+$ to $F_i$ costs at most $Y-y$ at each end.
+\end{proof}
+Only the perimeter of the parent enters, not that of $F_i$.
+
+The third estimate is a sign condition.
+\begin{lemma}[Cubic average]\label{lem:cube}
+For independent draws $X,X'$ from any one probability law on the unit sphere,
+$\mathbb E P_3(X\cdot X')\ge0$, where $P_3(x)=(5x^3-3x)/2$.
+\end{lemma}
+This is a case of Schoenberg's theorem on positive definite functions on spheres~\cite{Schoenberg}. We include the short proof.
+\begin{proof}
+The trace of $M=\mathbb E X^{\otimes3}$ is $\mu=\mathbb E X$.
+The tensor with entries
+$(\mu_i\delta_{jk}+\mu_j\delta_{ik}+\mu_k\delta_{ij})/5$
+has the same trace and is orthogonal to every trace-free symmetric tensor. Its squared norm is $3|\mu|^2/5$ by contraction. Hence $\|M\|^2$ is at least this number. Since $\|M\|^2=\mathbb E(X\cdot X')^3$,
+$2\mathbb E P_3(X\cdot X')=5\|M\|^2-3|\mu|^2\ge0$.
+\end{proof}
+
+\paragraph{Arithmetic convention.}
+Terminating decimals in tests denote rationals. For the first proof one can bound $\pi$ by Machin's identity, square roots by squaring and inverse circular functions by forward substitution on monotone intervals. After reduction to $[-\pi/2,\pi/2]$ use the Taylor polynomial of degree 24 with error $(\pi/2)^{25}/25!$ for sine and cosine. For arctangent use reciprocation and half angles, then the alternating sum through degree 39 for arguments at most $\sqrt2-1$. Increase the degree until the printed strict comparisons separate. The comparisons at consecutive integers in Supplement~\ref{hand:cutoffs} need the finer precision stated there. The arithmetic of the second proof is described in Supplement~\ref{sec:replay}.
+
+\subsection{How a free patch shrinks}
+Both proofs need to know how the free area and its perimeter change as the caps grow. A direction is free when no cap covers it. At the final radius the free directions are the exposed ones. The perimeter changes for two reasons. Each circle expands, but each moving corner cuts length from both adjacent arcs. Only the latter effect depends on the angles between arcs.
+
+\begin{lemma}[Cap motion]\label{lem:motion}
+Let finitely many fixed directions carry caps of radii $v-\delta_i$ in $(0,\pi/2)$ with constant offsets $\delta_i$. The union of the caps is called the excluded union, and its complement is the free region. On an interval of $v$ with transverse boundary intersections, no triple boundary points and positive free area $y$, write $P$ for free perimeter. For free boundary arcs of lengths $l_i$ and exterior turns $t$, set
+\[
+ D_0=\sum_i l_i(\cot(v-\delta_i)-\cot v),\quad
+ L_*=\sum_t2\tan(t/2),\quad J=T-y+P\cot v .
+\]
+Then $y'=-P$, $P'=P\cot v+D_0-L_*$ and $J'=-(L_*-D_0)\cot v$.
+If $0<v<\pi/2$, the offsets are nonnegative, the excluded union is connected and every turn is at least $\theta(v)=2\arcsin(\mu/\sin v)$ with $0<\mu<\sin v$, then $J/\theta$ is nonincreasing.
+\end{lemma}
+\begin{proof}
+Normal speed is one. Each circle scales as $\sin(v-\delta_i)$, and resolving the motion of an intersection along the normal bisector gives speed $\sec(t/2)$ and tangential retreat $\tan(t/2)$ at each end. This gives $y'=-P$ and $P'=\sum_il_i\cot(v-\delta_i)-L_*$. Differentiate $J$ to obtain the third identity.
+If the union is connected, each free component is a disk. A component with two boundary circuits would separate parts of the union. With $q$ disks, Gauss--Bonnet gives $\sum t=J+D_0+T(q-1)$. The ratio $2\tan(t/2)/t$ increases from one. Put $\rho=2\tan(\theta/2)/\theta\ge1$. Since $q\ge1$, and $D_0\ge0$ because
+the offsets are nonnegative, $L_*-D_0\ge \rho(J+D_0)-D_0\ge\rho J$ for
+either sign of $J$. Also $\theta'=-2\cot v\tan(\theta/2)=-\rho\,\theta\cot v$.
+Hence
+\[
+ (J/\theta)'=\frac{\cot v}{\theta}\bigl(\rho J-(L_*-D_0)\bigr)\le0 .
+\]
+\end{proof}
+
+\subsection{Area after straightening}
+Replacing circular arcs by geodesic chords gives a closed polygon. Keeping the number of sides can improve the isoperimetric bound. The polygon may cross itself, so the relevant quantity is signed area. It counts each region as often as the chain winds around it, and on the sphere it is defined up to multiples of $2T$.
+\begin{lemma}[Closed spherical polygons]\label{lem:closedpolygon}
+Let $b\ge3$ be an integer and $0\le p<T=2\pi$. For a closed chain of at most
+$b$ minor geodesic arcs on the unit sphere with total length at most $p$,
+the signed area modulo $2T$ has a representative in $(-T,T)$ of
+absolute value at most
+\[
+ F_b(p)=T-2b\arccos\frac{\cos(\pi/b)}{\cos(p/(2b))}.
+\]
+Crossings and repeated vertices are allowed.
+\end{lemma}
+\begin{proof}
+The case $p=0$ is immediate. Splitting at crossings and overlap
+endpoints and canceling retracings gives simple loops. A loop of length $\lambda$ bounds a region of area at most $T-\sqrt{T^2-\lambda^2}$ by spherical isoperimetry. This function is convex and vanishes at zero, so the smaller areas of the loops sum to at most $T-\sqrt{T^2-p^2}<T$. Thus the representative varies continuously.
+Each side has length at most $p/2<\pi$. We maximize the representative over closed chains of at most $b$ arcs with
+length at most $p$. The space of ordered vertex lists is compact, so a
+maximum exists. It is positive, as small triangles show.
+Reversal takes care of negative areas.
+
+Delete zero edges, cancel backtracking and remove collinear intermediate
+vertices. A merged side has length less than $\pi$, since a straight piece of length at least $\pi$ and the way back have total length at least $T$. At a genuine corner let $u,v$
+point along the incident edges toward its neighbors, with lengths $x,y$.
+The perimeter and area gradients there are
+\[
+ -(u+v),\qquad \mathcal R\big(u\tan(x/2)-v\tan(y/2)\big),
+\]
+where $\mathcal R$ is a consistent quarter-turn. Indeed a unit transverse
+endpoint displacement sweeps normal displacement $\sin(x-t)/\sin x$
+at distance $t$ along the edge by great-circle interpolation. Its
+integral is $\tan(x/2)$, and the two edges contribute with opposite signs.
+
+Both gradients are nonzero at a genuine corner. Hence the length constraint
+is active, and by the multiplier rule the area gradient at every vertex is
+$\lambda$ times the perimeter gradient, with one common $\lambda$. If fewer
+than $b$ sides remain, insert a midpoint. Its perimeter gradient vanishes
+but its area gradient does not, contradicting the same rule. At every corner
+the difference $u\tan(x/2)-v\tan(y/2)$ is therefore perpendicular to $u+v$,
+giving $x=y$. The common multiplier now fixes the signed exterior turn in
+$(-\pi,\pi)$, since up to orientation $\lambda$ equals $\tan(x/2)$ times the
+cotangent of half that turn.
+
+Equal lengths and turns advance the ordered edge frames by a fixed
+rotation. Its $b$th power is the identity. The vertices lie on a latitude
+off the equator by noncollinearity. Choose the nearer pole. Let $\phi$ be the absolute value of the principal angle of the rotation. It is a nonzero multiple of $T/b$, and $\phi=\pi$ would give only two vertices, so $T/b\le\phi<\pi$. For side length $s=p/b<\phi$, bisecting a pole
+triangle gives its unsigned area and its derivative at fixed $s$ as
+\[
+ \phi+2\arcsin\frac{\cos(\phi/2)}{\cos(s/2)}-\pi,\qquad
+ 1-\frac{\sin(\phi/2)}{\sqrt{\cos^2(s/2)-\cos^2(\phi/2)}}<0 .
+\]
+The $b$ triangles fill the chain with multiplicities. Their total
+unsigned area is bounded by the value at $\phi=T/b$ times $b$, namely
+$F_b(p)<T$. Hence the representative in $(-T,T)$ has absolute value at most $F_b(p)$, even if the chain winds around the pole several times.
+\end{proof}
+

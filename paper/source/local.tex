@@ -1,0 +1,39 @@
+\subsection{Local cases and the net tables}
+\label{link:geometry}
+Put
+\[
+ T=2\pi,\quad \tau=\arccos(1/3),\quad R=\tau/2,\quad
+ \alpha=\arccos(1/r),\quad H(y)=\sqrt{y(2T-y)}.
+\]
+At a deficient site let $j$ count its unit neighbors, and $k$ the
+additional neighbors at original distances in $(1,1.26]$, called extras.
+A site at original distance $d'\le r$ covers the cap of radius
+$\arccos(d'/r)$ about its direction. The exposed set of directions has
+angular area $y$, and we call $i=\lfloor1000y\rfloor$ its bin.
+
+Two contact neighbors of a site that nearly touch can increase its exposed area, so we let such a pair pay the site. The payment depends on the distance. There are many local cases, and a program does the arithmetic.
+
+ The \emph{link} of a site joins its contact directions that are at distance exactly one. It has at most $t_j$ edges, where $t_6=9$, $t_7=11$, $t_8=13$ and the other values are in \eqref{link:edges}. A link with $5\le j\le8$ and $t_j$ edges is called \emph{saturated}. A fan consists of four consecutive triangles about one vertex.
+
+\subsubsection{Payments}
+Each deficient site receives a fee for every pair of its contact neighbors at distance in $(1,1.26]$. The fee decreases with the distance except for one small step, and it is listed in Supplement~\ref{link:fees}. Its largest value is $0.257$. Each endpoint sends half of the fee along its contact with that site. Denote the total sent and received by $O$ and $I$, and call $z=O-I$ the \emph{net} of the site. A site with $z<0$ receives more than it sends. Then
+\[
+ z=O-I,\qquad \sum_{i:\,j_i<12}z_i=0,\qquad O\le 0.8(12-j).
+\]
+Full sites cannot send a positive fee by \eqref{eq:H1}. For the last bound note that the common contacts of two sites lie on a circle, which limits their number. So an extra at distance $d$ makes the site send at most $0.8(1.26-d)/0.26$. By \eqref{eq:H1}, where a contact has weight one, the numbers $(1.26-d)/0.26$ of all extras add up to at most $12-j$.
+
+We now bound $z$ from above for a given exposure $y$. A site at distance $d'$ covers a cap of angular radius $\arccos(d'/r)$, which for a contact is $\alpha$. We use only the caps of the contacts, or of the contacts and the extras, and shrink them together until the contact caps have a smaller radius $x$. The area left uncovered is called the free area. At radius $\alpha$ it is at least $y$, since other sites may cover more. Its value at radius $x$ is called $f_x$.
+
+We bound $f_x$ from both sides. From below, the motion of the boundary (Lemma~\ref{lem:motion}) and bounds for the boundary at radius $\alpha$ show that $f_x\ge\Phi_x(i)$ for an explicit function $\Phi_x$ of the bin. From above, we add the cap areas and correct for their overlaps. Two contacts that are nearly at unit distance add an overlap, but then the site receives a fee. An extra makes the site pay, but it covers some area. In both cases the upper bound decreases when the net $z$ increases. In most cases it has the form $f_x+\gamma z\le F_0$ with a constant $\gamma>0$. Together the two bounds give
+\begin{equation}\label{eq:netidea}
+ z\le\frac{F_0-\Phi_x(i)}{\gamma}.
+\end{equation}
+The constant $F_0$ depends on the local case. If the link is saturated, it is one of a few explicit configurations. These are the fans, four strips, a star and the two-square link of Section~\ref{sec:square-price}. Strips and the star are described in Supplement~\ref{link:registry}. If the link is not saturated, at least one overlap is missing, and $F_0$ is smaller. Supplement~\ref{app:links} proves the classification and all these bounds.
+
+\subsubsection{The net tables}\label{link:coverage}
+Put $k^\ast=\min(k,5)$. For $0\le j\le11$ and $0\le k^\ast\le5$ the program computes a finite nonincreasing list $Z_{j,k^\ast}(0),Z_{j,k^\ast}(1),\ldots$, indexed by the bin. The entry $Z_{j,k^\ast}(i)$ is an upper bound for the net $z$ of a site with these values. The list is nonincreasing, so the bound on the net does not increase with the exposure. Each entry is the maximum of the bounds \eqref{eq:netidea} over the cases that are possible for $(j,k^\ast,i)$. The program also computes a lower bound for the cell volume in each bin, from Section~\ref{common:patch}. We call a site \emph{special} if it has eight contacts, no extra, and the two-square link. All other deficient sites are called \emph{ordinary}. For ordinary sites with eight contacts and no extra there is a sharper list $Z^{\rm o}_{8,0}\le Z_{8,0}$.
+
+\begin{proposition}[Coverage of the tables]\label{link:tables}
+Let a deficient site have $j$ unit neighbors, $k$ extras, exposed angular area $y$ and bin $i=\lfloor1000y\rfloor$, and let $k^\ast=\min(k,5)$. Then the list $Z_{j,k^\ast}$ has an entry at $i$, the payments at the site satisfy $z\le Z_{j,k^\ast}(i)$, and the cell volume is at least the volume bound of bin $i$. If the site is ordinary with $j=8$ and $k=0$, then $z\le Z^{\rm o}_{8,0}(i)$.
+\end{proposition}
+The proof is in Supplement~\ref{link:coverageproof}. The cases overlap, and the tables keep the largest bound among those that a site might satisfy. So the case of a given site never has to be identified. The lists are printed in the file \texttt{net\_tables.csv} of Online Resource~2.

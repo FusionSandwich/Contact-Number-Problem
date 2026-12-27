@@ -1,0 +1,54 @@
+\section{Proof of Theorems~\ref{claim:C} and~\ref{claim:D}}\label{sec:assisted}
+This proof uses Section~\ref{audit:common}. It uses no result of Section~\ref{sec:hand}, although some arguments run in a similar way. The radius is $r=1.588$ throughout. We first state the results that we import (Section~\ref{ca:imports}). Tables of local cases then bound the payments (Section~\ref{link:geometry}). Part (ii) for large $N$, and with it the limit, is proved in Section~\ref{sec:square-price}. Section~\ref{ca:finite} covers the remaining orders and completes both parts. Section~\ref{sec:current} proves Theorem~\ref{claim:D}.
+
+\subsection{Three imported local estimates}\label{ca:imports}
+This proof rests on three known local results. The first bounds the weight of nearby sites, the second identifies the cells that have the full close-packing volume, and the third is a volume bound for every cell.
+
+\emph{Annulus inequality.} For every finite unit-separated set $A$ with $1\le\|u\|\le63/50$ for all $u\in A$, Lemma~1 of Hales~\cite{HalesLocal} applied to $2A$ gives
+\begin{equation}\label{eq:H1}
+ \sum_{u\in A}\frac{63-50\|u\|}{13}\le12.
+\end{equation}
+This is the local annulus inequality in the formal proof of the Kepler conjecture~\cite{Flyspeck} (see \href{https://arxiv.org/pdf/1501.02155v1}{arXiv:1501.02155v1}, Section~4.2, (1)). The version for saturated packings in \cite[Lemma~6.95]{HalesBook} also suffices. Extend $2A\cup\{0\}$ to a maximal two-separated set by unions of chains, then drop the terms of the added points, which are nonnegative.
+
+\phantomsection\label{input:shell}\emph{Shell classification.} The second input is the following theorem of Hales.
+\begin{theorem}[Hales {\cite[Theorem~3 and Lemmas~8--10]{HalesLocal}}]\label{thm:hales-shell}
+Let $S$ be a set of twelve unit vectors in $\R^3$ such that any two distinct elements of $S$ are at distance exactly one or at least $1.26$. Then $S$ is orthogonally congruent to the set of twelve nearest neighbors of a site in the face-centered cubic (FCC) lattice or in the hexagonal close packing (HCP).
+\end{theorem}
+After doubling, the hypothesis is exactly Definition~1 of~\cite{HalesLocal}. There Theorem~3 gives tame contact, Lemmas~8--9 reduce the enumerated hypermaps to two by geometry and linear programming, and Lemma~10 gives congruence. The proof is computer-assisted (a hypermap enumeration and linear programs) and appears in the preprint~\cite{HalesLocal}. A sketch is published in~\cite{HalesFields}. Theorem~\ref{claim:C} depends on Theorem~\ref{thm:hales-shell} through Lemma~\ref{lem:nativecell}. Only this local statement is used, and other sites need not have twelve contacts.
+
+We next show that a full site has no exposed area. By \eqref{eq:H1} no further site lies at a distance strictly between $1$ and $1.26$ from it. Put the full site at the origin and suppose that a direction $v$ is strictly exposed. Then all scalar products of $v$ with the twelve contacts are strictly below $1/r$. So the point $(2/r)v$ is at distance more than one from all twelve. Its norm $2/r$ lies in $(1,1.26)$, so adding it violates \eqref{eq:H1}. The remaining exposed directions lie on circles, which have no area. Call a full site \emph{protected} when all pairs of its unit neighbors have distance one or at least $1.26$.
+
+\begin{lemma}[Cell of a protected site]\label{lem:nativecell}
+In doubled coordinates the full Voronoi cell
+at a protected site has volume $4\sqrt2$ and lies in the closed
+ball of radius $\sqrt2<r$.
+\end{lemma}
+\begin{proof}
+Translate the protected site to the origin and double all original
+coordinates. For a shell $S$ of radius two of FCC or HCP type, its shell cell is
+$P(S)=\{p:p\cdot s\le2\ (s\in S)\}$.
+For FCC the three pairwise sums of absolute coordinates are at most $\sqrt2$. For HCP the equatorial hexagon bounds each horizontal slice, and three pairs of inclined planes determine the height. Integration gives volume $4\sqrt2$ in either case and the maximum squared radius is at most two. Supplement~\ref{ca:shellcalc} gives the inequalities and both integrals.
+
+No further site cuts either shell cell. All sites remain in doubled coordinates and have mutual separation at least two. For a site $q\ne0$ outside $S$, expanding $\|q-s\|^2\ge4$
+and using $\|s\|^2=4$ gives
+$q\cdot s\le\|q\|^2/2$.
+Thus $4q/\|q\|^2\in P(S)$ and the radius bound implies $\|q\|^2\ge8$.
+For $p\in P(S)$,
+$2p\cdot q\le2\sqrt2\|q\|\le\|q\|^2$, the full Voronoi inequality.
+This proves equality of shell and full cells.
+Orthogonal maps preserve the conclusions.
+\end{proof}
+
+\phantomsection\label{input:truncation}\emph{Cell volumes.} The third input shows that $V_i>5.55$ at every site. Here $V_i$ is the volume of the part of the Voronoi cell inside the ball of radius $r$ (Section~\ref{audit:chord}). We work in doubled coordinates and use Hales and McLaughlin \cite[Theorem~2.1]{Dodec}. Their truncation includes the central ball part through $t_{\rm dod}=\sqrt3\tan(\pi/5)<1.259$ and cell points in the qualifying four-center hulls with edges at most $2t_{\rm dod}$ and triangle circumradii at most $\sqrt2$. We check that these hull points lie within distance $r$ of the central site. If $p=\sum b_i v_i$ with convex weights, then its squared distance to the nearest vertex is at most
+\[
+ \sum b_i|v_i-p|^2=\sum_{i<j} b_ib_j|v_i-v_j|^2
+ \le3(2.518)^2/8<r^2.
+\]
+Since the central vertex is nearest, all these pieces lie in the part of the central cell within distance $r$. Thus $V_i\ge\sqrt{13000-5800\sqrt5}>5.55$.
+
+Fix a reference volume $A_*$ with $5.55\le A_*\le4\sqrt2$. A protected full cell has $V_i=4\sqrt2\ge A_*$ by Lemma~\ref{lem:nativecell}, and every other cell has $V_i\ge5.55$. For each unprotected full site choose one pair of its unit neighbors at a distance in $(1,1.26)$. The two endpoints are deficient by \eqref{eq:H1}. If $H_i$ bounds the count of such choices incident with deficient site $i$, the number of unprotected full sites is at most $\sum H_i/2$. Hence for any lower bounds $U_i$ on the deficient cells,
+\begin{equation}\label{ca:volume}
+ V\ge A_* N+\sum_{m_i>0}
+ \left(U_i-A_*-\tfrac12(A_*-5.55)H_i\right).
+\end{equation}
+A full site next to $i$ costs nothing at $i$ if its chosen pair does not contain $i$.

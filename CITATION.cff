@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+type: software
+title: "Contact deficits in finite sphere packings in three dimensions: paper, programs and Lean files"
+version: "5.3"
+date-released: "2026-12-26"
+authors:
+  - family-names: Smandych
+    given-names: Joshua
+    affiliation: "Polytechnique Montréal"
+    email: joshua.smandych@etud.polymtl.ca
+repository-code: "https://github.com/FusionSandwich/Contact-Number-Problem"
+preferred-citation:
+  type: unpublished
+  title: "Contact deficits in finite sphere packings in three dimensions"
+  authors:
+    - family-names: Smandych
+      given-names: Joshua
+      affiliation: "Polytechnique Montréal"
+  year: 2026
+  month: 12
+  notes: "Preprint, version 5.3"
+  url: "https://github.com/FusionSandwich/Contact-Number-Problem"

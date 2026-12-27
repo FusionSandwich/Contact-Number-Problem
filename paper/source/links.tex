@@ -1,0 +1,551 @@
+\section{The net tables}\label{app:links}
+This supplement proves Proposition~\ref{link:tables}. For a site with $j$ contacts, $k$ extras and exposed angular area $y$ it bounds the net $z=O-I$, that is, the fees sent minus the fees received. We use the notation of Section~\ref{link:geometry}.
+
+The argument compares two bounds for one number. Let the caps of the contacts shrink from their final radius $\alpha$ to a smaller radius $x$, called the \emph{start}. The area left free at the start is $f_x$.
+\begin{itemize}
+\item \emph{From below.} If the exposed area $y$ is large, then $f_x$ is large, because caps that grow from $x$ to $\alpha$ must cover a certain amount. This gives $f_x\ge\Phi_x(i)$ for sites in bin $i$ (Supplements~\ref{link:motion} and~\ref{link:polygon}).
+\item \emph{From above.} The free area is the area of the sphere, minus the caps, plus their overlaps. Two contacts at distance exactly one overlap by a known amount. We count these pairs (Supplements~\ref{link:draw} and~\ref{link:registry}). A pair that is slightly farther apart also overlaps, but it pays a fee to the site (Supplement~\ref{link:fees}).
+\end{itemize}
+If the lower bound exceeds what the exact contacts can supply, the rest must come from pairs that pay. So the site receives at least a certain amount. An extra works the other way: it makes the site pay, but it covers area at the start. Supplement~\ref{link:example} follows one site through these steps, and Table~\ref{tab:cases} lists all cases. Supplement~\ref{link:coverageproof} puts the cases together.
+
+\begin{table}[htbp]\caption{Words used in Supplement~\ref{app:links}.}\label{tab:words}\centering
+\small\begin{tabular}{@{}lp{0.72\linewidth}@{}}\toprule
+Word & Meaning\\\midrule
+link & the graph of the contact directions of a site, with an edge between two directions at distance exactly one\\
+valence & the number of edges at a vertex of the link\\
+saturated & a link with $5\le j\le8$ and the largest possible number $t_j$ of edges\\
+opening & the exposed set of directions of a site\\
+fee, net & a pair of contacts at distance in $(1,1.26]$ pays a fee to the site. The net is $z=O-I$, sent minus received\\
+start & a smaller cap radius $x$, from which the caps grow to $\alpha$. The smallest start is $R=\tau/2$\\
+parent & the set left free at radius $\alpha$ by the chosen caps only. It contains the opening\\
+private corner & a corner of a face of the link whose other faces at that vertex are all triangles\\
+\bottomrule\end{tabular}\end{table}
+Upper bounds for free areas may ignore distant sites, since these only cover more. Lower bounds for the start must allow for them. The parent takes care of this: it has area $Y\ge y$.
+
+\subsection{One site followed from start to finish}\label{link:example}
+Take a site with nine contacts and no extra whose exposed angular area lies in $[1.715,1.716)$. This is bin $1715$, where Proposition~\ref{ca:aggregate} is tightest. We show that the site receives at least $0.045$.
+
+\emph{Step 1: the start.} Use caps of radius $x$ with $2\sin x=1.258$ in place of the final radius $\alpha$. A cap that grows from $x$ to $\alpha$ sweeps area along the whole boundary of the free region. If at least $1.715$ is still free at the end, then at least
+\[
+ \Phi_x(1715)=2.8451
+\]
+was free at the start. Part of this comes from the perimeter. A region of area $1.715$ that is bounded by few inward arcs must have a long boundary.
+
+\emph{Step 2: the exact contacts.} The link of nine contacts has at most $15$ edges (Lemma~\ref{link:edgelemma}). At this start one cap has area $1.3986$, two caps at unit distance overlap in $0.1940$, and three mutually touching caps have $0.0203$ in common. Suppose that the link has $15$ edges. Then it has at least four triangles, and if it has exactly four it also has three quadrilaterals (Lemma~\ref{link:trianglelemma}). By inclusion and exclusion the exact contacts leave free at most
+\[
+ 4\pi-9(1.3986)+15(0.1940)-4(0.0203)=2.8078 .
+\]
+
+\emph{Step 3: the missing area.} At least $2.8451-2.8078=0.0373$ is missing. Only pairs of contacts at distance greater than one can supply it. Such a pair is either a diagonal of a quadrilateral or some other pair. The program goes through the fee bands and finds that pairs with total fee below $0.045$ cannot supply $0.0373$, even if all three quadrilaterals are used in the best way (Supplement~\ref{link:vanishing}).
+
+\emph{Step 4: the other links.} With five or more triangles, or with $14$ edges, still more area is missing. Other starts then show that the site receives at least $0.073$ and $0.200$, respectively.
+
+So $z\le-0.045$ in all cases, and this is the entry $Z_{9,0}(1715)$. Section~\ref{sec:square-price} shows how it is used. In the other cases of Table~\ref{tab:cases} the same steps are carried out with other caps, and with a payment on the other side.
+
+\begin{table}[htbp]\caption{The cases of the net tables. The third column says which upper bound for the start is used, and the last one names the routine in \texttt{certificates/evidence}.}\label{tab:cases}\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llp{0.36\linewidth}ll@{}}\toprule
+Extras & Contacts & Bound & Proved in & Routine\\\midrule
+$0$ & all & exact contacts, triangles and fees at $15$ starts & \ref{link:budget} & \texttt{improved\_net}\\
+$0$ & $7,8,9$ & the same, with quadrilaterals cut out & \ref{link:vanishing} & \texttt{punched}, \texttt{faces}\\
+$0$ & $6,7,8$, saturated & the explicit links of Lemma~\ref{link:saturated} & \ref{link:registry}, \ref{link:lens} & \texttt{extension\_prices}\\
+$1$ & all & each fee band and each number of common contacts & \ref{link:mixed}, \ref{link:one}, \ref{link:nets} & \texttt{net5}\\
+$2,3,4$ & all & lines \eqref{link:initial} and \eqref{link:planar} & \ref{link:mixed}, \ref{link:nets} & \texttt{improved\_net}\\
+$2,3,4$ & $5$ to $8$, saturated & the same, with at most two common contacts per extra & \ref{link:nets} & \texttt{multiple}\\
+$\ge5$ & all & line \eqref{link:planar} only & \ref{link:mixed} & \texttt{improved\_net}\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{How many contacts can touch each other}\label{link:draw}
+Draw the link on the unit sphere. Join two contact directions by the shorter great-circle arc, of length $\pi/3$, if they are at distance one. Write $e$ for the number of edges.
+
+\begin{lemma}[Angles and triangles]\label{link:planarlemma}
+The edges do not cross. The angle between two edges at a vertex is at least $\tau$, so the valence is at most five. Every triangular cycle bounds a face, with area $3\tau-\pi$ and all angles equal to $\tau$. Every vertex lies on a face that is not a triangle. Every face of length $s$ has area greater than $0.164s$.
+\end{lemma}
+\begin{proof}
+If two edges crossed, the nearer endpoints would be joined by a path of length at most $\pi/3$ through the crossing, and the geodesic between them would be strictly shorter. This contradicts the separation. In the same way two edges cannot overlap. The spherical cosine law gives the bound $\tau$ for the angle between two edges, and $5\tau<T<6\tau$. The normalization of a convex combination of three mutually unit rays has dot product greater than $1/2$ with one of them. To see this, take the weighted average of the three products. So no other contact lies in the small triangle, and the triangle is a face. All its angles are $\tau$. Since $T$ is not a multiple of $\tau$, no vertex is surrounded by triangles.
+
+For the last claim place a sector of radius $\pi/6$ at each corner of the face. The sectors have disjoint interiors, and by the triangle inequality no other edge enters them. Each has area at least $\tau(1-\sqrt3/2)>0.164$.
+\end{proof}
+
+By spherical isoperimetry a quadrilateral has area at most $1.600$ and a pentagon at most $2.820$, or else its complement satisfies this bound. In the first case we call the face \emph{minor}.
+
+\begin{lemma}[Quadrilaterals]\label{link:quadlemma}
+Let a minor quadrilateral have the vertices $a,b,c,d$ in cyclic order, and put $p=a\cdot c$, $p'=b\cdot d$. Then
+\[
+ p'=-\frac p{1+p}.
+\]
+Opposite angles agree. Adjacent angles $A,B$ have the cosines $(4p-1)/3$ and $(4p'-1)/3$ in suitable order, and
+\begin{equation}\label{link:quadangles}
+ \tau<A,B<2\tau,\qquad \tan(A/2)\tan(B/2)=2,\qquad 3\tau\le A+B\le2(\pi-\tau).
+\end{equation}
+The upper bound for $A+B$ is attained only by the square. The area lies between $1$ and $1.360$.
+\end{lemma}
+\begin{proof}
+The points $b$ and $d$ are the two common neighbors of $a$ and $c$. They are reflections of each other across the plane of $a$ and $c$, and $b+d=(a+c)/(1+p)$. Squaring gives $p'$. The midpoint direction of $a$ and $c$ is also that of $b$ and $d$, so the four vertices lie in an open hemisphere. Central projection from there shows that the minor region is convex and that its diagonals intersect. A diagonal cannot be an edge, since edges do not cross. The cosine law gives the angles, and the formula for $p'$ gives the product of the tangents. The sum of $\tan(A/2)$ and $\tan(B/2)$ lies between $2\sqrt2$ and $5/\sqrt2$, and its negative is the tangent of $(A+B)/2$. The area is $2(A+B)-T$.
+\end{proof}
+At a private corner of a quadrilateral the other faces are triangles. By \eqref{link:quadangles} there must be four of them, so the angle is $s=T-4\tau$. The adjacent angle is then $l=\arccos((4p'-1)/3)$ with $p=11/27$ and $p'=-11/38$, and the diagonal that faces the private corner has squared length $32/27$. Three facts about private corners will be used.
+\begin{itemize}
+\item Two private corners of a quadrilateral cannot be adjacent, since the angle next to $s$ is $l\ne s$.
+\item If two opposite corners are private, the link has at least ten vertices. Both have valence five, they are not adjacent, and they have at most two common neighbors, since these lie on two planes.
+\item Two minor quadrilaterals share at most an edge or a vertex. If they shared two opposite corners, these would determine the other two and hence the same quadrilateral, and a diagonal of one is never an edge of the other.
+\end{itemize}
+
+\begin{lemma}[Edges]\label{link:edgelemma}
+The link of $j$ contacts has at most $t_j$ edges, where
+\begin{equation}\label{link:edges}
+ (t_0,\ldots,t_{11})=(0,0,1,3,5,7,9,11,13,15,18,21).
+\end{equation}
+\end{lemma}
+For $5\le j\le8$ the bound is $2j-3$. The proof also gives the possible faces when equality holds, and Lemma~\ref{link:saturated} uses them.
+\begin{proof}
+We use induction on $j$. Up to three vertices the graph is simple, and four mutually unit rays have a Gram matrix of rank four, which is impossible in space. This gives the bound through $j=4$.
+
+\emph{Connected pieces.} If the graph is disconnected, add the bounds for two nonempty parts. If it has a cut vertex, add them for two parts of size at least two that share this vertex. For $5\le j\le11$ both sums are strictly below $t_j$. So we may assume that every face is bounded by a simple cycle.
+
+\emph{Counting faces.} Put $d=3j-6-e$. Let there be $f$ triangles and $h$ other faces, of lengths $r_1,\ldots,r_h$. Euler's formula and Lemma~\ref{link:planarlemma} give
+\begin{equation}\label{link:faces}
+ \sum_a(r_a-3)=d,\qquad d+3h\ge j,\qquad f=2j-4-d-h .
+\end{equation}
+The second relation says that every vertex lies on one of the other faces. For $5\le j\le8$ we include equality in \eqref{link:edges}, so $d\le j-3$. For $9\le j\le11$ we suppose that the bound is violated, so $d\le5$.
+
+\emph{Lists of quadrilaterals and pentagons.} Let there be $b$ pentagons and $a=d-2b$ quadrilaterals, with $4a+5b\ge j$. At $j=5$ a single pentagon is possible. At $j=6$ with one of each kind, the three triangles make the quadrilateral minor, but its vertex off the pentagon would be private and would need four triangles. In all other cases each such face is minor. If a face of length $s$ were not, its complement would have area at least $0.551f+0.164(4a+5b-s)$, which is more than $1.600$ or $2.820$. Then the total area is at most $0.552f+1.360a+2.820b<2T$, and the faces do not cover the sphere. Here $0.551<3\tau-\pi<0.552$. These comparisons and those below can be made with $3.14159<\pi<3.14160$ and $1.23095<\tau<1.23097$. The program \texttt{pentagon} makes them for $j=9,10,11$. For $j\le8$ we made them by hand.
+
+The remaining lists of lengths are the following. Each list must also satisfy \eqref{link:faces}.
+\[
+\begin{array}{c|l}
+j&\text{lengths of the faces that are not triangles}\\ \hline
+5,6 &(j)\\
+7 &(7),(6,4)\\
+8 &(8),(6,4),(7,4),(6,5),(6,4,4)\\
+9\text{--}11 &(6,4),(7,4),(6,5),(6,4,4)
+\end{array}
+\]
+The quadrilaterals here are minor, because the triangles already cover too much. We exclude the lists for $j\ge9$, and with them any violation of \eqref{link:edges}.
+
+\emph{One quadrilateral and a long face.} If two or more vertices lie off the long face, they are private corners of the quadrilateral. They cannot be adjacent, so they are opposite and $j\ge10$. Then at least three vertices lie off the long face, which is impossible.
+
+\emph{The list $(6,4,4)$ for $j\ge9$.} At least three vertices lie off the hexagon. We distinguish how many of them the two quadrilaterals share.
+\begin{enumerate}
+\item[(a)] \emph{Two are shared.} Then the third one is private. In its quadrilateral the shared edge has the angles $s$ and $l$. At the end with angle $s$ the other quadrilateral would have an angle that is a multiple of $\tau$, which \eqref{link:quadangles} forbids.
+\item[(b)] \emph{One is shared, and both quadrilaterals have a private corner.} At the shared vertex each angle is $s$ or $l$. If one is $s$, the other is a multiple of $\tau$, which is impossible. So both are $l$. But $T-2\tau<2l<T-\tau$, and the rest of the turn is not filled by triangles.
+\item[(c)] \emph{One is shared, and only one quadrilateral has private corners.} It needs two of them, so $j\ge10$. Then at least four vertices lie off the hexagon, which is too many.
+\item[(d)] \emph{None is shared.} There are at least three private corners, so some quadrilateral has two opposite ones. Hence $j=10$ and there are two opposite pairs $AB$ and $xy$. Two degree-five vertices that are not adjacent have all other eight vertices as neighbors. The two common neighbors of an opposite pair already lie on its quadrilateral, so the edges between the pairs form a matching, say $Ax,By$. Each of the other six vertices touches an end of each of $AB,Ay,xB,xy$. Hence it touches both of $A,x$ or both of $B,y$. But these two pairs have at most four common neighbors.
+\end{enumerate}
+It remains to exclude $(6,5)$. This is the next step.
+
+\paragraph*{A pentagon and a hexagon.}\label{link:pentagon}
+The triangles and the sectors of the hexagon make the pentagon minor, so its angle sum is less than $3\pi+2.820$. A private corner of the pentagon has angle $T-i\tau$ with $1\le i\le4$, where $i$ is the number of triangles there. If three angles are at least $\pi$ and one of them is at least $T-2\tau$, the sum is too large even if the other angles are only $\tau$.
+
+We need the common neighbors of two unit vectors $u\ne v$ with product $p\ge-1/2$. They are
+\begin{equation}\label{link:roots}
+ b\pm(u\times v)\sqrt{(1-|b|^2)/(1-p^2)},\qquad b=(u+v)/(2+2p).
+\end{equation}
+This solves the two plane equations and the norm equation. If $u=-v$, there is no solution.
+
+\emph{Adjacent private corners.} Let $w,x,y,z,v$ be the vertices of the pentagon, with private corners at $x$ and $y$, and with $i$ and $k$ triangles there. Put $x=(1,0,0)$ and $y=(1/2,\sqrt3/2,0)$. Then $w$ comes from $y$ by rotation about $x$ through $i\tau$, and $z$ comes from $x$ by rotation about $y$ through $-k\tau$. By symmetry we may assume $i\le k$. The fifth vertex $v$ is one of the two solutions \eqref{link:roots} for $w,z$. The program \texttt{pentagon} tries all cases and rejects those that violate the separation. At a corner $q$ between $p$ and $s$ the interior angle has cosine $(4p\cdot s-1)/3$ and signed sine $4q\cdot(p\times s)/3$. At a private corner both must match $T-i\tau$, and the sine is negative for $i=1,2$. The result is that fewer than three corners can be private, and that two adjacent private corners require $i=4$ at one of them. Three private corners would include an adjacent pair. For $j\ge9$ the pentagon needs at least three private corners, so $(6,5)$ is impossible, and \eqref{link:edges} is proved.
+
+\emph{Eight contacts.} Here equality in \eqref{link:edges} is possible with the list $(6,5)$. We show that some private corner has four triangles. Suppose not. Then there are two private corners $g$ and $b$ that are not adjacent, say in the order $x,g,p,b,y$, with at most three triangles each. This fixes $p\cdot x=(1+3\cos(i\tau))/4$ and $p\cdot y=(1+3\cos(k\tau))/4$. The program tries both positions of $p$ relative to the plane of $x$ and $y$, and both solutions \eqref{link:roots} for each of $g$ and $b$. The separation, the orientation at both corners and the bound for the angle sum leave only $i=k=3$. Then the three triangles at $g$ and the three at $b$ are among only five triangles, so they have one in common, and $g$ and $b$ are adjacent. That small triangle is a face, so the angle at $p$ is $T-\tau$. But $2(T-3\tau)+T-\tau+2\tau>3\pi+2.820$. So at eight contacts a pentagon forces four consecutive triangles about one vertex. We call this configuration a \emph{fan}.
+\end{proof}
+
+\begin{lemma}[Triangles]\label{link:trianglelemma}
+For $j\ge4$ the link has at least $\max(0,2e-4j+8)$ triangles. In the following cases it has more. If a link has exactly the number of triangles in the second row, it has the quadrilaterals in the third row.
+\[
+\begin{array}{c|rrrrr}
+(j,e)&(6,8)&(7,10)&(8,12)&(9,15)&(10,18)\\ \hline
+\text{triangles, at least}&2&2&2&4&6\\
+\text{quadrilaterals if equality holds}&-&2&3&3&-
+\end{array}
+\]
+At $(7,10)$ with two triangles, the two quadrilaterals meet at a vertex off the hexagon, and their angles there add up to $T-2\tau$.
+\end{lemma}
+\begin{proof}
+The first bound follows by counting the lengths of the face walks. If the graph is disconnected, first join its components by bridges, which create no triangle. In a connected graph with at least four vertices a triangular face walk does not count the same cycle twice.
+
+Consider the five pairs in the table. A disconnected graph has fewer than $e$ edges. In the last two cases the same is true for a graph with a cut vertex. In the first three cases a cut vertex requires two parts that attain \eqref{link:edges}, with sizes $2+(j-1)$, $3+(j-2)$ or $4+(j-3)$. Such parts of sizes $3,4,5,6,7$ have at least $1,2,3,4,3$ triangles by the proof of Lemma~\ref{link:edgelemma}. So a cut vertex gives at least two triangles at six contacts and more than two at seven and eight.
+
+Now let all faces be bounded by simple cycles. At six contacts, fewer than two triangles leave four quadrilaterals, or one pentagon and two quadrilaterals. The other faces make the quadrilaterals minor. Four of them do not cover the sphere. In the second case the angles at the vertex off the pentagon add up to at most $5\tau<T$. At seven, eight, nine and ten contacts, fewer triangles than stated leave five quadrilaterals, or three and a pentagon, at seven, and six quadrilaterals, or four and a pentagon, at eight to ten. The argument of Lemma~\ref{link:edgelemma} makes the quadrilaterals minor, and then the pentagon as well. The areas do not cover the sphere.
+
+Suppose now that equality holds at seven, eight or nine contacts. The other faces are a hexagon with two or three quadrilaterals, or two pentagons with one or two quadrilaterals. Again the quadrilaterals are minor. A pentagon has a complement of area greater than $1+2(0.551)+5(0.164)>2.820$, so it is minor too, and the areas exclude both lists with pentagons. At seven contacts the vertex off the hexagon needs both quadrilaterals and both triangles to fill the turn.
+\end{proof}
+
+\subsection{Links with the largest number of edges}\label{link:registry}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{linkfig.pdf}
+\caption{The four kinds of saturated links, in an azimuthal projection of the sphere that is equidistant from the center of each picture. Shaded faces are triangles. In the fan the hub is in the middle. The strip is shown with eight contacts. In the two-square link the two squares meet in an edge.}\label{fig:links}
+\end{figure}
+\begin{lemma}[Saturated links]\label{link:saturated}
+Let $5\le j\le8$, and let the link have $t_j=2j-3$ edges. Then, up to isometry, it is one of the following (Figure~\ref{fig:links}).
+\begin{enumerate}
+\item[(a)] \emph{A fan with extensions.} One contact, the hub, has five neighbors, and four consecutive triangles meet at the hub. There are $j-6$ further contacts, and each has at least two neighbors among the earlier ones.
+\item[(b)] \emph{A strip.} The contacts can be ordered so that three consecutive ones always form a triangle, and
+\begin{equation}\label{link:strip}
+ v_{i+3}=\tfrac23(v_{i+1}+v_{i+2})-v_i .
+\end{equation}
+There is one strip for each $j$.
+\item[(c)] \emph{The star}, with $j=6$. A central triangle has one further triangle on each side.
+\item[(d)] \emph{The two-square link}, with $j=8$. In units $1/\sqrt{18}$, and indexed from zero, its contacts are
+\begin{equation}\label{link:square}
+\begin{array}{rrrr}
+ (3,0,3)&(0,3,3)&(0,-3,3)&(-3,0,3)\\
+ (4,1,-1)&(1,4,-1)&(3,-3,0)&(-3,3,0).
+\end{array}
+\end{equation}
+All its pairs that are not edges have length at least $\sqrt2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{One face that is not a triangle.} Then the triangles form a triangulated polygon with all vertices on its boundary, and its dual graph is a tree. Without a fan all valences are at most four. A triangle with three neighbors uses up the four edges at each of its vertices, so the tree is a star with three arms, and the link is (c). Otherwise the tree is a path. Number its first three triangles $012,123,234$. In the last triangle the oldest vertex already has four neighbors, so the next triangle is attached to the other two. A reflection then gives \eqref{link:strip}.
+
+\emph{One quadrilateral and one longer face.} The vertices off the long face are private corners of the quadrilateral, so they have four triangles. This is a fan.
+
+\emph{A pentagon.} The proof of Lemma~\ref{link:edgelemma} shows that there is a fan.
+
+\emph{The list $(6,4,4)$ at eight contacts, without a fan.} There is no private corner. So both vertices off the hexagon belong to both quadrilaterals, and they form their common edge. At each end of this edge the two quadrilaterals leave room for at least two triangles. The intermediate vertex of such a chain of triangles is not on either quadrilateral, because the neighbors on the quadrilaterals are already used and the opposite corners would create diagonals. The two chains have different intermediate vertices, since a common one would form a triangular face with the shared edge. Only two vertices are left, so each end has exactly two triangles. The four angles of the quadrilaterals at the shared edge then add up to $2(T-2\tau)$. This is twice the largest sum in \eqref{link:quadangles}, so both quadrilaterals are squares. The first square is determined by its Gram matrix and the second one by reflection. Rotation through $\tau$ gives the intermediate vertices, and we obtain (d).
+
+\emph{Extensions of a fan.} The five neighbors of the hub are obtained from one of them by rotations through $\tau$ about the hub. They have four edges among them, so the six contacts have nine. The distance across the remaining gap is $\sqrt{32/27}$, which lies in $(1.07,1.09)$. For $j=7$ there are two more edges, so the seventh contact has two neighbors. For $j=8$ the two new contacts supply four edges, at most one of them between each other. So one of them has two neighbors in the fan, and the other has two among the first seven, since $t_7=11$.
+\end{proof}
+
+The routine \texttt{extension\_prices} appends the solutions \eqref{link:roots} for all pairs of earlier contacts and rejects a candidate only if it provably violates the separation. It finds five extensions by one contact and thirty by two, counted with multiplicity. Together with the fan, the strips for $j=5,6,7,8$, the star and the two-square link this gives $42$ explicit lists.
+
+\begin{lemma}[Extras at a saturated link]\label{link:twocommon}
+At a site with a saturated link every extra has at most two common contacts with the site.
+\end{lemma}
+\begin{proof}
+Suppose that an extra touches three contacts $u,v,w$. It is the nonzero solution $E_0$ of $2E_0\cdot u=2E_0\cdot v=2E_0\cdot w=|E_0|^2$, namely
+\[
+ E_0=\frac{2(n\cdot u)n}{n\cdot n},\qquad n=(u-v)\times(u-w).
+\]
+The routine tests all $2072$ triples in the $42$ lists. In each case either $|E_0|\notin(1,1.26]$, or $2E_0\cdot p>|E_0|^2$ for some contact $p$ in the list, so that $E_0$ is too close to $p$.
+\end{proof}
+
+\subsection{Overlaps of caps}\label{link:lens}
+Write $C(x)=T(1-\cos x)$ for the area of a cap.
+\begin{lemma}[Two caps]\label{link:lenslemma}
+Let two caps of radii $x,h$ with centers at angular distance $s$ intersect transversally. The area of the intersection is $T-2(A\cos x+B\cos h+C_0)$, where $A,B,C_0$ are the angles of the triangle formed by the two centers and an intersection point. It decreases with $s$. For equal radii $x$ and centers at chord distance $d<2\sin x$ it is
+\[
+ L(x,d)=T-4\cos x\arccos\frac{d\cot x}{\sqrt{4-d^2}}-4\arcsin\frac d{2\sin x},
+\]
+and we put $L(x,d)=0$ for $d\ge2\sin x$.
+\end{lemma}
+\begin{proof}
+Subtract two triangles from the two sectors. For the monotonicity move one cap. Reflection in the bisector of its two positions maps the points gained to the points lost.
+\end{proof}
+Put $C=C(R)$ and $L=L(R,1)$.
+
+\begin{lemma}[Three caps]\label{link:triplelemma}
+\begin{enumerate}
+\item[(a)] For $R\le x\le\alpha$ three caps of radius $x$ about mutually unit rays have a common part of area
+\[
+ J(x)=3\tau\cos x-\pi+\tfrac32L(x,1),\qquad J(R)=0 .
+\]
+\item[(b)] At a start $x<\pi/4$ no four caps have a common interior point. So one may subtract $J(x)$ for every triangle of the link and ignore all other triple intersections.
+\item[(c)] For three rays of a fan list with mutual products $u,v,w>1/3$, the common part at radius $\alpha$ has area at least
+\[
+ B\cos\alpha-\pi(1-\cos\alpha)+\tfrac12\sum L(\alpha,d),\qquad
+ B=2\arctan\frac{\sqrt{1+2uvw-u^2-v^2-w^2}}{1+u+v+w},
+\]
+where the sum runs over the three pairs. No four rays of a fan list have all mutual products greater than $1/3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(b) If four caps contained a common point, the projections of their centers to the tangent plane there would have mutually negative products. A plane contains at most three such directions.
+
+(c) If four rays had all products in $(1/3,1/2]$, their Gram matrix would differ from $(I+\mathbf1\mathbf1^{\mathsf t})/2$ by a matrix with absolute row sums below $1/2$. So it would be positive definite, which is impossible in space.
+For three such rays, $B$ is the area of their small triangle by the half-area formula. The three caps cover this triangle at radius $\alpha$. Indeed a convex combination of the rays has squared norm at least $5/9$, so its normalization has product at least $\sqrt{5/9}$ with one of them. Each sector lies in the triangle, because the product of a ray with a point on the opposite side is at most $\sqrt{3/8}<\cos\alpha$. The inner half of each pairwise overlap also lies in the triangle. At either endpoint its azimuth from the side is at most $\arcsin(2\sin\alpha/\sqrt3)<\arccos(7/16)$, and every angle of the triangle is at least $\arccos(7/16)$. Inclusion and exclusion inside the triangle gives the claim.
+
+(a) For mutually unit rays the squared norm is at least $2/3$. So the triangle is covered from radius $R$ on, and the same computation gives $J$.
+\end{proof}
+
+\begin{lemma}[Openings of saturated links]\label{link:openings}
+The bin of a site with a saturated link is at most
+\begin{equation}\label{link:ceilings}
+\begin{array}{c|rr}
+ j&\text{no fan}&\text{fan}\\\hline
+ 6&4142&4485\\
+ 7&3010&3395\\
+ 8&2428&2561
+\end{array}
+\end{equation}
+The opening of a strip has area below $5.273$ at five contacts and below $1.900$ at eight. At eight contacts, a fan whose opening has area at least $2.400$ has two different pairs of contacts at distances in $(1,1.17]$. So it receives a second fee of at least $0.089$, besides the fee for the gap of the fan.
+\end{lemma}
+\begin{proof}
+By \eqref{link:strip} the caps of a strip at radius $\alpha$ overlap only along edges. The same holds for the star, whose three outer rays have product $-1/3$ with the opposite vertex and $-7/18$ with each other. So the free area is at most
+\[
+ 2T-jC(\alpha)+(2j-3)L(\alpha,1)-(j-2)J(\alpha).
+\]
+For the two-square link see Section~\ref{subsec:square-opening}. For the fans the routine \texttt{extension\_prices} adds the pairwise overlaps and subtracts the triple ones by Lemma~\ref{link:triplelemma}(c). It also checks the distances of the pairs.
+\end{proof}
+
+\subsection{How much must be free at the start}\label{link:motion}
+We now bound $f_x$ from below. We use either the caps of the contacts alone, or the caps of the contacts and of all extras. In the second case the distance of each extra is rounded up to the end $d$ of its fee band, and its direction is kept. For $R\le u\le\alpha$ give each cap the radius $u-\delta$ with $\delta=\alpha-\arccos(d/r)$, and take $d=1$ for the contacts. The free set at radius $\alpha$ is the parent, which contains the opening. Write $Y(u)$ and $P(u)$ for the area and the perimeter of the free set at $u$, and put $Y=Y(\alpha)$, $P=P(\alpha)$ and $f_x=Y(x)$. We look for lower bounds for $f_x$ when $Y\ge y$. The method is that of Supplement~\ref{hand:motion}, now for arbitrary numbers of extras and with interval arithmetic.
+
+\emph{The simplest bound.} Always $f_x\ge Y$. If $Y>0$, the $(\alpha-x)$-neighborhood of the parent is free at $x$, up to boundaries. The neighborhood form of the isoperimetric inequality (Section~\ref{audit:average}) gives
+\begin{equation}\label{link:neighborhood}
+ f_x\ge T+(Y-T)\cos(\alpha-x)+H(Y)\sin(\alpha-x).
+\end{equation}
+This holds in all cases. A better bound uses the corners of the free region.
+
+\begin{lemma}[Turns]\label{link:turnlemma}
+At every corner of the free region, and for every $u\in[R,\alpha]$, the exterior turn is at least $\theta(u)=2\arcsin(\mu/\sin u)$. Here $\mu$ is taken from Table~\ref{tab:modes}, according to the extras that are present.
+\end{lemma}
+\begin{table}[htbp]\caption{Parameters for the comparison. The number $\mu$ sets the smallest turn, $c_0$ is a lower bound for the area of each cap at $R$, $\kappa$ is an upper bound for the cotangents of the final radii, and $b$ is the number of boundary arcs tested in Supplement~\ref{link:polygon}. The last row is always available.}\label{tab:modes}\centering
+\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Caps & $\mu$ & $c_0$ & $\kappa$ & $b$\\\midrule
+contacts only & 0.500 & 1.152 & $\cot\alpha$ & 5\\
+one extra, at distance at most $1.052$ & 0.495 & 1.002 & 0.885 & 6\\
+extras at distance at most $1.09$ & 0.489 & 0.894 & 0.946 & 6\\
+one extra, at distance at most $1.20$ & 0.477 & 0.598 & 1.155 & 7\\
+arbitrary extras & 0.460 & 0.448 & 1.310 & 9\\
+\bottomrule\end{tabular}\end{table}
+\begin{proof}
+At a corner between the caps $i$ and $j$ the squared sine of half the exterior turn is
+\[
+ \frac{\cos(\delta_i-\delta_j)-v_i\cdot v_j}{2\sin(u-\delta_i)\sin(u-\delta_j)} .
+\]
+The separation gives $v_i\cdot v_j\le(d_i^2+d_j^2-1)/(2d_id_j)$, and this bound increases with each distance on $[1,1.26]$. The ratio $\sin(u-\delta)/\sin u$ increases with $u$. So it suffices to check $u=\alpha$ for every pair of distances at the ends of fee bands. The routine \texttt{extras} does this, also for pairs of extras.
+\end{proof}
+
+By Lemma~\ref{lem:motion} the quantity $J_*/\theta$, with $J_*=T-Y(u)+P(u)\cot u$, does not increase while the union of the caps is connected and the free area is positive. The lemma applies between exceptional radii.
+\begin{lemma}[Exceptional radii]\label{link:exceptional}
+There are only finitely many $u\in[R,\alpha]$ at which two caps touch or three caps meet in one boundary point. The area and the perimeter of the free set are continuous on $[R,\alpha]$, so estimates between these radii may be integrated.
+\end{lemma}
+\begin{proof}
+The directions are distinct, and by the bounds above their angles exceed the differences of the radii. So two caps touch only at isolated radii. If three caps meet at $p$, then $v_i\cdot p=\cos(u-\delta_i)$ for three indices. If the three directions are independent, $p$ is a linear function of $\cos u$ and $\sin u$. It could be a unit vector for all $u$ only if the two coefficient vectors were orthonormal. Each $v_i$ would then have the components $\cos\delta_i,\sin\delta_i$ along them, and this contradicts the separation. If the directions are dependent and the equations hold identically, the linear map from their plane that sends $v_i$ to $(\cos\delta_i,\sin\delta_i)$ preserves the norm on three different lines. A binary quadratic form that vanishes on three lines is zero, so the map is an isometry, which is again impossible. Two opposite caps never meet. All other equations have finitely many roots. Continuity of the area and of the total perimeter follows by dominated convergence, since at each radius only finitely many boundary arcs coincide.
+\end{proof}
+
+\begin{lemma}[Connected comparison]\label{link:connected}
+Let $0<Y<6.2$, let the union of the caps be connected for all radii in $[x,\alpha)$, and let $0\le p\le P$. Then $f_x\ge M_x(Y,p)$, where
+\begin{align*}
+ M_x(Y,p)&=T+\rho_x(Y-T)+g_x(T-Y+p\cot\alpha),\\
+ \rho_x&=\cos x/\cos\alpha,\qquad g_x=(\rho_xB(\alpha)-B(x))/\theta(\alpha),\\
+ B(u)&=\theta(u)-\cos u\,(\pi-2\omega(u)),\qquad \omega(u)=\arccos\frac{\mu\cot u}{\sqrt{1-\mu^2}} .
+\end{align*}
+\end{lemma}
+\begin{proof}
+We have $((Y(u)-T)/\cos u)'=-J_*\sin u/\cos^2u$ and $(B(u)/\cos u)'=\theta(u)\sin u/\cos^2u$. Since $J_*/\theta$ does not increase, $J_*(u)\ge\theta(u)J_*(\alpha)/\theta(\alpha)$. Insert this and integrate from $x$ to $\alpha$.
+\end{proof}
+The model on the right changes with $x$ at the speed
+\begin{equation}\label{link:speed}
+ \sin u\left[\frac p{\sin\alpha}+\frac{2(T-Y+p\cot\alpha)}{\theta(\alpha)}(\omega(\alpha)-\omega(u))\right]\ge0 .
+\end{equation}
+At all starts that we use, $0<g_x<\rho_x$.
+
+\emph{Disconnected unions.} As the caps grow, a connected union stays connected. As long as it is disconnected, divide its components into two nonempty groups. Each has area at least $c_0$. By isoperimetry and the concavity of $H$,
+\begin{equation}\label{link:disconnected}
+ P(u)\ge H(c_0)+H(c_0+Y(u)) .
+\end{equation}
+This is a long perimeter, and the comparison still holds if $p$ is not too large.
+\begin{lemma}[Ceiling for $p$]\label{link:ceilinglemma}
+The routine \texttt{motion} computes a nondecreasing function $p_c(Y)$ with the following property. If $p\le p_c(Y)$, and also $p\le P$ in case the union is connected on some interval ending at $\alpha$, then $f_x\ge M_x(Y,p)$.
+\end{lemma}
+\begin{proof}
+Suppose that $f_x<M_x(Y,p)$. Let $Y$ lie in $[l,h]$ with $h-l=0.1$. By monotonicity all areas in between lie between $l$ and $M_R(h,p_c)$. The bound \eqref{link:disconnected} is concave in the area, so it suffices to compare it with the speed \eqref{link:speed} at both ends of this range. The routine does this on $32$ panels of radii of equal length, with $l$ and $p_c$, with the right end for the sine and the left end for $\omega$. If a value of $p_c$ passes, every smaller $p$ passes, because the speed and the range of areas become smaller. The program takes minima over larger bins, so $p_c$ does not decrease. Now integrate from the radius at which the union becomes connected, or from $\alpha$ if it never does. The free area is at least the model, a contradiction. If the union is disconnected up to $\alpha$, the condition $p\le P$ is not needed.
+\end{proof}
+
+\subsection{Long perimeters from few arcs}\label{link:polygon}
+Lemma~\ref{link:connected} is stronger for larger $p$, so we need a lower bound for the final perimeter $P$ in terms of $Y$. Assume in this part that the union is connected near $\alpha$ and that $0<Y<4.9$. The free region then consists of disks. A cornerless boundary circle would leave a large complementary disk, so every disk has corners. We work at regular radii and pass to the limit from the left. Limits of arcs exist if zero lengths are allowed.
+
+There are two alternatives. Either some disk has many corners, and Gauss--Bonnet gives a long perimeter. Or all disks have few arcs, and a region bounded by few inward arcs has a small area.
+
+\emph{Many corners.} If a disk has at least $b+1$ corners, then
+\begin{equation}\label{link:manyturns}
+ (b+1)\theta(\alpha)\le T-Y+\kappa P .
+\end{equation}
+On the other disks we used $\kappa P_i\ge Y_i$, which follows from isoperimetry and $Y_i\le4.9<2T\cos^2\alpha$.
+
+\emph{Few arcs.} Now every disk has at most $b$ arcs. Write $\Psi(p)=T-\sqrt{T^2-p^2}$ for $p\le T$. A closed curve of length $p<T$ on the sphere has a signed area modulo $2T$. It has a representative of absolute value at most $\Psi(p)$ that depends continuously on the curve. To see this, split the curve at crossings and overlaps into simple loops and use $\sum\Psi(p_i)\le\Psi(p)<T$. For a chain of at most $b$ geodesic sides, Lemma~\ref{lem:closedpolygon} gives the smaller bound
+\begin{equation}\label{link:polygonbound}
+ F_b(p)=T-2b\arccos\frac{\cos(\pi/b)}{\cos(p/(2b))}.
+\end{equation}
+We straighten each boundary arc and keep track of the area gained. The circular boundary may be longer than $T$, so we must check which representative we obtain after straightening.
+
+Consider an inward arc of length $l$ on a cap of radius $\rho$. Put $v=l/\sin\rho\le\pi$, after splitting longer arcs. The length of its chord, and the area gained when the chord replaces the arc, are
+\begin{align*}
+ d_\rho(l)&=2\arcsin(\sin\rho\sin(v/2)),\\
+ D_\rho(l)&=2\arctan(\cos\rho\tan(v/2))-v\cos\rho .
+\end{align*}
+The second is a sector minus a triangle. For fixed $\rho$ both increase with $l$, $d_\rho$ is concave and $D_\rho$ is convex. For fixed $l$, $d_\rho$ increases with $\rho$ and $D_\rho$ decreases. The two derivatives in $\rho$ have the signs of $\sin w-w\cos w\ge0$ with $w=v/2$, and of $v\cos^2(v/2)-\sin v\le0$. So all arcs may be moved to the largest radius $\alpha$.
+
+\begin{lemma}[Straightening]\label{link:straight}
+Let a free disk have at most $b$ boundary arcs, perimeter $P_i\le6.8$ and area $Y_i$. If all arcs have $v\le\pi$ and $bd_\alpha(P_i/b)<T$, then
+\[
+ Y_i\le F_b(bd_\alpha(P_i/b))-bD_\alpha(P_i/b).
+\]
+If some arc has $v>\pi$, then $Y_i\le\Psi(P_i-0.590)-0.640$.
+\end{lemma}
+\begin{proof}
+Let $p<T$ be the sum of the chord lengths. The polygon of chords has the lifted area $Y_i+\sum D_\rho$. We show that this is the small representative, that is, that it stays below $2T-\Psi(p)$. We have $D'_\rho=\tan\rho\,(1-(d'_\rho)^2)$ and $0\le d'_\rho\le1$, so $D_\rho\le2.48(l-d_\rho)$. By convexity also $D_\rho/l\le(1-\cos\rho)/\sin\rho<0.48$. For $p\le5.8$ use $4.9+0.48(6.8)+\Psi(5.8)<2T$. For larger $p$ use $4.9+2.48(6.8-p)+\Psi(p)<2T$, which holds at $5.8$ and at $T$ and hence between them by convexity. Now apply \eqref{link:polygonbound} and Jensen's inequality, with zero lengths for missing arcs.
+
+For a long arc replace only a semicircle. By the endpoint tests on $[\arccos(1.26/r),\alpha]$ this shortens the boundary by $\pi\sin\rho-2\rho>0.590$ and gains the area $\pi(1-\cos\rho)>0.640$.
+\end{proof}
+The routine \texttt{minor} turns this into a bound for the total perimeter. For $P_i\le4$ it bounds $Y_i/P_i$ by $\Psi(4)/4$. For larger lengths up to $6.8$ it uses intervals of width $0.002$ and stops before the chords can reach length $T$. The largest ratio found so far applies to every smaller disk. So the total area is at most this ratio times the total perimeter, and the routine inverts this relation, with rounding downwards.
+
+\begin{lemma}[Reflection]\label{link:reflection}
+Let a free disk have at most $b$ boundary arcs and perimeter $P_i\le6.28$, with $b$ from Table~\ref{tab:modes}. Then
+\[
+ Y_i\le\mathcal R_b(P_i),\qquad \mathcal R_b(P)=\Psi(P)-2bD_\alpha(P/b).
+\]
+\end{lemma}
+\begin{proof}
+Reflect an arc in the plane of its chord. The length of the boundary does not change, and the area grows by $2D_\rho(l)$. The boundary is shorter than $T$. If we reflect one arc after the other, starting from length zero, the small representative varies continuously. For arcs with $v\le\pi$ Jensen's inequality gives the claim.
+
+For a longer arc reflect a semicircle. For $b=6,7,9$, and for contacts alone, this already gains enough, as the routine \texttt{reflection} checks at $6.28$. For $b=5$ with caps of different radii we need more. Write $g(P)=10D_\alpha(P/5)$. Then $g(5.85)<1.19$ and $g(6.28)<1.49$. For a rational check take $v=1.508$ and $1.619$, which exceed the actual values, and bound $g$ by $10(2\arctan(0.63\tan(v/2))-0.6297v)$ with alternating series through the degrees $12$ and $13$ for cosine and sine and $41$ for arctangent. Up to $5.85$ the semicircle gains more than $1.28$. Beyond that, straighten the semicircle as in Lemma~\ref{link:straight}. Since
+\[
+ \Psi(P)-\Psi(P-0.590)\ge0.590\,\Psi'(5.26)>0.90
+\]
+and $0.90+0.640>1.49$, we get $\Psi(P-0.590)-0.640<\mathcal R_5(P)$.
+\end{proof}
+The function $\mathcal R_b$ is convex and vanishes at zero. Indeed in the variable $v$ the second derivative of $D_\alpha$ is $\cos\alpha\sin^2\alpha\sin v/[2(1-\sin^2\alpha\sin^2(v/2))^2]$, and the routine compares it with that of $\Psi$ on four panels. Hence $Y\le\mathcal R_b(P)$ also holds for the total area and the total perimeter $P\le6.28$. The routine inverts this at spacing $0.01$ with rounding downwards. For $b=5,6,7$ the program uses the better of the two lemmas, for $b=9$ only Lemma~\ref{link:reflection}. Then it takes the weaker of the two alternatives, many corners and few arcs.
+
+\paragraph*{One extra: the mixed circle.}\label{link:one}
+With exactly one extra, only one circle has a different radius, and we can bound how much of it is visible. Let the extra lie in the band $(d_-,d_+]$, and put $\rho=\arccos(d_+/r)$, $c_a=\cos\alpha$, $s_a=\sin\alpha$ and $u=d_-/2$. Each exterior turn is at least
+\[
+ \theta_*=\min\left(2\arcsin(0.5/s_a),\arccos\frac{d_+/2-c_a\cos\rho}{s_a\sin\rho}\right).
+\]
+A common contact of the site and the extra hides an interval of the circle of the extra. Its half-width is at least $\omega$, and the bearings of two common contacts differ by at least $\gamma$, where
+\[
+ \omega=\arccos\frac{c_a-u\cos\rho}{\sin\rho\sqrt{1-u^2}},\qquad
+ \gamma=2\arcsin\frac1{2\sqrt{1-u^2}} .
+\]
+Both increase with the distance of the extra, since $0.63c_a<\cos\rho$. If there are $g=3,4,5$ common contacts, the visible length of this circle is at most
+\[
+ l_*=\sin\rho\,[T-(g-1)\gamma-2\omega]_+ .
+\]
+Indeed each gap between neighboring contacts that shows part of the circle uses up $2\omega$, and each other gap uses up at least $\gamma<2\omega$. With fewer common contacts take the whole circle. If a disk has at least $b+1$ corners, Gauss--Bonnet gives
+\[
+ (b+1)\theta_*\le T-Y+P\cot\alpha+l_*(\cot\rho-\cot\alpha)\le T-Y+P\cot\rho .
+\]
+The routine \texttt{one\_extra} uses both estimates, compares with the few-arc bounds for $b=5,6,7$, and keeps the best lower bound for the perimeter.
+
+\paragraph*{From the parent to the opening.}\label{link:actual}
+Insert the lower bound for the perimeter, but not more than $p_c$, in $M_x$. The isoperimetric bound $H(Y)$ is also used. For $Y\ge4.9$ we use no arcs, and for $Y\ge6.2$ only \eqref{link:neighborhood} and $f_x\ge Y$. In each bin of width $0.001$ the program takes the smaller of the values at the two ends. The parent may be larger than the opening, so $\Phi_x(i)$ is the minimum over the bin $i$ and all larger bins. The routine \texttt{profiles} computes it. This gives
+\begin{equation}\label{link:phi}
+ f_x\ge\Phi_x(i)\qquad\text{for every site with }y\text{ in bin }i .
+\end{equation}
+
+\emph{Chords and fees together.} For the finite panels we also need the chord integral over the opening. Suppose that $f_x\le F_0-\gamma z$ with $\gamma>0$, and let $M_x(Y,p)\ge d+eY+gp$ with $e,g>0$. For $5\le j\le9$ we have $Y<6.2$. Otherwise a subset of area $6.2$ would already give $f_R>2T-5C+9L$ by \eqref{link:neighborhood}, which is impossible. Let $l>0$ be the lower end of the bin of $y$. If
+\begin{equation}\label{link:signed}
+ z>Z_0=\frac{F_0-d-el-gp_c(l)}{\gamma},\qquad\text{then}\qquad P\le\frac{F_0-d-eY-\gamma z}g .
+\end{equation}
+Indeed if the union were disconnected up to $\alpha$, or if $P\ge p_c(l)$, we could take $p=p_c(l)$ and get $f_x\ge d+el+gp_c(l)>F_0-\gamma z$. At or below the threshold $Z_0$ use an estimate without the perimeter.
+
+Now apply \eqref{common:cross} to the opening $A$ inside its parent, with a nonnegative kernel $\Theta(t)$. This gives
+\begin{equation}\label{link:crossing}
+ \iint_{A^2}\Theta\,d\sigma\,d\sigma\ge TA_s(2y-Y)-2D_sP ,
+\end{equation}
+where $A_s$ and $D_s$ are the integrals of $\Theta(t)\sin t$ and $t\,\Theta(t)\sin t$ from zero to $s\le\pi$. If $eD_s>\pi A_sg$, inserting \eqref{link:signed} gives a bound that increases with $Y$. So we may put $Y=y$ and then $y=l$, and obtain $TA_sl-2D_s\max(0,(F_0-d-el-\gamma z)/g)$. All these integrals belong to the actual opening.
+
+\subsection{How much can be free at the start}\label{link:fees}
+We now bound $f_x$ from above. The fee for a pair of contacts depends on their distance as follows. Endpoints are multiplied by $10^4$ and fees by $10^3$, and a distance belongs to the first endpoint that is not smaller.
+\[
+\begin{array}{r|*{10}{r}}
+\text{endpoint}&10160&10360&10514&10520&10700&10900&11100&11300&11500&11700\\
+\text{fee}&257&242&222&190&190&210&151&135&113&89\\[3pt]
+\text{endpoint}&11900&12000&12100&12200&12300&12400&12500&12550&12580&12600\\
+\text{fee}&63&45&32&23&15&10&6&3&1&0
+\end{array}
+\]
+Each deficient site receives the fee $b$ of its pairs, half from each endpoint. Full sites send nothing by \eqref{eq:H1} and receive nothing by definition. So the nets of the deficient sites add up to zero.
+
+\begin{lemma}[What an extra can cost]\label{link:sentlemma}
+Let an extra at distance $d$ have $g$ common contacts with the site.
+\begin{enumerate}
+\item[(a)] Then $g\le5$, and $g\le4$ if $d^2>2-2/\sqrt5$.
+\item[(b)] The site sends at most $gb/2$ because of this extra. This is at most $o=5b/2$ in the first four bands and $o=2b$ in the others. In all bands $o\le0.8(1.26-d)/0.26$, so $O\le0.8(12-j)$.
+\item[(c)] At most one extra has five common contacts if $j\le7$, and none if $j<5$.
+\item[(d)] If an extra in one of the first three bands has five common contacts, the site receives at least $b_*$, the smallest fee for distances up to $1.09$. We call this the \emph{five-contact receipt} and use it at most once in each estimate.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The common contacts lie on a circle of radius $\sqrt{1-d^2/4}$ and have mutual distances at least one. This gives (a), and (b) follows with \eqref{eq:H1} as in Section~\ref{link:geometry}. The common contacts of two different extras lie in two different planes, so at most two of them agree, which gives (c). In a set of five common contacts all gaps are in $[\tau,T-4\tau]$, so neighboring ones have distance at most $\sqrt{32/27}<1.09$. If all five distances were one, the gaps would be equal and $d^2=2-2/\sqrt5>1.0514^2$. In the first three bands this is impossible, so some pair pays.
+\end{proof}
+
+\paragraph*{The start $R$, with extras.}\label{link:mixed}
+At $R$ we use the caps of the contacts and of the extras. Connect the centers of two caps by an arc if the caps overlap. These arcs do not cross. At a crossing, two convex combinations of the two pairs of endpoints would point in the same direction, and their norms would be at least the cosines of half the lengths. If all rounded distances are at most $1.20$, their product would be at least $\cos^2R>1-1/(2(1.20)^2)$, and otherwise at least $\cos R\cos(R-\delta(1.20)/2)>1-1/(2(1.26)^2)$. Both exceed every product that the separation allows. The same argument shows that no vertex lies inside an edge. So there are at most $\max(t_j,3j-6)+3k$ overlapping pairs. Each overlap has area at most $L$. To see this, enlarge both caps to radius $R$ and move their centers apart by at most the reductions of the radii. The endpoint tests show that their distance is then at least $\pi/3$.
+
+\emph{How much area an extra covers.} Let the distance of the extra be rounded to $d$, and put $h=R-\delta(d)$ and $X=\cos(R+h)>d/4$. A contact whose cap overlaps that of the extra has a projection on the direction of the extra in $[X,d/2]$. Each such overlap has area at most $w$, its value at angular distance $\arccos(d/2)$. Two contacts with projections $p,q$ have bearings that differ by at least
+\[
+ G(p,q)=\arccos\frac{1/2-pq}{\sqrt{(1-p^2)(1-q^2)}} ,
+\]
+which increases in both variables. If $(v+1)G(X,X)>T$ with $v=4$ or $5$, at most $v$ contacts overlap, and the extra covers at least $\Delta=C(h)-vw$ that the contacts leave free. If four contacts touch the extra, there is often no room for a fifth overlap. The routine \texttt{four} tests this for bands ending at or beyond $1.11$. With $u$ equal to half the lower end of the band, it needs $X<u$ and $3G(u,u)+2G(X,u)>T$. For the band ending at $1.09$ it uses $u=0.535$ and $0.490$ in place of $X$. A fifth overlap is then at most the one at angular distance $\arccos(0.490)$. For fewer than four common contacts $\Delta$ stays as it is.
+
+\emph{Two inequalities.} Write $B_j=2T-jC+t_jL$ and $B'_j=2T-jC+\max(t_j,3j-6)L$. At $R$ the overlap of two contacts that are not at unit distance is at most $0.350$ times their fee. Adding up areas and overlaps gives
+\begin{align}
+ f_R&\le B_j-(t_j-e)L+0.350\,I-\sum\Delta+\binom k2L ,\label{link:initial}\\
+ f_R&\le B'_j-\sum\Delta',\qquad \Delta'=C(h)-3L>0.195 .\label{link:planar}
+\end{align}
+The first counts the edges of the link and lets the other pairs pay. The second only uses that the overlaps form a planar graph. Both sums run over the extras.
+
+\emph{From these to the net.} Take a slope $s\ge0.350$ and add $sz=sO-sI$ to either inequality. Each extra contributes at most $so-\Delta$ in the first and $so-\Delta'$ in the second, and the receipts contribute at most $-(s-0.350)I$ and $-sI$. The routine \texttt{line} takes the largest contribution of an extra with four common contacts and allows as many extras with five as Lemma~\ref{link:sentlemma}(c) permits. If only one is possible, it subtracts the five-contact receipt once. The result is a bound $f_R+sz\le A_s$. For $k\ge5$ only \eqref{link:planar} is used, with slopes for which every term is nonpositive. Then five extras suffice, since more only lower the sum. The parent still contains the caps of all extras.
+
+\paragraph*{Contacts only.}\label{link:budget}
+Without extras we use the start $R$ and the $14$ starts with $2\sin x$ equal to
+\[
+\begin{gathered}
+ 1.170,\ 1.190,\ 1.200,\ 1.210,\ 1.215,\ 1.220,\ 1.225,\\
+ 1.230,\ 1.235,\ 1.240,\ 1.245,\ 1.250,\ 1.255,\ 1.258 .
+\end{gathered}
+\]
+If the link has at most $e$ edges, and at least $f$ triangles when it has exactly $e$, then the exact contacts leave free at most
+\begin{equation}\label{link:exact}
+ 2T-jC(x)+eL(x,1)-fJ(x).
+\end{equation}
+For $j=6,7,8$ take $e=t_j-1$ if the link is not saturated. For $j=9,10$ treat $e=t_j$ with Lemma~\ref{link:trianglelemma} and $e\le t_j-1$ with its first bound separately. For the other $j$ use the first bound, and $f=0$ up to three contacts. Since $L(x,1)>2J(x)$, the bound \eqref{link:exact} stays valid for fewer edges.
+
+The rest of the free area comes from pairs that pay. What is the largest overlap that a total fee of $p/1000$ can buy? This is a knapsack problem. Its solution $K_0$ is computed by
+\[
+ K_0(p)=\max\bigl(0,\,K_0(p-1000b)+L(x,d_-)\bigr),
+\]
+where the maximum runs over all bands with a positive fee $b\le p/1000$ and lower end $d_-$. Pairs in the last band, with fee zero, do not overlap at these starts. The first $p$ for which $K_0(p)$ reaches $\Phi_x(i)$ minus \eqref{link:exact} is a lower bound for $1000I$. The table ends at $8200$, and the program uses $8201$ if this is not enough. Finally take the largest requirement over all starts, and then the smallest one over the possible links. For saturated links use Lemma~\ref{link:openings} and the fees that a fan must pay. A saturated link without a fan at eight contacts and with extras has its opening below $2.329$, by the cut in Supplement~\ref{ca:opening} and the bound for strips.
+
+\paragraph*{Cutting out quadrilaterals.}\label{link:vanishing}
+At seven, eight and nine contacts Lemma~\ref{link:trianglelemma} gives either an additional triangle or two or three quadrilaterals. A minor quadrilateral is completely covered at the end. So whatever is free in it at the start disappears, and we may leave it out of the whole comparison.
+
+\emph{Why this is allowed.} The link is connected in these cases, and its edges are covered at every radius since $x>\pi/6$. A cap whose center is not on an edge does not reach it at the start, because its projection on the edge is at most $1/\sqrt3<\cos x$. Inside a minor quadrilateral every free component disappears by $\alpha$. To see this, divide it by its shorter diagonal. A convex combination of three corners with weight $b$ on the corner away from the diagonal has squared norm at least $(1-b)^2/2+b\ge1/2$. So its normalization has product at least $1/\sqrt2>\cos\alpha$ with a corner. The remaining disks move by the same laws and end in the same set. A free point at $\alpha$ has distance at least $\alpha-\pi/6>\alpha-x$ from every edge, so \eqref{link:neighborhood} stays valid as well.
+
+\emph{How much it saves.} At a start no cap from outside enters the quadrilateral. Each corner contributes a full sector, and each side contributes half of its overlap. The overlap along the shorter diagonal lies inside, and there is none along the longer one, since $x<\pi/4$. No three of the four corners are mutually at unit distance. If we cut out the face, the bound \eqref{link:exact} decreases by
+\[
+ H_0=2(A+B)\cos x-T+2L(x,1),
+\]
+with the angles $A,B$ of Lemma~\ref{link:quadlemma}. We may also keep the face and let the pair on the shorter diagonal pay as usual. For a shorter diagonal $d\in(1,\sqrt2]$ the angles are those with $p=1-d^2/2$, and $A+B$ increases with $d$. So a face with a diagonal in a given band contributes $-h$, where $h$ is the larger of a lower bound for $H_0$ and minus the overlap. Different faces have different diagonals. Remove them from the knapsack and compute
+\[
+ K_{a+1}(p)=\max_{1000b\le p}\{K_a(p-1000b)-h\}
+\]
+for $a+1$ faces, where the bands without a fee, up to $\sqrt2$, are included. At seven contacts the two angles at the vertex off the hexagon add up to $T-2\tau$, which leaves $36$ pairs of bands. The routine \texttt{punched} searches up to $p=1200$ and otherwise returns $1201$. The routine \texttt{faces} takes the weakest of three requirements: the smallest number of triangles with the quadrilaterals cut out, one more triangle, and one edge less. Saturated links are kept apart.
+
+\subsection{From areas to nets}\label{link:nets}
+A line $f_R+sz\le A_s$ and \eqref{link:phi} give $z\le(A_s-\Phi_R(i))/s$. The following refinements enter the tables.
+
+\emph{One extra.} The program takes the maximum over the fee bands and over the number $g$ of common contacts, where $g\le2$ is treated as one case. It bounds $O$ by $gb/2$. It bounds $I$ from below by zero, by the receipt for contacts only, by the five-contact receipt if $g=5$, and by
+\[
+ \bigl(\Phi_R(i)-B_j+(t_j-e)L+\Delta\bigr)/0.350 ,
+\]
+which is \eqref{link:initial} solved for $I$. The profile $\Phi_R$ is the one for a single extra where this is allowed. At a saturated link Lemma~\ref{link:twocommon} gives $O\le b$. There the fees of a fan are used, and no missing edge.
+
+\emph{Two to four extras.} For $j=5,\ldots,8$ and a saturated link the sum over the extras is at most $k\max(sb-\Delta)$. For a link that is not saturated it is the general one, and one $L$ is subtracted for the missing edge. Take the larger of the two and keep the overlaps between extras. If all extras are within $1.09$, only these bands occur, and the third row of Table~\ref{tab:modes} applies. Otherwise a saturated link gives $O\le(k-1)\max b+0.151$.
+
+\emph{Two extras.} If one of them is beyond $1.09$, it costs at most the largest $o$ for such bands. The other costs at most the largest $o$, less the five-contact receipt in the first three bands if it has five common contacts, or at most $2b$ if it has fewer. If neither is beyond $1.09$, use the line for near extras. The larger value bounds the net.
+
+\emph{A net that forces a near extra.} If the net with one extra is larger than what any extra beyond a certain distance can cost, the extra is nearer, and a better row of Table~\ref{tab:modes} applies.
+
+Bounds for the same case are combined by minima, and different cases by maxima. The program checks that the resulting lists do not increase before it groups bins.
+
+\subsection{Directional estimates for fans}\label{link:direction}
+The net tables do not use this part. The finite panels of Section~\ref{ca:finite} do. The opening of a fan lies on one side of the site, so its mean vector is long and its chords are short.
+
+For a fixed unit direction $u$ let $L_0$ bound the integral of $1-u\cdot v$ over a set that contains the opening. The integrand is nonnegative. So the mean vector of every opening of area $y\ge l>0$ has norm at least $(1-L_0/l)_+$.
+
+\emph{Six contacts.} Take $u$ opposite to the hub and put $p=u\cdot v$. The hub leaves free only $p\ge-\cos\alpha$. The nearest neighbor of the hub, at a difference of bearing $\phi$, leaves free only
+\[
+ -p/2+(\sqrt3/2)\cos\phi\sqrt{1-p^2}\le\cos\alpha .
+\]
+The bearings consist of eight half-gaps of length $\tau/2$ and two of length $(T-4\tau)/2$. The routine \texttt{fan\_loss} divides each into $80$ equal parts and uses the larger $\phi$. It checks that the inequality fails at $p=-\cos\alpha$ and at a cutoff $p_0\ge0$. By concavity it fails in between. The integral of $1-p$ from $p_0$ to one is $(1-p_0)^2/2$ per unit of bearing. This gives $L_0\le1.62086930$, and it shows that the opening lies in the hemisphere opposite to the hub.
+
+\emph{Seven contacts.} A sixth neighbor of the hub is impossible by the valence. So the seventh contact is the second common neighbor of two neighbors $v,w$ of the hub, namely $(v+w)/(1+v\cdot w)$ minus the hub. If $v,w$ are two steps apart, their only common neighbors are the hub and the point between them. At three steps the other solution violates the separation, as \texttt{seven\_loss} checks. So it suffices to take neighboring pairs, including the pair across the gap. For each of these lists the routine divides the hemisphere opposite to the hub into $144$ polar by $576$ longitudinal cells. Every point of a cell is within $\pi/288$ of its midpoint. The routine encloses each component of a midpoint or contact to two units at scale $10^8$, so a vector has error below $6$ units and a product has error below $12$ units. It drops a cell only if the product of its midpoint with a contact exceeds $\cos\alpha$ by more than the distance and the rounding error. Let $M$ be the sum of the upper bounds for the areas of the remaining cells and $W$ the sum of their midpoints with these weights. With $u$ in the direction of $W$ this gives
+\[
+ L_0\le M(1+\pi/288+6\cdot10^{-8})-|W| .
+\]
+The largest value is $1.13873173$.
+
+These estimates apply in the bins $4143$ to $4485$ at six contacts and $3011$ to $3395$ at seven, where the fan receives at least $0.210$. Links that are not saturated are treated separately with their own receipts.

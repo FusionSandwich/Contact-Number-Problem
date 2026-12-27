@@ -1,0 +1,439 @@
+\clearpage
+\begin{appendices}
+\renewcommand*{\theHfigure}{sup.\arabic{figure}}
+\renewcommand*{\thefigure}{S\arabic{figure}}
+\renewcommand{\appendixname}{Supplement}
+ \renewcommand*{\theHtable}{sup.\arabic{table}}
+ \renewcommand*{\thetable}{S\arabic{table}}
+\renewcommand*{\theHequation}{app.\Alph{section}.\arabic{equation}}
+\section{Proof of the strict pole estimate}\label{app:pole}
+We prove Lemma~\ref{lem:pole} by comparing the areas of the spherical faces with the area of the whole sphere. The steps are as follows. We draw a planar graph on thirteen directions and study its faces. Euler's formula gives a basic inequality between areas. We then bound the extra area that comes from long edges and from angles. Together with a topological argument on the regular icosahedron this excludes vertices of degree six. A second bound for the extra area and the same topological argument exclude the remaining graphs. Table~\ref{tab:polecases} lists the cases.
+
+\begin{table}[htbp]\caption{The cases of the pole estimate. A triangulation of thirteen vertices has $33$ edges, and $k$ is the number of edges that are missing. The available area is the constant $0.4381$ in \eqref{pole-area-budget}.}\label{tab:polecases}\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{0.3\linewidth}p{0.5\linewidth}@{}}\toprule
+Case & Graph & Why it is impossible\\\midrule
+degree six & at least two such vertices & their angles and edges cost too much area\\
+ & one such vertex & area for $k\ge1$. For $k=0$ the development on the icosahedron has order five, but it must be trivial\\[2pt]
+$k=0$ & only triangles & the degrees would have to add up to $66$, but none exceeds five\\
+$k=1$ & one quadrilateral and one vertex of degree four & the development around the quadrilateral has order three (Figure~\ref{fig:pole}) or moves a vertex that must stay fixed\\
+$k=2$ & one pentagon or two quadrilaterals & area, in four cases according to the degree $d$ of the pole and the number $H$ of vertices on these faces\\
+$k=3$ & & area, together with a count of vertices surrounded by triangles\\
+$k\ge4$ & & area alone\\
+\bottomrule\end{tabular}\end{table}
+
+The inequality in Lemma~\ref{lem:pole} is strict. So we must show that the largest product exceeds $z=\tfrac9{16}$, not only that it is at least $z$. Put
+\[
+ T=2\pi,\quad \tau=\arccos(1/3),\quad a=3\tau-\pi,
+ \quad\eta=T-5\tau,\]
+\[ p=\tfrac18,\quad z=\tfrac9{16},
+ \quad R=\tfrac12\arccos p,\quad g=\cos R=\tfrac34.
+\]
+Here $p$ is the threshold for an edge and $z$ is the bound of the lemma. Two directions with product larger than $p$ are less than $2R$ apart, so their caps of radius $R$ overlap. The letters $A$, $E$, $F$, $P$, $U$, $U_0$ and $h$ have the meanings given here only in this supplement.
+
+Suppose, to the contrary, that $w\cdot v_i\le z$ for every $i$.
+Call $w$ the pole and the other twelve vertices ordinary. Join two
+vertices when their product is strictly greater than $p$, using the
+minor great-circle arc. Because the rule is strict, a product equal to $p$ does not make an edge.
+
+\paragraph*{Terms.}
+The product of two unit vectors is the cosine of the angle between them, so $x$, $y$ and $b$ below are the cosines of the three sides of a triangle. The minor triangle of three vertices is the smaller spherical triangle that they span. A sector is the corner of a face at a vertex. A spoke is an edge from the pole to an ordinary vertex, and the ring is the set of ordinary vertices joined to the pole. A lens is the overlap of two caps of radius $R$. The number $\eta$ is the angle left when five angles $\tau$ are placed around a point. The weight of an edge says by how much its product lies below the largest possible value. A surplus is area in excess of the minimum used in \eqref{pole-area-budget}. Each type of sector has a reference angle, $\tau$ or $A_0$ for a triangle and $U$ or $U_0$ for a nontriangle, with the correction for mixed sectors given below. It is the smallest possible angle when the two edges at the sector have their largest possible products. A loss is the amount by which a sector angle lies below its reference angle. The angles around a vertex sum to $T$, so some vertices need a certain total loss. Losses require weights, and weights give surplus. We say that a loss is bought at a rate when each unit of loss leads to at least that much surplus.
+
+For a spherical triangle whose sides have products $x,y,b$, set
+\[
+ Q=1+2xyb-x^2-y^2-b^2,\qquad
+ E(x,y,b)=2\arctan\frac{\sqrt Q}{1+x+y+b},\]
+\[ A(x,y;b)=\arccos\frac{b-xy}{\sqrt{(1-x^2)(1-y^2)}}.
+\]
+Here $E(x,y,b)$ is the spherical area, and $A(x,y;b)$ is the angle opposite the side with product $b$. The number $Q$ is the Gram determinant of the three vertices. It is positive for all triangles below, so the formulas hold on the displayed branches. For equal caps of radius $R$ let
+\[
+ L_v=T-4g\arccos\frac{\tan(\arccos(v)/2)}{\tan R}
+       -4\arcsin\frac{\sqrt{(1-v)/2}}{\sin R},\qquad C=T(1-g).
+\]
+In particular $L_p=0$. Direct bounds are
+\[
+\begin{gathered}
+ 2T-22a<0.4381,\qquad
+ \frac{C-3L_{1/2}}{2g}-a<0,\\
+ \frac{C-2L_{1/2}}g-2a>0.2353,\qquad
+ \frac{L_z-L_{1/2}}g<0.1014,\\
+ 0.0597<a-E(z,z,1/2)<0.0598.
+\end{gathered}
+\]
+Write $A_0=A(z,z;1/2)$, $U_0=A(z,z;p)$ and $U=A(1/2,1/2;p)$.
+Then
+\[
+ 0.06792<A_0-\tau<0.06794,\quad
+ 0.62362<U_0-\tau<0.62364,\quad U-\tau-\eta>0.3788,\]
+\[
+\quad5A_0-T>0.211,\quad2A_0+2U_0-T>0.0237.
+\]
+The numerical bounds can be checked as follows. Use
+$\arccos x=2\arctan\sqrt{(1-x)/(1+x)}$, inverse-tangent inversion
+when its argument exceeds one, and
+$\arctan x=\arctan(1/2)+\arctan((x-1/2)/(1+x/2))$ for
+$1/2<x\le1$. All series arguments then have absolute value at most
+$1/2$. The alternating inverse-tangent series through degree $161$
+has error at most $2^{-163}/163$. Bound positive square roots by
+rational squaring, and obtain $\pi$ from
+$16\arctan(1/5)-4\arctan(1/239)$. This gives strictly separated
+rational endpoints for the inequalities printed here. Derivative
+inequalities below are algebraic on the indicated compact ranges of the variables. Open edge intervals may safely be enlarged to closed intervals.
+
+\paragraph*{Embedding and faces.}
+If $q$ is a convex combination of the endpoints of an edge, then
+$|q|>g$. A third vertex $u$ consequently satisfies
+$u\cdot q/|q|\le z/|q|<g$. The edge itself lies in the union of
+the open $R$-caps at its endpoints. These observations exclude a
+vertex on an edge. They also exclude crossing edges: at an alleged
+intersection on the second edge, one of its endpoints has product
+greater than $g$ with the intersection, whereas both are third
+vertices for the first edge. The same argument gives cap clearance
+from every nonincident edge.
+
+A convex combination $q$ of the three vertices of a three-cycle has $|q|>\sqrt{(1+2p)/3}>z$. Every other vertex $u$ has product at most $z$ with each of the three vertices, so $u\cdot q\le z$. If $u$ lay in the minor triangle, then $u=q/|q|$ for such a $q$, and $u\cdot q=|q|>z$. So no other vertex is in the minor triangle. No edge can enter it, by
+embedding, so it is a face. A triangular face cannot be major:
+that would put the remaining ten vertices in its empty minor side.
+
+The cosine in $A$ has derivative with the sign of $bx-y$ in $x$.
+Its maximum over a spoke interval is therefore attained at an end.
+Endpoint evaluation gives lower bearing angles $59$ degrees for
+ordinary triples, $58$ degrees at the pole, and $53$ degrees at an
+ordinary vertex in a sector involving the pole. A nontriangular
+sector exceeds $82$ degrees, unless reflex, when this bound is
+automatic. Every triangle angle is at most $\arccos(-0.28)<107$
+degrees. Every vertex has degree at most six, since seven sectors would have angles of total at least $7(53)=371>360$ degrees. We call a vertex of degree four, five or six a four, a five or a six. A six has only triangular sectors:
+otherwise the ordinary lower sum is at least
+$82+3(59)+2(53)>360$ degrees, or at the pole
+$82+5(58)>360$ degrees. A vertex all of whose sectors are triangular
+is called surrounded. It has degree at least four.
+
+\paragraph*{The basic area inequality.}
+Let $e$ be the edge count, $F$ the triangular-face count, and put
+\[
+ k=33-e,\qquad u=22-F,\qquad m=2e-3F=3u-2k.
+\]
+A simple planar graph on thirteen vertices has at most $33$ edges, so $k\ge0$. We show that $u\le2k$, and hence $m\le4k$. First let the graph be connected. By Euler's formula it has $e-11$ faces, of which $e-11-F=u-k$ are not triangular. Their lengths add up to $2e-3F=3u-2k$, and each is at least four. Hence $3u-2k\ge4(u-k)$, which is $u\le2k$. If the graph has $c>1$ components, connect them by $c-1$ bridges inside faces. This creates no new triangular face, so $u$ stays the same and $k$ becomes $k-(c-1)$. The bound $u\le2k$ then holds as well. When $k\le3$, a disconnected planar
+graph on thirteen vertices with this many edges must consist of a
+singleton and a twelve-vertex triangulation, with $k=3$. All faces of that triangulation would be minor triangles without other vertices, as shown above, leaving no place for the singleton. Thus the graph is connected when $k\le3$.
+
+Let $d,f$ be the degree and number of triangular sectors at the pole,
+and $b_0=d-f$. At a nonisolated pole, $b_0$ counts its nontriangular
+sectors. At an isolated pole set $d=f=b_0=0$.
+Let $B$ be the area outside the triangular faces. All sectors at the thirteen vertices have angles of total $26\pi$, where an isolated vertex counts its full turn. The angles of the $F$ triangular faces sum to $F\pi$ plus their area $4\pi-B$. So the other sectors have total angle $26\pi-F\pi-(4\pi-B)=\pi u+B$.
+Cap clearance shows that a lens can enter this area only along its
+edge, with at most half a lens per incident side. Pairwise
+inclusion-exclusion consequently gives
+\[
+ gB\ge \pi u(1-g)-\tfrac12 mL_{1/2}
+                 -b_0(L_z-L_{1/2}).
+\]
+The triangles not containing the pole have area at least $a$. The $f$ triangles containing it have area at least $E(z,z,1/2)>a-0.0598$. Since the triangles cover the area $2T-B$,
+\[
+ 2T\ge(22-u)a-0.0598f+B .
+\]
+Insert the bound for $gB$ and $m=3u-2k$. The coefficient of $u$ is then the left side of the second direct bound above, which is negative. So we may replace $u$ by $2k$, and the coefficient of $k$ becomes $(C-2L_{1/2})/g-2a>0.2353$. Let $P\ge0$ be any further surplus that we can prove. Then
+\[
+ \tag{P}\label{pole-area-budget}
+ 0.4381>2T-22a\ge 0.2353k-0.0598f-0.1014b_0+P.
+\]
+The subtracted terms $0.0598f+0.1014b_0$ are called the deduction. Two surplus estimates may be added only when they use different parts of the weights. We check this below whenever we add two of them.
+
+\paragraph*{Edge and angular surpluses.}
+An ordinary edge of product $x$ has weight $X=1/2-x$. A pole spoke
+has weight $Y=z-x$. Each edge has two sides, and each side lies in a face. The table lists the types of edges in its rows and the type of the face on the given side in its columns. That side contributes to $P$ at least the weight of the edge times the entry:
+\[
+\begin{array}{c|ccc}
+ &\text{ordinary triangle}&\text{pole triangle}&\text{nontriangle}\\\hline
+ \text{ordinary edge}&0.316&0.202&0.504\\
+ \text{pole spoke}&-&0.2898&0.548
+\end{array}
+\]
+For triangles, use the following average slopes over whole intervals, called secants.
+\[
+ \frac{E(p,1/2,1/2)-a}{1/2-p}>0.316,\quad
+ \frac{E(p,z,z)-E(1/2,z,z)}{1/2-p}>0.202,\]
+\[
+ \frac{E(p,z,1/2)-E(z,z,1/2)}{z-p}>0.2898.
+\]
+Indeed
+$-E_x=(1+x-y-b)/((1+x)\sqrt Q)$ decreases when the other products
+increase and increases with $x$ when they are fixed at their upper
+ends. For the only potentially negative term in that derivative,
+use $Q\ge1-2z^2$ and
+$(1+x-y-b)(1+x)(yb-x)\le z^4(1+z^2)<1-2z^2$.
+Thus the increases from lengthening different sides can be added,
+and each is bounded below by its whole-interval secant. For lenses,
+$L'_x$ is a positive constant times
+$\sqrt{x-p}/((1+x)\sqrt{1-x})$ and is increasing. The secants
+$L_v/(2g(v-p))$, at $v=1/2,z$, exceed $0.504,0.548$.
+An ordinary edge cannot have the pole opposite on both sides.
+Thus its total rates are at least $0.632$ except for an edge
+opposite the pole, whose rate is at least $0.518$. With a
+nontriangle side the latter rate is at least $0.706$.
+
+Each sector angle at an ordinary vertex is at least the entry below. Here $X$ and $Y$ are the weights of the two sides at the vertex, and $Y_{\rm opp}$ is the weight of the side opposite the angle. The subtracted terms are compatible with these rates:
+\[
+\begin{array}{c|cc}
+ &\text{both spokes ordinary}&\text{one spoke to pole}\\\hline
+ \text{triangle}&\tau-0.52(X_1+X_2)
+     &\tau-0.064-0.64X-0.50Y+XY+Y_{\rm opp}\\
+ \text{nontriangle}&U-0.79(X_1+X_2)&U+0.052-0.96(X+Y).
+\end{array}
+\]
+At the pole use $A_0-0.64(Y_1+Y_2)+X_{\rm opp}$ for a triangle,
+and $U_0-1.10(Y_1+Y_2)$ for a nontriangle. Here $X_{\rm opp}$ is the weight of the opposite side. To check these estimates,
+\[
+ -A_b=1/\sqrt Q\ge1,\qquad A_{xy}=(1-b^2)/Q^{3/2}\ge1.
+\]
+From the upper-product corner estimate each spoke loss by its
+endpoint derivative or whole-interval secant, whichever is larger.
+For $(x_*,y,b)$ equal respectively to
+\[
+ (z,z,1/2),(z,z,p),(1/2,1/2,1/2),(1/2,1/2,p),\]
+\[ (1/2,z,z),(z,1/2,z),(1/2,z,p),(z,1/2,p)
+\]
+the upper loss rates are
+$0.64,1.10,0.52,0.79,0.64,0.50,0.96,0.96$.
+This endpoint-or-secant rule follows from
+\[
+ (\log A_x)''=-\frac{b^2}{(y-bx)^2}
+ +\frac{2(1+x^2)}{(1-x^2)^2}+\frac1Q
+ +\frac{2(x-by)^2}{Q^2}>0
+\]
+when $0<b\le y$. Indeed $y-bx\ge b(1-x)>0$, so the first term is at least $-1/(1-x)^2\ge-2(1+x^2)/(1-x^2)^2$, because $(1+x)^2\le2(1+x^2)$. Thus $\log A_x$ is convex, and $A_x$ first decreases and then increases. So its mean over an interval that ends at the upper product is at most the larger of its value there and its mean over the whole interval. For $(z,1/2,z)$ instead compare its convex angle cosine
+with the concave cosine of $A(z,1/2;z)-0.50(z-x)$ at the endpoints.
+Reflex gaps satisfy the estimates automatically.
+
+The pole's required loss is $fA_0+b_0U_0-T$, plus its opposite
+ordinary weights. It can be bought using pole spokes alone at rate
+$0.45$, since $0.45(0.64)<0.2898$ and $0.45(1.10)<0.548$.
+A boundary five is a vertex of degree five on a nontriangular face. A sector at an ordinary vertex is mixed when one of its two sides is the spoke to the pole. An ordinary boundary five with $h$ mixed triangular sectors and $l$ mixed nontriangular sectors requires a loss of at least $0.3788-0.064h+0.052l$. Buy this at rate $0.22$ on the pole ring and
+$0.28$ off the ring. These demands can be summed: for an ordinary
+edge opposite the pole the two triangle-side endpoints and the
+other side together consume at most
+$2(0.22)(0.64+0.52)<0.518$, or
+$2(0.22)(0.64+0.96)<0.706$. On other ordinary edges use the larger
+of $0.28(0.52),0.22(0.52)$ per triangular side and of
+$0.28(0.79),0.22(0.96)$ per nontriangular side, at both ends.
+Pole spokes accommodate the ordinary endpoint's charge separately.
+
+One may combine this ordinary-vertex account with the pole account
+when the pole is surrounded, if we apply it to a selected set of ring vertices in which each has a neighbor on the ring that is also selected.
+Each selected $Y$ occurs with loss at most $2(0.50)Y$ at its own
+vertex and with compensating opposite-side gain at least $Y$ at
+such a neighbor. Thus no pole-spoke budget is used by that selection.
+
+\paragraph*{Excluding degree six.}
+We say that a vertex costs an amount if it forces at least that much surplus. A pole six costs more than $0.45(6A_0-T)>0.679$.
+A six off the pole ring costs more than
+$0.632(6\tau-T)/1.04>0.669$ on ordinary edges alone. For a six on the
+ring let $Y$ be its spoke to the pole, $W$ the sum of the two
+ordinary weights beside it, and $Z$ the sum of the other three
+ordinary weights. The two mixed sectors account for $0.128=2(0.064)$. The angle sum gives \[ 0.974<6\tau-T-0.128\le1.16W+1.04Z+Y-WY,
+ \quad0\le W\le0.75,\quad0\le Y\le0.4375.
+\]
+The incident-edge surplus is at least
+\[
+ 0.518W+0.632Z+0.5796Y\ge
+ J(W,Y):=0.591-0.188W-0.031Y+0.607WY.
+\]
+If $R'$ is the sum of the other pole-spoke weights, one may add
+$0.579R'$. Bilinearity gives $J\ge0.450$ throughout, $J>0.515$
+for $W\le0.4$, and $J\ge0.497$ for $W\le0.5$.
+
+Two sixes are impossible. In the following bounds $0.4375=z-p$ is the largest weight of a spoke and $0.375=\tfrac12-p$ is the largest weight of an ordinary edge, which is subtracted when two sixes share that edge. A pole six and a ring six cost at least $0.679+2(0.22)(0.974-0.4375)$. If one ordinary six is off the ring,
+two cost at least $0.669+0.450-0.632(0.375)$. For two ring sixes
+the possible shared ordinary edge is opposite the pole, so two
+cost at least $0.450+0.450-0.518(0.375)=0.70575$.
+For $k\ge2$ these bounds contradict (P) even with deduction
+$5(0.1014)$. At $k=1$ the unique quad is simple, so $b_0\le1$,
+and the bounds again suffice. At $k=0$, a pole of degree at most
+four has deduction at most $4(0.0598)$. For a pole five, if either $W\le0.5$
+the bound improves to $0.497+0.450-0.518(0.375)$, which suffices.
+Otherwise both $W>0.5$: the pole needs loss greater than
+$0.211+0.5$, so the sum of its spoke weights exceeds $0.711/1.28$.
+Each $J$ retains coefficient greater than $0.272$ on its $Y$,
+and the remaining spokes retain $0.579$. This also contradicts (P).
+The quad is simple for the following reason. A repeated vertex in a face walk of four steps in a simple connected graph would force the walk to reverse on a bridge. The rest of the walk would then force the whole graph to be a path with two edges.
+
+\paragraph*{Development into the icosahedron.}
+The two remaining combinatorial exclusions use the following lemma. It concerns only the abstract map, so no metric regularity of the spherical triangles is asserted. Let $M$ be a connected simple graph with at least four vertices, cellularly embedded in the sphere, all of whose faces are triangles except at most one face $Q$, bounded by a simple four-cycle. Let $S$ be the sphere with the open face $Q$ removed: a closed disk if $Q$ exists, the sphere otherwise. Call a vertex interior if it is not on $Q$; at an interior vertex of degree $d$ the $d$ incident faces are distinct triangles. Let $\Gamma$ be the graph on the triangles of $M$ in which two triangles are adjacent when they share an edge.
+
+Fix a regular icosahedron $I$ and let $G$ be its symmetry group, of order $120$. It acts simply transitively on pairs $(\Delta,\phi)$, where $\Delta$ is a face and $\phi$ a bijection from three labels to the vertices of $\Delta$, since there are $20\cdot6$ such pairs and only the identity fixes a labeled face. A development of a walk $t_0,t_1,\dots,t_m$ in $\Gamma$ assigns to each $t_j$ a face $\Delta_j$ of $I$ and a bijection $\phi_j$ from the vertices of $t_j$ to those of $\Delta_j$ such that, if $e$ is the common edge of $t_j$ and $t_{j+1}$, then $\phi_{j+1}=\phi_j$ on $e$ and $\Delta_{j+1}$ is the other face of $I$ containing $\phi_j(e)$. Given $(\Delta_0,\phi_0)$ the development exists and is unique: $\phi_{j+1}$ sends the third vertex of $t_{j+1}$ to the third vertex of $\Delta_{j+1}$. For a closed walk $\gamma$ at $t_0$ let $h(\gamma)\in G$ be the symmetry with $h(\gamma)\circ\phi_0=\phi_m$.
+
+\begin{lemma}\label{lem:develop}
+The symmetries $h(\gamma)$ have the following properties.
+\begin{enumerate}
+\item[(a)] Every symmetry carries developments to developments, so $h(\gamma\gamma')=h(\gamma)h(\gamma')$, and $h$ is unchanged when a backtrack $t,t',t$ is inserted or deleted.
+\item[(b)] If $c$ is a closed walk once around an interior vertex $v$ of degree $d$, then $h(c)$ is conjugate to the rotation by $2\pi d/5$ about the axis through a vertex of $I$. It is the identity for $d=5$ and has order five for $d=4$ or $d=6$.
+\item[(c)] Let $P$ be the set of interior vertices whose degree is not five. Then $h$ induces a homomorphism from $\pi_1(S\setminus P)$ to $G$, defined on closed walks in $\Gamma$ based at $t_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $g\in G$, then $(g\Delta_j,g\circ\phi_j)$ is again a development, because $g$ preserves incidence. Developing $\gamma'$ from $h(\gamma)\circ\phi_0$ therefore ends at $h(\gamma)h(\gamma')\circ\phi_0$. A backtrack crosses the same edge of $I$ twice and returns to the same labeled face.
+
+(b) Let $c$ start at a triangle $t$ at $v$ and let $p$ be a walk in $\Gamma$ from $t_0$ to $t$, so that the loop at $t_0$ is $pcp^{-1}$. Developing $p$ from $(\Delta_0,\phi_0)$ ends at some $(\Delta,\phi)$. Developing $c$ from $(\Delta,\phi)$ carries the $d$ triangles at $v$, in cyclic order, to $d$ consecutive faces around the vertex $\phi(v)$ of $I$, and five faces surround each vertex, so it ends at $(\rho\Delta,\rho\circ\phi)$, where $\rho$ is the rotation by $2\pi d/5$ about $\phi(v)$. By the equivariance in (a), developing $p^{-1}$ from there ends at $(\rho\Delta_0,\rho\circ\phi_0)$, so $h(pcp^{-1})=\rho$. Rotations by the same angle about different vertices of $I$ are conjugate in $G$.
+
+(c) Let $S'$ be $S$ with all vertices of $M$ removed. Each closed triangle with its vertices removed deformation retracts onto the three segments joining its barycenter to the midpoints of its sides, compatibly along shared open edges. So $S'$ deformation retracts onto $\Gamma$, drawn through barycenters and edge midpoints, with one pendant segment at each side on $\partial S$. Hence closed walks in $\Gamma$ modulo backtracks form the group $\pi_1(S')$, and $h$ is a homomorphism on it by (a). Adding back the vertices of $\partial S$ does not change the fundamental group, since a neighborhood of a boundary point is a half-disk. By the Seifert--van Kampen theorem, adding back an interior vertex $v$ adds exactly the normal closure of $c$ as relations, where $c$ is a based walk once around $v$. By (b) these relations hold in $G$ for the interior fives. Hence $h$ factors through $\pi_1(S\setminus P)$.
+\end{proof}
+
+If $k=0$ and there is only one six $v$, all other vertices are fives and $S$ is the sphere. Then $\pi_1(S\setminus\{v\})$ is trivial, so Lemma~\ref{lem:develop}(c) makes $h$ trivial. However, by (b) the walk once around $v$ has $h$ of order five, a contradiction.
+
+For $k\ge1$, a pole six or an off-ring six already contradicts (P).
+A ring six costs $0.450$, which suffices for $k\ge2$ unless the
+pole has degree five. For a boundary pole five its own loss test
+already suffices, since at $b_0=1$ the loss exceeds $0.766$.
+For a surrounded pole five the deduction is only $5(0.0598)$,
+and $0.450+2(0.2353)-5(0.0598)>0.4381$.
+It remains to consider a ring six at $k=1$. Its pole constraint is
+\[
+ 1.28Y+1.74R'\ge fA_0+b_0U_0-T+W.
+\]
+For a pole five its right side exceeds $0.211+W$ or $0.766+W$
+as $b_0=0$ or $1$. If $W>0.4$, the coefficient of $Y$ in $J$ is at least $0.21>0.16(1.28)$, and $0.579>0.16(1.74)$. So $J+0.579R'\ge0.450+0.16(1.28Y+1.74R')$, which suffices.
+For $W\le0.4$ use $0.515$, and add
+$0.579(0.766-1.28(0.4375))/1.74$ when $b_0=1$.
+For $d=4,b_0=1$ the demand is at least $W-0.533$.
+If $W\le0.55$, use $J\ge0.4876$. If $W>0.55$, use
+\[
+ J+0.579R'\ge 0.591-0.188W+0.23(W-0.533)>0.4836.
+\]
+All other deductions with $d\le4$ are at most $4(0.0598)$,
+against which $0.450$ suffices. Thus no six remains.
+
+\paragraph*{A second lower bound for the surplus.}
+For an ordinary triangular corner assign
+\[
+ h(A)=0.04\min\{1,(A-\tau)_+/\eta\}.
+\]
+A surrounded ordinary vertex earns at least $0.04$, because its
+positive angle excesses sum to at least $\eta$ and either one
+reaches $\eta$ or all unsaturated charges sum to at least $0.04$.
+For an ordinary triangle these charges can be added. With one
+charged corner use
+$2\arctan(k\sin A/(1+k\cos A))$ with $k=1/3$.
+It is increasing and concave on the required interval up to
+$\arccos(-0.28)$ and increases by more than $0.04005$ from $\tau$ to $\tau+\eta$. With two charged corners use the third-angle
+lower bound $\arccos((1/2)\sin A\sin B-\cos A\cos B)$;
+the resulting area has each derivative greater than
+$0.312>0.04/\eta$. With three, spherical excess suffices.
+
+In a pole triangle put $V'=Y_1+Y_2$ and let $P'$ be its area
+above $E(z,z,1/2)$. After paying both ordinary corner charges the
+retained surplus is at least
+\[
+ \tag{R}\label{pole-corner-surplus}
+ \max\{0.081V',\ \min(0.015,0.4V')\}.
+\]
+We prove (R) for zero, one and two charged corners. A corner is charged when its angle exceeds $\tau$.
+Always $P'\ge0.2898V'$, and for $V'\le0.05$ the shorter secants
+give $P'\ge0.46V'$. With exactly one charged corner the
+included-angle formula, now with
+$k=\sqrt{(1-z)/(3(1+z))}$, gives excess greater than $0.0198$
+at $\tau$ and $0.0557$ at $\tau+\eta$. Concavity between them and
+monotonicity thereafter give $P'-h>0.0157$.
+For $V'\le0.192$, $0.0157>0.081(0.192)$. For $V'\ge0.192$,
+\[
+ 0.2898V'-0.04\ge 0.081V',
+ \qquad(0.2898-0.081)(0.192)-0.04=0.0000896>0.
+\]
+The same $0.0157$ pays the capped term in (R).
+With no charged corner the linear term is immediate. For the
+capped term use $0.46V'$ through $V'=0.0375$, and for larger
+$V'$ decrease spoke weights until their sum is $0.0375$;
+monotonicity gives $P'\ge0.46(0.0375)>0.015$.
+With two charged corners let $v$ be the sum of their excesses
+above $\tau$. Spherical excess and the pole-angle bound give
+\[
+ P'\ge\max\{0.2898V',\ 0.1276+v-0.64V'\}.
+\]
+Their total charge is at most $\min(0.08,0.04v/\eta)$.
+For the linear remainder minimize the maximum of the two affine
+functions after subtracting $0.081V'$ at their intersection.
+The result is
+$(0.2898-0.081)(0.1276+v)/0.9298$ before the charges.
+Checking $v=0,2\eta$ and the positive slope thereafter proves
+the claim. Without the linear subtraction the same calculation
+leaves more than $0.015$. This proves (R).
+
+\paragraph*{The remaining face patterns.}
+Now every degree is at most five. Since $\sum_v\deg v=2e=66-2k$, we have $\sum_v(5-\deg v)=2k-1$. At $k=0$ this is impossible, since no term is negative. At $k=1$ there is one quad $Q$ and one four, all other degrees being five. The graph is connected and the quad is simple, as shown above, so Lemma~\ref{lem:develop} applies. Label the quad cyclically $q_1q_2q_3q_4$, indices modulo four. For each $j$ let $T_j$ be the face across the edge $q_jq_{j+1}$ from $Q$. It is a triangle, since $Q$ is the only other face and a side of a simple face cycle borders that face only once. A boundary vertex $q_j$ of degree $\delta$ has $\delta-1$ triangles. In cyclic order around $q_j$ these run from $T_{j-1}$ to $T_j$, and the walk through them crosses $\delta-2$ edges. Let $\gamma$ be the closed walk from $T_1$ that runs around $q_2$ to $T_2$, around $q_3$ to $T_3$, around $q_4$ to $T_4$ and around $q_1$ back to $T_1$.
+
+Develop $\gamma$ and write $x_j$ for the current image of $q_j$. Suppose $q_{j+1}$ has degree five. Its four triangles go to four consecutive faces at $x_{j+1}$. The fifth face $D$ at that vertex contains $x_j$, $x_{j+1}$ and $x_{j+2}$. It is the face across $x_{j+1}x_{j+2}$ from the image of $T_{j+1}$. If $q_{j+2}$ also has degree five, the next fan starts at that same image of $T_{j+1}$. Its fifth face is therefore across the same edge, and so it is again $D$. Along a run of consecutive boundary fives the images of $q_j,q_{j+1},q_{j+2},\dots$ thus run cyclically through the three vertices of one face $D$. Figure~\ref{fig:pole} shows this.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{polefig.pdf}
+\caption{The walk $\gamma$ around the quadrilateral (left) and its development on the icosahedron when $q_2,q_3,q_4$ have degree five (right). Only the triangles next to $Q$ are drawn. The images of $q_1,q_2,q_3,q_4$ are $a,b,c,a$, and after one turn $q_1$ is at $b$. The face $D$ takes the place of $Q$. Schematic.}\label{fig:pole}
+\end{figure}
+
+\emph{The four on the quad.} Number so that $q_1$ is the four. Then all interior vertices are fives, $P=\emptyset$, and $\pi_1(S)$ is trivial because $S$ is a disk, so $h(\gamma)$ is the identity. Start with $x_1=a$ and $x_2=b$ at $T_1$. The fans at $q_2$, $q_3$ and $q_4$ are fives, so $D=\{a,b,c\}$ and the images of $q_3,q_4,q_1$ are $c,a,b$ in turn. The fan at $q_1$ keeps the image $b$ of $q_1$. At the end of $\gamma$, therefore, $q_1$ is mapped to $b$, whereas it started at $a\ne b$. So $h(\gamma)\ne1$, a contradiction.
+
+\emph{The four inside.} Now all four boundary vertices are fives and $P=\{v\}$, where $v$ is the four. Since $S\setminus\{v\}$ is a punctured closed disk, $\pi_1(S\setminus\{v\})$ is infinite cyclic, generated by a based walk once around $v$. By Lemma~\ref{lem:develop}(b) and (c) every value of $h$ therefore has order one or five. Start again with $x_1=a$, $x_2=b$ and $D=\{a,b,c\}$. The images of $q_3,q_4,q_1,q_2$ are $c,a,b,c$ in turn, and in each of the four fans the missing fifth face is $D$. So $h(\gamma)$ maps $a\mapsto b$ and $b\mapsto c$. It sends the image of $T_1$ at the start, which is the face across $ab$ from $D$, to its image at the end, which is the face across $bc$ from $D$. Thus $h(\gamma)$ maps $D$ to itself and permutes its vertices cyclically. A symmetry of the icosahedron that fixes a face and cycles its vertices is a rotation of order three about the axis through the center of that face. This contradicts the restriction to orders one and five.
+
+For $k\ge2$, a boundary pole five is excluded by its own loss test. When $k\ge3$ this also excludes $d=4,b_0\ge3$.
+At $k\ge4$ the remaining deduction is at most
+$\max(5(0.0598),4(0.1014))$, so (P) alone suffices.
+At $k=3$ a surrounded pole has deduction at most $5(0.0598)$;
+the available $0.7059$ already suffices for $d\le4$, and for
+$d=5$ add $0.45(0.211)$. For a boundary pole there are at least
+$b_0$ surrounded ordinary vertices, since there are at most
+$12-b_0$ ordinary nontriangle incidences. For $d\le4,b_0\le2$
+use
+\[
+ 0.7059+0.04b_0-0.0598(4-b_0)-0.1014b_0>0.4381;
+\]
+the same count covers $d\le3,b_0=3$.
+
+At $k=2$, the nontriangular faces are one pentagon or two quads.
+The minimum degree is at least two. A repeated vertex in a face
+walk of length at most five would give a one-edge reversal;
+its other side would force a leaf. Thus these walks are simple.
+If $H$ is the number of their incident vertices, then
+$H\le8$, $b_0\le2$, and $H\le7$ when $b_0=2$.
+The following exhausts the cases.
+\begin{itemize}
+\item A surrounded pole with $H\le6$ leaves six surrounded ordinary
+vertices. At $d=4$ their $0.24$ suffices. At $d=5$ the pole loss
+requires a total spoke weight greater than $0.211/1.28$.
+Each spoke lies in two pole triangles, so the numbers $V'$ of the pole triangles add up to more than $0.211/0.64$. Hence (R) also leaves $0.081(0.211)/0.64$. The resulting bound is
+\[
+ 0.4706+0.24+0.081(0.211)/0.64-5(0.0598)
+       =0.4383046875>0.4381.
+\]
+\item For a surrounded pole with $H\ge7$ there are at least four
+ordinary boundary fives, and at least five when $d=4$.
+At $d=4$ their demand is at least $5(0.22)(0.3788-0.128)$.
+At $d=5$, choose four. If two are off the ring use
+$2(0.28)(0.3788)$. If just one is off it choose an adjacent pair
+among the other three and use
+$0.28(0.3788)+2(0.22)(0.2508)$. If all four are on the ring use
+$4(0.22)(0.2508)$. These selections use no pole spokes, so add
+$0.45(0.211)$. Each alternative contradicts (P).
+\item A boundary pole with $d\le3$ leaves $13-H$ surrounded
+ordinary vertices. Their $0.04$ each suffices, since $H\le8$
+for one pole sector and $H\le7$ for two. For $d=4,b_0=1$
+this test works through $H=6$. For $d=4,b_0=2,H\le6$ use
+seven ordinary surrounded vertices and the capped part of (R).
+The pole must lose more than $0.0237$. If the minimum in \eqref{pole-corner-surplus} equals $0.015$ for some pole triangle, this suffices. Otherwise the additional payment is at
+least $0.49(0.0237)$, because
+$0.4>0.49(0.64)$ and $0.548>0.49(1.10)$. This exceeds
+$0.4381+2(0.0598+0.1014)-0.4706-0.28$.
+\item For $d=4,H\ge7$, choose four ordinary boundary fives.
+At $b_0=1$ they have at most six mixed triangle incidences.
+Use $0.22(4(0.3788)-6(0.064))$.
+At $b_0=2$ they have at most four mixed triangle incidences.
+If all four are neighbors of the pole, they have at least four
+mixed nontriangle incidences. Use
+$0.22(4(0.3788)-4(0.064)+4(0.052))$.
+If $h$ of the four are nonneighbors, each remaining neighbor
+accounts for two mixed sectors and the number of their triangular
+incidences is still at most four. Thus a lower bound is
+\[
+ (4-h)(0.22)(0.3788+2(0.052))-4(0.22)(0.064+0.052)
+ +h(0.28)(0.3788).
+\]
+It equals $0.322784-0.000152h\ge0.322176$, above the required
+$0.4381+2(0.0598+0.1014)-0.4706=0.2899$.
+\end{itemize}
+All cases contradict (P). This proves the strict pole estimate.
