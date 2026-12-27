@@ -1,7 +1,7 @@
 \subsection{A larger limit from a flow along contacts}\label{sec:current}
-We now prove Theorem~\ref{claim:D}. The argument above uses the interior of a packing only through its volume. For the limit we can use more. We let a flow run along certain contacts. At a site with twelve contacts the flow almost balances, and what is left can be integrated over its cell. At a deficient site the flow brings relief, because its contacts lie on one side. Throughout, $\beta=1.23$ and $\lambda=1.0315$ as in Section~\ref{sec:square-price}, and
+We now prove Theorem~\ref{claim:D}. The argument above uses the interior of a packing only through its volume. For the limit we can use more. We let a flow run along certain contacts. At a site with twelve contacts the flow almost balances, and what is left can be integrated over its cell. At a deficient site the flow can have either sign. Lemma~\ref{lem:local-current} bounds its contribution together with the vector area and the net payment. Throughout, $\beta=1.23$ and $\lambda=1.0315$ as in Section~\ref{sec:square-price}, and
 \[
- \varepsilon=0.043,\qquad \kappa=\sqrt2\,\varepsilon .
+ \kappa=0.06082,\qquad \varepsilon=\kappa/\sqrt2 .
 \]
 
 \subsubsection{Rectangle contacts}
@@ -34,11 +34,13 @@ Choose orders $N\to\infty$ along which $d_3(N)\to\kappa_3$, and for each of them
 
 \emph{The domain.} There are at most $2D$ deficient sites. A full site whose contacts are all full is protected, because a pair of its neighbors at distance in $(1,1.26)$ would violate \eqref{eq:H1} at each of them. So all but $O(D)$ sites are protected. By Lemma~\ref{lem:nativecell} and Theorem~\ref{thm:hales-shell} the Voronoi cell $C_i$ of a protected site has volume $4\sqrt2$, lies in ball $i$, and is bounded by twelve faces that belong to its twelve contacts. Let $\Omega$ be the union of these cells. Then $\Omega\subset U$ and $|\Omega|=4\sqrt2\,N-O(D)$. A face of $C_i$ lies on the boundary of $\Omega$ only if the contact on its other side is not protected. Hence $\Per\Omega=O(D)$.
 
-\emph{The field.} Let $B$ be the unit ball. By the theorem of Brenier~\cite{Brenier} and McCann~\cite{McCann} there is a convex function $\varphi$ on $\R^3$ with $|\nabla\varphi|\le1$ whose gradient carries the uniform probability measure on $\Omega$ to that on $B$, and $\det D^2\varphi=|B|/|\Omega|$ almost everywhere in $\Omega$, where $D^2\varphi$ is the density of the absolutely continuous part of the Hessian. Put $\delta=N^{1/4}$ and let $\xi$ be the convolution of $\nabla\varphi$ with a smooth probability density $\eta_\delta$ on the ball of radius $\delta$. Then $|\xi|\le1$, the matrix $D\xi$ is symmetric and nonnegative, and the derivatives of $\xi$ of order one and two are $O(\delta^{-1})$ and $O(\delta^{-2})$. The function $\det^{1/3}$ is concave, homogeneous of degree one and nondecreasing on nonnegative symmetric matrices. Therefore
+\emph{The field.} Let $B$ be the unit ball. By the theorem of Brenier~\cite{Brenier} and McCann~\cite{McCann} there is a convex function $\varphi$ on $\R^3$ with $|\nabla\varphi|\le1$ whose gradient carries the uniform probability measure on $\Omega$ to that on $B$, and $\det D^2\varphi=|B|/|\Omega|$ almost everywhere in $\Omega$, where $D^2\varphi$ is the density of the absolutely continuous part of the Hessian. Put $\delta=N^{1/4}$ and let $\xi$ be the convolution of $\nabla\varphi$ with $\eta_\delta(x)=\delta^{-3}\eta(x/\delta)$, where $\eta$ is a fixed smooth probability density supported in the unit ball. Then $|\xi|\le1$, the matrix $D\xi$ is symmetric and nonnegative, and the derivatives of $\xi$ of order one and two are $O(\delta^{-1})$ and $O(\delta^{-2})$. The function $\det^{1/3}$ is concave, homogeneous of degree one and nondecreasing on nonnegative symmetric matrices. Therefore
 \begin{equation}\label{eq:brenier}
  \int_\Omega(\det D\xi)^{1/3}\ge\Bigl(\frac{|B|}{|\Omega|}\Bigr)^{1/3}\int_\Omega\int_\Omega\eta_\delta(x-y)\,dy\,dx
  \ge\Bigl(\frac{|B|}{|\Omega|}\Bigr)^{1/3}\bigl(|\Omega|-\delta\Per\Omega\bigr).
 \end{equation}
+
+For the first inequality we may discard the positive semidefinite singular part of the Hessian before applying concavity. The second follows by averaging $|\Omega\setminus(\Omega+z)|\le |z|\Per\Omega$ over the support of $\eta_\delta$.
 
 \emph{The flow.} If sites $i,j$ are in rectangle contact, let
 \[
@@ -54,7 +56,7 @@ The last step uses $|C_i|=4\sqrt2$ and $4\kappa/(4\sqrt2)=\varepsilon$. At a def
  \sum_jJ_{ji}=-\kappa\sum_{q\in\Pi_i}\xi(p_i)\cdot q+O(\delta^{-1}).
 \]
 
-\emph{The sum.} Apply Lemma~\ref{lem:local-current} with $e=\xi(p_i)$ at every deficient site and add. The payments cancel. What arrives at the deficient sites is what leaves the protected ones. On the exposed part of sphere $i$ the field differs from $\xi(p_i)$ by $O(\delta^{-1})$, and the whole exposed area is $O(D)$. So the vector areas add up to the flux of $\xi$ through $\partial U$, and
+\emph{The sum.} Apply Lemma~\ref{lem:local-current} with $e=\xi(p_i)$ at every deficient site and add. The payments cancel. What arrives at the deficient sites is what leaves the protected ones. On the exposed part of sphere $i$ the field differs from $\xi(p_i)$ by $O(\delta^{-1})$, and the whole exposed area is $O(D)$. So the sum of $\xi(p_i)\cdot\mathbf a_i$ agrees, up to $O(D/\delta)$, with the flux of $\xi$ through $\partial U$, and
 \[
  2\beta D\ge\int_U\operatorname{div}\xi+\varepsilon\sum_i\int_{C_i}\operatorname{tr}(M_iD\xi)-O(D/\delta+N/\delta^2).
 \]
@@ -70,5 +72,5 @@ the value for HCP. With \eqref{eq:brenier}, $|B|=4\pi/3$ and $|\Omega|=4\sqrt2\,
 Indeed $27\cdot\frac{4\pi}3\cdot32=8K^3$, and the three errors are of order $N^{7/12}$, $N^{5/12}$ and $N^{1/2}$. Division by $2\beta N^{2/3}$ gives $\kappa_3\ge\varrho K/\beta$, which is Theorem~\ref{claim:D}. \qed
 
 \begin{remark}\label{rem:current-scope}
-The argument needs almost all sites to be protected. With the count above this means that $D$ is small compared with $N$, so it says nothing at the orders between $5832$ and $13\,823$ that determine the constant $6.136$. It also rests on Theorem~\ref{thm:hales-shell} and on computations, so it does not apply to Theorem~\ref{claim:A}.
+The argument needs almost all sites to be protected. With the count above this means that $D$ is small compared with $N$, so it says nothing at the orders between $4096$ and $13\,823$ where our finite bound is $6.137$. It also rests on Theorem~\ref{thm:hales-shell} and on computations, so it does not apply to Theorem~\ref{claim:A}.
 \end{remark}

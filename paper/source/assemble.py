@@ -27,8 +27,27 @@ save('supplement',standalone(a.split(r'\title[')[0].replace('pdftitle={','pdftit
 \affil*[1]{\orgname{Polytechnique Montr\'eal}, \orgaddress{\city{Montr\'eal}, \state{Qu\'ebec}, \country{Canada}}}
 \maketitle
 \noindent Online Resource 1 for the article \emph{Contact deficits in finite sphere packings in three dimensions}, prepared for \emph{Discrete \& Computational Geometry}. This supplement is part of the proof.
-\par\medskip\noindent Unlettered references point to the accompanying article. The section letters and table numbers here agree with the combined version.
-\par\medskip\noindent\textbf{Analytical proof.} A proves the strict pole estimate. B proves the estimates of Section 3 of the article. C derives five further constant entries of the first profile. These arguments require no interval program.
-\par\medskip\noindent\textbf{Assisted proof.} D classifies the local cases and proves the net tables. E gives the shell integrals, the vector-area estimate, the rows of the finite panels and the panel data. F describes the programs.
+\par\medskip\noindent Unlettered references point to the article. The section letters and table numbers agree with the combined version.
+\par\bigskip\noindent\textbf{Guide to the proofs}\par\medskip
+\noindent The first three supplements give the analytical proof. The last three give the computer-assisted arguments. The page numbers below refer to this supplement.
+\par\medskip
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+ & Topic & Page\\\midrule
+\ref{app:pole} & Why twelve contacts cover every direction at $r=16/9$ & \pageref{app:pole}\\
+\ref{ana:extra} & Estimates for the analytical proof & \pageref{ana:extra}\\
+\ref{hand:winding} & The winding argument for six contacts & \pageref{hand:winding}\\
+\ref{hand:trials} & Endpoint tests and integer extensions & \pageref{hand:trials}\\
+\ref{hand:cutoffs} & Five improvements to the first profile & \pageref{hand:cutoffs}\\
+\ref{app:links} & Bounds on payments & \pageref{app:links}\\
+\ref{link:example} & A worked example with nine contacts & \pageref{link:example}\\
+\ref{link:coverageproof} & Why the tables cover every deficient site & \pageref{link:coverageproof}\\
+\ref{ca:details} & Estimates for the assisted proofs & \pageref{ca:details}\\
+\ref{ca:programs} & Parameters for the finite comparisons & \pageref{ca:programs}\\
+\ref{ca:current} & Rectangle contacts and the flow & \pageref{ca:current}\\
+\ref{sec:replay} & Reproducing the computations & \pageref{sec:replay}\\
+\bottomrule
+\end{tabular*}
+\clearpage
 '''+b.removeprefix('\\clearpage')+'\n'+r'\end{document}'))
 

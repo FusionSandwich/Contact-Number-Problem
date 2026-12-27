@@ -103,36 +103,42 @@ These extra caps are mutually disjoint: their axes have separation
 at least $\arccos(1-1/(2s^2))>2\arccos((9/8)/s)$, since the cosine
 bound $(q_1^2+q_2^2-1)/(2q_1q_2)$ increases in each $q_i$ on $[9/8,s]$
 (its $q_1$-derivative has the sign of $q_1^2-q_2^2+1\ge81/64-1/2>0$).
-At most five ordinary caps meet one extra cap. Their axial
-projections lie between $\cos(R_0+h)>0.521$ and $q/2<0.613$;
-their azimuthal cosine is at most
-$(0.5-0.521^2)/(1-0.521^2)<0.5$.
+\emph{How much of an extra cap can the contacts cover?}
+Let $q_0=9/8$, $v=(s-q)/(s-q_0)$ and $w_0=T(1-q_0/s)$, so $w=w_0v$. For an ordinary cap meeting the extra cap, the projection $x$ of its axis on the extra axis satisfies
+\[
+ 0.5217<\cos(R_0+h)\le x\le q/2<0.613 .
+\]
+Two such axes with projections $x,y$ have azimuthal gap at least
+\[
+ F_0(x,y)=\arccos\frac{1/2-xy}{\sqrt{(1-x^2)(1-y^2)}}.
+\]
+This increases in both variables since $y-x/2$ and $x-y/2$ are positive. With $a_0=0.5217$ and $b_0=0.55$ we have
+\[
+ 6F_0(a_0,a_0)>T+1.23,\qquad
+ 2F_0(a_0,b_0)+3F_0(a_0,a_0)>T+0.00829 .
+\]
+Thus at most five fit. If five fit and one has $x\ge b_0$, its two adjacent gaps and the other three would sum to more than a turn. Hence all five have $x<b_0$. Moreover, with $p=s-0.8(s-q_0)$ we have $\cos(R_0+\arccos(p/s))>0.5583$. Five overlaps therefore require $v>0.8$.
 
-Let $L_q$ be the mixed lens at the smallest allowed separation
-$\gamma$. Then
+Write $L(q,x)$ for the lens at separation $\arccos x$ and $L_q=L(q,q/2)$. At fixed separation the lens shrinks with the extra cap. At fixed radii it grows with $x$, as one sees by slicing into circles about the extra axis. Supplement~\ref{ana:mixedlens} gives the formula and shows that $L_q/(s-q)$ is nonincreasing. Thus the part of the extra cap outside all contact caps, divided by $v$, has the following lower bounds.
 \[
- w-5L_q\ge 0.460\frac{s-q}{s-9/8}=:y(q).
+\begin{aligned}
+ w_0-5L(q_0,b_0)/0.8 &>0.47481 &&\text{with five overlaps},\\
+ w_0-4L_{q_0} &>0.470656 &&\text{with at most four},\\
+ w_0-4L_p/0.8 &>0.50121 &&\text{when }v\le0.8 .
+\end{aligned}
 \]
-Indeed $w/(s-q)$ is constant, and $L_q/(s-q)$ is nonincreasing by the differentiation in Supplement~\ref{ana:mixedlens}. Thus the endpoint $9/8$ suffices.
+For these comparisons one can bracket square roots by squaring and inverse cosines by bisection on $[0,\pi]$, using the degree-32 cosine polynomial with error at most $\pi^{33}/33!$.
 
-The disjoint extra caps use disjoint subsets of the contact-free
-area, so $\sum y(q)\le f_a$. An entire extra cap removes at most
+\emph{Adding the cuts.} Order the $v_i$ from largest to smallest and append zeros. The extra caps use disjoint portions of the free area, so $\sum_i v_i\le u:=f_a/0.47065<2$. A whole extra cap costs at most
 \[
- K(y)=\frac{\pi v^2(3s-v)}3,
- \qquad v=(s-9/8)y/0.460.
+ K(v)=\pi z^2(s-z/3),\qquad z=(s-q_0)v .
 \]
-This function is increasing and convex on $[0,0.460]$.
-Since $f_a<0.920$, concentrating mass into entries of size $0.460$
-therefore bounds their total loss above by
-$K(\min(f_a,0.460))+K((f_a-0.460)_+)$.
-The resulting lower volume
-\[
- 5.505802+0.0035653a
-       -K(\min(f_a,0.460))-K((f_a-0.460)_+)
-\]
-is concave separately on the integer ranges $14\le a\le19$
-and $20\le a\le23$. At $a=14,19,20,23,24$ it exceeds,
-respectively, $5.5555,5.5431,5.5396,5.5383,5.5356$.
+This function is increasing and convex for $0\le v\le1$, with $K(0)=0$. Moving mass from a smaller term to a larger one increases the total loss bound. When $u\le1$ use $K(u)$. Otherwise use the larger of the applicable bounds below.
+\begin{itemize}
+\item If $v_2\le0.8$, then $0.501\sum_i v_i\le f_a+(0.501-0.47065)v_1$. Since $v_1\le1$, the loss is at most $K(1)+K((f_a-0.47065)/0.501)$.
+\item If $v_2>0.8$, then $u>1.6$ and $v_1\le u-0.8$. Only $a=24$ allows $u>1.6$, and then $u<1.67$. The loss is at most $K(u-0.8)+K(0.8)$.
+\end{itemize}
+Substitution for the eleven integers $a$ and subtraction from $5.505802+0.0035653a$ give more than $5.53979$ for $14\le a\le23$ and more than $5.5395009$ for $a=24$.
 \end{proof}
 
 
@@ -259,9 +265,7 @@ Shrinking the extra radius and moving its axis gives
  \ge\frac{L_q}{s-q},
 \]
 because the ratio of these square roots is less than $0.293$.
-Thus $L_q/(s-q)$ is nonincreasing. Since $w/(s-q)=T/s$,
-the displayed bound on $w-5L_q$ follows throughout the interval,
-including after the lens vanishes.
+Thus $L_q/(s-q)$ is nonincreasing, including after the lens vanishes. To obtain $L(q,x)$ at another separation in the clean-cell proof, use $\gamma=\arccos x$ in the same formula.
 
 
 \subsection{Starting orders}\label{hand:prefix}
@@ -775,7 +779,7 @@ The cubic term only sharpens the lower bound. It needs no further count of conta
 
 
 \subsection{The finite ranges of the transfer}\label{hand:trials}
-For the trials in Table~\ref{tab:trials} replace $9\pi/2$ by $14.137$ in $(\Gamma)$. Check $c=c_*$ at the ends of the $u$ pieces. Replace the last endpoint by $0.9931$ at $(j,k,\iota)=(6,0,0)$ and by $0.98$ at $k\ge2,j\ge6$. Insert the additional endpoint $\beta_j$ at $j\ge6,k=1$ using the larger payment there. Its test also covers the smaller payment by continuity from the right. At $u=1$ on those rows use the smaller payment. These changes give 76 choices on the first band and 66 thereafter.
+For the trials in Table~\ref{tab:trials} use $M=14.137$ and $g=0.3491$ in place of $9\pi/2$ and $\pi/9$ in the first three bands. In the last two take $M=14.13716$ and $g=0.349066$, again rounding the volume down and the translation cost up. Check $c=c_*$ at the ends of the $u$ pieces. Replace the last endpoint by $0.9931$ at $(j,k,\iota)=(6,0,0)$ and by $0.98$ at $k\ge2,j\ge6$. Insert the additional endpoint $\beta_j$ at $j\ge6,k=1$ using the larger payment there. Its test also covers the smaller payment by continuity from the right. At $u=1$ on those rows use the smaller payment. These changes give 76 choices on the first band and 66 thereafter.
 
 \begin{table}[htbp]\caption{Trials for the finite comparison. The last column concerns interior tests.}\label{tab:trials}\centering
 \small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrr@{}}\toprule
@@ -783,19 +787,19 @@ For the trials in Table~\ref{tab:trials} replace $9\pi/2$ by $14.137$ in $(\Gamm
  3--4 & 5.322 & 2.5 & 0.135 & 0.048 & 1 \\
  4--10.07 & 5.32156 & 2.279 & 0.16206 & 0.00003 & 1 \\
  10.07--11.561 & 5.30125 & 2.276 & 0.166 & 0.000005 & 0 \\
- 11.561--36 & 5.261 & 2.24 & 0.1775 & 0.00014 & 17 \\
- 36 upward & 5.261 & 2.09 & 0.177 & 0.00073 & 26 \\
+ 11.561--36 & 5.264 & 2.24818 & 0.17785 & 0.000001 & 17 \\
+ 36 upward & 5.264 & 2.201 & 0.1743 & 0.000001 & 26 \\
 \bottomrule\end{tabular}\end{table}
 
-Every entry is an inequality on the whole closed interval. Here is the rational test in full. Write $\widehat{\Upsilon}=c_* {\Upsilon}$, $\widehat B=c_*B$, $\mathcal H=0.3491d^2+c_*{\Xi}/d$. At the six ends $n=3,4,10.07,11.561,36,\infty$ of the bands take, in order,
+Every entry is an inequality on the whole closed interval. Here is the rational test in full. Write $\widehat{\Upsilon}=c_* {\Upsilon}$, $\widehat B=c_*B$, $\mathcal H=gd^2+c_*{\Xi}/d$. At the six ends $n=3,4,10.07,11.561,36,\infty$ of the bands take, in order,
 \[h=0.4807499,\ 0.3968503,\ 0.2144439,\ 0.1955854,\ 0.0917203,\ 0 .\]
 
 These round $x^{2/3}$ upward. Reduce nonzero entries by $10^{-7}$ when $\mathcal H<0$. Check
-\[(\widehat B+\mathcal H h+\epsilon)^3<14.137(A+\widehat{\Upsilon}x)^2 .\]
+\[(\widehat B+\mathcal H h+\epsilon)^3<M(A+\widehat{\Upsilon}x)^2 .\]
 
 The arguments are positive by $A-2(5.322)(A-4.914)/3>0$. The only interior minima needing tests have positive $\widehat{\Upsilon},\mathcal H$ and a change from negative to positive in
-\[(14.137\widehat{\Upsilon}^3-\widehat{\Upsilon}\mathcal H^3)x-A\mathcal H^3\]
-as $x$ increases on the reciprocal interval. Check $(\widehat B+\epsilon)^3<A^2(14.137-\mathcal H^3/\widehat{\Upsilon}^2)$ there by differentiation. For example the fourth band's closest test is the six with a receipt at $u=1$, upper piece. It has $\widehat{\Upsilon}=12.210781$, an interior critical point $x_0$ with $26.01<1/x_0<26.02$, and gap above $0.000142$. The fifth band's closest is seven with one extra at $u=1$, $61.85<1/x_0<61.86$ and gap above $0.000739$.
+\[(M\widehat{\Upsilon}^3-\widehat{\Upsilon}\mathcal H^3)x-A\mathcal H^3\]
+as $x$ increases on the reciprocal interval. Check $(\widehat B+\epsilon)^3<A^2(M-\mathcal H^3/\widehat{\Upsilon}^2)$ there by differentiation. For example, in the fourth band take the six-contact row with no extra and no receipt at $u=0.9931$ on the upper piece. Its $\widehat{\Upsilon}=11.8360497808$ gives an interior critical point with $26.39<1/x_0<26.40$ and gap above $0.0000167$. In the fifth band the seven-contact row with one extra at $u=1$ gives $58.61<1/x_0<58.62$ and gap above $0.00219$.
 
 The bands meet at $N=27$, $64$, $10.07^3=1021.147343$, $11.561^3=1545.205351481$ and $36^3=46656$. The last interval is unbounded.
 
@@ -828,7 +832,7 @@ Orders & Common floors in increasing order of $N$ \\\midrule
 1561--1572 & 713 713 713 714 714 714 715 715 715 716 716 716 \\
 \bottomrule\end{tabular}\end{table}
 
-Each integer $h$ in Table~\ref{tab:extfloors} is checked by $h^3\le c_{\rm trial}^3N^2\le c_{\rm target}^3N^2<(h+1)^3$. For these six bands alone replace $14.137,0.3491$ by $14.13716,0.349066$, still strictly favorable by the bounds on $\pi$. Apply exactly the same cube tests. The upper roundings for $x^{2/3}$ at the four successive endpoints in each group are
+Each integer $h$ in Table~\ref{tab:extfloors} is checked by $h^3\le c_{\rm trial}^3N^2\le c_{\rm target}^3N^2<(h+1)^3$. For these six bands use $M=14.13716$ and $g=0.349066$, still strictly favorable by the bounds on $\pi$. Apply exactly the same cube tests. The upper roundings for $x^{2/3}$ at the four successive endpoints in each group are
 \[\begin{gathered}0.2144439,\ 0.2141180,\ 0.2138356,\ 0.2133717,\qquad\\
  0.1955854,\ 0.1954502,\ 0.1951692,\ 0.1948334 .\end{gathered}\]
 

@@ -6,10 +6,10 @@ No specific funding was received for this work.
 The author has no competing interests to declare.
 
 \subsection*{Use of artificial intelligence}
-I used large language models (OpenAI's ChatGPT and Codex, Anthropic's Claude and Google's Gemini) in this work. They mostly implemented my ideas, including parts of the proofs and the programs, and they wrote the paper with my help. I take full responsibility for its content.
+I used large language models (OpenAI's ChatGPT and Codex, Anthropic's Claude and Google's Gemini) in this work. The models helped implement my ideas by developing parts of the proofs and writing code. They also drafted the manuscript with my guidance. I take full responsibility for its content.
 
 \subsection*{Data and code availability}\phantomsection\label{decl:data}\label{decl:code}
-\textbf{Online Resource 1} is the proof supplement, Supplements A--F, and is part of the proof. \textbf{Online Resource 2} contains the numerical inputs, Python verification programs, reference transcripts, a Lean file and checksums. Supplement~\ref{sec:replay} explains their use. In the preprint the supplement follows the article and the programs are ancillary files. No experimental data or sampled packings enter the proofs.
+\textbf{Online Resource 1} contains Supplements A--F, which form part of the proof. \textbf{Online Resource 2} supplies the inputs, verification programs, transcripts, Lean file and checksums. See Supplement~\ref{sec:replay} and the \href{https://github.com/FusionSandwich/Contact-Number-Problem/tree/main/verification}{public verification files}. No experimental data or sampled packings enter the proofs.
 
 \subsection*{Scope of the formal checks}
-The directory \texttt{lean} of Online Resource~2 contains one file for Lean 4.36.0 and Mathlib. It defines unit separated sets, the deficit and $\kappa_3$. It proves Lemma~\ref{lem:cube} for finite samples, the numerical values of the three limits and of the ceiling, the limit of $G$, the bound $G\ge6.136$, the deficits at orders 2--18 from the edge bounds of Section~\ref{ca:finite}, and the passage from the local bounds to the three lower limits. The local bounds themselves are hypotheses there. The geometry of the paper is proved in the article and the supplement and has not been formalized.
+The Lean 4.36.0 file in Online Resource~2 checks Lemma~\ref{lem:cube} for finite samples, the constants in the three limits, the starting orders of the assisted proof and the passage from local estimates to the limits. It takes the geometric estimates as hypotheses. The written arguments in the article and supplement establish those estimates. The accompanying README lists the formal statements and their hypotheses.

@@ -1,7 +1,7 @@
 set -eu
-cd source
+cd "$(dirname "$0")/source"
 python3 -B assemble.py --write --full
-export SOURCE_DATE_EPOCH=1797984000 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C
+export SOURCE_DATE_EPOCH=1798243200 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C
 for job in referee contact_deficits supplement; do
  if [ "$job" = contact_deficits ]; then python3 -B assemble.py --write; fi
  for i in 1 2 3; do
@@ -10,3 +10,7 @@ for job in referee contact_deficits supplement; do
  done
  grep -Ei 'Overfull|undefined|duplicate ignored|destination with|Rerun to get|Missing character|Output written' "$job.log" || true
 done
+python3 -B assemble.py
+cp contact_deficits.pdf ../article.pdf
+cp supplement.pdf ../supplement.pdf
+cp referee.pdf ../article-and-supplement.pdf

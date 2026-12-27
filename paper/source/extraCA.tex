@@ -125,7 +125,7 @@ The part of \eqref{eq:mainpart} in this ball is $\frac{80}3h|\mathbf a|-\frac{(2
  \frac{u\cdot(y-ru)}{|y-ru|^3}=-u\cdot\nabla_y\frac1{|y-ru|}=\sum_{i\ge0}E_i,\qquad
  E_i=-u\cdot\nabla_y\frac{r^iP_i(u\cdot y/\rho)}{\rho^{i+1}} .
 \]
-Here $|E_i|\le(i+1)r^i\rho^{-i-2}$. Indeed the square of the gradient of $P_i(\cos\gamma)\rho^{-i-1}$ is $\rho^{-2i-4}$ times $(i+1)^2P_i^2+\sin^2\gamma\,P_i'(\cos\gamma)^2$. The function $P_i^2+(1-c^2)P_i'(c)^2/(i(i+1))$ has derivative $2cP_i'(c)^2/(i(i+1))$ by Legendre's equation, so it is at most one, and $i(i+1)\le(i+1)^2$.
+Here $|E_i|\le(i+1)r^i\rho^{-i-2}$. Indeed the square of the gradient of $P_i(\cos\gamma)\rho^{-i-1}$ is $\rho^{-2i-4}$ times $(i+1)^2P_i^2+\sin^2\gamma\,P_i'(\cos\gamma)^2$. For $i=0$ the bound is immediate. For $i\ge1$ the function $P_i^2+(1-c^2)P_i'(c)^2/(i(i+1))$ has derivative $2cP_i'(c)^2/(i(i+1))$ by Legendre's equation, so it is at most one, and $i(i+1)\le(i+1)^2$.
 The term $E_i$ is odd in $y$ for even $i$ and even in $y$ for odd $i$. Since $k(y-ru)=(y-ru)(|y-ru|^{-3}-\ell^{-3})$ in this range, $\Omega=\mathbf a\cdot k(y)+O+E$ with $O$ odd and $E$ even in $y$,
 \[
  |O|\le a\sum_{i=2,4,\ldots}\frac{(i+1)r^i}{\rho^{i+2}}\le\frac{3.02\,ar^2}{\rho^4},\qquad
@@ -257,7 +257,7 @@ $10^3n_L$ & $10^3n_R$ & $10^3c_0$ & $10^2\ell$ & $10^3\lambda$ & $10^6(A_*-5.55)
 \end{table}
 
 \begin{table}[htbp]
-\caption{\label{tab:panelsB}Panels 20--37 in increasing order. The left endpoint in $n=N^{1/3}$ is included and the right endpoint is excluded. All columns are scaled as shown.}
+\caption{\label{tab:panelsB}Panels 20--39 in increasing order. The left endpoint in $n=N^{1/3}$ is included and the right endpoint is excluded. All columns are scaled as shown.}
 \centering
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
@@ -266,9 +266,11 @@ $10^3n_L$ & $10^3n_R$ & $10^3c_0$ & $10^2\ell$ & $10^3\lambda$ & $10^6(A_*-5.55)
 12000&14000&6144&1174&975&106850\\
 14000&16000&6139&1277&987&106850\\
 16000&18000&6137&1375&992&106850\\
-18000&20000&6136&1457&996&106850\\
-20000&22000&6136&1534&1000&106373\\
-22000&24000&6136&1607&1003&106850\\
+18000&19000&6137&1435&998&106850\\
+19000&20000&6137&1476&1000&106850\\
+20000&21000&6137&1515&1001&106850\\
+21000&22000&6137&1552&1003&106850\\
+22000&24000&6137&1607&1003&106850\\
 24000&28000&6138&1710&1002&106850\\
 28000&32000&6141&1865&1004&106850\\
 32000&40000&6145&2039&1004&106850\\

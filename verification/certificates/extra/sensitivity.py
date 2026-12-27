@@ -39,10 +39,10 @@ def best(R,A,n):
     q=min((minimize(lambda p:-zero(R,A,n,abs(p[0])+1e-3,abs(p[1])),(d,l),method='Nelder-Mead',options=dict(xatol=1e-4,fatol=1e-7)) for d,l in ((2.2,.17),(1.9,.15))),key=lambda s:s.fun); return -q.fun
 ns=[3.02,3.3,3.6,4,5,6.5,8,10,11.6,14,18,24,36,50,80,150,400]
 def report(name,**k):
-    A=5.535 if k.get('clean',True) else 5.5087
+    A=5.5395 if k.get('clean',True) else 5.5087
     v=[best(rows(5 if n<4 else 6,**k),A,n) for n in ns]; i=int(np.argmin(v)); lim=zero(rows(6,**k),A,1e12,1.7,.164); limb=best(rows(6,**k),A,1e12)
     print(f'{name:46s} min {v[i]:.4f} at n={ns[i]:<5}  limit {limb:.4f}   n=3.02:{v[0]:.3f} n=4:{v[3]:.3f} n=11.6:{v[8]:.3f} n=36:{v[12]:.3f}',flush=True)
-report('all refinements (5.261, limit 5.32156)')
+report('all refinements (5.264, limit 5.32444)')
 report('no winding argument (B.7)',wind=False)
 report('no clean-cell argument (Prop. 3.3)',clean=False)
 report('no cubic and lag refinement (B.8)',cubic=False)

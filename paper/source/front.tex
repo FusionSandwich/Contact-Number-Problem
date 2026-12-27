@@ -28,7 +28,7 @@
 \title[Contact deficits in finite sphere packings]{Contact deficits in finite sphere packings\hb in three dimensions}
 \author*[1]{\fnm{Joshua} \sur{Smandych}}\email{joshua.smandych@etud.polymtl.ca}
 \affil*[1]{\orgname{Polytechnique Montr\'eal}, \orgaddress{\city{Montr\'eal}, \state{Qu\'ebec}, \country{Canada}}}
-\abstract{Consider a finite set of $N$ points in three dimensions whose mutual distances are at least one. Let $E$ count the unordered pairs at distance exactly one. How far must $E$ fall short of $6N$? We prove that the normalized deficit $(6N-E)/N^{2/3}$ is strictly greater than $5.261$ for every $N\ge2$ by an analytical argument. A separate computer-assisted argument gives a strict bound of $6.136$ at every such order. Both apply to disconnected configurations and require neither a lattice nor a general position assumption. Each argument also yields an explicit lower bound that varies with $N$. For the limit inferior of the minimum normalized deficit the analytical argument gives $5.321\ldots$ and the computer-assisted one $6.241\ldots$. A flow along the contacts in the interior of the packing raises the latter to $6.374\ldots$. The common step bounds the volume lost under a random translation of the enlarged balls by a sum of terms, one for the exposed part of each sphere. The term for a patch of exposed surface is smaller than its area. The saving is governed by the chords that join points of the patch. For large displacements the term is close to the length of the vector area of the patch. The analytical proof uses spherical geometry and elementary inequalities. The second proof combines local packing theorems with interval arithmetic.}
+\abstract{How many pairs of balls can touch in a packing of $N$ congruent balls in three dimensions? If $E$ counts the touching pairs, the kissing number gives $E\le6N$. We prove that $6N-E>5.264N^{2/3}$ for every $N\ge1$ by an analytical argument. A separate computer-assisted proof raises the coefficient to $6.137$ for every $N\ge2$. Both results hold for arbitrary packings, including disconnected ones. As $N$ tends to infinity, the limit inferior of the minimum of $(6N-E)/N^{2/3}$ is at least $5.324442\ldots$ by the analytical proof and $6.374668\ldots$ by the computer-assisted proof. We also give explicit bounds as functions of $N$. The finite bounds come from comparing the volume lost under a random translation of a union of enlarged balls with the loss for a ball of equal volume. When a line enters and leaves the union through the same sphere, the two crossings can partly cancel. The lengths of chords of the exposed surface measure this saving. The analytical proof uses spherical geometry and elementary inequalities. The computer-assisted proof combines local packing theorems with interval arithmetic and uses a flow along contacts to improve the asymptotic bound.}
 \keywords{sphere packing, contact number, spherical geometry, isoperimetric inequality, interval arithmetic}
 \pacs[MSC Classification]{52C17, 52C45, 05C10}
 \maketitle
@@ -38,7 +38,7 @@ each ball, and two vertices are joined when the balls touch. A basic
 question asks for the largest number of edges in the contact graph of
 a packing of $N$ congruent balls. In the plane the answer is known
 exactly~\cite{Harborth}. In three dimensions only estimates are available, and this
-paper improves the lower estimate for the number of missing contacts.
+paper gives upper bounds on the number of contacts by estimating how many contacts must be missing.
 
 Scale the diameter of the balls to one. A finite set $X\subset\R^3$ is
 \emph{unit separated} if $\|x-y\|\ge1$ for all distinct $x,y\in X$.
@@ -67,65 +67,65 @@ an arbitrary packing is at least of order $N^{2/3}$, and Bezdek and
 Reid~\cite{BR} proved $d_3(N)>0.926$ for every $N\ge2$.
 For lattice packings they obtained the larger constant $3.665\ldots$.
 For centers in the face-centered cubic lattice Strachan~\cite[Theorem~4]{Strachan} improved this to $6/\sqrt[6]2=5.345\ldots$ at every order. Theorem~\ref{claim:C} gives a larger constant than this for arbitrary packings.
-The face-centered cubic lattice gives the
-natural comparison. Clusters cut from it show that
+Clusters cut from the same lattice show that
 $d_3(N)<\sqrt[3]{486}=7.862\ldots$ for infinitely many
 $N$~\cite{Bezdek2012,BR}. For centers in the face-centered cubic lattice,
 Strachan~\cite[Theorem~5]{Strachan} determined the smallest deficit asymptotically as
 $(1+o(1))\,6\sqrt[3]{2}\,N^{2/3}$ and gave constructions with
 $d_3(N)<6\sqrt[3]{2}=7.5595\ldots$ along an infinite
 sequence~\cite[Theorem~6]{Strachan}. Hence $\kappa_3\le6\sqrt[3]{2}$. See Figure~\ref{fig:landscape}.
-\begin{theorem}\label{claim:A}
-Let $N\ge2$ be an integer.
+Both arguments apply to every unit-separated set in $\R^3$. We impose no condition on the contact graph, the orientation of the contacts or the positions of the centers beyond their separation.
+\begin{theorem}[Analytical]\label{claim:A}
+Let $N\ge1$ be an integer.
 \begin{enumerate}
-\item[(i)] $d_3(N)>5.261$.
-\item[(ii)] $d_3(N)>F(N)$, where $F$ is the function defined in Section~\ref{sec:profiles}. In particular
+\item[(i)] $d_3(N)>5.264$.
+\item[(ii)] For $N\ge2$, $d_3(N)>F(N)$, where $F$ is the function defined in Section~\ref{sec:profiles}. In particular
 \[
- \kappa_3\ge\lim_{N\to\infty}F(N)=5.321558240208\ldots .
+ \kappa_3\ge\lim_{N\to\infty}F(N)=5.324442162930\ldots .
 \]
 \end{enumerate}
 \end{theorem}
-\begin{theorem}[Computer-assisted]\label{claim:C}
+\begin{samepage}\begin{theorem}[Computer-assisted]\label{claim:C}
 Let $N\ge2$ be an integer.
 \begin{enumerate}
-\item[(i)] $d_3(N)>6.136$.
+\item[(i)] $d_3(N)>6.137$.
 \item[(ii)] $d_3(N)>G(N)$, where $G$ is the function defined in Section~\ref{sec:profiles}. In particular
 \[
  \kappa_3\ge\lim_{N\to\infty}G(N)=\frac{(144\pi)^{1/3}}{1.23}=6.241165179\ldots .
 \]
 \end{enumerate}
-\end{theorem}
+\end{theorem}\end{samepage}
 \begin{theorem}[Computer-assisted]\label{claim:D}
-With $\varepsilon=0.043$,
+With $\varepsilon=0.06082/\sqrt2$,
 \[
- \kappa_3\ge\frac{(144\pi)^{1/3}}{1.23}\bigl((1+\varepsilon/4)^2(1+\varepsilon)\bigr)^{1/3}=6.374649043\ldots .
+ \kappa_3\ge\frac{(144\pi)^{1/3}}{1.23}\bigl((1+\varepsilon/4)^2(1+\varepsilon)\bigr)^{1/3}=6.374668297575\ldots .
 \]
 \end{theorem}
 \begin{figure}[!hb]
 \centering
 \includegraphics[width=\linewidth]{limits.pdf}
-\caption{Coefficients $q$ with $6N-E\ge qN^{2/3}$. Filled dots are lower bounds: Bezdek and Reid for arbitrary and for lattice packings, the two parts of Theorems~\ref{claim:A} and~\ref{claim:C}, and Theorem~\ref{claim:D}. Strachan's bound $5.345\ldots$ for the face-centered cubic lattice would lie next to Theorem~\ref{claim:A}(ii) and is not drawn. Open squares are values attained along infinite sequences of face-centered cubic clusters. The dashed line marks the ceiling $(54\sqrt3\,\pi)^{1/3}=6.648\ldots$ of Proposition~\ref{prop:reach}, which applies to this method only.}\label{fig:landscape}
+\caption{Coefficients $q$ with $6N-E\ge qN^{2/3}$. Filled dots are lower bounds: Bezdek and Reid for arbitrary and for lattice packings, the two parts of Theorems~\ref{claim:A} and~\ref{claim:C}, and Theorem~\ref{claim:D}. Strachan's bound $5.345\ldots$ for the face-centered cubic lattice would lie next to Theorem~\ref{claim:A}(ii) and is not drawn. Open squares mark limiting values along sequences of face-centered cubic clusters. The dashed line marks the ceiling $(54\sqrt3\,\pi)^{1/3}=6.648\ldots$ of Proposition~\ref{prop:reach}, which applies to this method only.}\label{fig:landscape}
 \end{figure}
-At $N=1$ the deficit is six. The minimum at each order runs over arbitrary components and includes isolated sites. The limits are lower bounds for $\kappa_3$. We do not claim that they hold at every order. Theorems~\ref{claim:C} and~\ref{claim:D} are stronger than Theorem~\ref{claim:A}, but they rely on interval arithmetic and on three known results with computer-assisted proofs. One of them is Hales' classification of twelve-neighbor shells (Theorem~\ref{thm:hales-shell}), whose full proof is so far available only as a preprint. Theorem~\ref{claim:A} uses none of this. The classification enters Theorem~\ref{claim:C} only through the cell volume $4\sqrt2$ of Lemma~\ref{lem:nativecell}. If every cell is credited with the published value $5.55$ instead, Section~\ref{sec:square-price} still gives $\kappa_3\ge W(5.55)/1.23=6.162\ldots$, where $W(v)=(9\pi v^2/2)^{1/3}$.
+At $N=1$ the deficit is six, so Theorem~\ref{claim:A}(i) holds there and Theorem~\ref{claim:C}(i) must start at two. The minimum at each order runs over arbitrary components and includes isolated sites. The limits are lower bounds for $\kappa_3$. We do not claim that they hold at every order. Theorems~\ref{claim:C} and~\ref{claim:D} are stronger than Theorem~\ref{claim:A}, but they rely on interval arithmetic and on three known results with computer-assisted proofs. One of them is Hales' classification of twelve-neighbor shells (Theorem~\ref{thm:hales-shell}), whose full proof is so far available only as a preprint. Theorem~\ref{claim:A} uses none of this. The classification enters Theorem~\ref{claim:C} only through the cell volume $4\sqrt2$ of Lemma~\ref{lem:nativecell}. If every cell is credited with the published value $5.55$ instead, Section~\ref{sec:square-price} still gives $\kappa_3\ge W(5.55)/1.23=6.162\ldots$, where $W(v)=(9\pi v^2/2)^{1/3}$.
 
-It is open whether arbitrary packings can have more contacts than the best clusters from the face-centered cubic lattice. Strachan~\cite[Conjecture~1]{Strachan} conjectures that they cannot when $N$ is large, which would give $\kappa_3=6\sqrt[3]2$. Proposition~\ref{prop:reach} shows that our method cannot decide this. It cannot pass $(54\sqrt3\,\pi)^{1/3}=6.648\ldots$, whatever local estimates are used.
+It is open whether arbitrary packings can have more contacts than the best clusters from the face-centered cubic lattice. Strachan~\cite[Conjecture~1]{Strachan} conjectures that they cannot when $N$ is large, which would give $\kappa_3=6\sqrt[3]2$. Proposition~\ref{prop:reach} shows that our method cannot decide this. The estimates considered in Section~\ref{sec:reach} cannot pass $(54\sqrt3\,\pi)^{1/3}=6.648\ldots$, whatever local estimates are used.
 
 \subsection{The idea of the proofs}\label{sec:idea}
-Double all distances, so that the balls have radius one. Then enlarge each ball to a radius $r>1$ and let $U$ be their union. Every site owns a definite share of the volume of $U$, so this volume is of order $N$. For a suitable $r$, a site with twelve contacts is completely covered by the other balls. A site with missing contacts has part of its sphere exposed, and the exposed area is at most a constant times the number of missing contacts. The surface area of $U$ is therefore at most a constant times $2D$. By the isoperimetric inequality it is also at least $(36\pi)^{1/3}|U|^{2/3}$. Hence $D$ is at least a multiple of $N^{2/3}$. This is the approach of~\cite{Bezdek2012,BR}. We refine it in three ways.
+Double all distances, so that the balls have radius one. Then enlarge each ball to a radius $r>1$ and let $U$ be their union. Every site owns a definite share of the volume of $U$, so this volume is of order $N$. For a suitable $r$, the sphere of a site with twelve contacts has zero exposed area. A site with fewer contacts may expose some of its sphere, and the exposed area is at most a constant times the number of missing contacts. The surface area of $U$ is therefore at most a constant times $2D$. By the isoperimetric inequality it is also at least $(36\pi)^{1/3}|U|^{2/3}$. Hence $D$ is at least a multiple of $N^{2/3}$. This is the approach of~\cite{Bezdek2012,BR}. We first describe the three steps common to the finite bounds. A flow along contacts then gives Theorem~\ref{claim:D}.
 
 \emph{A finer isoperimetric step.} The isoperimetric inequality charges a site for its whole exposed area, wherever that area lies. Consider instead the average volume lost when $U$ is translated by a random vector. By Riesz rearrangement this loss is at least that of a ball of the same volume. It is also at most a sum of contributions of the individual spheres (Proposition~\ref{audit:loss}). Comparing the two bounds gives an inequality of isoperimetric type.
 
-Call the exposed part of one sphere its patch. A sphere contributes less than the area of its patch. To see why, follow the lines in the direction of the translation. If a line enters $U$ through a patch and leaves through the same patch, the area counts the lost volume at both ends, although the two lost pieces can overlap. This gives a saving for each pair of points of the patch, which is larger when the two points are closer together. When the translation is long compared with the balls, more cancels, because entries on one side of a patch cancel exits on the other. In the limit only the length of the \emph{vector area} of the patch remains, that is, of the integral of the unit normal over the patch.
+Call the exposed part of one sphere its patch. For a patch of positive area, the contribution after normalization is smaller than the area. To see why, follow a line parallel to the translation. If it enters and leaves through the same patch, the two crossings contribute with opposite signs. Each affects a segment as long as the translation. When the translation is longer than the chord between the crossings, these segments overlap and their contributions cancel on the overlap. Shorter chords give a larger saving. Averaging over directions before taking absolute values gives further cancellation. In the limit only the length of the \emph{vector area} of the patch remains, that is, of the integral of the unit normal over the patch.
 
-\emph{Local estimates.} A site with $m$ missing contacts can expose only about $m$ times a fixed area. On the sphere of a site, each neighboring ball covers a cap, and the exposed part is the free region that remains. To bound its area we start with smaller caps, where the free region is easy to estimate. We then let the caps grow to full size and follow how the free region shrinks. A combination of its area and perimeter changes monotonically (Lemma~\ref{lem:motion}). Two contact neighbors of a site may nearly touch each other. Their caps then overlap almost as much as the caps of two touching neighbors, and more of the sphere can stay exposed. In this case each of the two neighbors takes over a small part of the charge of the site. We call this a payment. Each of the two is a nearby noncontact neighbor of the other, which lowers its own exposure, so it can afford the payment. The payments cancel when we sum over all sites.
+\emph{Local estimates.} We seek an upper bound on the exposed area per missing contact. On the sphere of a site, each neighboring ball covers a cap, and the exposed part is the free region that remains. To bound its area we start with smaller caps, where the free region is easy to estimate. We then let the caps grow to full size and follow how the free region shrinks. A combination of its area and perimeter changes monotonically (Lemma~\ref{lem:motion}). Two contact neighbors of a site may nearly touch each other. Their caps then overlap almost as much as the caps of two touching neighbors, and more of the sphere can stay exposed. In this case each of the two neighbors takes over a small part of the charge of the site. We call this a payment. Each of the two is a nearby noncontact neighbor of the other, which lowers its own exposure, so it can afford the payment. The payments cancel when we sum over all sites.
 
 \emph{Averaging.} We average the local estimates over the sites with missing contacts, weighting each site by the number of contacts it misses. The function that compares volumes is concave, so the average can be taken inside it. Some local estimates need every site to have degree at least five or six. An induction on $N$ provides this. In a smallest counterexample, deleting a site of low degree would give a smaller counterexample, so there is no such site.
 
-\emph{A flow in the interior.} Theorem~\ref{claim:D} replaces the random translation by a vector field that comes from optimal transport between the packing and a ball. This gives the same limit as before. In addition a small flow along contacts can now be driven by the field. It balances at sites with twelve contacts up to a term that adds to the volume estimate, and it lowers the charge of the deficient sites.
+\emph{A flow in the interior.} Theorem~\ref{claim:D} replaces the random translation by a vector field that comes from optimal transport between the packing and a ball. The field alone recovers the earlier asymptotic bound. We use it to assign a signed flow to certain contacts. When we sum over the packing, the flows cancel in pairs. The contribution from the interior strengthens the volume estimate, and we bound the remaining contribution at the boundary.
 
-Theorem~\ref{claim:A} is proved in Section~\ref{sec:hand} and Theorems~\ref{claim:C} and~\ref{claim:D} in Section~\ref{sec:assisted}. The first two proofs follow this plan with different local input. The first uses elementary spherical geometry and a strict ``pole estimate''. It says that if a site has twelve contacts, then every unit vector makes an angle less than $\arccos(9/16)$ with the direction of one of them. The second, called the assisted proof below, uses an annulus inequality from the proof of the Kepler conjecture, Hales' classification of twelve-neighbor shells and the cell-volume bound of Hales and McLaughlin from their proof of the dodecahedral conjecture. It then treats all local cases with interval arithmetic. The two proofs share Section~\ref{audit:common} and are otherwise independent. Section~\ref{sec:reach} discusses how far the method can go. The article states every estimate that enters the averaging and explains why it holds. Supplements~\ref{app:pole}--\ref{audit:tails} contain the longer calculations and are part of the proof. Table~\ref{tab:map} shows what each theorem rests on.
+\emph{How to read the paper.} For the geometric argument, start with Figure~\ref{fig:chord} and Proposition~\ref{audit:loss}. For a numerical example of the local estimates, Supplement~\ref{link:example} follows one site through the calculation. Theorem~\ref{claim:A} is proved in Section~\ref{sec:hand} and Theorems~\ref{claim:C} and~\ref{claim:D} in Section~\ref{sec:assisted}. The proofs of the finite bounds follow this plan with different local input. The first uses elementary spherical geometry and a strict ``pole estimate''. It says that if a site has twelve contacts, then every unit vector makes an angle less than $\arccos(9/16)$ with the direction of one of them. The second, called the assisted proof below, uses an annulus inequality from the proof of the Kepler conjecture, Hales' classification of twelve-neighbor shells and the cell-volume bound of Hales and McLaughlin from their proof of the dodecahedral conjecture. It then treats all local cases with interval arithmetic. The two proofs share Section~\ref{audit:common} and are otherwise independent. Section~\ref{sec:reach} discusses how far the method can go. The article states every estimate that enters the averaging and explains why it holds. Supplements~\ref{app:pole}--\ref{audit:tails} contain the longer calculations and are part of the proof. Table~\ref{tab:map} shows what each theorem rests on.
 
-\begin{table}[htbp]\caption{What the three theorems use. All of them use Proposition~\ref{audit:loss}, Lemmas~\ref{lem:volume}--\ref{lem:cube}, \ref{lem:motion} and~\ref{lem:closedpolygon}, Riesz rearrangement and the spherical isoperimetric inequality.}\label{tab:map}\centering
+\begin{table}[htbp]\caption{Proof guide. The two finite bounds use Proposition~\ref{audit:loss}, Lemmas~\ref{lem:volume}--\ref{lem:cube}, \ref{lem:motion} and~\ref{lem:closedpolygon}, Riesz rearrangement and the spherical isoperimetric inequality.}\label{tab:map}\centering
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}p{0.1\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}\toprule
 Theorem & Main steps & Outside results & Computer\\\midrule
@@ -134,4 +134,4 @@ Theorem & Main steps & Outside results & Computer\\\midrule
 \ref{claim:D} & all local results for Theorem~\ref{claim:C} except the panels, full and deficient sites with a flow (Lemmas~\ref{lem:ring} and~\ref{lem:local-current}) & the same, and optimal transport & the same, and a search of about two hours\\
 \bottomrule\end{tabular}\end{table}
 
-Some of the tools may be useful elsewhere. Proposition~\ref{audit:loss} bounds the volume of any finite union of equal balls by contributions of the single spheres. Lemma~\ref{lem:motion} controls the free region when finitely many spherical caps grow. Lemma~\ref{lem:closedpolygon} is an isoperimetric inequality for closed spherical polygons that may cross themselves. Lemma~\ref{lem:pole} says that twelve contacts leave no direction far from all of them. None of these statements refers to the rest of the proof.
+Some of the tools may be useful elsewhere. Proposition~\ref{audit:loss} bounds the volume of a union of enlarged packing balls in terms of the individual exposed patches and the translation radius. Lemma~\ref{lem:motion} controls the free region when finitely many spherical caps grow. Lemma~\ref{lem:closedpolygon} is an isoperimetric inequality for closed spherical polygons that may cross themselves. Lemma~\ref{lem:pole} says that twelve contacts leave no direction far from all of them. None of these statements refers to the rest of the proof.

@@ -4,7 +4,7 @@ We now average the local estimates and reduce the theorem to finitely many tests
 \[{\Upsilon}=2(U-A)/m,\quad B=bu+z(u)/m-mb^2Q_0/S,\quad {\Xi}=mb^2r Q_1/S,\]
 \[\Gamma(n,d,c)=W(A+c{\Upsilon}x)-cB-(0.3491d^2+c{\Xi}/d)x^{2/3} . \qquad (\Gamma)\]
 
-Here $\pi/9<0.3491$. The formula for $\Gamma$ comes from \eqref{audit:translation}. Divide it by $2N^{2/3}$. The left side becomes $W(V/N)$ and the first term on the right becomes $\pi d^2x^{2/3}/9$. Since $\sum_iz_i=0$, we may add $z_i$ to the term of site $i$. Full sites expose nothing, so the remaining sum is the average, with weights $m_i/(2D)$, of $c$ times the term of site $i$ divided by $m_i$. The local estimates bound this quotient by $B+{\Xi}x^{2/3}/d$. On the volume side, $\widehat V/N$ is the average of $A+c{\Upsilon}x$ with the same weights. Thus $\Gamma\ge0$ at every deficient site says that each site has enough volume for its charge. Here $B$ is the charge per missing contact in the limit, and the last term of $\Gamma$ collects the two errors of finite size. All displacements below exceed $8r/3$.
+Here $\pi/9<0.3491$. The formula for $\Gamma$ comes from \eqref{audit:translation}. Divide it by $2N^{2/3}$. The left side becomes $W(V/N)$ and the first term on the right becomes $\pi d^2x^{2/3}/9$. Since $\sum_iz_i=0$, we may add $z_i$ to the term of site $i$. Full sites expose nothing, so the remaining sum is the average, with weights $m_i/(2D)$, of $c$ times the term of site $i$ divided by $m_i$. The local estimates bound this quotient by $B+{\Xi}x^{2/3}/d$. On the volume side, $\widehat V/N$ is the average of $A+c{\Upsilon}x$ with the same weights. Thus $\Gamma\ge0$ at every deficient site says that each site has enough volume for its charge. Here $B$ is the charge per missing contact in the limit, and the last term of $\Gamma$ collects the two errors of finite size. All displacement radii used below exceed $8r/3$.
 \begin{proposition}[Reduction to endpoints]
 Fix the constants $d$ and $\lambda$, and a positive number $c_*$ called the trial coefficient. Suppose that $\Gamma(n,d,c_*)\ge0$ for every applicable row at both ends of each interval of $u$ on which the row is used. Then the normalized deficit strictly exceeds $c_*$ whenever all deficient sites belong to the tested rows.
 \end{proposition}
@@ -12,13 +12,14 @@ Fix the constants $d$ and $\lambda$, and a positive number $c_*$ called the tria
 Suppose that $c\le c_*$. The gap $\Gamma$ is concave in $u$ on each affine piece and concave in $c$, and it is positive at $c=0$. So the endpoint checks give $\Gamma\ge0$ at every deficient site, with its actual $u_i$ and $c$. Average these inequalities with the weights $m_i/(2D)$, whose sum is one. (Some site is deficient, since a supporting direction is exposed.) The argument of $W$ averages to $\widehat V/N$, and $W$ is concave. The payments cancel. Dividing \eqref{audit:translation} by $2N^{2/3}$ and inserting the local estimates bounds $W(\widehat V/N)$ above by the averaged charges and errors. In this step we first replace $4\pi r^2$ by the larger number $S$, which is allowed because the double integral is nonnegative, and then insert the affine lower bound \eqref{eq:Kaffine}. The result is a contradiction, strict even at zero gap since $\pi/9<0.3491$. \end{proof}
 \emph{One test with numbers.} Take the row that determines the limit, nine contacts without extras and without payment, at $u=1$. Table~\ref{tab:local} gives $m=3$, $b=1.62$ and $U=8.647$. Hence
 \[
- {\Upsilon}=\frac{2(8.647-5.535)}3=2.0747,\quad B=1.62-\frac{3(1.62)^2}{39.716}=1.42176,\quad {\Xi}=0.62653 .
+ {\Upsilon}=\frac{2(8.647-5.5395)}3\approx2.07167,\quad
+ B=1.62-\frac{3(1.62)^2}{39.716}\approx1.42176,\quad {\Xi}\approx0.62653 .
 \]
-At $N=1000^3$, that is $x=0.001$, use $d=1.684$ and the trial coefficient $c=5.30736$ that Table~\ref{tab:base} lists there. The three terms of $(\Gamma)$ are
+At $N=1000^3$ we have $x=0.001$ and $t=0.1$. Take $d=1.684$ and the trial coefficient $c=C-2.10t^2+6.8t^3\approx5.31024$ from Table~\ref{tab:base}. Substitution gives
 \[
- W(5.54601)=7.57602,\quad cB=7.54580,\quad(0.3491d^2+c\,{\Xi}/d)\,x^{2/3}=0.02965 ,
+ \Gamma\approx7.58011-7.54990-0.02966=0.00055 .
 \]
-so $\Gamma=0.00057>0$. The other tests are of the same kind.
+Here the decimals illustrate the calculation. The endpoint tests below use unrounded inputs. The other tests are of the same kind.
 
 
 \subsubsection{Every order: excluding a smallest counterexample}
@@ -32,30 +33,30 @@ Supplement~\ref{hand:prefix} proves this by a linear programming bound. It sums 
 
 We now prove by induction that $d_3(N)>q(N)$, where $q(N)$ is the constant coefficient of Table~\ref{tab:base} at order $N$. The required deficit at order $N$ is $q(N)N^{2/3}$. Suppose that the bound fails at some order, and let $N$ be the smallest one. Deleting a site of degree $j$ lowers $D$ by $6-j$. By minimality this must be strictly less than the increase of the required deficit from $N-1$ to $N$. Apart from downward jumps this increase is at most $2(5.322)/(3(N-1)^{1/3})$, which is below two for $N\ge28$ and below one for $N\ge64$. Hence $j\ge5$ at every site from order $28$ on, and $j\ge6$ from order $64$ on. So the rows of Table~\ref{tab:local} cover all deficient sites.
 
-It remains to verify $\Gamma\ge0$ at the endpoints of $u$. An endpoint choice is a row with one end of an interval of $u$. There are $76$ such choices below order $64$ and $66$ from there on. From order $28$ on, five ranges of $N$, each with its own constants $d$ and $\lambda$, give the values $5.322$, $5.32156$, $5.30125$ on one range each and $5.261$ on two. With the extensions described next these are the ranges of Table~\ref{tab:base}. Supplement~\ref{hand:trials} lists the constants, reduces each range to finitely many inequalities between rational numbers, and uses the integrality of $D$ to extend the second and third range by $23$ and $27$ orders. The last range is unbounded and proves $d_3(N)>5.261$ for all remaining $N$.
+It remains to verify $\Gamma\ge0$ at the endpoints of $u$. An endpoint choice is a row with one end of an interval of $u$. There are $76$ such choices below order $64$ and $66$ from there on. From order $28$ on, five ranges of $N$, each with its own constants $d$ and $\lambda$, give the values $5.322$, $5.32156$, $5.30125$ on one range each and $5.264$ on two. With the extensions described next these are the ranges of Table~\ref{tab:base}. Supplement~\ref{hand:trials} lists the constants, reduces each range to finitely many inequalities between rational numbers, and uses the integrality of $D$ to extend the second and third range by $23$ and $27$ orders. The last range is unbounded and proves $d_3(N)>5.264$ for all remaining $N$.
 
 \subsubsection{The curves and the limit}\label{hand:root}
 
-It remains to prove the two entries of Table~\ref{tab:base} that vary with $N$. They give the limit. For $n\ge64$, that is $N\ge64^3$, use the exact $W$ in $(\Gamma)$, $\lambda=0.164$, and $1.68\le d\le1.75$. Take the $66$ endpoint tests that apply to $N\ge64$. For each $d$ let $P_d(n)$ be the positive zero of the minimum of their gaps as functions of $c$. Define
+It remains to prove the three entries of Table~\ref{tab:base} that vary with $N$. They give the limit. For $n\ge64$, that is $N\ge64^3$, use the exact $W$ in $(\Gamma)$, $\lambda=0.164$, and $1.68\le d\le1.75$. Take the $66$ endpoint tests that apply to $N\ge64$. For each $d$ let $P_d(n)$ be the positive zero of the minimum of their gaps as functions of $c$. Define
 \[P(n)=\max_{1.68\le d\le1.75} P_d(n).\]
 
-We now run the induction with a larger target. It is the constant entry of Table~\ref{tab:base}, replaced from $N=64^3$ onward by $\max(5.261,P(n))$. We first justify this and then show that $P(n)$ lies above the two closed formulas in the table. Recall from Section~\ref{sec:profiles} that $B_*=1.62-3(1.62)^2/S$ and $C=W(A)/B_*=5.3215\ldots$.
+We now run the induction with a larger target. It is the constant entry of Table~\ref{tab:base}, replaced from $N=64^3$ onward by $\max(5.264,P(n))$. We first justify this and then show that $P(n)$ lies above the three closed formulas in the table. Recall from Section~\ref{sec:profiles} that $B_*=1.62-3(1.62)^2/S$ and $C=W(A)/B_*=5.3244\ldots$.
 
 Direct substitution gives
-\[-0.401<{\Upsilon}<2.33,\qquad -2.081<{\Xi}<1.831,\qquad B\le B_* .\]
+\[-0.410<{\Upsilon}<2.33,\qquad -2.081<{\Xi}<1.831,\qquad B\le B_* .\]
 
 The maximum $B$ is attained at $j=9,k=\iota=0,u=1$. At $c=C$ this row has negative gap for every finite $n\ge64$. Indeed this row has ${\Upsilon}<2.075$, so the volume gain over $W(A)$ is at most $0.912C{\Upsilon}t^3<2.52t^2$, while $0.3491d^2+C{\Xi}/d>2.88$ by minimizing the left side over positive $d$. At $c=0$ all gaps exceed seven. Each gap is concave in $c$, so the minimum is concave, with a unique zero in $(0,C)$. The zero varies continuously by its strict sign change. Hence $P_d(n)$ may be used as the trial coefficient in the reduction to endpoints.
 
 We now show that $P(n)$ varies slowly enough for the deletion step of the induction. On $0\le c\le C$, $0.90<W'<0.94$ on the whole range of arguments. At a zero, any active gap has $\partial_c\Gamma\le-7/C<-1$ by concavity. Also
-\[|n\partial_n\Gamma|\le 0.94(5.322)(2.33)/64+
- \tfrac{2}{3}\big(0.3491(1.75)^2+5.322(2.081)/1.68\big)/16<0.6 .\]
+\[|n\partial_n\Gamma|\le 0.94(5.325)(2.33)/64+
+ \tfrac{2}{3}\big(0.3491(1.75)^2+5.325(2.081)/1.68\big)/16<0.6 .\]
 
-Thus each $P_d$ is 1-Lipschitz in $\log n$ by implicit differentiation of its finitely many local active roots, and their maximum has the same bound. Next we check that the target does not jump up at $n=64$. Take $c=5.261$ and the row $j=6$, $k=0$, $\iota=1$ at $u=1$, with the second line of \eqref{eq:Kaffine}. Differentiation shows that its gap increases with $d$ on the interval. Even at $d=1.75$ it is below $-0.0015$. Thus $P(64)<5.261$, so $\max(5.261,P(n))$ joins the constant part continuously. The derivative of the target deficit is bounded above almost everywhere by $(2C+1)/(3n)<1$ thereafter, which also bounds increments by integration. Hence every site still has degree at least six when the target includes $P(n)$. A smallest counterexample cannot violate the constant part, as before. It cannot violate the part $P(n)$ either, by $(\Gamma)$ at a value of $d$ that attains the maximum.
+Thus each $P_d$ is 1-Lipschitz in $\log n$ by implicit differentiation of its finitely many local active roots, and their maximum has the same bound. Next we check that the target does not jump up at $n=64$. Take $c=5.264$ and the row $j=6$, $k=0$, $\iota=1$ at $u=1$, with the second line of \eqref{eq:Kaffine}. Differentiation shows that its gap increases with $d$ on the interval. Even at $d=1.75$ it is below $-0.0015$. Thus $P(64)<5.264$, so $\max(5.264,P(n))$ joins the constant part continuously. The derivative of the target deficit is bounded above almost everywhere by $(2C+1)/(3n)<1$ thereafter, which also bounds increments by integration. Hence every site still has degree at least six when the target includes $P(n)$. A smallest counterexample cannot violate the constant part, as before. It cannot violate the part $P(n)$ either, by $(\Gamma)$ at a value of $d$ that attains the maximum.
 
-\textbf{Closed lower estimates.} For $(d,q,l,t_0)$ equal to $(1.75,2.8,7,1/4)$ or $(1.684,2.10,6.8,1/10)$, $P(n)$ is at least $C-qt^2+lt^3$ on $0<t\le t_0$. It suffices to test that trial coefficient when it is at least $5.261$. Set $c_-=5.261,c_+=5.322$. Recall that $CB_*=W(A)$. A lower bound for $(\Gamma)$, by the derivative bounds just given, is $a+bt^2+et^3$ with
+\textbf{Closed lower estimates.} For $(d,q,l,t_0)$ equal to $(1.75,2.8,7,1/4)$, $(1.684,2.10,6.8,1/10)$ or $(1.684,2.09,3.8,1/4)$, $\max(5.264,P(n))$ is at least $C-qt^2+lt^3$ on $0<t\le t_0$. It suffices to test that trial coefficient when it is at least $5.264$. Set $c_-=5.264,c_+=5.325$. Recall that $CB_*=W(A)$. A lower bound for $(\Gamma)$, by the derivative bounds just given, is $a+bt^2+et^3$ with
 \[\begin{gathered}a=c_-(B_*-B),\quad b=qB_*-0.3491d^2-\max(c_-{\Xi},c_+{\Xi})/d,\\
  \quad e=\min(0.90c_-{\Upsilon},0.94c_+{\Upsilon})-lB_* .\end{gathered}\]
 
-On the same 66 endpoints, $a\ge0$ with $b>0$ when $a=0$. At $t_0$ the lower bounds exceed $0.00104,0.000146$ respectively. For neither of the two choices is there a case $b<0<e$ with $-2b/(3e)<t_0$. These conditions say that the cubic $a+bt^2+et^3$ has no interior minimum on $(0,t_0)$, is nonnegative near $0$ and is positive at $t_0$. Hence these rational tests prove the two estimates, and with them the limiting claim. 
+On the same $66$ endpoints, $a\ge0$ with $b>0$ when $a=0$. At $t_0$ the lower bounds exceed $0.00092$, $0.000129$ and $0.0018$, respectively. The only possible interior minimum for $t>0$ has $b<0<e$ and $t=-2b/(3e)$. If this lies below $t_0$, substitute to check $a+4b^3/(27e^2)$ against the same respective bounds. These rational comparisons prove all three estimates wherever they raise the constant target. The last curve first exceeds $5.264$ at $N=851824$ on its stated range, by monotonicity and bracketing the ninth roots at $851823$ and $851824$.
 
-The five further constant entries of Supplement~\ref{hand:cutoffs} follow by the same comparisons at fixed targets. They are not needed in the induction. Together the bounds give $d_3(N)>F(N)\ge5.261$ for every $N\ge2$, which proves Theorem~\ref{claim:A}.
+The five further constant entries of Supplement~\ref{hand:cutoffs} follow by the same comparisons at fixed targets. They are not needed in the induction. The singleton has deficit six. Together the bounds give $d_3(N)>F(N)\ge5.264$ for every $N\ge2$, which proves Theorem~\ref{claim:A}.

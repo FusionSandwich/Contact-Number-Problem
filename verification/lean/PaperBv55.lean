@@ -7,14 +7,14 @@ import Mathlib.Order.LiminfLimsup
 import Mathlib.Tactic
 
 /-!
-# Contact deficits in finite sphere packings: companion to version 5.4
+# Contact deficits in finite sphere packings: companion to version 5.5
 
 What is proved here, with no extra axioms:
 
 * `cubic_average`        Lemma 2.6 of the article, for finite weighted samples.
 * `K_div_beta_bounds`    6.241165179 < (144π)^(1/3)/1.23 < 6.241165180.
-* `flow_constant_bounds` 6.374649043 < ϱK/1.23 < 6.374649044, the constant of Theorem 1.3.
-* `C_bounds`             5.321558240208 < C < 5.321558240209.
+* `flow_constant_bounds` 6.374668297575 < ϱK/1.23 < 6.374668297576, the constant of Theorem 1.3.
+* `C_bounds`             5.324442162930 < C < 5.324442162931.
 * `ceiling_eq`, `ceiling_bounds`   the value in Proposition 5.1.
 * `Gtail_tendsto`, `Gtail_start`   the limit of G, and G > 6.2159 from 11^9 on.
 * `start_deficit`        Section 4.4.1: D > 6.240 N^(2/3) for 2 ≤ N ≤ 18.
@@ -29,7 +29,7 @@ the geometric part of the paper and are not formalized.
 
 open Filter Topology Real
 
-namespace PaperBv54
+namespace PaperBv55
 
 noncomputable section
 
@@ -100,9 +100,9 @@ theorem W_fcc : W (4 * √2) = K := by
   rw [mul_pow, sq_sqrt (by norm_num)]; ring
 
 def Bstar : ℝ := 1.62 - 3 * 1.62 ^ 2 / 39.716
-def C : ℝ := W 5.535 / Bstar
+def C : ℝ := W 5.5395 / Bstar
 
-theorem C_bounds : (5.321558240208 : ℝ) < C ∧ C < 5.321558240209 := by
+theorem C_bounds : (5.324442162930 : ℝ) < C ∧ C < 5.324442162931 := by
   have h1 := pi_gt_d20
   have h2 := pi_lt_d20
   have hB : 0 < Bstar := by unfold Bstar; norm_num
@@ -204,16 +204,16 @@ def Gstep (n : ℕ) : ℕ :=
   if n < 133 then 6209 else if n < 141 then 6207 else if n < 167 then 6201 else
   if n < 216 then 6195 else if n < 343 then 6185 else if n < 512 then 6180 else
   if n < 1000 then 6165 else if n < 1728 then 6153 else if n < 2744 then 6144 else
-  if n < 4096 then 6139 else if n < 5832 then 6137 else if n < 13824 then 6136 else
+  if n < 4096 then 6139 else if n < 13824 then 6137 else
   if n < 21952 then 6138 else if n < 32768 then 6141 else if n < 64000 then 6145 else
   if n < 166375 then 6153 else if n < 1000000 then 6163 else if n < 3375000 then 6167 else
   if n < 15625000 then 6172 else if n < 64000000 then 6179 else if n < 274625000 then 6186 else
   if n < 1000000000 then 6192 else 6196
 
-private lemma le_ite {p : Prop} [Decidable p] {a b : ℕ} (ha : 6136 ≤ a) (hb : 6136 ≤ b) :
-    6136 ≤ (if p then a else b) := by split <;> assumption
+private lemma le_ite {p : Prop} [Decidable p] {a b : ℕ} (ha : 6137 ≤ a) (hb : 6137 ≤ b) :
+    6137 ≤ (if p then a else b) := by split <;> assumption
 
-theorem Gstep_ge (n : ℕ) : 6136 ≤ Gstep n := by
+theorem Gstep_ge (n : ℕ) : 6137 ≤ Gstep n := by
   unfold Gstep
   repeat (apply le_ite; · norm_num)
   norm_num
@@ -221,12 +221,12 @@ theorem Gstep_ge (n : ℕ) : 6136 ≤ Gstep n := by
 /-- The assisted profile of Theorem 1.2(ii). -/
 def G (N : ℕ) : ℝ := if N < 11 ^ 9 then (Gstep N : ℝ) / 1000 else Gtail N
 
-theorem G_ge (N : ℕ) : (6.136 : ℝ) ≤ G N := by
+theorem G_ge (N : ℕ) : (6.137 : ℝ) ≤ G N := by
   unfold G
   split_ifs with h
-  · have : (6136 : ℝ) ≤ (Gstep N : ℝ) := by exact_mod_cast Gstep_ge N
+  · have : (6137 : ℝ) ≤ (Gstep N : ℝ) := by exact_mod_cast Gstep_ge N
     rw [le_div_iff₀ (by norm_num)]
-    calc (6.136 : ℝ) * 1000 = 6136 := by norm_num
+    calc (6.137 : ℝ) * 1000 = 6137 := by norm_num
       _ ≤ _ := this
   · have := Gtail_start (not_lt.1 h); norm_num at *; linarith
 
@@ -248,7 +248,7 @@ def AnalyticalProfile : Prop :=
 
 /-- Theorem 1.2(i) from Theorem 1.2(ii). -/
 theorem assisted_uniform (h : AssistedProfile) (X : Finset Pt) (hX : UnitSep X)
-    (hN : 2 ≤ X.card) : 6.136 * scale X.card < deficit X := by
+    (hN : 2 ≤ X.card) : 6.137 * scale X.card < deficit X := by
   have := (G_ge X.card).trans_lt (h X hX hN)
   exact (lt_div_iff₀ (scale_pos (by omega))).1 this
 
@@ -279,23 +279,54 @@ theorem analytical_limit (h : AnalyticalProfile) : ((C : ℝ) : EReal) ≤ kappa
 
 /-! ## Theorem 1.3 -/
 
-/-- `ϱ = ((1+ε/4)²(1+ε))^(1/3)` with `ε = 0.043`. -/
-def rho : ℝ := ((1 + 0.043 / 4) ^ 2 * (1 + 0.043)) ^ (1 / 3 : ℝ)
-lemma rho_pos : 0 < rho := rpow_pos_of_pos (by norm_num) _
-lemma rho_cube : rho ^ 3 = (1 + 0.043 / 4) ^ 2 * (1 + 0.043) := cube_root_cube (by norm_num)
+/-- The search uses an exact rational coefficient 0.06082 on rectangle contacts. -/
+def flowEps : ℝ := 0.06082 / √2
 
-/-- The constant of Theorem 1.3. -/
+lemma flowEps_bounds : (0.0430062344317658 : ℝ) < flowEps ∧
+    flowEps < 0.0430062344317659 := by
+  have hs : 0 < √(2 : ℝ) := by positivity
+  have he := sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  unfold flowEps
+  constructor
+  · rw [lt_div_iff₀ hs]
+    apply lt_of_pow_lt_pow_left₀ 2 (by norm_num)
+    rw [mul_pow, he]
+    norm_num
+  · rw [div_lt_iff₀ hs]
+    apply lt_of_pow_lt_pow_left₀ 2 (by positivity)
+    rw [mul_pow, he]
+    norm_num
+
+def rho : ℝ := ((1 + flowEps / 4) ^ 2 * (1 + flowEps)) ^ (1 / 3 : ℝ)
+lemma rho_pos : 0 < rho := by
+  unfold rho flowEps
+  positivity
+lemma rho_cube : rho ^ 3 = (1 + flowEps / 4) ^ 2 * (1 + flowEps) := by
+  apply cube_root_cube
+  unfold flowEps
+  positivity
+
 theorem flow_constant_bounds :
-    (6.374649043 : ℝ) < rho * K / 1.23 ∧ rho * K / 1.23 < 6.374649044 := by
+    (6.374668297575 : ℝ) < rho * K / 1.23 ∧ rho * K / 1.23 < 6.374668297576 := by
   have h1 := pi_gt_d20
   have h2 := pi_lt_d20
+  obtain ⟨hl,hu⟩ := flowEps_bounds
+  have he : 0 < flowEps := by linarith
   constructor
   · rw [lt_div_iff₀ (by norm_num)]
     refine lt_of_cube (mul_pos rho_pos K_pos).le ?_
-    rw [mul_pow rho K, rho_cube, K_cube]; norm_num at *; linarith
+    rw [mul_pow rho K, rho_cube, K_cube]
+    apply lt_of_lt_of_le _ (show (1 + 0.0430062344317658 / 4) ^ 2 *
+        (1 + 0.0430062344317658) * (144 * π) ≤ _ by gcongr)
+    norm_num at h1 ⊢
+    linarith only [h1]
   · rw [div_lt_iff₀ (by norm_num)]
     refine lt_of_cube (by norm_num) ?_
-    rw [mul_pow rho K, rho_cube, K_cube]; norm_num at *; linarith
+    rw [mul_pow rho K, rho_cube, K_cube]
+    apply lt_of_le_of_lt (show _ ≤ (1 + 0.0430062344317659 / 4) ^ 2 *
+        (1 + 0.0430062344317659) * (144 * π) by gcongr)
+    norm_num at h2 ⊢
+    linarith only [h2]
 
 /-- HYPOTHESIS. The last inequality in the proof of Theorem 1.3. It holds the flow, the transport
 map and Lemmas 4.7 and 4.8. The largest of the three error terms is of order `N^(7/12)`. -/
@@ -474,22 +505,22 @@ theorem cubic_average {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x : ι → 
 
 end
 
-end PaperBv54
+end PaperBv55
 
-#print axioms PaperBv54.K_div_beta_bounds
-#print axioms PaperBv54.C_bounds
-#print axioms PaperBv54.S_bound
-#print axioms PaperBv54.W_fcc
-#print axioms PaperBv54.ceiling_eq
-#print axioms PaperBv54.ceiling_bounds
-#print axioms PaperBv54.Gtail_tendsto
-#print axioms PaperBv54.Gtail_start
-#print axioms PaperBv54.G_ge
-#print axioms PaperBv54.tail_transfer
-#print axioms PaperBv54.start_deficit
-#print axioms PaperBv54.assisted_uniform
-#print axioms PaperBv54.assisted_limit
-#print axioms PaperBv54.analytical_limit
-#print axioms PaperBv54.cubic_average
-#print axioms PaperBv54.flow_constant_bounds
-#print axioms PaperBv54.flow_limit
+#print axioms PaperBv55.K_div_beta_bounds
+#print axioms PaperBv55.C_bounds
+#print axioms PaperBv55.S_bound
+#print axioms PaperBv55.W_fcc
+#print axioms PaperBv55.ceiling_eq
+#print axioms PaperBv55.ceiling_bounds
+#print axioms PaperBv55.Gtail_tendsto
+#print axioms PaperBv55.Gtail_start
+#print axioms PaperBv55.G_ge
+#print axioms PaperBv55.tail_transfer
+#print axioms PaperBv55.start_deficit
+#print axioms PaperBv55.assisted_uniform
+#print axioms PaperBv55.assisted_limit
+#print axioms PaperBv55.analytical_limit
+#print axioms PaperBv55.cubic_average
+#print axioms PaperBv55.flow_constant_bounds
+#print axioms PaperBv55.flow_limit

@@ -38,8 +38,8 @@ label(182,25,'Ordered chords, averaging, cubic moments, moving caps and spherica
 path([(90,38),(90,36),(274,36),(274,38)],.8)
 path([(182,31),(182,36)])
 for x,heading,refs,a,b,c,d in [
- (90,'Analytical','Sections 3–12   ·   Supplements A, C, D','Strict pole bound and six-contact winding','Elementary estimates and integer floors','Uniform  5.261','Limit inferior at least  5.321558…'),
- (274,'Computer-assisted','Sections 13–16   ·   Supplements B, E, F','Hales and Flyspeck inputs, two-square seam','Five interval programs and finite panels','Uniform  6.136','Limit inferior at least  6.220645…')]:
+ (90,'Analytical','Section 3   ·   Supplements A–C','Strict pole bound and six-contact winding','Elementary estimates and integer floors','Uniform  5.264','Limit inferior at least  5.324442…'),
+ (274,'Computer-assisted','Section 4   ·   Supplements D–F','Hales and Flyspeck inputs, two-square seam','Five interval programs and finite panels','Uniform  6.137','Limit inferior at least  6.374668…')]:
  arrow((x,38),(x,49));label(x,60,heading,10.2,'B');label(x,72,refs,8.9,'I')
  label(x,86,a,8.7);label(x,97,b,8.7);arrow((x,100),(x,111))
  label(x,122,c,9.5,'B');label(x,134,d,9)

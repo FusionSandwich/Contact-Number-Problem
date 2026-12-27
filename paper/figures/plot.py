@@ -12,7 +12,7 @@ stepfile=(d.parents[1]/'verification/certificates/evidence/Steps.md').read_text(
 pi=D('3.14159265358979323846264338327950288419716939937510582')
 def W(a):return (9*pi*D(a)**2/2)**(D(1)/3)
 S=D('39.716')
-C=W('5.535')/(D('1.62')-3*D('1.62')**2/S)
+C=W('5.5395')/(D('1.62')-3*D('1.62')**2/S)
 Co=W('5.5087')/(D('1.775')-4*D('1.775')**2/S-D('.035'))
 K=(144*pi)**(D(1)/3)
 beta=D('1.23')
@@ -22,14 +22,15 @@ pats=re.findall(r'^(\S+?)\s*&\s*(\d+)\s*&\s*\d+\\',cut[:cut.index('tab:threshold
 assert len(pats)==5
 perms=[(int(n),D(a) if a!='$C_o$' else Co,a) for a,n in pats]
 steps=[(int(a),D(c)) for a,b,c in re.findall(r'^\| (\d+) \| (\d+) \| (\S+) \|',stepfile,re.M)]
-assert len(steps)==32 and sorted(steps)==steps
-base=[(2,'5.322'),(64,'5.32156'),(1045,'5.30125'),(1573,'5.261')]
+assert len(steps)==31 and sorted(steps)==steps
+base=[(2,'5.322'),(64,'5.32156'),(1045,'5.30125'),(1573,'5.264')]
 def F(n):
     v=next(x for a,x in reversed(base) if n>=a)
     vals=[(D(v),v)]+[(x,f) for a,x,f in perms if n>=a]
     if n>=64**3:
         t=D(n)**(-D(1)/9)
         vals.append((C-D('2.8')*t*t+7*t**3,'C-2.8*N^(-2/9)+7*N^(-1/3)'))
+        vals.append((C-D('2.09')*t*t+D('3.8')*t**3,'C-2.09*N^(-2/9)+3.8*N^(-1/3)'))
         if n>=1000**3:vals.append((C-D('2.10')*t*t+D('6.8')*t**3,'C-2.10*N^(-2/9)+6.8*N^(-1/3)'))
     return max(vals)
 def G(n):
@@ -37,9 +38,9 @@ def G(n):
     if n<11**9:return b,str(b)
     u=D(n)**(D(2)/9)
     return (K-pi*d0*d0/(9*u))/(beta+D('.27')*16*r0/(9*d0*u)),'large-order formula'
-assert F(1044)[0]==D('5.32156') and F(1045)[0]==D('5.30125') and F(1573)[0]==D('5.261')
+assert F(1044)[0]==D('5.32156') and F(1045)[0]==D('5.30125') and F(1573)[0]==D('5.264')
 assert G(74)[0]==D('6.220') and G(75)[0]==D('6.224') and G(115)[0]==D('6.214')
-assert str(C).startswith('5.321558240208') and str(K/beta).startswith('6.241165179')
+assert str(C).startswith('5.324442162930') and str(K/beta).startswith('6.241165179')
 cuts={F:[a for a,v in base]+[a for a,v,k in perms]+[64**3,1000**3],G:[a for a,v in steps]+[11**9]}
 doc=fitz.open()
 p=doc.new_page(width=382,height=201)
@@ -76,7 +77,7 @@ def draw(fn,top,small,low,high,ticks):
         else:
             txt(x-7,floor+12,'10')
             txt(x+1,floor+8.5,str(len(str(n))-1),6.4)
-    for z,dash in [(C if fn==F else K/beta,'[4 2] 0'),(5.261 if fn==F else 6.136,'[1 1.7] 0')]:
+    for z,dash in [(C if fn==F else K/beta,'[4 2] 0'),(5.264 if fn==F else 6.137,'[1 1.7] 0')]:
         if not small and low<float(z)<high:
             yy=Y(z)
             line(left,yy,right+6,yy,.85,.36,dash)

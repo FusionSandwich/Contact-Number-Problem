@@ -27,9 +27,9 @@ Through radius $s=\sqrt{3/2}$ the volume of each cell exceeds $5.3727$. At a ful
 \end{proposition}
 Call a full site \emph{clean} when no pair among its twelve contact neighbors has original distance in $(1,9/8]$.
 \begin{proposition}[Clean cell]\label{ana:clean}
-At a clean full site the cell has volume greater than $5.535$ through radius $s$.
+At a clean full site the cell has volume greater than $5.5395$ through radius $s$.
 \end{proposition}
-At a clean site the caps removed by the twelve contacts overlap only in pairs, so their volume is given by inclusion and exclusion. All other cutters are farther than $9/8$ and compete for the small area that the contacts leave free. Supplement~\ref{ana:cells} proves both propositions. For comparison, the cells in the face-centered cubic lattice have volume $4\sqrt2=5.6568\ldots$. We shall use $5.535$ at every full site. If $H_f$ full sites are not clean, this overstates their total volume by at most $0.0263H_f$. The error will be covered in Section~\ref{hand:shared} by a saving in the payments, because a site that is not clean has two neighbors that are too close to each other.
+At a clean site the caps removed by the twelve contacts overlap only in pairs, so their volume is given by inclusion and exclusion. All other cutters are farther than $9/8$ and compete for the small area that the contacts leave free. If a further cap meets five contact caps, the five directions must spread out around its axis. This limits their total overlap. Supplement~\ref{ana:cells} proves both propositions. For comparison, the cells in the face-centered cubic lattice have volume $4\sqrt2=5.6568\ldots$. We shall use $5.5395$ at every full site. If $H_f$ full sites are not clean, this overstates their total volume by at most $0.0308H_f$. The error will be covered in Section~\ref{hand:shared} by a saving in the payments, because a site that is not clean has two neighbors that are too close to each other.
 
 \subsection{How much surface can a deficient site expose?}\label{hand:exposure}
 Let a site have $j$ contacts and $m=12-j$ missing contacts, with $5\le j\le11$. Let $k$ count the \emph{extras}, the sites at original distances in $(1,9/8]$. An extra covers part of the exposed region. A pair of contact neighbors that nearly touch each other has the opposite effect. Their caps overlap almost as much as those of two touching neighbors, and a site can have more pairs of this kind than exact contacts among its neighbors. More overlap leaves more surface exposed. We therefore make such a pair pay the site. The two can afford it, since each is an extra of the other and exposes less.
@@ -57,7 +57,7 @@ At a deficient site with $5\le j\le11$ let $b$ be the entry of Table~\ref{tab:lo
  11 & 1.407 & 6.660 & 1.079 & 6.405 & 0.400 & 5.781 & 3.50 \\
 \bottomrule\end{tabular}\end{table}
 
-The entry that determines the limit is $1.62$ at nine contacts. In the face-centered cubic lattice such a site, on a $(111)$ facet, has $a_i/m=1.280$ at this radius. We know of no packing with a larger value. So the entry $1.62$ leaves room, but improving it alone would raise the limit only to about $5.323$, because the entries at seven and eight contacts are almost as critical. The rest of this section explains the proof. The calculations are in Supplements~\ref{hand:start}--\ref{hand:winding}.
+The entry that determines the limit is $1.62$ at nine contacts. In the face-centered cubic lattice such a site, on a $(111)$ facet, has $a_i/m=1.280$ at this radius. We know of no packing with a larger value. So the entry $1.62$ leaves room, but improving it alone would raise the limit only to about $5.326$, because the entries at seven and eight contacts are almost as critical. The rest of this section explains the proof. The calculations are in Supplements~\ref{hand:start}--\ref{hand:winding}.
 
 \subsubsection{Growing the caps}
 Work on the unit sphere of directions. Each contact covers a cap of radius $\alpha=\arccos(9/16)$, and the exposed directions are those left free by all caps. Let the caps grow from the smaller radius $R=\tau/2$ to $\alpha$.
@@ -111,7 +111,7 @@ Here $U_1$ is in Table~\ref{tab:local} and $U_0=5.372$ for $k\le1$. For $k\ge2$ 
 The second line is available for $k=0$, $5\le j\le8$ and for $k=1$, $5\le j\le7$. The constants $I,P'$ are in Table~\ref{tab:lags} of Supplement~\ref{ana:chords}, which also proves the volume bound.
 
 \subsubsection{Using the same pair twice}\label{hand:shared}
-Let $S=39.716>4\pi r^2$ and $A=5.535$. For each full site that is not clean mark one pair of its contact neighbors at distance in $(1,9/8]$. Let $\mu_i$ count the marks at the endpoint $i$. Both endpoints are deficient by Lemma~\ref{lem:pole}, so $\sum\mu_i=2H_f$.
+Let $S=39.716>4\pi r^2$ and $A=5.5395$. For each full site that is not clean mark one pair of its contact neighbors at distance in $(1,9/8]$. Let $\mu_i$ count the marks at the endpoint $i$. Both endpoints are deficient by Lemma~\ref{lem:pole}, so $\sum\mu_i=2H_f$.
 
 Consider a fixed pair at distance in $(1,9/8]$. Every site that selects it, and every full site that marks it, is a common contact of its two endpoints. These common contacts lie on a circle. There are at most five of them, and at most four if the distance exceeds $1.052$. An endpoint sends $\lambda/2$ for each site that selects the pair. A full site never selects, so each full site that marks the pair takes one of these five or four places without being paid. Hence each mark reduces the largest possible payment by $\lambda/2$. An endpoint with one extra lies in one such pair and so sends at most $5\lambda/2$, or $2\lambda$ if the extra is farther than $1.052$. An endpoint with $k\ge2$ extras has at most $4w$ places in all, with $w$ as in Proposition~\ref{hand:exposed}(c), and so sends at most $2\lambda w$. Together with Proposition~\ref{hand:exposed} this gives, for $j\ge5$,
 \[\begin{gathered}z_i\le z(u_i)-\lambda\mu_i/2,\qquad\\
@@ -124,8 +124,8 @@ Consider a fixed pair at distance in $(1,9/8]$. Every site that selects it, and 
  \end{cases} \qquad (\mathrm{Z})\end{gathered}\]
 The actual payments still sum to zero. A mark makes no new payment.
 
-Let $\widehat V$ be the sum of $A$ over the full sites and of $U(u_i)$ over the deficient ones. Then $V\ge\widehat V-0.0263H_f$, and since $V/N>5.3727$ and $W'<1$ from there upward,
+Let $\widehat V$ be the sum of $A$ over the full sites and of $U(u_i)$ over the deficient ones. Then $V\ge\widehat V-0.0308H_f$, and since $V/N>5.3727$ and $W'<1$ from there upward,
 \[
- W(V/N)\ge W(\widehat V/N)-0.0263H_f/N .
+ W(V/N)\ge W(\widehat V/N)-0.0308H_f/N .
 \]
-On the right of \eqref{audit:translation}, divided by $2N^{2/3}$, the marks save $\lambda H_f/(2N^{2/3})$ by (Z). This is larger, since $\lambda N^{1/3}/2>0.0263$ in every case below. We may therefore use $\widehat V$ and the bound $z(u)$ together, as if every full site were clean.
+On the right of \eqref{audit:translation}, divided by $2N^{2/3}$, the marks save $\lambda H_f/(2N^{2/3})$ by (Z). This is larger, since $\lambda N^{1/3}/2>0.0308$ in every case below. We may therefore use $\widehat V$ and the bound $z(u)$ together, as if every full site were clean.

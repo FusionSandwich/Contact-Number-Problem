@@ -23,20 +23,20 @@ private corner & a corner of a face of the link whose other faces at that vertex
 Upper bounds for free areas may ignore distant sites, since these only cover more. Lower bounds for the start must allow for them. The parent takes care of this: it has area $Y\ge y$.
 
 \subsection{One site followed from start to finish}\label{link:example}
-Take a site with nine contacts and no extra whose exposed angular area lies in $[1.715,1.716)$. This is bin $1715$, where Proposition~\ref{ca:aggregate} is tightest. We show that the site receives at least $0.045$.
+Take a site with nine contacts and no extra whose exposed angular area lies in $[1.715,1.716)$. This is bin $1715$, where Proposition~\ref{ca:aggregate} is tightest. We show why the site must receive at least $0.045$. The decimals in the following illustration are rounded. The verifier uses outward bounds throughout.
 
 \emph{Step 1: the start.} Use caps of radius $x$ with $2\sin x=1.258$ in place of the final radius $\alpha$. A cap that grows from $x$ to $\alpha$ sweeps area along the whole boundary of the free region. If at least $1.715$ is still free at the end, then at least
 \[
- \Phi_x(1715)=2.8451
+ \Phi_x(1715)\approx2.8451
 \]
 was free at the start. Part of this comes from the perimeter. A region of area $1.715$ that is bounded by few inward arcs must have a long boundary.
 
-\emph{Step 2: the exact contacts.} The link of nine contacts has at most $15$ edges (Lemma~\ref{link:edgelemma}). At this start one cap has area $1.3986$, two caps at unit distance overlap in $0.1940$, and three mutually touching caps have $0.0203$ in common. Suppose that the link has $15$ edges. Then it has at least four triangles, and if it has exactly four it also has three quadrilaterals (Lemma~\ref{link:trianglelemma}). By inclusion and exclusion the exact contacts leave free at most
+\emph{Step 2: the exact contacts.} The link of nine contacts has at most $15$ edges (Lemma~\ref{link:edgelemma}). At this start one cap has area $1.3986$, two caps at unit distance overlap in $0.1940$, and three mutually touching caps have $0.0203$ in common. Suppose that the link has $15$ edges. Then it has at least four triangles, and if it has exactly four it also has three quadrilaterals (Lemma~\ref{link:trianglelemma}). Inclusion and exclusion gives the following approximate upper bound from the exact contacts alone,
 \[
- 4\pi-9(1.3986)+15(0.1940)-4(0.0203)=2.8078 .
+ 4\pi-9(1.3986)+15(0.1940)-4(0.0203)\approx2.8078 .
 \]
 
-\emph{Step 3: the missing area.} At least $2.8451-2.8078=0.0373$ is missing. Only pairs of contacts at distance greater than one can supply it. Such a pair is either a diagonal of a quadrilateral or some other pair. The program goes through the fee bands and finds that pairs with total fee below $0.045$ cannot supply $0.0373$, even if all three quadrilaterals are used in the best way (Supplement~\ref{link:vanishing}).
+\emph{Step 3: the missing area.} The difference between the displayed bounds is about $2.8451-2.8078=0.0373$. Only pairs of contacts at distance greater than one can supply it. Such a pair is either a diagonal of a quadrilateral or some other pair. The program goes through the fee bands and finds that pairs with total fee below $0.045$ cannot supply the required difference, even if all three quadrilaterals are used in the best way (Supplement~\ref{link:vanishing}).
 
 \emph{Step 4: the other links.} With five or more triangles, or with $14$ edges, still more area is missing. Other starts then show that the site receives at least $0.073$ and $0.200$, respectively.
 

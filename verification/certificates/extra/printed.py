@@ -135,160 +135,160 @@ WHERE = {
     'poleproof.tex:426': 'poleproof.tex:421',
     'poleproof.tex:430': 'poleproof.tex:211',
     'poleproof.tex:438': 'poleproof.tex:436',
-    'extraA.tex:16': 'handproof.tex:152',
-    'extraA.tex:17': 'handproof.tex:153',
-    'extraA.tex:55': 'handproof.tex:191',
-    'extraA.tex:56': 'handproof.tex:192',
-    'extraA.tex:57': 'handproof.tex:193',
+    'extraA.tex:16': 'handproof.tex:156',
+    'extraA.tex:17': 'handproof.tex:157',
+    'extraA.tex:55': 'handproof.tex:195',
+    'extraA.tex:56': 'handproof.tex:196',
+    'extraA.tex:57': 'handproof.tex:197',
     'extraA.tex:67': 'handproof.tex:55',
-    'extraA.tex:84': 'handproof.tex:219',
-    'extraA.tex:87': 'handproof.tex:222',
-    'extraA.tex:90': 'handproof.tex:225',
-    'extraA.tex:93': 'handproof.tex:215',
-    'extraA.tex:111': 'handproof.tex:247',
-    'extraA.tex:118': 'handproof.tex:254',
-    'extraA.tex:125': 'handproof.tex:261',
+    'extraA.tex:84': 'handproof.tex:223',
+    'extraA.tex:87': 'handproof.tex:226',
+    'extraA.tex:90': 'handproof.tex:229',
+    'extraA.tex:93': 'handproof.tex:219',
+    'extraA.tex:111': 'handproof.tex:125',
+    'extraA.tex:118': 'handproof.tex:258',
+    'extraA.tex:125': 'handproof.tex:265',
     'pole.tex:108': 'handproof.tex:80',
-    'initial.tex:55': 'handproof.tex:370',
+    'initial.tex:55': 'handproof.tex:374',
     'pole.tex:109': 'handproof.tex:81',
     'pole.tex:118': 'handproof.tex:90',
     'pole.tex:122': 'handproof.tex:94',
-    'pole.tex:133': 'handproof.tex:107',
-    'pole.tex:135': 'handproof.tex:107',
-    'pole.tex:140': 'handproof.tex:247',
+    'pole.tex:133': 'handproof.tex:109',
+    'pole.tex:135': 'handproof.tex:109',
+    'pole.tex:140': 'handproof.tex:125',
     'pole.tex:116': 'handproof.tex:88',
-    'pole.tex:151': 'handproof.tex:125',
-    'pole.tex:161': 'handproof.tex:135',
-    'extraA.tex:131': 'handproof.tex:308',
-    'extraA.tex:134': 'handproof.tex:311',
-    'extraA.tex:136': 'handproof.tex:313',
-    'extraA.tex:144': 'handproof.tex:321',
-    'extraA.tex:157': 'handproof.tex:405',
-    'extraA.tex:179': 'handproof.tex:427',
-    'extraA.tex:161': 'handproof.tex:409',
-    'extraA.tex:163': 'handproof.tex:411',
-    'extraA.tex:177': 'handproof.tex:425',
-    'initial.tex:35': 'handproof.tex:350',
-    'extraA.tex:182': 'handproof.tex:354',
-    'extraA.tex:202': 'handproof.tex:450',
-    'extraA.tex:199': 'handproof.tex:447',
-    'initial.tex:53': 'handproof.tex:368',
-    'extraA.tex:189': 'handproof.tex:437',
-    'initial.tex:57': 'handproof.tex:372',
-    'motion.tex:133': 'handproof.tex:616',
-    'extraA.tex:210': 'handproof.tex:458',
-    'extraA.tex:208': 'handproof.tex:456',
-    'initial.tex:76': 'handproof.tex:391',
-    'initial.tex:78': 'handproof.tex:393',
-    'initial.tex:80': 'handproof.tex:395',
-    'winding.tex:71': 'handproof.tex:698',
-    'initial.tex:85': 'handproof.tex:400',
-    'initial.tex:86': 'handproof.tex:400',
-    'profiles.tex:2': 'transfer.tex:15',
-    'moments.tex:56': 'transfer.tex:15',
-    'profiles.tex:21': 'transfer.tex:42',
+    'pole.tex:151': 'handproof.tex:135',
+    'pole.tex:161': 'handproof.tex:139',
+    'extraA.tex:131': 'handproof.tex:312',
+    'extraA.tex:134': 'handproof.tex:315',
+    'extraA.tex:136': 'handproof.tex:317',
+    'extraA.tex:144': 'handproof.tex:325',
+    'extraA.tex:157': 'handproof.tex:409',
+    'extraA.tex:179': 'handproof.tex:431',
+    'extraA.tex:161': 'handproof.tex:413',
+    'extraA.tex:163': 'handproof.tex:415',
+    'extraA.tex:177': 'handproof.tex:429',
+    'initial.tex:35': 'handproof.tex:354',
+    'extraA.tex:182': 'handproof.tex:358',
+    'extraA.tex:202': 'handproof.tex:454',
+    'extraA.tex:199': 'handproof.tex:451',
+    'initial.tex:53': 'handproof.tex:372',
+    'extraA.tex:189': 'handproof.tex:441',
+    'initial.tex:57': 'handproof.tex:376',
+    'motion.tex:133': 'handproof.tex:620',
+    'extraA.tex:210': 'handproof.tex:462',
+    'extraA.tex:208': 'handproof.tex:460',
+    'initial.tex:76': 'handproof.tex:395',
+    'initial.tex:78': 'handproof.tex:397',
+    'initial.tex:80': 'handproof.tex:399',
+    'winding.tex:71': 'handproof.tex:702',
+    'initial.tex:85': 'handproof.tex:404',
+    'initial.tex:86': 'handproof.tex:404',
+    'profiles.tex:2': 'transfer.tex:16',
+    'moments.tex:56': 'transfer.tex:16',
+    'profiles.tex:21': 'transfer.tex:43',
     'profiles.tex:30': 'profiles.tex:32',
-    'motion.tex:20': 'handproof.tex:479',
-    'motion.tex:7': 'handproof.tex:466',
-    'motion.tex:24': 'handproof.tex:483',
-    'motion.tex:36': 'handproof.tex:495',
-    'motion.tex:31': 'handproof.tex:495',
-    'extraA.tex:238': 'handproof.tex:350',
-    'motion.tex:121': 'handproof.tex:604',
-    'motion.tex:60': 'handproof.tex:515',
-    'motion.tex:62': 'handproof.tex:517',
-    'motion.tex:64': 'handproof.tex:519',
-    'motion.tex:78': 'handproof.tex:561',
-    'motion.tex:98': 'handproof.tex:581',
-    'motion.tex:99': 'handproof.tex:582',
-    'motion.tex:110': 'handproof.tex:593',
-    'extraA.tex:246': 'handproof.tex:631',
-    'extraA.tex:247': 'handproof.tex:632',
-    'extraA.tex:248': 'handproof.tex:633',
-    'extraA.tex:249': 'handproof.tex:634',
-    'extraA.tex:250': 'handproof.tex:635',
-    'extraA.tex:251': 'handproof.tex:636',
-    'extraA.tex:218': 'handproof.tex:527',
-    'extraA.tex:219': 'handproof.tex:528',
-    'extraA.tex:220': 'handproof.tex:529',
-    'extraA.tex:221': 'handproof.tex:530',
-    'extraA.tex:222': 'handproof.tex:531',
-    'extraA.tex:223': 'handproof.tex:532',
-    'extraA.tex:224': 'handproof.tex:533',
-    'extraA.tex:232': 'handproof.tex:541',
-    'extraA.tex:233': 'handproof.tex:542',
-    'extraA.tex:234': 'handproof.tex:543',
-    'extraA.tex:235': 'handproof.tex:544',
-    'motion.tex:139': 'handproof.tex:624',
-    'extraA.tex:260': 'handproof.tex:715',
-    'extraA.tex:261': 'handproof.tex:716',
-    'extraA.tex:262': 'handproof.tex:717',
-    'extraA.tex:263': 'handproof.tex:718',
-    'extraA.tex:264': 'handproof.tex:719',
-    'extraA.tex:265': 'handproof.tex:720',
-    'moments.tex:42': 'handproof.tex:763',
-    'motion.tex:129': 'handproof.tex:612',
-    'winding.tex:11': 'handproof.tex:645',
-    'winding.tex:12': 'handproof.tex:646',
-    'winding.tex:16': 'handproof.tex:650',
-    'winding.tex:20': 'handproof.tex:654',
-    'winding.tex:22': 'handproof.tex:656',
-    'winding.tex:25': 'handproof.tex:659',
-    'winding.tex:27': 'handproof.tex:661',
-    'winding.tex:31': 'handproof.tex:665',
-    'winding.tex:33': 'handproof.tex:667',
-    'winding.tex:50': 'handproof.tex:684',
-    'winding.tex:51': 'handproof.tex:685',
-    'winding.tex:53': 'handproof.tex:687',
-    'motion.tex:136': 'handproof.tex:621',
-    'motion.tex:137': 'handproof.tex:622',
-    'winding.tex:67': 'handproof.tex:694',
-    'winding.tex:78': 'handproof.tex:705',
-    'moments.tex:35': 'handproof.tex:756',
-    'transfer.tex:19': 'transfer.tex:12',
-    'transfer.tex:21': 'transfer.tex:33',
-    'transfer.tex:23': 'handproof.tex:778',
-    'transfer.tex:55': 'handproof.tex:831',
-    'transfer.tex:36': 'handproof.tex:785',
-    'extraA.tex:294': 'handproof.tex:785',
-    'transfer.tex:43': 'handproof.tex:798',
-    'cutoffs.tex:12': 'cutoffs.tex:27',
-    'cutoffs.tex:43': 'cutoffs.tex:58',
-    'cutoffs.tex:13': 'cutoffs.tex:28',
-    'cutoffs.tex:44': 'cutoffs.tex:59',
-    'cutoffs.tex:14': 'cutoffs.tex:29',
-    'cutoffs.tex:45': 'cutoffs.tex:60',
-    'cutoffs.tex:15': 'cutoffs.tex:30',
-    'cutoffs.tex:46': 'cutoffs.tex:61',
-    'cutoffs.tex:16': 'cutoffs.tex:31',
-    'cutoffs.tex:47': 'cutoffs.tex:62',
+    'motion.tex:20': 'handproof.tex:483',
+    'motion.tex:7': 'handproof.tex:470',
+    'motion.tex:24': 'handproof.tex:487',
+    'motion.tex:36': 'handproof.tex:499',
+    'motion.tex:31': 'handproof.tex:499',
+    'extraA.tex:238': 'handproof.tex:354',
+    'motion.tex:121': 'handproof.tex:608',
+    'motion.tex:60': 'handproof.tex:519',
+    'motion.tex:62': 'handproof.tex:521',
+    'motion.tex:64': 'handproof.tex:523',
+    'motion.tex:78': 'handproof.tex:565',
+    'motion.tex:98': 'handproof.tex:585',
+    'motion.tex:99': 'handproof.tex:586',
+    'motion.tex:110': 'handproof.tex:597',
+    'extraA.tex:246': 'handproof.tex:635',
+    'extraA.tex:247': 'handproof.tex:636',
+    'extraA.tex:248': 'handproof.tex:637',
+    'extraA.tex:249': 'handproof.tex:638',
+    'extraA.tex:250': 'handproof.tex:639',
+    'extraA.tex:251': 'handproof.tex:640',
+    'extraA.tex:218': 'handproof.tex:531',
+    'extraA.tex:219': 'handproof.tex:532',
+    'extraA.tex:220': 'handproof.tex:533',
+    'extraA.tex:221': 'handproof.tex:534',
+    'extraA.tex:222': 'handproof.tex:535',
+    'extraA.tex:223': 'handproof.tex:536',
+    'extraA.tex:224': 'handproof.tex:537',
+    'extraA.tex:232': 'handproof.tex:545',
+    'extraA.tex:233': 'handproof.tex:546',
+    'extraA.tex:234': 'handproof.tex:547',
+    'extraA.tex:235': 'handproof.tex:548',
+    'motion.tex:139': 'handproof.tex:628',
+    'extraA.tex:260': 'handproof.tex:719',
+    'extraA.tex:261': 'handproof.tex:720',
+    'extraA.tex:262': 'handproof.tex:721',
+    'extraA.tex:263': 'handproof.tex:722',
+    'extraA.tex:264': 'handproof.tex:723',
+    'extraA.tex:265': 'handproof.tex:724',
+    'moments.tex:42': 'handproof.tex:767',
+    'motion.tex:129': 'handproof.tex:616',
+    'winding.tex:11': 'handproof.tex:649',
+    'winding.tex:12': 'handproof.tex:650',
+    'winding.tex:16': 'handproof.tex:654',
+    'winding.tex:20': 'handproof.tex:658',
+    'winding.tex:22': 'handproof.tex:660',
+    'winding.tex:25': 'handproof.tex:663',
+    'winding.tex:27': 'handproof.tex:665',
+    'winding.tex:31': 'handproof.tex:669',
+    'winding.tex:33': 'handproof.tex:671',
+    'winding.tex:50': 'handproof.tex:688',
+    'winding.tex:51': 'handproof.tex:689',
+    'winding.tex:53': 'handproof.tex:691',
+    'motion.tex:136': 'handproof.tex:625',
+    'motion.tex:137': 'handproof.tex:626',
+    'winding.tex:67': 'handproof.tex:698',
+    'winding.tex:78': 'handproof.tex:709',
+    'moments.tex:35': 'handproof.tex:760',
+    'transfer.tex:19': 'transfer.tex:13',
+    'transfer.tex:21': 'transfer.tex:34',
+    'transfer.tex:23': 'handproof.tex:782',
+    'transfer.tex:55': 'handproof.tex:835',
+    'transfer.tex:36': 'handproof.tex:789',
+    'extraA.tex:294': 'handproof.tex:789',
+    'transfer.tex:43': 'handproof.tex:802',
+    'cutoffs.tex:12': 'cutoffs.tex:29',
+    'cutoffs.tex:43': 'cutoffs.tex:62',
+    'cutoffs.tex:13': 'cutoffs.tex:30',
+    'cutoffs.tex:44': 'cutoffs.tex:63',
+    'cutoffs.tex:14': 'cutoffs.tex:31',
+    'cutoffs.tex:45': 'cutoffs.tex:64',
+    'cutoffs.tex:15': 'cutoffs.tex:32',
+    'cutoffs.tex:46': 'cutoffs.tex:65',
+    'cutoffs.tex:16': 'cutoffs.tex:33',
+    'cutoffs.tex:47': 'cutoffs.tex:66',
     'poleproof.tex:82': 'poleproof.tex:99',
     'poleproof.tex:87': 'poleproof.tex:104',
     'poleproof.tex:333': 'poleproof.tex:330',
     'initial.tex:11': 'hand.tex:51',
-    'moments.tex:18': 'handproof.tex:738',
-    'moments.tex:22': 'handproof.tex:742',
-    'winding.tex:63': 'handproof.tex:690',
+    'moments.tex:18': 'handproof.tex:742',
+    'moments.tex:22': 'handproof.tex:746',
+    'winding.tex:63': 'handproof.tex:694',
     'initial.tex:12': 'hand.tex:52',
-    'moments.tex:19': 'handproof.tex:739',
-    'moments.tex:23': 'handproof.tex:743',
+    'moments.tex:19': 'handproof.tex:743',
+    'moments.tex:23': 'handproof.tex:747',
     'initial.tex:13': 'hand.tex:53',
-    'moments.tex:20': 'handproof.tex:740',
-    'moments.tex:24': 'handproof.tex:744',
+    'moments.tex:20': 'handproof.tex:744',
+    'moments.tex:24': 'handproof.tex:748',
     'initial.tex:14': 'hand.tex:54',
-    'moments.tex:21': 'handproof.tex:741',
+    'moments.tex:21': 'handproof.tex:745',
     'initial.tex:15': 'hand.tex:55',
     'initial.tex:16': 'hand.tex:56',
     'initial.tex:17': 'hand.tex:57',
-    'transfer.tex:65': 'transfer.tex:45',
-    'cutoffs.tex:21': 'cutoffs.tex:36',
-    'cutoffs.tex:23': 'cutoffs.tex:38',
-    'transfer.tex:73': 'transfer.tex:53',
-    'transfer.tex:67': 'transfer.tex:47',
-    'transfer.tex:69': 'transfer.tex:49',
-    'cutoffs.tex:25': 'cutoffs.tex:40',
-    'transfer.tex:70': 'transfer.tex:50',
-    'transfer.tex:79': 'transfer.tex:59',
+    'transfer.tex:65': 'transfer.tex:46',
+    'cutoffs.tex:21': 'cutoffs.tex:38',
+    'cutoffs.tex:23': 'cutoffs.tex:42',
+    'transfer.tex:73': 'transfer.tex:54',
+    'transfer.tex:67': 'transfer.tex:48',
+    'transfer.tex:69': 'transfer.tex:50',
+    'cutoffs.tex:25': 'cutoffs.tex:44',
+    'transfer.tex:70': 'transfer.tex:51',
+    'transfer.tex:79': 'transfer.tex:60',
 }
 
 # ---------------------------------------------------------------- ledger
@@ -550,7 +550,15 @@ gt(pt + ":122", "unit lens volume > 0.0035653", (s ** 3 * L - 2 * (s * s - 1) * 
 gt(pt + ":133", "cos(R0+h) > 0.521", cos(R + v0), "0.521", "geometry.py:90")
 lt(pt + ":133", "q/2 < s/2 < 0.613", s / 2, "0.613")
 lt(pt + ":135", "(0.5-0.521^2)/(1-0.521^2) < 0.5", (F("0.5") - F("0.521") ** 2) / (1 - F("0.521") ** 2), "0.5")
-gt(pt + ":140", "w-5L_q >= 0.460 at q=9/8 (printed bounds 0.51171-5(0.010264))", F("0.51171") - 5 * F("0.010264"), "0.460", strict=False)
+p8=s-q(".8")*(s-h98)
+low_projection,high_projection=q(".5217"),q(".55")
+gt(pt + ":140", "cos(R+h)>0.5217", cos(R+v0),low_projection)
+gt(pt + ":140", "six gaps",6*A(low_projection,low_projection,q(".5"))-T,"1.23")
+gt(pt + ":140", "five gaps",2*A(low_projection,high_projection,q(".5"))+3*A(low_projection,low_projection,q(".5"))-T,".00829")
+gt(pt + ":140", "cos(R+h(p))",cos(R+acos(p8/s)),".5583")
+gt(pt + ":140", "five overlaps",cap(v0)-5*mixed(R,v0,acos(high_projection))/q(".8"),".47481")
+gt(pt + ":140", "four overlaps",cap(v0)-4*mixed(R,v0,gam),".470656")
+gt(pt + ":140", "smaller cap",cap(v0)-4*mixed(R,acos(p8/s),acos(p8/2))/q(".8"),".50121")
 
 
 def f_a(a):
@@ -558,18 +566,20 @@ def f_a(a):
 
 
 def K(y):
-    v = (s - h98) * y / q("0.460")
+    v = (s - h98) * y
     return pi * v * v * (3 * s - v) / 3
 
 
 lt(pt + ":116", "f_13 < 0", f_a(13), 0, "geometry.py:98")
 for a in range(14, 25):
     lt(pt + ":151", "0 < f_a < 0.920, a=%d" % a, f_a(a), "0.920", "geometry.py:99")
-for a, pr in zip((14, 19, 20, 23, 24), ("5.5555", "5.5431", "5.5396", "5.5383", "5.5356")):
-    f = f_a(a)
-    vol = q("5.505802") + q("0.0035653") * a - K(mn(f, q("0.46"))) - K(pos(f - q("0.46")))
-    gt(pt + ":161", "clean cell volume at a=%d exceeds %s" % (a, pr), vol, pr)
-    gt(pt + ":161", "clean cell volume at a=%d exceeds 5.535" % a, vol, "5.535", "geometry.py:100")
+for a in range(14,25):
+    f=f_a(a)
+    u=f/q(".47065")
+    loss=K(u) if a<=19 else K(q(1))+K((f-q(".47065"))/q(".501"))
+    if a==24: loss=mx(loss,K(u-q(".8"))+K(q(".8")))
+    vol=q("5.505802")+q(".0035653")*a-loss
+    gt(pt + ":161", "clean cell volume, a=%d" % a,vol,"5.53979" if a<24 else "5.5395009")
 
 # sign test for the positive definite kernel
 
@@ -743,14 +753,14 @@ Bs = F("1.62") - 3 * F("1.62") ** 2 / S
 
 
 def cube_of_C():
-    return 9 * pi * q("5.535") ** 2 / (2 * q(Bs) ** 3)
+    return 9 * pi * q("5.5395") ** 2 / (2 * q(Bs) ** 3)
 
 
 gt("profiles.tex:21", "permanent entry 5.321 < C", cube_of_C(), q("5.321") ** 3)
 oldB = F("1.775") - 4 * F("1.775") ** 2 / S - F("0.035")
 gt("profiles.tex:21", "permanent entry C_o < C", cube_of_C(), 9 * pi * q("5.5087") ** 2 / (2 * q(oldB) ** 3))
-beta = F("1.23405740")
-lt("profiles.tex:30", "last step 6.207 < K/beta", q("6.207") ** 3, 144 * pi / q(beta) ** 3)
+beta = F("1.23")
+lt("profiles.tex:30", "last step 6.196 < K/beta", q("6.196") ** 3, 144 * pi / q(beta) ** 3)
 
 # ================================================================ moving caps
 
@@ -1175,7 +1185,7 @@ def row(j, k, iota, u, high, c, d, lam):
         q1 = (8 * q0 - 4 * (Iv - Pv * (1 - u))) / 3
     S_ = F("39.716")
     r_ = F(16, 9)
-    L_ = 2 * (U0 + (U1 - U0) * u - F("5.535")) / m
+    L_ = 2 * (U0 + (U1 - U0) * u - F("5.5395")) / m
     Bv = b * u + z / m - m * b * b * q0 / S_
     Jv = m * b * b * r_ * q1 / S_
     cL, cB, H_ = c * L_, c * Bv, F("0.3491") * d * d + c * Jv / d
@@ -1195,18 +1205,20 @@ def icbrt(x, scale=10 ** 30):
 
 
 for loc, key, args, Lpr, x_lo, x_hi, gap in (
-        (tr + ":43", "six with receipt, u=1 upper", (6, 0, 1, F(1), 1), "12.210781", "26.01", "26.02", "0.000142"),
-        (tr + ":43", "seven one extra, u=1 upper", (7, 1, 0, F(1), 1), None, "61.85", "61.86", "0.000739")):
-    cL, cB, H_ = row(*args, F("5.261"), F("2.24") if args[0] == 6 else F("2.09"), F("0.1775") if args[0] == 6 else F("0.177"))
-    M_q = F("14.137")
-    A_ = F("5.535")
+        (tr + ":43", "six without receipt, upper", (6, 0, 0, F(".9931"), 1), "11.8360497808", "26.39", "26.40", ".0000167"),
+        (tr + ":43", "seven with one extra, upper", (7, 1, 0, F(1), 1), None, "58.61", "58.62", ".00219")):
+    d_ = F("2.24818") if args[0] == 6 else F("2.201")
+    cL, cB, H_ = row(*args, F("5.264"), d_, F(".17785") if args[0] == 6 else F(".1743"))
+    H_ -= F(".000034")*d_**2
+    M_q = F("14.13716")
+    A_ = F("5.5395")
     x0 = A_ * H_ ** 3 / (M_q * cL ** 3 - cL * H_ ** 3)
     if Lpr:
-        lt(loc, key + ": |calL - 12.210781| <= 5e-7", abs(cL - F(Lpr)), F(5, 10 ** 7), strict=False)
+        lt(loc, key + ": |calL - 11.8360497808| <= 5e-7", abs(cL - F(Lpr)), F(5, 10 ** 7), strict=False)
     gt(loc, key + ": 1/x0 > " + x_lo, 1 / x0, x_lo)
     lt(loc, key + ": 1/x0 < " + x_hi, 1 / x0, x_hi)
     root_ = icbrt(A_ * A_ * (M_q - H_ ** 3 / cL ** 2))
-    gt(loc, key + ": interior gap cbrt(A^2(14.137-H^3/L^2))-B > " + gap, (root_[0] - cB, root_[1] - cB), gap, "verify.py:88 (sign only)")
+    gt(loc, key + ": interior gap cbrt(A^2(14.13716-H^3/L^2))-B > " + gap, (root_[0] - cB, root_[1] - cB), gap, "verify.py:88 (sign only)")
 
 # cutoffs.tex printed signed gaps: 10^-72 root brackets
 
@@ -1232,13 +1244,13 @@ def nroot(x, n, scale=10 ** 60):
     return F(lo, scale), F(lo + 2, scale)
 
 
-Acell = F("5.535")
+Acell = F("5.5395")
 
 
 def permanent(j):
     """c independent L, B, J of the row (j,0,0), u=1, upper piece iff j=8."""
     c = F(1)
-    cL, cB, H_ = row(j, 0, 0, F(1), 1 if j == 8 else 0, c, F(1), F("0.164"))
+    cL, cB, H_ = row(j, 0, 0, F(1), 1 if j != 9 else 0, c, F(1), F("0.164"))
     return cL, cB, H_ - F("0.3491")
 
 
@@ -1253,7 +1265,7 @@ def sub_i(a, b):
 
 def dstar(c, J_):
     lo, hi = c[0] * J_ / F("0.6982"), c[1] * J_ / F("0.6982")
-    return nroot(lo, 3)[0], nroot(hi, 3)[1]
+    return min(F("1.75"),nroot(lo, 3)[0]), min(F("1.75"),nroot(hi, 3)[1])
 
 
 def gap_iv(N, c, lbj, dc):
@@ -1263,7 +1275,8 @@ def gap_iv(N, c, lbj, dc):
     Aarg = (Acell + mul_i(c, (L_, L_))[0] * t3[0], Acell + mul_i(c, (L_, L_))[1] * t3[1])
     W = (nroot(9 * PL * Aarg[0] ** 2 / 2, 3)[0], nroot(9 * PH * Aarg[1] ** 2 / 2, 3)[1])
     d2 = mul_i(dc, dc)
-    pen = mul_i((3 * F("0.3491") * d2[0], 3 * F("0.3491") * d2[1]), mul_i(u_, u_))
+    costs = (F(".3491")*d2[0]+c[0]*J_/dc[1], F(".3491")*d2[1]+c[1]*J_/dc[0])
+    pen = mul_i(costs, mul_i(u_,u_))
     return sub_i(sub_i(W, mul_i(c, (b_, b_))), pen)
 
 
@@ -1278,11 +1291,13 @@ def sci(m_, e):
 
 
 ct = "cutoffs.tex"
-CUT = [("C_o", 8, 109844489, sci("-1.27", -11), sci("2.83", -11), 109843827, 1215893, [109843827, 109843962, 109844097, 109844233, 109844368], sci("7.6", -10), sci("-9.4", -9)),
-       ("5.30125", 8, 109856001, sci("-3.22", -11), sci("8.93", -12), 109855606, 1215980, [109855606, 109855741, 109855876], sci("1.3", -10), sci("-9.6", -9)),
-       ("5.31", 9, 2835870953, sci("-3.82", -13), sci("6.27", -13), 2835869789, 10638622, [2835869789, 2835870188, 2835870588], sci("3.1", -10), sci("-3.6", -10)),
-       ("5.32", 9, 74492271230484, sci("-2.78", -18), sci("3.46", -18), 74492271222634, 9418587487, [74492271222634], sci("2.1", -14), sci("-4.5", -14)),
-       ("5.321", 9, 9204571265793266, sci("-1.74", -20), sci("1.15", -21), 9204571265743019, 233701931610, [9204571265743019], sci("4.3", -16), sci("-1.1", -16))]
+CUT = [
+    ("C_o", 7, 51244089, F("-9.78e-11"), F("6.99e-11"), 51243552, 731371, [51243552, 51243657, 51243762, 51243867, 51243972, 51244077], F("1.61e-8"), F("-8.22e-8")),
+    ("5.30125", 7, 51246913, F("-5.67e-11"), F("1.11e-10"), 51246595, 731400, [51246595, 51246700, 51246805, 51246910], F("4.94e-8"), F("-4.88e-8")),
+    ("5.31", 8, 809109306, F("-3.13e-12"), F("1.56e-12"), 809108871, 4610689, [809108871, 809109134], F("4.69e-9"), F("-1.34e-9")),
+    ("5.32", 9, 454778427986, F("-2.23e-15"), F("5.34e-16"), 454778425937, 314614114, [454778425937], F("8.54e-12"), F("-2.55e-12")),
+    ("5.321", 9, 1617596422475, F("-4.91e-16"), F("1.22e-16"), 1617596418173, 733229692, [1617596418173, 1617596421481], F("1.35e-12"), F("-8.87e-14")),
+]
 for idx, (nm, j, N, gm, gp, first, K0, blocks, above, below) in enumerate(CUT):
     c = Co() if nm == "C_o" else (F(nm), F(nm))
     lbj = permanent(j)
@@ -1425,50 +1440,50 @@ def all_rows(lam):
 R66 = list(all_rows(F("0.164")))
 assert len(R66) == 66
 Bstar = F("1.62") - 3 * F("1.62") ** 2 / F("39.716")
-gt("transfer.tex:65", "min L > -0.401", min(x[0] for x in R66), "-0.401", "complete.py:11")
+gt("transfer.tex:65", "min L > -0.410", min(x[0] for x in R66), "-0.410", "complete.py:11")
 lt("transfer.tex:65", "max L < 2.33", max(x[0] for x in R66), "2.33", "complete.py:11")
 gt("transfer.tex:65", "min J > -2.081", min(x[2] for x in R66), "-2.081", "complete.py:11")
 lt("transfer.tex:65", "max J < 1.831", max(x[2] for x in R66), "1.831", "complete.py:11")
 lt("transfer.tex:65", "max B <= B*", max(x[1] for x in R66), Bstar, "complete.py:11", strict=False)
-cm, cp = F("5.261"), F("5.322")
+cm, cp = F("5.264"), F("5.325")
 g_ = F("0.3491")
 for L_, B_, J_, key in R66:
     if B_ == max(x[1] for x in R66):
         lt("transfer.tex:67", "0.912 C L/4 < 2.52", F("0.912") * cp * L_ / 4, "2.52", "complete.py:13")
         gt("transfer.tex:67", "min over d of 0.3491d^2+CJ/d > 2.88 (cubed)", 27 * g_ * (cm * J_) ** 2, 4 * F("2.88") ** 3, "complete.py:13")
     if key[:3] == (6, 0, 1) and key[3] == 1 and key[4]:
-        W_hi = icbrt(9 * PH * (F("5.535") + cm * L_ / 64) ** 2 / 2)[1]
+        W_hi = icbrt(9 * PH * (F("5.5395") + cm * L_ / 64) ** 2 / 2)[1]
         lt("transfer.tex:73", "gap at n=64 < -0.0015", W_hi - cm * B_ - (g_ * F("1.75") ** 2 + cm * J_ / F("1.75")) / 16, "-0.0015", "complete.py:16")
     if key[3] == 0:
         lt("cutoffs.tex:21", "u=0: B < 1.153", B_, "1.153", "complete.py:18")
     elif key[0] == 11:
         lt("cutoffs.tex:21", "j=11: B < 1.38", B_, "1.38", "complete.py:20")
         lt("cutoffs.tex:21", "j=11: J < 0.16", J_, "0.16", "complete.py:20")
-    else:
-        gt("cutoffs.tex:23", "0.3491(1.68)^2/5.322+J/1.75 > 0.18L", g_ * F("1.68") ** 2 / cp + J_ / F("1.75"), F("0.18") * L_, "complete.py:22")
-lt("transfer.tex:69", "0.90 < W' (cubed, largest argument)", F("0.90") ** 3, 4 * PL / (3 * (F("5.535") + cp * F("2.33") / 64)), "complete.py:6")
-gt("transfer.tex:69", "0.94 > W' (cubed, smallest argument)", F("0.94") ** 3, 4 * PH / (3 * (F("5.535") - cp * F("0.401") / 64)), "complete.py:7")
-gt("cutoffs.tex:25", "0.912 > W'(A) (cubed)", F("0.912") ** 3, 4 * PH / (3 * F("5.535")), "complete.py:8")
+lt("transfer.tex:69", "0.90 < W' (cubed, largest argument)", F("0.90") ** 3, 4 * PL / (3 * (F("5.5395") + cp * F("2.33") / 64)), "complete.py:6")
+gt("transfer.tex:69", "0.94 > W' (cubed, smallest argument)", F("0.94") ** 3, 4 * PH / (3 * (F("5.5395") - cp * F("0.410") / 64)), "complete.py:7")
+gt("cutoffs.tex:25", "0.912 > W'(A) (cubed)", F("0.912") ** 3, 4 * PH / (3 * F("5.5395")), "complete.py:8")
 lt("transfer.tex:70", "|n d_nG| bound < 0.6", F("0.94") * cp * F("2.33") / 64 + F(2, 3) * (g_ * F("1.75") ** 2 + cp * F("2.081") / F("1.68")) / 16, "0.6", "complete.py:9")
-for dd_, qq_, l_, t0, e_ in (("1.75", "2.8", "7", "0.25", "0.00104"), ("1.684", "2.10", "6.8", "0.1", "0.000146")):
+for dd_, qq_, l_, t0, e_ in (("1.75", "2.8", "7", "0.25", "0.00092"), ("1.684", "2.10", "6.8", "0.1", "0.000129"), ("1.684", "2.09", "3.8", "0.25", "0.0018")):
     dd_, qq_, l_, t0 = map(F, (dd_, qq_, l_, t0))
     worst = min(cm * (Bstar - B_) + (qq_ * Bstar - g_ * dd_ ** 2 - max(cm * J_, cp * J_) / dd_) * t0 ** 2
                 + (min(F("0.90") * cm * L_, F("0.94") * cp * L_) - l_ * Bstar) * t0 ** 3 for L_, B_, J_, key in R66)
     gt("transfer.tex:79", "closed lower estimate at t0 exceeds %s" % e_, worst, e_, "verify.py:120")
 # 'Other' column of the cutoff table
 oc = Co()
-for idx, (nm, j, dl_, tp, e_) in enumerate((("C_o", 8, "1.7414", "0.128", "0.0012"), ("5.30125", 8, "1.7414", "0.128", "0.0012"),
-                                              ("5.31", 9, "1.6827", "0.0892", "0.00023"), ("5.32", 9, "1.6838", "0.029", "0.0017"),
-                                              ("5.321", 9, "1.6839", "0.017", "0.0018"))):
+for idx, (nm, j, dl_, tp, e_) in enumerate([('C_o', 7, '1.7500', '0.1392', '.00020'), ('5.30125', 7, '1.7500', '0.1392', '.00020'), ('5.31', 8, '1.7424', '0.10239', '.00015'), ('5.32', 9, '1.6838', '0.0507', '.0014'), ('5.321', 9, '1.6839', '0.0441', '.0015')]):
     cl, ch = oc if nm == "C_o" else (F(nm), F(nm))
     dl_, tp = F(dl_), F(tp)
-    dh = dl_ + F("0.0001")
-    J_sel = [x for x in R66 if x[3] == (j, 0, 0, 1, int(j == 8))][0][2]
-    between("cutoffs.tex:%d" % (12 + idx), "c=%s: d_-^3 < cJ/0.6982 < (d_-+.0001)^3" % nm, dl_ ** 3, cl * J_sel / (2 * g_), dh ** 3, "complete.py:32")
+    dh = min(F("1.75"),dl_ + F("0.0001"))
+    J_sel = [x for x in R66 if x[3] == (j, 0, 0, 1, int(j != 9))][0][2]
+    if j == 7:
+        gt("cutoffs.tex:%d" % (12+idx), "unconstrained optimum exceeds 1.75",cl*J_sel/(2*g_),dh**3)
+    else: between("cutoffs.tex:%d" % (12 + idx), "c=%s: d_-^3 < cJ/0.6982 < (d_-+.0001)^3" % nm, dl_ ** 3, cl * J_sel / (2 * g_), dh ** 3, "complete.py:32")
     worst = None
     for L_, B_, J_, key in R66:
-        if key[3] and key[0] != 11 and key != (j, 0, 0, 1, int(j == 8)):
-            val = icbrt(9 * PL * (F("5.535") + cl * L_ * tp ** 3) ** 2 / 2)[0] - max(ch * B_, cl * B_) - (g_ * dh ** 2 + ch * J_ / dl_) * tp ** 2
+        if key[3] and key[0]!=11:
+            gt("cutoffs.tex:23","derivative test %s %s"%(nm,key),2*(g_*dl_**2/cp+J_/dh),3*F(".912")*tp*L_)
+        if key[3] and key[0] != 11 and key != (j, 0, 0, 1, int(j != 9)):
+            val = icbrt(9 * PL * (F("5.5395") + cl * L_ * tp ** 3) ** 2 / 2)[0] - max(ch * B_, cl * B_) - (g_ * dh ** 2 + ch * J_ / dl_) * tp ** 2
             worst = val if worst is None else min(worst, val)
     gt("cutoffs.tex:%d" % (12 + idx), "c=%s: other rows exceed %s" % (nm, e_), worst, e_, "complete.py:35")
 

@@ -12,7 +12,7 @@ We first bound the volume of $U$ by a sum of contributions of the individual sph
 Let $V_i$ be the volume of the part of ball $i$ in its own Voronoi cell
 among the doubled centers. Thus $\sum_i V_i=V$. Let $F_i$ be the set of unit directions of the exposed part of sphere $i$, and let $\sigma$ be the area measure on the unit sphere. Put $a_i=r^2\sigma(F_i)$. The exposed part is called a patch, and its vector area is $\mathbf a_i=r^2\int_{F_i}u\,d\sigma(u)$.
 
-We translate $U$ by a random vector of length at most $\ell$. Fix $\ell\ge2r$ and put $h=r/\ell$. The next quantity is the share of one patch in the mean volume lost. For a measurable set $F$ of directions define
+We translate $U$ by a random vector of length at most $\ell$. Fix $\ell\ge2r$ and put $h=r/\ell$. The next quantity bounds the contribution of one patch to the normalized mean volume loss. For a measurable set $F$ of directions define
 \begin{equation}\label{eq:patchterm}
  \mathcal L(F)=\frac{2}{3\pi\ell}\int_{\R^3}\left|\int_F r^2\,u\cdot k(y-ru)\,d\sigma(u)\right|dy,\qquad
  k(z)=\Bigl(\frac1{|z|^3}-\frac1{\ell^3}\Bigr)z
@@ -84,6 +84,12 @@ Let $r>0$ and $0<h=r/\ell\le1/144$. Let $F$ be a measurable set of directions wi
 \]
 In particular $\mathcal L(F)\to|\mathbf a|$ as $\ell\to\infty$.
 \end{lemma}
+The convergence also holds when $\mathbf a=0$. Indeed, write $k_\ell$ for the kernel in \eqref{eq:patchterm}. Since $k_\ell(\ell z)=\ell^{-2}k_1(z)$, the change of variables $y=\ell z$ reduces the inner integral, after scaling, to an average of translates $k_1(z-hu)$ against $r^2u\,d\sigma(u)$. The kernel $k_1$ is integrable. Continuity of translation in $L^1$ gives an error bounded by
+\[
+ \frac{2a}{3\pi}\sup_{|w|\le h}\|k_1(\,\cdot-w)-k_1\|_1\longrightarrow0
+\]
+when we replace these translates by $k_1$ in the normalized integral. The resulting value is $|\mathbf a|$.
+
 Among patches of area $a$ the vector area is longest for a round cap, where it equals $a-a^2/S_r$. For other shapes entries on one side of the patch cancel exits on the other. The assisted proof uses this at one exceptional kind of site.
 \begin{figure}[tbp]
 \centering

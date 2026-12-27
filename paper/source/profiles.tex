@@ -1,18 +1,19 @@
 \subsection{The two profiles}\label{sec:profiles}
-\phantomsection\label{def:first}A profile is a lower bound for $d_3(N)$ that varies with $N$. We now define the two profiles $F$ and $G$. Both limits have the form $W(v)/B$, where $v$ is the cell volume credited to each site and $B$ bounds the charge per missing contact. The terms in powers of $t$ are corrections for finite $N$. Put $W(v)=(9\pi v^2/2)^{1/3}$ and $t=N^{-1/9}$. In the analytical bound, $A=5.535$ is the cell volume used for sites with twelve contacts. The number $1.62$ bounds the exposed area per missing contact at a site with nine contacts and no extras that receives no payment (Section~\ref{hand:exposure}). The number $S=39.716$ is slightly larger than $4\pi r^2$ for $r=16/9$. With this $A$ and $S$ put
+\phantomsection\label{def:first}A profile is a lower bound for $d_3(N)$ that varies with $N$. We now define the two profiles $F$ and $G$. Both limits have the form $W(v)/B$, where $v$ is the cell volume credited to each site and $B$ bounds the charge per missing contact. The terms in powers of $t$ are corrections for finite $N$. Put $W(v)=(9\pi v^2/2)^{1/3}$ and $t=N^{-1/9}$. In the analytical bound, $A=5.5395$ is the cell volume used for sites with twelve contacts. The number $1.62$ bounds the exposed area per missing contact at a site with nine contacts and no extras that receives no payment (Section~\ref{hand:exposure}). The number $S=39.716$ is slightly larger than $4\pi r^2$ for $r=16/9$. With this $A$ and $S$ put
 \[
- B_*=1.62-3(1.62)^2/S,\qquad C=W(A)/B_*=5.321558240208\ldots .
+ B_*=1.62-3(1.62)^2/S,\qquad C=W(A)/B_*=5.324442162930\ldots .
 \]
-Then $F(N)$ is the largest value that applies at $N$, taken from Table~\ref{tab:base} and from five further constants listed in Supplement~\ref{hand:cutoffs}. The five constants improve the table slightly at some orders beyond $10^8$.
+Then $F(N)$ is the largest value that applies at $N$, taken from Table~\ref{tab:base} and from five further constants listed in Supplement~\ref{hand:cutoffs}. The five constants improve the table slightly at some orders above $5\cdot10^7$.
 
 \begin{table}[htbp]\caption{The analytical profile $F$. Use the largest applicable value.}\label{tab:base}\centering
 \footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}rl@{\qquad}rl@{}}
 \toprule
 Orders & Coefficient & Orders & Coefficient\\\midrule
-$2$--$63$ & $5.322$ & $1573$ onward & $5.261$\\
+$2$--$63$ & $5.322$ & $1573$ onward & $5.264$\\
 $64$--$1044$ & $5.32156$ & $64^3$ onward & $C-2.8t^2+7t^3$\\
 $1045$--$1572$ & $5.30125$ & $1000^3$ onward & $C-2.10t^2+6.8t^3$\\
+ & & $64^3$ onward & $C-2.09t^2+3.8t^3$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -27,14 +28,14 @@ For $N<11^9=2\,357\,947\,691$ let $G(N)$ be the step in Table~\ref{tab:steps}. T
 \small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}\toprule
 First $N$&$G$&First $N$&$G$&First $N$&$G$&First $N$&$G$\\\midrule
-2&6.240&111&6.214&1000&6.153&64\,000&6.153\\
-45&6.230&122&6.209&1728&6.144&166\,375&6.163\\
-57&6.225&133&6.207&2744&6.139&1\,000\,000&6.167\\
-64&6.223&141&6.201&4096&6.137&3\,375\,000&6.172\\
-69&6.220&167&6.195&5832&6.136&15\,625\,000&6.179\\
-75&6.224&216&6.185&13\,824&6.138&64\,000\,000&6.186\\
-98&6.222&343&6.180&21\,952&6.141&274\,625\,000&6.192\\
-104&6.219&512&6.165&32\,768&6.145&1\,000\,000\,000&6.196\\
+2&6.240&111&6.214&1000&6.153&166\,375&6.163\\
+45&6.230&122&6.209&1728&6.144&1\,000\,000&6.167\\
+57&6.225&133&6.207&2744&6.139&3\,375\,000&6.172\\
+64&6.223&141&6.201&4096&6.137&15\,625\,000&6.179\\
+69&6.220&167&6.195&13\,824&6.138&64\,000\,000&6.186\\
+75&6.224&216&6.185&21\,952&6.141&274\,625\,000&6.192\\
+98&6.222&343&6.180&32\,768&6.145&1\,000\,000\,000&6.196\\
+104&6.219&512&6.165&64\,000&6.153&&\\
 \bottomrule\end{tabular}\end{table}
 \begin{figure}[htbp]
 \centering

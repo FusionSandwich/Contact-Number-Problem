@@ -1,5 +1,5 @@
-name = "PaperBv54"
-defaultTargets = ["PaperBv54"]
+name = "PaperBv55"
+defaultTargets = ["PaperBv55"]
 
 [[require]]
 name = "mathlib"
@@ -7,4 +7,4 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "PaperBv54"
+name = "PaperBv55"

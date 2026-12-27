@@ -562,9 +562,11 @@ panels=[
     (12000, 14000, 6144, 1174, 975, 106850),
     (14000, 16000, 6139, 1277, 987, 106850),
     (16000, 18000, 6137, 1375, 992, 106850),
-    (18000, 20000, 6136, 1457, 996, 106850),
-    (20000, 22000, 6136, 1534, 1000, 106373),
-    (22000, 24000, 6136, 1607, 1003, 106850),
+    (18000, 19000, 6137, 1435, 998, 106850),
+    (19000, 20000, 6137, 1476, 1000, 106850),
+    (20000, 21000, 6137, 1515, 1001, 106850),
+    (21000, 22000, 6137, 1552, 1003, 106850),
+    (22000, 24000, 6137, 1607, 1003, 106850),
     (24000, 28000, 6138, 1710, 1002, 106850),
     (28000, 32000, 6141, 1865, 1004, 106850),
     (32000, 40000, 6145, 2039, 1004, 106850),
@@ -596,15 +598,15 @@ def finite(values):
     print('left right minN maxN target margin j k i penalty')
     last,c0=panels[0][0],panels[0][2]
     for l,u,c,e,s,b in panels:
-        require(l==last and u>l and c>=6136 and (l>=24000 or c<=c0 or l==4200),'joins')
+        require(l==last and u>l and c>=6137 and (l>=24000 or c<=c0 or l==4200),'joins')
         best=corner_test(rows if l>=24000 else six if l>=4200 else core,l,u,c,e,s,b)
         print(l,u,up(l**3,10**9),up(u**3,10**9)-1,c,*best)
         require(best[0]>0,'finite panel')
         last,c0=u,c
     require(last**3>10**9*11**9,'the large-order estimate starts inside the last panel')
-    worst=next(z for z in panels if z[0]==20000)
-    trial=corner_test(six,*worst[:2],6137,*worst[3:])
-    print('Same panel, trial 6137',*trial)
+    worst=next(z for z in panels if z[0]==19000)
+    trial=corner_test(six,*worst[:2],6138,*worst[3:])
+    print('Panel [19,20], trial 6138',*trial)
     require(trial[0]<0,'trial fails')
     print('FINITE RANGE PASSES')
 

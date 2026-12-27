@@ -90,14 +90,34 @@ v=ac(h/s)
 test(2*v,ac(1-1/(2*s*s)));test('.521',cs(R+v))
 test(mixed(R,v,ac(h/2)),'.010264');test('.51171',cap(v))
 test(q('.53')*(1-h/s),1-cs(ac(s/2)-R));test(root((s*s-h*h)/(4-h*h)),'.293')
+# Angular exclusion for five intersecting caps, then two area prices.
+x0,x1,cut=map(q,('.5217','.55','.8'))
+p8=s-cut*(s-h)
+test(x0,cs(R+v));test(s/2,'.613')
+test(T+q('1.23'),6*A(x0,x0,b))
+test(T+q('.00829'),2*A(x0,x1,b)+3*A(x0,x0,b))
+test('.5583',cs(R+ac(p8/s)))
+test('.47481',cap(v)-5*mixed(R,v,ac(x1))/cut)
+test('.470656',cap(v)-4*mixed(R,v,ac(h/2)))
+test('.50121',cap(v)-4*mixed(R,ac(p8/s),ac(p8/2))/cut)
 def K(y):
-    v=(s-h)*y/q('.460')
+    v=(s-h)*y
     return pi*v*v*(3*s-v)/3
 for j in range(13,25):
     f=2*T-12*q('1.1529859')+q('.0842468')*j+q('.007633')*((30 if j<24 else 28)-j)
     if j==13:test(f,0);continue
-    test(0,f,'.920')
-    test('5.535',q('5.505802')+q('.0035653')*j-K(lo(f,q('.46')))-K(pos(f-q('.46'))))
+    u=f/q('.47065')
+    test(0,u,2)
+    if j<=19:
+        test(u,1);loss=K(u)
+    else:
+        test(1,u)
+        loss=K(box(1))+K((f-q('.47065'))/q('.501'))
+        if j<24:test(u,2*cut)
+        else:
+            test(2*cut,u)
+            loss=hi(loss,K(u-cut)+K(cut))
+    test('5.53979' if j<24 else '5.5395009',q('5.505802')+q('.0035653')*j-loss)
 print('Through clean and unclean volume tests',n)
 r=q('16/9');alpha=ac(z);sa=sn(alpha);c=z
 def D(u):return 2*at(c*tan(u/2))-c*u
