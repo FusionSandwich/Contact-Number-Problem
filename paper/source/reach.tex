@@ -33,5 +33,22 @@ The proposition helps to separate two sources of slack in our bounds.
 
 \emph{Local slack.} The assisted proof has $v=4\sqrt2$ and $B=1.23$. The first value is best possible, and the second would be best possible at $2/\sqrt3=1.1547\ldots$. The analytical proof has $v=5.535$ and $B=B_*=1.4217\ldots$. In the assisted proof the constant $1.23$ is needed for two kinds of sites, those with nine contacts and no extra and those with seven contacts and two extras (Proposition~\ref{ca:aggregate}). Sharper bounds for the exposed areas or the payments at these sites, or for the vector areas of their patches, could improve the limits in Theorems~\ref{claim:C}(ii) and~\ref{claim:D}. Other cases are almost as large and would have to be improved as well. The ceiling is the most that can be reached in this way.
 
+The facet sites of Proposition~\ref{prop:reach} show how much room there is. Their value of $(a-a^2/(4\pi r^2))/3$ is $1.1565$ at $r=1.588$, against $B=1.23$, and $1.1559$ at $r=16/9$, against $B_*=1.4217$. Table~\ref{tab:worth} shows what some of the refinements contribute. It may help a reader who wants to simplify or improve one of the proofs.
+\begin{table}[htbp]\caption{What single refinements are worth. The last column is roughly the constant for all $N$ that the same comparison gives when only this refinement is left out and the free parameters are chosen again. These values were computed in floating point. They are not proved and not used.}\label{tab:worth}\centering
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llr@{}}\toprule
+Refinement left out & Place & Constant\\\midrule
+\multicolumn{3}{@{}l}{\emph{Analytical proof, $5.261$}}\\
+Better bounds for the chord integral (cubic term and lags) & Supplement~\ref{ana:chords} & $5.16$\\
+Winding argument at six contacts & Supplement~\ref{hand:winding} & $5.245$\\
+Larger cells at clean sites & Proposition~\ref{ana:clean} & $5.246$\\
+Separate treatment of extras at distance at most $1.052$ & Proposition~\ref{hand:exposed} & $5.248$\\[2pt]
+\multicolumn{3}{@{}l}{\emph{Assisted proof, $6.136$}}\\
+Directional estimate for fans & Supplement~\ref{link:direction} & $6.05$\\
+Directional estimate for the two-square opening & Supplement~\ref{ca:opening} & $6.09$\\
+Wider start at six and seven contacts & Supplement~\ref{ca:rows} & $6.11$\\
+Splitting extras into near and far & Supplement~\ref{ca:rows} & $6.135$\\
+\bottomrule\end{tabular}\end{table}
+
 \emph{Global slack.} At the orders $N=|X_k|$ the clusters $X_k$ give $d_3(N)\le D(X_k)/N^{2/3}\to\sqrt[3]{486}$. This exceeds the ceiling by the factor $1.18\ldots$, the ratio of the surface areas of a regular octahedron and a ball of equal volume. For these clusters all the slack thus comes from comparing the union with a ball. The surface of a dense cluster has preferred directions, and a bound beyond $6.648\ldots$ by this approach would have to take this into account.
 

@@ -42,7 +42,7 @@ The case $\Pi_i=\emptyset$ is treated in Section~\ref{sec:current}. A special si
 \begin{equation}\label{eq:rows}
  |\mathbf a_i|+\lambda z_i\le\beta m_i-\kappa\nu .
 \end{equation}
-\emph{Net tables.} Let the site have $j$ contacts and $k$ extras. The largest value of $a-a^2/S+\lambda z$ over all bins of the list $Z_{j,k^\ast}$ bounds the left side of \eqref{eq:rows}. It is at most the right side for all but $35$ triples $(c,j,k)$, which are listed in Table~\ref{tab:rows} and have $k\le2$. In the program $\kappa$ is replaced by the larger number $0.0495$, and right sides are rounded down.
+\emph{Net tables.} Let the site have $j$ contacts and $k$ extras. The largest value of $a-a^2/S+\lambda z$ over all bins of the list $Z_{j,k^\ast}$ bounds the left side of \eqref{eq:rows}. It is at most the right side for all but $49$ triples $(c,j,k)$, which are listed in Table~\ref{tab:rows} and have $k\le3$. In the program $\kappa$ is replaced by the larger number $0.06082$, and right sides are rounded down.
 
 \emph{Search.} For the listed triples we use that $n_c$ of the contacts are known. Let $c_1,\ldots,c_{j}$ be the contact directions, with the first $n_c$ fixed, and let the extras be $d_1u_1,\ldots,d_ku_k$ with $1\le d_l\le1.26$. Let $y$ be the area of the directions that lie outside the caps of radius $\arccos(1/r)$ about the $c_s$ and $\arccos(d_l/r)$ about the $u_l$, and put $y'=\min(y,2\pi)$. If $g_l$ contacts touch the $l$th extra and $b_l$ is the fee at distance $d_l$, then
 \begin{equation}\label{eq:searchbound}
@@ -58,18 +58,23 @@ The free area is computed from its boundary. If $o$ is a unit vector and $o\cdot
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lr@{\qquad}lr@{\qquad}lr@{}}\toprule
 $(c,j,k)$&bound&$(c,j,k)$&bound&$(c,j,k)$&bound\\\midrule
-$(0,7,2)$&6.10049&$(1,9,1)$&3.60426&$(3,9,1)$&3.63284\\
-$(0,8,1)$&4.87049&$(2,8,0)$&4.77999&$(4,9,0)$&3.56875\\
-$(0,8,2)$&4.87049&$(2,8,1)$&4.77999&$(4,9,1)$&3.56875\\
-$(0,9,0)$&3.64049&$(2,8,2)$&4.77999&$(4,10,0)$&2.33875\\
-$(0,10,0)$&2.36100&$(2,9,0)$&3.54999&$(5,9,0)$&3.59099\\
-$(1,7,0)$&6.06426&$(2,9,1)$&3.54999&$(5,9,1)$&3.59099\\
-$(1,7,1)$&6.06426&$(2,10,0)$&2.31999&$(5,10,0)$&2.36099\\
-$(1,7,2)$&6.06426&$(2,10,1)$&2.31999&$(6,10,0)$&2.31149\\
-$(1,8,0)$&4.83426&$(3,8,0)$&4.86284&$(6,10,1)$&2.31149\\
-$(1,8,1)$&4.83426&$(3,8,1)$&4.86284&$(6,11,0)$&1.08149\\
-$(1,8,2)$&4.83426&$(3,8,2)$&4.86284&$(9,11,0)$&1.08149\\
-$(1,9,0)$&3.60426&$(3,9,0)$&3.63284&&\\
+$(0,7,0)$&6.08917&$(1,9,1)$&3.58465&$(3,9,1)$&3.61977\\
+$(0,7,1)$&6.08917&$(1,10,0)$&2.35465&$(4,9,0)$&3.54102\\
+$(0,7,2)$&6.08917&$(2,8,0)$&4.74797&$(4,9,1)$&3.54102\\
+$(0,8,0)$&4.85917&$(2,8,1)$&4.74797&$(4,10,0)$&2.31102\\
+$(0,8,1)$&4.85917&$(2,8,2)$&4.74797&$(4,10,1)$&2.31102\\
+$(0,8,2)$&4.85917&$(2,8,3)$&4.74797&$(4,11,0)$&1.08102\\
+$(0,9,0)$&3.62917&$(2,9,0)$&3.51797&$(5,9,0)$&3.56835\\
+$(0,9,1)$&3.62917&$(2,9,1)$&3.51797&$(5,9,1)$&3.56835\\
+$(0,10,0)$&2.33836&$(2,9,2)$&3.51797&$(5,10,0)$&2.33835\\
+$(1,7,0)$&6.04465&$(2,10,0)$&2.28797&$(6,10,0)$&2.27753\\
+$(1,7,1)$&6.04465&$(2,10,1)$&2.28797&$(6,10,1)$&2.27753\\
+$(1,7,2)$&6.04465&$(2,11,0)$&1.05797&$(6,11,0)$&1.04753\\
+$(1,7,3)$&6.04465&$(2,11,1)$&1.05797&$(6,11,1)$&1.04753\\
+$(1,8,0)$&4.81465&$(3,8,0)$&4.84977&$(9,11,0)$&1.04753\\
+$(1,8,1)$&4.81465&$(3,8,1)$&4.84977&$(9,11,1)$&1.04753\\
+$(1,8,2)$&4.81465&$(3,8,2)$&4.84977&&\\
+$(1,9,0)$&3.58465&$(3,9,0)$&3.61977&&\\
 \bottomrule\end{tabular}
 \end{table}
 For two disjoint patterns only $(j,k)=(10,0)$ is not settled by the net tables. The row $(0,10,0)$ has the smaller bound that this case requires, and it covers every site that contains a pattern.

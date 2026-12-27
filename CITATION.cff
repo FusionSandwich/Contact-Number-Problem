@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
 type: software
 title: "Contact deficits in finite sphere packings in three dimensions: paper, programs and Lean files"
-version: "5.3"
+version: "5.4"
 date-released: "2026-12-26"
 authors:
   - family-names: Smandych
@@ -19,5 +19,5 @@ preferred-citation:
       affiliation: "Polytechnique Montréal"
   year: 2026
   month: 12
-  notes: "Preprint, version 5.3"
+  notes: "Preprint, version 5.4"
   url: "https://github.com/FusionSandwich/Contact-Number-Problem"

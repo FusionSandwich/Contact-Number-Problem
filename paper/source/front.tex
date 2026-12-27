@@ -28,7 +28,7 @@
 \title[Contact deficits in finite sphere packings]{Contact deficits in finite sphere packings\hb in three dimensions}
 \author*[1]{\fnm{Joshua} \sur{Smandych}}\email{joshua.smandych@etud.polymtl.ca}
 \affil*[1]{\orgname{Polytechnique Montr\'eal}, \orgaddress{\city{Montr\'eal}, \state{Qu\'ebec}, \country{Canada}}}
-\abstract{Consider a finite set of $N$ points in three dimensions whose mutual distances are at least one. Let $E$ count the unordered pairs at distance exactly one. How far must $E$ fall short of $6N$? We prove that the normalized deficit $(6N-E)/N^{2/3}$ is strictly greater than $5.261$ for every $N\ge2$ by an analytical argument. A separate computer-assisted argument gives a strict bound of $6.136$ at every such order. Both apply to disconnected configurations and require neither a lattice nor a general position assumption. Each argument also yields an explicit lower bound that varies with $N$. For the limit inferior of the minimum normalized deficit the analytical argument gives $5.321\ldots$ and the computer-assisted one $6.241\ldots$. A flow along the contacts in the interior of the packing raises the latter to $6.349\ldots$. The common step bounds the volume lost under a random translation of the enlarged balls by a sum of terms, one for the exposed part of each sphere. The term for a patch of exposed surface is smaller than its area. The saving is governed by the chords that join points of the patch. For large displacements the term is close to the length of the vector area of the patch. The analytical proof uses spherical geometry and elementary inequalities. The second proof combines local packing theorems with interval arithmetic.}
+\abstract{Consider a finite set of $N$ points in three dimensions whose mutual distances are at least one. Let $E$ count the unordered pairs at distance exactly one. How far must $E$ fall short of $6N$? We prove that the normalized deficit $(6N-E)/N^{2/3}$ is strictly greater than $5.261$ for every $N\ge2$ by an analytical argument. A separate computer-assisted argument gives a strict bound of $6.136$ at every such order. Both apply to disconnected configurations and require neither a lattice nor a general position assumption. Each argument also yields an explicit lower bound that varies with $N$. For the limit inferior of the minimum normalized deficit the analytical argument gives $5.321\ldots$ and the computer-assisted one $6.241\ldots$. A flow along the contacts in the interior of the packing raises the latter to $6.374\ldots$. The common step bounds the volume lost under a random translation of the enlarged balls by a sum of terms, one for the exposed part of each sphere. The term for a patch of exposed surface is smaller than its area. The saving is governed by the chords that join points of the patch. For large displacements the term is close to the length of the vector area of the patch. The analytical proof uses spherical geometry and elementary inequalities. The second proof combines local packing theorems with interval arithmetic.}
 \keywords{sphere packing, contact number, spherical geometry, isoperimetric inequality, interval arithmetic}
 \pacs[MSC Classification]{52C17, 52C45, 05C10}
 \maketitle
@@ -96,9 +96,9 @@ Let $N\ge2$ be an integer.
 \end{enumerate}
 \end{theorem}
 \begin{theorem}[Computer-assisted]\label{claim:D}
-With $\varepsilon=0.035$,
+With $\varepsilon=0.043$,
 \[
- \kappa_3\ge\frac{(144\pi)^{1/3}}{1.23}\bigl((1+\varepsilon/4)^2(1+\varepsilon)\bigr)^{1/3}=6.349918607\ldots .
+ \kappa_3\ge\frac{(144\pi)^{1/3}}{1.23}\bigl((1+\varepsilon/4)^2(1+\varepsilon)\bigr)^{1/3}=6.374649043\ldots .
 \]
 \end{theorem}
 \begin{figure}[!hb]
@@ -131,7 +131,7 @@ Theorem~\ref{claim:A} is proved in Section~\ref{sec:hand} and Theorems~\ref{clai
 Theorem & Main steps & Outside results & Computer\\\midrule
 \ref{claim:A} & Pole estimate (Lemma~\ref{lem:pole}), exposure (Proposition~\ref{hand:exposed}), averaging (Section~\ref{hand:transfer}) & none & only for arithmetic that can be checked by hand\\[2pt]
 \ref{claim:C} & Net tables (Proposition~\ref{link:tables}), special and ordinary sites (Lemma~\ref{lem:special}, Proposition~\ref{ca:aggregate}), panels (Proposition~\ref{ca:panel}) & annulus inequality, shell classification, cell volume (Section~\ref{ca:imports}) & interval arithmetic, about one minute\\[2pt]
-\ref{claim:D} & all local results for Theorem~\ref{claim:C} except the panels, full and deficient sites with a flow (Lemmas~\ref{lem:ring} and~\ref{lem:local-current}) & the same, and optimal transport & the same, and a search of one to two hours\\
+\ref{claim:D} & all local results for Theorem~\ref{claim:C} except the panels, full and deficient sites with a flow (Lemmas~\ref{lem:ring} and~\ref{lem:local-current}) & the same, and optimal transport & the same, and a search of about two hours\\
 \bottomrule\end{tabular}\end{table}
 
 Some of the tools may be useful elsewhere. Proposition~\ref{audit:loss} bounds the volume of any finite union of equal balls by contributions of the single spheres. Lemma~\ref{lem:motion} controls the free region when finitely many spherical caps grow. Lemma~\ref{lem:closedpolygon} is an isoperimetric inequality for closed spherical polygons that may cross themselves. Lemma~\ref{lem:pole} says that twelve contacts leave no direction far from all of them. None of these statements refers to the rest of the proof.

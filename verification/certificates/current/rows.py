@@ -1,5 +1,5 @@
 """Which triples (class, contacts, extras) the net tables of compare.py leave open for the flow, and the input of search.cpp.
-Condition: |a| + lam*z + kappa*nu <= beta*(12-j), with kappa rounded up to .0495. python -B rows.py [--write]"""
+Condition: |a| + lam*z + kappa*nu <= beta*(12-j), with kappa rounded up to .06082. python -B rows.py [--write]"""
 import json,sys,io,contextlib
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -12,8 +12,8 @@ row=list(nets[8,0])                                 # the ordinary list for eigh
 for i in range(1901,ceilings[8][0]+1): row[i]=min(row[i],-min(need_plain[8,i],fees[5]*step))
 require(all(x>=y for x,y in zip(row,row[1:])),'ordinary eight')
 nets[8,0]=row
-KAPPA=4950                                          # units 1e-5
-require(2*35**2*10**4<=KAPPA**2,'sqrt(2)*.035 <= .0495')
+KAPPA=6082                                          # units 1e-5
+require(2*43**2*10**4<=KAPPA**2,'sqrt(2)*.043 <= .06082')
 stars=json.loads((here/'unions.json').read_text())['stars']
 nu2=[18,54,144,24,108,72,162,0,24,162]              # 18 nu^2, checked in unions.py
 def slack(j,k):
