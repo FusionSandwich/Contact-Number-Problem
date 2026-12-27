@@ -1,44 +1,81 @@
 # Contact numbers of finite sphere packings
 
-Supplementary material for *Contact deficits in finite sphere packings in three dimensions* by Joshua Smandych.
+How many pairs of balls can touch in a packing of $N$ equal balls in three dimensions?
 
-Let $X$ consist of $N$ points in Euclidean three-space with pairwise distances at least one. Let $E$ count unordered pairs at distance one. For every $N\ge 1$, the finite bound is
+This repository holds the paper *Contact deficits in finite sphere packings in three dimensions* by Joshua Smandych (Polytechnique Montréal), version 5.3 of 26 December 2026, together with every program and Lean file that belongs to it. The paper is a preprint and has not been peer reviewed yet.
 
-$$
-6N-E > c_B N^{2/3},\qquad c_B=\frac{(1152\pi)^{1/3}}{2(37807/20000)}=4.060958642955\ldots .
-$$
+## Results
 
-The [analytical proofs](proofs/analytical.tex) give the finite argument and a separate normal-flux bound. The [review report](docs/paper-b/REVIEW_REPORT.md) maps the results to formal declarations, exact computations and external theorems.
+Let $E$ be the number of touching pairs. Each ball touches at most twelve others, so $E\le 6N$. The paper bounds the deficit $6N-E$ from below by a multiple of $N^{2/3}$, for **every** packing. No lattice structure is assumed.
+
+| Bound on $(6N-E)/N^{2/3}$ | For every $N\ge 2$ | As $N\to\infty$ |
+|---|---|---|
+| Proof by hand (Theorem 1.1) | more than **5.261** | at least **5.32155…** |
+| Computer-assisted (Theorems 1.2 and 1.3) | more than **6.136** | at least **6.34991…** |
+
+For comparison, the published bound for arbitrary packings was 0.926 ([Bezdek and Reid, 2013](https://doi.org/10.1007/s00022-013-0156-4)). The best clusters known reach $6\sqrt[3]{2}=7.5595\ldots$, by a construction of [Strachan](https://arxiv.org/abs/2609.31331).
+
+## Read the paper
+
+| File | Contents |
+|---|---|
+| [Article](paper/article.pdf) | 41 pages. Results, ideas and main proofs |
+| [Supplement](paper/supplement.pdf) | 78 pages. Longer calculations, part of the proof |
+| [Both together](paper/article-and-supplement.pdf) | 118 pages, with working links between the parts |
+
+New to the subject? Start with Section 1.1 of the article, which explains the method without formulas. Table 1 shows what each theorem rests on. To see how the computer-assisted part works, read Supplement D.1, which follows one ball through the calculation with numbers.
+
+## Check the computations
+
+You need Python 3.12 or later. The main check takes about a minute.
+
+```sh
+cd verification
+python3 -B checkfiles.py            # all files are intact
+python3 -B certificates/run.py      # Theorem 1.2, and the arithmetic of Theorem 1.1
+```
+
+Theorem 1.3 also needs a C++17 compiler.
+
+```sh
+cd verification/certificates/current
+python3 -IB unions.py
+python3 -IB verify_alternating.py
+python3 -B rows.py
+python3 -B check_receipts.py        # the recorded search is complete
+python3 -B run_search.py OUT.txt    # optional: repeats the search, one to two hours on two cores
+```
+
+[verification/README.md](verification/README.md) says which program checks which statement. The table in Supplement F lists the exact routines.
 
 ## Lean
 
-The [strict and weak endpoints](lean/PaperBUniform/UniformFromNine.lean) are
-`Erdos1084.PaperBUniform.uniform_coefficient` and `uniform_coefficient_weak`.
-The weak form allows the empty packing. The [coefficient bounds](lean/PaperBSplitWheel/Coefficient.lean) enclose the exact real constant.
-
-Use Lean 4.36.0 and the revisions pinned in [the Lake manifest](lean/lake-manifest.json). From the repository root run
-
 ```sh
-cd lean
+cd verification/lean
 lake exe cache get
 lake build
-lake env lean EndpointAudit.lean
 ```
 
-The finite theorem takes six [explicit hypotheses](docs/paper-b/audit-20261211/hypotheses.md). These are Hales's weighted annulus bound, the local FCC/HCP shell classification, compact Brunn–Minkowski, the Hales–McLaughlin truncation bound and two spherical isoperimetric inequalities. The full local classification argument is computer-assisted and cited to a preprint. The normal-flux result with asymptotic coefficient $4.335894167360996\ldots$ is outside the Lean formalization.
+The [Lean file](verification/lean/PaperBv53.lean) has no `sorry` and no added axioms. It proves the constants, the limits, the first orders and the step from the local bounds to the theorems. **It is not a formal proof of the theorems.** The geometric bounds are hypotheses in it. The [Lean README](verification/lean/README.md) lists what is proved and what is assumed.
 
-## Exact certificates
+## What the proofs depend on
 
-Use unoptimized Python 3.11 or later with the standard library. Start at the repository root with a fresh checkout that preserves LF bytes. On Windows, set `core.autocrlf=false` when cloning to preserve the hashed files. Some checks regenerate diagnostic JSON files in the working copy.
+* Theorem 1.1 uses only classical inequalities.
+* Theorems 1.2 and 1.3 use the annulus inequality from the proof of the Kepler conjecture, Hales' classification of twelve-neighbor shells and the cell-volume bound of Hales and McLaughlin. The full proof of the classification is [a preprint](https://arxiv.org/abs/1209.6043). Without it the method still gives a limit of 6.162.
+* The method cannot go beyond 6.648 (Section 5 of the article).
 
-```sh
-python3 -B certificates/replay.py
-```
+## Repository
 
-Compare the output with [the reference receipt](certificates/receipts/exact-replay.txt), allowing CRLF differences. Source hashes are checked before and after the baseline run. The [numerical index](docs/paper-b/audit-20261211/numbers.md) relates printed prices, inherited bounds and individual checks to their sources. The [supplementary transcript](docs/paper-b/audit-20261211/nested.txt) exposes the results that the baseline driver summarizes.
+| Folder | Contents |
+|---|---|
+| [paper](paper) | PDFs, LaTeX source and figure scripts |
+| [verification](verification) | Programs, tables, expected output and the Lean file for the present results |
+| [earlier](earlier/README.md) | Two older versions: the bound 4.0609… with its larger Lean library, and version 4.3 of this paper |
 
-## Reading the proof
+## Citing
 
-* Sections 2–5 give the scale, protected cells, area allocation and finite-cardinality argument.
-* Appendices A–I give the geometric estimates and baseline prices. Appendix J derives the final price vector. A local allowance can replace a weaker one, with every disk counted at most once.
-* Appendix K treats the normal-flux estimate. The [independent check](docs/paper-b/audit-20261211/check_flux.txt) includes every threshold with both sets of prices.
+Please cite the paper as given in [CITATION.cff](CITATION.cff). Corrections and questions are welcome as GitHub issues.
+
+## Licence
+
+Programs, Lean files and data are under the [MIT licence with one added condition](LICENSE): they may not be used to train machine learning models. The text and figures of the paper are not covered. See [paper/README.md](paper/README.md).

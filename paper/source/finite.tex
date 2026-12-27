@@ -1,0 +1,36 @@
+\subsection{The finite range}
+\label{ca:finite}
+It remains to treat $N<11^9$ in the assisted proof. The large-order argument loses too much there, because $h=r/\ell$ is no longer small. We divide the range of $n=N^{1/3}$ into $37$ intervals, called \emph{panels}. Each panel has its own displacement radius $\ell$, multiplier $\lambda$, reference volume $A_*$ and coefficient $c_0$ (Tables~\ref{tab:panelsA} and~\ref{tab:panelsB}). The aim on a panel is to prove $D>c_0N^{2/3}$. For every local case we check that, at $D=c_0N^{2/3}$, the volume side of \eqref{audit:translation} would exceed the error term plus the charge. Averaging over the sites then gives a contradiction if the claim fails. We use a more careful lower bound for the chord integral and more careful volume bounds than for large orders. All panels use one set of local cases.
+
+\subsubsection{Starting orders}\label{ca:joins}
+Supplement~\ref{ca:prefix} proves $16688E\le N(1000N+42700)$ by summing a positive definite function of the distance over all pairs of sites. At seven and eight sites we need $E\le19$ and $E\le21$. Strachan proved much more, namely that the largest values are $15$ and $18$~\cite[Theorem~1]{Strachan}. To keep the proof self-contained we also give direct arguments. At seven sites a contact graph with at most one missing edge would contain five points at mutual distance one. At eight, the two ends of each contact have many common neighbors when $E$ is large (Supplement~\ref{ca:prefix}). The deficits at orders 2 through 18 are therefore at least
+\[(11,15,18,20,21,23,27,27,29,31,33,35,37,39,40,42,43),\]
+and cubing shows that each exceeds $6.240N^{2/3}$.
+
+\subsubsection{What a panel tests}\label{ca:branches}
+A \emph{row} is a local case together with an upper bound for the charge and a lower bound for the cell volume that hold in the same case. The rows refine the net tables in three ways.
+
+\emph{Volume.} Suppose that two contact neighbors of a full site are at a distance in $(1,1.26)$ from each other. Then its cell may be small, and we choose one such pair to pay for it. A site with many extras can be chosen often. But the full site is a common contact of both ends of the pair, and a common contact that takes part in a payment is not full. So a large net $z$ limits the number of choices. This couples the volume loss to $z$. Also, many unit edges in the link mean large overlaps of the removed caps, which improves the volume bound.
+
+\emph{Exposure and perimeter.} The more a site pays or exposes, the smaller is the largest perimeter that the free region can have at the end of the growth. By \eqref{common:cross} a small perimeter forces many short chords, which lowers the charge. For a given case we substitute the largest possible $z$ into the perimeter bound and into the charge at the same time.
+
+\emph{Direction.} The openings of a fan and of the two-square link lie on one side of the site. Let $\nu$ be the mean of the unit directions in the patch, and $\delta$ the chord between two independent uniform points of it. Then we have a lower bound for $|\nu|$, and the mean chord satisfies $\mathbb E\delta\le\frac43-\frac45|\nu|^2$.
+
+Whenever a case is split, both parts are kept, so the rows cover every deficient site. Supplements~\ref{ca:rows} and~\ref{ca:moments} give the rows and prove the estimates.
+
+\begin{proposition}[Panel comparison]\label{ca:panel}
+On each panel of Tables~\ref{tab:panelsA} and~\ref{tab:panelsB}, with the value $c_0$ listed there, $D>c_0N^{2/3}$ for every integer $N$ with $n=N^{1/3}$ in the panel.
+\end{proposition}
+\begin{proof}
+Let $N$ be the smallest order at which the claim fails, and put $c=D/N^{2/3}\le c_0$. From order $19$ through $74$ the values $c_0$ do not increase, and the required deficit grows by at most $2(6.240)/(3\sqrt[3]{18})<2$ from one order to the next. Deleting a site of degree $j$ lowers $D$ by $6-j$. The smaller packing satisfies the bound at order $N-1$, so $6-j$ is less than the growth of the required deficit. Hence every site has degree at least five. At $N=74$ the panel has $c_0=6.220$. Since $D$ is an integer this gives $D\ge110$, and $110>6.224\,(74)^{2/3}$. We may thus use $6.224$ at order $74$ as well, which is the value of the next panel. From order $75$ to $24^3-1$ the required deficit grows by less than one at each step, so every site there has degree at least six. At $24^3$ the values $c_0$ start to increase, and from there on we use every degree.
+
+For a row let $C_*$ be its bound for the charge per missing contact, including $\lambda z/m$ and the error terms in $h$, and let $U$ be its volume bound and $H_{\rm inc}$ its bound for the number of chosen pairs. At $x=1/n$ put
+\[
+\begin{aligned}
+ v&=A_*+2cx\{(U-5.55)-(A_*-5.55)(2+H_{\rm inc})/2\}/m,\\
+ R_*&=0.349066\,\ell^2x^2+c\,C_* .
+\end{aligned}
+\]
+Here $0.349066>\pi/9$ and $14.137166<9\pi/2$. The function $(14.137166\,v^2)^{1/3}-R_*$ is concave in $x$ and in $c$, and it is positive at $c=0$. The program verifies $v>0$ and $14.137166\,v^2-R_*^3>0$ at $c=c_0$ for both ends of the panel and for every row. So the function is positive at the actual $c$ and $n$. Now average with the weights $m_i/(2D)$. By \eqref{ca:volume} the mean of $v$ is at most $V/N$, and the payments cancel. By concavity we obtain a contradiction to \eqref{audit:translation}.
+\end{proof}
+There are $721\,431$ rows, of which $452\,771$ have degree at least six. The smallest of the values $c_0$ is $6.136$, on the panels from $N=5832$ to $13\,823$. On the panel from $N=8000$ to $10\,647$ the trial value $6.137$ fails with the same constants. The last panel ends at $n=2000>11^3$, where the bound of Section~\ref{subsec:square-tail} is already available. The step values of $G$ in Table~\ref{tab:steps} do not exceed $c_0$ at the corresponding orders. Hence the starting orders and the panels give part (ii) below $11^9$, and they give part (i) there since every value is at least $6.136$. Together with Section~\ref{subsec:square-tail} this proves Theorem~\ref{claim:C}.

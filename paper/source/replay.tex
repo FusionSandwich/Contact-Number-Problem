@@ -1,0 +1,28 @@
+\section{Finite checks and reproducibility}\label{audit:tails}\label{sec:replay}
+The interval routines of the assisted proof start from integers and rationals. The \texttt{Box} operations enclose at scale $10^{24}$, rounding each product and reciprocal outwards and bracketing square roots with integer roots. Sine and cosine use adjacent partial sums through indices 38 and 40 (39 and 41 for sine), with arguments through three. Arctangent uses the same alternating rule after three half-angle reductions to at most 0.2, and Machin's identity encloses $\pi$. For these arguments the omitted terms alternate in sign and decrease in size, so two adjacent partial sums enclose the value. Orders and square-root domains are checked. Ambiguous intersection tests keep possible cases.
+Run \texttt{python -B certificates/run.py} from the root of Online Resource~2 with Python 3.12 or later and assertions enabled. It takes about a minute. The driver runs three programs and compares their output with the reference transcripts. The programs \texttt{complete.py} and \texttt{geometry.py} check the rational and scalar inequalities of the analytical proof, and the first also checks the steps of $G$ against the recorded panels. The program \texttt{evidence/compare.py} performs the interval comparisons of the assisted proof. Its table calculations round outwards at scale $10^8$. That the cases cover all sites is proved in Supplement~\ref{app:links}, using the results of Section~\ref{ca:imports}.
+
+The computations for Theorem~\ref{claim:D} are in the directory \texttt{certificates/current}. The program \texttt{unions.py} proves Lemma~\ref{lem:unions} and the data of Lemma~\ref{lem:nativecell} exactly. The program \texttt{verify\_alternating.py} proves Lemma~\ref{lem:ring} with the exhaustion in \texttt{alternating.cpp}. The program \texttt{rows.py} derives Table~\ref{tab:rows} from the net tables. These three take about a minute. The search is \texttt{search.cpp}, with its arithmetic in \texttt{caps.h}. It is run once for each of $30$ triples, and the other five are divided into $768$ independent parts each. The file \texttt{receipts.txt} has one line for each run, with its number of nodes and its largest bound, and \texttt{check\_receipts.py} checks that no part is missing. The driver \texttt{run\_search.py} repeats any or all of the runs. On two cores the whole search takes between one and two hours.
+
+\begin{table}[htbp]\caption{Where each computed statement is checked. Files without a path are in \texttt{certificates/evidence}.}\label{tab:index}\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.4\linewidth}p{0.55\linewidth}@{}}\toprule
+Statement & File and routine\\\midrule
+Scalar comparisons in Supplements~\ref{app:pole} and~\ref{ana:extra} & \texttt{certificates/geometry.py}\\
+Endpoint tests, Section~\ref{hand:transfer}, Supplements~\ref{hand:trials} and~\ref{hand:cutoffs} & \texttt{certificates/complete.py}, \texttt{verify.py}\\
+Lemma~\ref{link:edgelemma}, pentagon tests & \texttt{intervals.py}: \texttt{pentagon}, \texttt{corner}\\
+Lemmas~\ref{link:saturated}, \ref{link:twocommon} and~\ref{link:openings} & \texttt{links.py}: \texttt{extension\_prices}\\
+Lemma~\ref{link:turnlemma}, fees, Lemma~\ref{link:sentlemma} & \texttt{fees.py}: \texttt{extras}, \texttt{four}, \texttt{line}\\
+Lemma~\ref{link:ceilinglemma}, lower bounds $\Phi_x$ & \texttt{intervals.py}: \texttt{motion}, \texttt{profiles}\\
+Lemmas~\ref{link:straight} and~\ref{link:reflection} & \texttt{compare.py}: \texttt{arc\_checks}, \texttt{minor}, \texttt{polygon}\\
+Proposition~\ref{link:tables}, net tables & \texttt{compare.py}: \texttt{net5}, \texttt{faces}, \texttt{multiple}\\
+Fans, directional estimates & \texttt{links.py}: \texttt{fan\_loss}. \texttt{compare.py}: \texttt{seven\_loss}\\
+Lemma~\ref{lem:special}, Proposition~\ref{ca:aggregate} & \texttt{compare.py}: \texttt{limit}. \texttt{fees.py}: \texttt{cut}\\
+Proposition~\ref{ca:panel} & \texttt{compare.py}: \texttt{finite\_rows}, \texttt{corner\_test}\\
+Starting orders, Section~\ref{ca:joins} & \texttt{intervals.py}: \texttt{prefix}. \texttt{compare.py}: \texttt{finite}\\
+Lemma~\ref{lem:ring} & \texttt{certificates/current/verify\_alternating.py}\\
+Lemma~\ref{lem:unions} & \texttt{certificates/current/unions.py}\\
+Lemma~\ref{lem:local-current} & \texttt{certificates/current}: \texttt{rows.py}, \texttt{search.cpp}\\
+\bottomrule\end{tabular}\end{table}
+
+\end{appendices}

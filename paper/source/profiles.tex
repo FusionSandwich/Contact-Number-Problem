@@ -1,0 +1,67 @@
+\subsection{The two profiles}\label{sec:profiles}
+\phantomsection\label{def:first}A profile is a lower bound for $d_3(N)$ that varies with $N$. We now define the two profiles $F$ and $G$. Both limits have the form $W(v)/B$, where $v$ is the cell volume credited to each site and $B$ bounds the charge per missing contact. The terms in powers of $t$ are corrections for finite $N$. Put $W(v)=(9\pi v^2/2)^{1/3}$ and $t=N^{-1/9}$. In the analytical bound, $A=5.535$ is the cell volume used for sites with twelve contacts. The number $1.62$ bounds the exposed area per missing contact at a site with nine contacts and no extras that receives no payment (Section~\ref{hand:exposure}). The number $S=39.716$ is slightly larger than $4\pi r^2$ for $r=16/9$. With this $A$ and $S$ put
+\[
+ B_*=1.62-3(1.62)^2/S,\qquad C=W(A)/B_*=5.321558240208\ldots .
+\]
+Then $F(N)$ is the largest value that applies at $N$, taken from Table~\ref{tab:base} and from five further constants listed in Supplement~\ref{hand:cutoffs}. The five constants improve the table slightly at some orders beyond $10^8$.
+
+\begin{table}[htbp]\caption{The analytical profile $F$. Use the largest applicable value.}\label{tab:base}\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rl@{\qquad}rl@{}}
+\toprule
+Orders & Coefficient & Orders & Coefficient\\\midrule
+$2$--$63$ & $5.322$ & $1573$ onward & $5.261$\\
+$64$--$1044$ & $5.32156$ & $64^3$ onward & $C-2.8t^2+7t^3$\\
+$1045$--$1572$ & $5.30125$ & $1000^3$ onward & $C-2.10t^2+6.8t^3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\phantomsection\label{def:second}For the assisted bound, $4\sqrt2$ is the cell volume in the face-centered cubic lattice, $\beta$ is the charge per missing contact, $r$ is the enlarged radius and $d_0$ fixes the length of the translation. Put $K=W(4\sqrt2)=(144\pi)^{1/3}$ and
+\begin{equation}\label{eq:second-profile}
+ \beta=1.23,\ \ r=1.588,\ \ d_0=1.89,\ \ 
+ G(N)=\frac{K-\pi d_0^2t^2/9}{\beta+0.27\cdot16r\,t^2/(9d_0)}\quad(N\ge11^9).
+\end{equation}
+For $N<11^9=2\,357\,947\,691$ let $G(N)$ be the step in Table~\ref{tab:steps}. The formula exceeds $6.2159$ at $N=11^9$, and it increases to $K/\beta$. Figure~\ref{fig:profiles} shows both profiles.
+\begin{table}[htbp]\caption{Steps of $G$ below $11^9$. Each value holds from the listed order up to the next listed order, and the last one up to $11^9-1$. The list runs down each pair of columns, from left to right.}\label{tab:steps}\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}\toprule
+First $N$&$G$&First $N$&$G$&First $N$&$G$&First $N$&$G$\\\midrule
+2&6.240&111&6.214&1000&6.153&64\,000&6.153\\
+45&6.230&122&6.209&1728&6.144&166\,375&6.163\\
+57&6.225&133&6.207&2744&6.139&1\,000\,000&6.167\\
+64&6.223&141&6.201&4096&6.137&3\,375\,000&6.172\\
+69&6.220&167&6.195&5832&6.136&15\,625\,000&6.179\\
+75&6.224&216&6.185&13\,824&6.138&64\,000\,000&6.186\\
+98&6.222&343&6.180&21\,952&6.141&274\,625\,000&6.192\\
+104&6.219&512&6.165&32\,768&6.145&1\,000\,000\,000&6.196\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{profile.pdf}
+\caption{Strict lower bounds at integer orders. The left panels magnify the early steps on separate scales. On the right, dotted lines give the uniform bounds and dashed lines mark the limits $C$ and $K/\beta$. Solid segments show constant values, thin risers mark jumps, and dots sample the exact formulas at integer orders. The tick at 64 marks where $F$ drops to $5.32156$. The tick at 75 marks where $G$ rises again, since sites of degree five are excluded there in the assisted proof.}
+\label{fig:profiles}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Notation for the reduction and its two applications.}\label{tab:notation}
+\centering
+\begin{tabular}{@{}ll@{}}\toprule
+Symbol & Meaning\\\midrule
+$n,t$ & $N^{1/3},N^{-1/9}$\\
+$r,S_r,T$ & enlarged radius ($16/9$ in Section~\ref{sec:hand}, $1.588$ in Section~\ref{sec:assisted}), $4\pi r^2$, $2\pi$\\
+$\alpha,H(y)$ & final contact angle $\arccos(1/r)$, $\sqrt{y(2T-y)}$\\
+$j_i,m_i,k_i$ & degree, $12-j_i$, number of extras (Sections~\ref{hand:exposure} and~\ref{link:geometry})\\
+$y_i,a_i$ & angular area, physical area $r^2y_i$\\
+$z_i$ & net amount sent along contacts\\
+$V_i,F_i$ & cell volume, set of exposed directions\\
+$\ell,h$ & length of the translation at most $\ell$, $h=r/\ell$\\
+$\mathbf a_i$ & vector area, the integral of the unit normal over a patch\\
+$b,u_i$ & area allowance per missing contact, $a_i/(m_i b)$\\
+$W(v)$ & volume comparison $(9\pi v^2/2)^{1/3}$\\
+$\tau$ & the angle $\arccos(1/3)$ in the spherical estimates\\
+$\Psi(p)$ & isoperimetric area bound $T-\sqrt{T^2-p^2}$\\
+$\mathcal K_i$ & normalized same-sphere chord integral\\
+${\Upsilon},{\Xi}$ & volume slope and error coefficient of a row (Section~\ref{hand:transfer})\\\bottomrule
+\end{tabular}
+\end{table}

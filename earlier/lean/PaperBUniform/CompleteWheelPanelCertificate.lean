@@ -142,11 +142,7 @@ private theorem widths_indexed :
 
 private theorem panel_weights_sum :
     (∑ i : Fin 192, CompleteWheelGrid.panelWeight i.val) = 192*1024-1 := by
-  rw [Fin.sum_univ_succ]
-  have he (i : Fin 191) : CompleteWheelGrid.panelWeight i.succ.val = 1024 := by
-    simp [CompleteWheelGrid.panelWeight,Fin.val_succ]
-  simp_rw [he]
-  norm_num [CompleteWheelGrid.panelWeight,Finset.sum_const,Fintype.card_fin,nsmul_eq_mul]
+  decide +kernel
 
 private theorem gapSurplus_cast (gaps : List Nat) (m : Nat) :
     (CompleteWheelGrid.gapSurplus gaps m:ℝ)/100000000 =

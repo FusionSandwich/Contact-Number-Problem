@@ -1,0 +1,286 @@
+\section{Certificates for the assisted comparisons}\label{ca:details}
+All volume calculations use doubled coordinates. In all angular estimates the area is on the unit sphere unless multiplied by $r^2$. The radius is $r=1.588$.
+
+\subsection{Shell cells in doubled coordinates}\label{ca:shellcalc}
+For $P(S)$ in Lemma~\ref{lem:nativecell}, one FCC shell consists of all permutations of
+$(\pm\sqrt2,\pm\sqrt2,0)$, with independent signs.
+Its inequalities are
+$|x|+|y|,|x|+|z|,|y|+|z|\le\sqrt2$.
+To bound its radius, order the absolute coordinates as $0\le x_1\le x_2\le x_3$. Then $x_1^2\le x_2x_3$, so $x_1^2+x_2^2+x_3^2\le(x_2+x_3)^2\le2$.
+After dividing coordinates by $\sqrt2$, at a first coordinate
+$a\in[0,1]$ the section of the positive octant has area
+$1/2-a^2$ for $a\le1/2$ and $(1-a)^2$ for $a\ge1/2$.
+The positive octant has volume
+$\int_0^{1/2}(1/2-a^2)\,da+\int_{1/2}^1(1-a)^2\,da=1/4$.
+All eight octants and the scaling Jacobian $(\sqrt2)^3$ therefore give
+physical volume $8(1/4)(\sqrt2)^3=4\sqrt2$.
+
+For HCP take the six equatorial vectors
+$(2\cos(k\pi/3),2\sin(k\pi/3),0)$, $k=0,\ldots,5$, and the six vectors
+\[
+ (1,1/\sqrt3,\pm2\sqrt{2/3}),\quad
+ (-1,1/\sqrt3,\pm2\sqrt{2/3}),\quad
+ (0,-2/\sqrt3,\pm2\sqrt{2/3}).
+\]
+Both layers have the same three horizontal positions, as required for HCP.
+For a cell point use physical coordinates $(A,\sqrt3 B,\sqrt6 C)$.
+The exact shell-cell inequalities are
+\[
+ |A|\le1,\quad |A|+3|B|\le2,\quad
+ |A|+B+4|C|\le2,\quad -B+2|C|\le1.
+\]
+Here $a=|A|\in[0,1]$ and
+\[
+ (a-2)/3\le B\le(2-a)/3,\qquad
+ |C|\le\min((2-a-B)/4,(1+B)/2).
+\]
+Integrating this half-height across the two branches split at $B=-a/3$
+gives $1/2-a/3$. Including both signs of $C$ and $A$ gives rational
+coordinate volume $4/3$. The Jacobian is $3\sqrt2$, giving
+volume $4\sqrt2$.
+For completeness, the whole-cell radius bound also follows directly.
+If $B\ge-a/3$, put $v=(a+3B)/2\in[0,1]$ and bound the squared norm by
+$g=3a^2/2+3v^2/2-av-a-v+3/2$.
+Then
+\[
+ 2-g=\tfrac32a(1-a)+\tfrac32v(1-v)
+                  +\tfrac12((1-a)(1-v)+av)\ge0.
+\]
+If $B\le-a/3$, put $v=-3B\in[a,2-a]$. The squared norm is at most
+$a^2+(v-1)^2/2+1\le2$, with remaining difference
+$(1-a)(3a+1)/2$.
+
+\subsection{Evaluation and clipping of the opening}\label{ca:opening}
+We use the coordinates of Section~\ref{subsec:square-opening} and first prove the closed form in \eqref{eq:square-area}. Split the integrand as $T-2\tau-2\omega_r(x)=(\pi-2\omega_r(x))+(\pi-2\tau)$. The second part gives the term $2r(\pi-2\tau)$. In the first part, $\pi-2\omega_r(x)$ would be the free interval on one side of the plane containing the two poles and two columns, if these columns had opposite bearings. These six coplanar rays give a
+regular hexagon of apothem one by orthogonal projection of that
+side of the opening. It lies inside the projection disk since
+$2/\sqrt3<r$. Integrate $rs/\sqrt{r^2-s^2}$ up to $s=\sec\phi$
+on twelve half-sectors $0\le\phi\le\pi/6$. After the radial
+integration substitute $\tan\phi=\sqrt{r^2-1}\sin u$.
+
+Two uses of this formula in the finite tests will be useful.
+First, \eqref{eq:square-area} gives $A_\square/r^2<2.429$. An extra at distance $d\le1.26$ lowers this
+to $y<2.329$. To check the latter assertion, reflect its direction
+to have height $z_e\ge0$ along the polar axis and bearing $\phi\in[0,\pi]$. By separation its product with every contact ray is at most $d/2$. The pole is a contact ray, whence $z_e\le 0.63$. For a column on its side the bearing separation is
+at least
+\[
+ \eta(z_e)=\arccos\frac{1.26-z_e}{\sqrt{3(1-z_e^2)}} .
+\]
+This increases and starts above $\tau/2$. Thus $\phi$ lies beyond
+the last column, with $\phi\ge\tau+\eta(z_e)$. On rectangles
+$[z_1,z_2]\times[v_1,v_2]$ of widths $0.03,0.05$ partitioning
+$[0,0.63]\times[0,0.6]$, $v$ denotes unit height on the same side.
+Whenever
+\[
+ z_1v_1+\sqrt{(1-z_2^2)(1-v_2^2)}\cos(0.5)>1.26/r ,
+\]
+the extra cuts $[\phi,\phi+0.5]$ throughout the rectangle.
+The original free interval ends above $\pi+0.5$ and starts at
+$\tau+\omega_r(rv)$. Hence for this height interval subtract at
+least $0.05[0.5-(\omega_r(rv_2)-\eta(z_1))_+]_+$ in angular area,
+where $b_+=\max(0,b)$. Use zero when the test fails. Summing in
+$v$, then taking the minimum in $z_e$, gives the lower bound $0.14034143$. This is more than the $0.1$ that we need.
+
+Second, take the transverse unit vector $e$ opposite the middle
+bearing. Over the opening with just these eight contacts the
+integral of $1-e\cdot u$ in unit directions $u$ is
+\[
+ \frac{A_\square}{r^2}
+ -\frac4r\int_0^1\sin(\tau+\omega_r(x))\sqrt{1-(x/r)^2}\,dx .
+\]
+Both factors in the integrand decrease since
+$\pi/2<\tau+\omega_r(x)<\pi$. Right endpoints on
+100 equal intervals give an upper bound $0.51022577$ on the displayed
+difference. Nonnegativity of $1-e\cdot u$
+gives the same bound on every actual subset. Its mean direction
+therefore has norm at least $(1-0.51022577/y)_+$ for $y>0$.
+This is the directional estimate in angular bins 2200 through 2428.
+
+For the vector area in \eqref{eq:square-vector}, the area element is $r\,dx\,d\phi$ and the component of the normal along $e$ is $\sqrt{1-x^2/r^2}\cos(\phi-\pi)$. The free interval is centered at $\phi=\pi$ with half-width $\pi-\tau-\omega_r(x)$, which gives the integral. By symmetry the other components vanish. Now $\sin(\tau+\omega)=\frac{2\sqrt2}3\cos\omega+\frac13\sin\omega$, and
+\[
+ \sqrt{r^2-x^2}\cos\omega_r(x)=\frac{2-x}{\sqrt3},\qquad
+ \sqrt{r^2-x^2}\sin\omega_r(x)=\sqrt{\frac{q-(2x-1)^2}3}
+\]
+with $q=3(r^2-1)$. Integration gives the closed form. On the opening $e\cdot u\ge\sqrt{1-x^2/r^2}\,\bigl(-\cos(\tau+\omega_r(x))\bigr)$. The first factor is smallest at $x=1$ and the second at $x=0$. Hence $e\cdot u\ge\sqrt{1-1/r^2}\,\bigl(-\cos(\tau+\omega_r(0))\bigr)>0.31$.
+
+\subsection{Long translations and vector area}\label{ca:vector}
+Here we prove Lemma~\ref{lem:vectorarea}.
+\begin{proof}
+Write $\mathcal L(F)=\frac{2}{3\pi\ell}\int|\Omega(y)|\,dy$ with $\Omega(y)=\int_Fr^2u\cdot k(y-ru)\,d\sigma(u)$, and $\rho=|y|$. We compare $\Omega(y)$ with $\mathbf a\cdot k(y)$. Note first that for $\rho_0\le\ell$
+\begin{equation}\label{eq:mainpart}
+ \frac2{3\pi\ell}\int_{\rho<\rho_0}|\mathbf a\cdot k(y)|\,dy
+ =\frac{4|\mathbf a|}{3\ell}\int_0^{\rho_0}\Bigl(1-\frac{\rho^3}{\ell^3}\Bigr)d\rho
+ =\frac43|\mathbf a|\left(\frac{\rho_0}\ell-\frac{\rho_0^4}{4\ell^4}\right),
+\end{equation}
+which is $|\mathbf a|$ for $\rho_0=\ell$. We split the space at $\rho=20r$ and $\rho=\ell-r$.
+
+\emph{Near the ball, $\rho<20r$.} Here we count along lines as in the proof of \eqref{eq:chordbound}, and restrict the segments to the ball of radius $20r$. Take a line that enters the sphere at $p$ and leaves at $q$, and let $2e\le2r$ be the length of $pq$. The line meets the ball in a segment of half-length at most $20r$, centered at the midpoint of $pq$. If only $p$ lies in $F$, then $|g|$ has integral at most $20r+e$ in the ball. If only $q$ does, it has integral at most $20r-e$. An unpaired point plays both roles, once for each orientation of the line. If both lie in $F$, the integral is at most $2|p-q|$. With the measures of lines from Section~\ref{audit:chord}, and with the bound $4/3$ for the mean distance of two points of $F$ from Section~\ref{common:patch}, the contribution to $\mathcal L(F)$ is at most
+\[
+ \frac{4}{3}\cdot20h\Bigl(a-\frac{a^2}S\Bigr)+\frac{16}9h\,\frac{a^2}S .
+\]
+The part of \eqref{eq:mainpart} in this ball is $\frac{80}3h|\mathbf a|-\frac{(20h)^4}3|\mathbf a|$.
+
+\emph{The middle range, $20r\le\rho\le\ell-r$.} Expand in Legendre polynomials,
+\[
+ \frac{u\cdot(y-ru)}{|y-ru|^3}=-u\cdot\nabla_y\frac1{|y-ru|}=\sum_{i\ge0}E_i,\qquad
+ E_i=-u\cdot\nabla_y\frac{r^iP_i(u\cdot y/\rho)}{\rho^{i+1}} .
+\]
+Here $|E_i|\le(i+1)r^i\rho^{-i-2}$. Indeed the square of the gradient of $P_i(\cos\gamma)\rho^{-i-1}$ is $\rho^{-2i-4}$ times $(i+1)^2P_i^2+\sin^2\gamma\,P_i'(\cos\gamma)^2$. The function $P_i^2+(1-c^2)P_i'(c)^2/(i(i+1))$ has derivative $2cP_i'(c)^2/(i(i+1))$ by Legendre's equation, so it is at most one, and $i(i+1)\le(i+1)^2$.
+The term $E_i$ is odd in $y$ for even $i$ and even in $y$ for odd $i$. Since $k(y-ru)=(y-ru)(|y-ru|^{-3}-\ell^{-3})$ in this range, $\Omega=\mathbf a\cdot k(y)+O+E$ with $O$ odd and $E$ even in $y$,
+\[
+ |O|\le a\sum_{i=2,4,\ldots}\frac{(i+1)r^i}{\rho^{i+2}}\le\frac{3.02\,ar^2}{\rho^4},\qquad
+ |E|\le a\Bigl(\sum_{i=1,3,\ldots}\frac{(i+1)r^i}{\rho^{i+2}}+\frac r{\ell^3}\Bigr)\le\frac{ar}{\rho^3}\Bigl(2.011+\frac{\rho^3}{\ell^3}\Bigr).
+\]
+The mean of $|\Omega|$ at $y$ and $-y$ is the maximum of the absolute values of its odd and its even part. So the integral of $|\Omega|$ is at most that of $|\mathbf a\cdot k|+|O|+(|E|-|\mathbf a\cdot k|)_+$. This is where the leading correction $E$ loses its effect. For the second term
+\[
+ \frac2{3\pi\ell}\int_{\rho\ge20r}\frac{3.02\,ar^2}{\rho^4}\,dy=\frac83\cdot\frac{3.02}{20}\,ha<0.403\,ha .
+\]
+For the third, on the sphere of radius $\rho$ we have $|\mathbf a\cdot k|=\alpha|c|$ with $\alpha=|\mathbf a|\rho^{-2}(1-\rho^3/\ell^3)$, where $c$ is uniform on $[-1,1]$. For $\epsilon\ge0$ one has $\int_{-1}^1(\epsilon-\alpha|c|)_+dc\le\epsilon^2/\alpha$. With $\xi=\rho/\ell$ the third term contributes at most
+\[
+ \frac{4a^2h^2}{3|\mathbf a|}\int_{20h}^{1-h}\frac{(2.011+\xi^3)^2}{\xi^2(1-\xi^3)}\,d\xi
+ \le\frac{4a^2h^2}{3|\mathbf a|}\left(\frac{4.0442}{20h}+3.03\ln\frac1h\right).
+\]
+Indeed $(2.011+\xi^3)^2\le4.0442(1-\xi^3)+9.07\,\xi^3$ on $[0,1]$, and $\xi/(1-\xi^3)\le1/(3(1-\xi))$.
+
+\emph{The outer shell, $\ell-r<\rho<\ell+r$.} Here $|z|\ge\ell-2r$ for $z=y-ru$, and $k(z)=0$ if $|z|\ge\ell$. For $|z|<\ell$ put $\epsilon=1-|z|/\ell\le2h$. Then $|k(z)|=\ell^{-2}((1-\epsilon)^{-2}-(1-\epsilon))\le3.05\,\epsilon\,\ell^{-2}$, and $\epsilon\ell\le\ell+r-\rho$. Integration over the shell gives at most
+$\frac{8}{3}(1+h)^2(6.1)\,ah^2<16.5\,ah^2$. For $\rho\ge\ell+r$ the integrand vanishes.
+
+Add the four contributions. The main parts sum to at most $|\mathbf a|$ by \eqref{eq:mainpart}, and the near range gives the first two error terms and $(20h)^4|\mathbf a|/3$. For the limit note also that the integral of $|\Omega|$ is at least that of its odd part, which is at least $|\mathbf a|-O(h)$ after normalization.
+\end{proof}
+For the special sites of Lemma~\ref{lem:special} with $a>6.08$ use $a\le A_\square$, $|\mathbf a|\ge a_\square^*-\eta$ and $\eta\le0.0444$. Here $a=A_\square-\eta$, and the function $a-a^2/S$ has derivative at least $0.613$ up to $A_\square$. So $a-a^2/S\le A_\square-A_\square^2/S-0.613\,\eta$, and with the bound for $|\mathbf a|$ we get $a-a^2/S-|\mathbf a|\le A_\square-A_\square^2/S-a_\square^*+0.387\,\eta$. The bracket in Lemma~\ref{lem:vectorarea} is then less than $11.5$ for $h\le1/144$, since $h\ln(1/h)$ increases there.
+
+\subsection{Local rows for the finite panels}\label{ca:rows}
+\paragraph{Chosen incidences and radial volume.} In Section~\ref{ca:finite} take the thirteen radii and the $5.55$ floor of Section~\ref{subsec:defect}, with the endpoint rules of Supplement~\ref{link:coverageproof}. For the panels replace $b=12$ in \eqref{eq:radial} by $b=\min(12,j+k)$ when $k<5$. Indeed at most $j+k$ cutters act through $s\le1.24$ and none has a larger cap than a unit cutter. For $5\le j\le9,k=0$ and for $j=7,k=1,2$ we use every bin of width $0.001$. Otherwise two consecutive bins are taken together.
+
+A \emph{chosen incidence} at a site $i$ is an unprotected full site whose chosen pair (Section~\ref{ca:imports}) contains $i$. Each one can lower the volume bound at $i$, so we bound their number in terms of the net $z$. Write $H_{\rm inc}$ for this bound at a given site and put $b_{\max}=0.257$. Start at $\min(j,5k)$, where $k=5$ in the table means at least five. Retain the special tests below for five chosen neighbors at one extra and for zero chosen neighbors above the maximum net compatible with a chosen full neighbor at one extra. If a chosen full incidence uses the extra, one of its $g$ common contacts is full and receives nothing, so $O\le(g-1)b/2$ while the lower bounds on $I$ are unchanged. Let $I_{\min}$ be the resulting lower bound on $I$. The maximum of $(g-1)b/2-I_{\min}$ over bands and $g$ bounds $z$ in that case. For exact $1\le k\le4$ and $z>(p-1)b_{\max}/2$ there must be at least $p$ positive half-payments, each taking a common contact slot that cannot belong to a full neighbor. A given neighbor can occupy at most $k$ such slots. Thus
+\[H_{\rm inc}\le\min\{5k-p,\ j-\lceil p/k\rceil\}.\]
+
+Use every successive threshold where the bound changes in the crossing range, retaining the preceding upper endpoint with the preceding discount. If $H_{\rm inc}=0$ the original ceiling suffices. Outside the crossing range ($5\le j\le9$, $1\le l<6.1$ for lower bin endpoint $l$), use the following single split whenever $j\ge5$, $1\le k\le4$ and the upper bound $Z=Z_{j,k^\ast}(i)$ of Proposition~\ref{link:tables} is positive. Put $a_0=\max(0,\lfloor2Z/b_{\max}\rfloor-1)$. Through $z=a_0b_{\max}/2$ retain $\min(j,5k)$, including equality. Above this cut retain $Z$ and apply the displayed discount with $p=a_0+1$. In all other cases outside the range keep the undiscounted bound. Supplement~\ref{ca:programs} identifies the two implementations. No extra chosen incidence is inferred from a nearby full site unless its chosen pair actually includes this endpoint.
+
+Take the radial lower bounds above through the same 13 values $s=1,1.02,\ldots,1.24$. For $j+k\le12$ with $1\le k\le4$ separate all extras through 1.09 from at least one farther extra. In the latter case the sum of cap areas overcounts the loss by at least the following amount after integration, in addition to any overlap correction:
+\[T\int_1^s t\big[(t-1)-(t-1.09)_+\big]\,dt .\]
+
+This follows by integrating the cap with axial threshold $d/t$. In the near case restrict every band in the link-specific lines of the initial area calculation and use the row $\mu=0.489$ of Table~\ref{tab:modes}, or $\mu=0.495$ when it is already available. For a single far extra, at most four common contacts are possible and positive net leaves at most three chosen full incidences. At $j=5$ also impose $z\le0.7405$. Indeed the two sets of common contacts share at most two rays by the plane equations, so together have at most seven slots. With at most four per extra the maximum is $4(0.257)/2+3(0.151)/2=0.7405$. If a set has five, its net contribution is at most 0.514 by the five-contact receipt (Lemma~\ref{link:sentlemma}) in the first three fee bands or by the fee of the fourth band, and at most two slots remain. This receipt is used once.
+
+For a selected lower bound $t_0$ on the number of ordinary unit edges, add the corresponding radial overlap credit. The computation uses at least $2/3$ of each pair lens, increased to the full lens before $\sqrt{3/2}$. To justify this also in the presence of extras, a point at radial distance $t\le1.24$ in the overlap of $a$ cutters is within distance $t$ of those $a$ centers and the original center. For $t<\sqrt2$ the displacement vectors to these centers have strictly negative pairwise inner products by separation two. There can be at most four such vectors in three dimensions. Otherwise an affine dependence with coefficients summing to zero gives two equal positive combinations on disjoint supports, with negative inner product, impossible. Three cutters and the original center give four centers. The sum of their six squared distances is at least $24$ and at most $16t^2$, by the identity in Supplement~\ref{ana:cells}, so $t\ge\sqrt{3/2}$. With four cutters there are five centers and ten distances, and the same identity gives $40\le25t^2$, so $t\ge\sqrt{8/5}>1.24$. Thus at most two cutters overlap before $\sqrt{3/2}$ and at most three thereafter. The pointwise excess over the union is at least the stated multiple of the number of pairs, even if only ordinary unit edges are counted. The verifier integrates on 0.001 intervals by the left endpoint from 1.155, with the stronger factor only when valid throughout. The downward credit per unit pair at 1.24 is 0.00495646.
+
+Write $F_0$ for the full link-specific bound in $f_R+0.350z\le F_0$, where $f_R$ is the free area at radius $R$. Write $P(i)$ for the lower bound $\Phi_R(i)$ on $f_R$ from the ordinary caps or from all extras (Supplement~\ref{link:motion}), and $L$ for the unit lens at $R$. With fewer than $t_0$ edges,
+\[z\le \{F_0-(t_j+1-t_0)L-P(i)\}/0.350.\]
+
+If a split is used, this branch keeps the original weaker volume and basic moment bound. Only the complementary branch gets the overlap credit. The threshold choice affects efficiency. No split is required for validity.
+
+The splits in this and the following paragraphs are made only in the crossing range $5\le j\le9$, $1\le l<6.1$. Elsewhere the single split above is used. \textbf{Five chosen incidences.} At $j=6,7$ with one extra, split off the possibility of five chosen full incidences. Then the extra and the center have five common neighbors, all full, so $O=0$ and $z=-I$. Their circle forces the extra through 1.052, allowing $\mu=0.495$. Among the five rays only cyclically consecutive pairs can be unit edges. Nonconsecutive gaps on either side are at least $2\tau$, where $\tau=\arccos(1/3)$, and the circle radius is at least $\sqrt{1-1.052^2/4}$. Any other contact ray can touch at most two of the five, by intersecting the sphere with the two contact planes. Parallel planes give no intersection here since the extra and the other ray are distinct with different lengths. Thus the link has at most $5+2(j-5)+\binom{j-5}2$ unit edges, seven or ten respectively. This forces the improved receipt from the missing lenses, using the smallest first-four-band mixed drop. The branch uses the basic chord estimate. All remaining cases have at most four chosen incidences. Configurations with fewer than $t_0$ unit edges, including those with five chosen incidences, are covered by the separate row without the overlap credit, where $H_{\rm inc}=\min(j,5)$.
+
+\paragraph{Cases at the crossing.}
+For clarity we give the case split preceding the area and volume tests. At $5\le j\le9$ and lower bin endpoint $1\le l<6.1$ the terminal parent area $Y$ is below $6.2$ by applying the neighborhood inequality at $6.2$ and comparing with $2T-5C(R)+9L$. Outside this range the basic chord bound suffices.
+
+At zero extras, if the area rules out a saturated nonfan but allows a fan, keep both the mandatory fan receipt and the separate nonsaturated allowance with one fewer edge. Above the fan ceiling only the latter remains. The strip at five is excluded for $i>5273$. At eight keep the square alternative for $2200\le i\le2428$ separately, using the directional estimate of Supplement~\ref{ca:opening}. For $2400\le i\le2561$ a surviving fan has at least the two receipts totalling $0.299$. At six and seven use the directional fan rows of Supplement~\ref{link:direction} in their specified bins, always retaining the nonsaturated alternative.
+
+With one extra, split the positive net at the largest outward payment beyond each of $1.052$, $1.09$ and $1.20$. Above that value the extra must be close, and we use the narrower distance range with $\mu=0.495,0.489,0.477$ respectively. Whenever a saturation ceiling applies, a net above it requires a missing unit edge. In the complementary branch keep the full initial allowance. The single-extra estimate with a chosen full incidence supplies a second split, with $H_{\rm inc}=0$ above that ceiling. With up to four extras and $j+k\le12$, the near branch intersects every valid restricted line, and the far branch keeps the volume credit for one far extra. No near restriction is made for a grouped count of five or more.
+
+At zero extras and nonsaturation at six or seven the wider start $\sin x=0.625$ has
+\[F=2T-jC(x)+(t_j-1)L(x,1)-2J(x).\]
+
+Here $J(x)$ is the unit-triple area. The two triangle deductions hold at the maximal nonsaturated count. At a lower edge count the missing lens exceeds both deductions.
+
+In these cases the slope $\gamma$ in $f_x\le F-\gamma z$ differs from $0.350$. At each band's lower distance the lens is at most $0.717 b$, and at most $0.588 b$ if $b<0.089$. For $z>-0.089$ here $I=-z<0.089$, so every nonunit priced pair qualifies for the latter rate. The complementary row includes equality at $-0.089$ with the general slope. The slope test allows up to $0.810$. Other starts keep 0.350. In particular in each branch $f_x\le F-\gamma z$ is for the \textbf{same} $z$ as the charge. The ordinary crossing estimate with perimeter parameter clipped at zero is monotone in $z$ since $\lambda>2.15r/\ell$ and the derivative loss can only decrease. Preserve the low-net basic row whenever the perimeter cap can bind. Use the smaller of the basic moment correction and the second bound in Supplement~\ref{ca:moments}. No fee or area is added from an incompatible case.
+
+\subsection{Chord corrections and the signed substitution}\label{ca:moments}
+For the uniform law on the actual patch with mean $\nu$, Lemma~\ref{lem:chord} gives $\mathbb E\delta\le4/3-(4/5)|\nu|^2$ and $\mathbb E\delta^4\ge16/3-8|\nu|^2$. Hence $\mathbb E\delta^4\ge10\mathbb E\delta-8$. Put $h=r/\ell<3/8$. If $w$ bounds $a^2/(Sm)$ and $L_*$ bounds $\tfrac43[a^2/(Sm)]\mathbb E\delta$, the moment correction $\frac{a^2}{Sm}\,\mathbb E\bigl(\tfrac43h\delta-\tfrac13h^4\delta^4\bigr)$ in the finite comparison is bounded by
+\[\min\left\{\tfrac{16}9(h-h^4)w,\
+       (h-\tfrac52h^4)L_*+\tfrac83h^4 w\right\}.\]
+
+Indeed insert the new fourth moment bound in the exact correction before rounding. Its remaining chord coefficient is positive and smaller than $h$. With $L_*=2w$ the first term is the smaller one.
+
+This gives the directional rows by substituting the lower bound on $|\nu|$. For the rows that use the perimeter we sharpen the estimate as follows. By Lemma~\ref{lem:cube} the cubic $P_3(X\cdot X')$ has nonnegative average on the actual patch. Use the nonnegative kernel
+\[\Theta=2-\delta-0.115-0.160 P_3(u),\qquad u=X\cdot X',\]
+written as $\Theta(s)$ at the angle $s=\arccos u$. The program certifies $\Theta>0.0001$ on $10000$ chord intervals. Integrate $A_v=\int_0^v\Theta(s)\sin s\,ds$ and $D_v=\int_0^v s\,\Theta(s)\sin s\,ds$ by elementary antiderivatives. For example the cubic part has $A_v=(-1-5\cos^4 v+6\cos^2 v)/8$. Use $D_v=vA_v-\int_0^v A_s\,ds$.
+
+The unnormalized integral of $\Theta$ over the actual patch squared is at least
+\[T A_v(2y-Y)-2D_vP\]
+by \eqref{common:cross}. The two endpoint deletions from parent to actual cost at most $2(Y-y)$ at each lag before integrating. Discarding further lags is legitimate for a nonnegative kernel. For the signed ceiling $z\le Z$ in one branch write $f_x\le F-\gamma z$ and $d+eY+gP$ for the lower motion model when the perimeter cap is inactive. With bin endpoints $l\le y\le b$ use the basic row through
+\[Z_0=(F-d-el-gp_c(l))/\gamma\]
+rounded up. Above this threshold the comparison at the cap is impossible even at the lower area, so $P\le(F-d-eY-\gamma z)/g$. Each retained lag satisfies $eD_v>\pi A_vg$. After substitution the lower estimate increases with $Y$, because $eD_v>\pi A_vg$. So we may set $Y=y$. The result increases with $y$, so we may then set $y=l$. This gives
+\[T A_v l-2D_v\max(0,(F-d-el-\gamma z)/g).\]
+The zero truncation merely extends to relaxed endpoints. Add $0.115 l^2$ to the best lower bound, using the cubic sign on the actual patch. This gives $I_*\le\iint(2-\delta)$, and $L_*=(8w-4r^2 I_* /(2Tm))/3$ is rounded up and clipped below at zero.
+
+For elementary branches take just the first term of the minimum, implemented also by $L_*=2w$. For a signed crossing branch the maximum slope cost before dividing by $m$ is at most $1.910h$, with the maximum slope allowance $0.810$ when required. This is verified separately for every accepted lag. Hence adding $\lambda z/m$, where the multiplier $\lambda$ of each panel satisfies $\lambda>2.15h$, permits simultaneous substitution at $Z$ even with the minima, maxima and truncations. Rounding is outward at this endpoint. If the refined estimate is omitted the basic one covers the entire branch. When it can improve the bound retain the basic row through $Z_0$. Thus every lower moment bound used here holds for the actual patch.
+
+In particular the low-net alternative cannot be discarded when the refined bound improves the result. If $L_*\ge2w$, the first term is already the smaller one for all allowed $h$. For the square of a length use outward multiplication throughout. Every minimum of upper bounds is taken within the same branch.
+
+\subsection{The initial kernel comparison}\label{ca:prefix}
+Write $q$ here for squared distance, $s(t)=\sin(t)/t$, $s(0)=1$, and
+\[g(q)=9.986s(3.358\sqrt q)+5.611s(5.007\sqrt q),\qquad
+ p(q)=0.602+0.286P_{15}(1-q/2).\]
+
+The global ordered sum of $g$ is nonnegative by averaging a squared exponential sum over directions. In each link the ordered sum of $p$ is at least $0.602j^2$ by the Legendre addition theorem, which also gives $p>0$ on $[0,4]$. The initial-order test verifies $g(1)<-1.710$, $p(1)<0.542$ and $1-g(q)\ge k'p(q)$ for $q>1$ where $k'$ counts common neighbors. The successive upper bounds $5,4,3,2,1,0$ follow from the circle argument at the breaks $2-2/\sqrt5,2,8/3,3,4$.
+
+The verifier uses the even Taylor truncation of sinc through power 72, an upper bound through $q=17$ by alternating remainder. Beyond that point the separate absolute sine bounds suffice. The Legendre expansion at one uses coefficients $(-1)^i\binom{15}i\binom{15+i}i/4^i$ in $q$. Multiplying by $1000\cdot1000^{72}73!$ clears denominators. On $[a/c,b/c]$ test positivity after substituting $(a+bz)/(c+cz)$ and multiplying by $(c+cz)^{36}$. All coefficients positive suffices, with the leading one checking the right endpoint. Recursive bisection gives 18 terminal intervals including overlap at the irrational break.
+
+Write $t_i$ here for the actual number of unit edges in the link at $i$ and $t_j$ in the degree inequality for its upper bound at degree $j$. Remove the diagonal and the $2t_i$ ordered contact terms in each link. Each ordered noncontact pair occurs $k'$ times. The kernel bounds give
+\[\sum_i(0.602j_i^2-0.888j_i-1.084t_i)
+ \le N(N-1)-2E+15.597N-1.710(2E).\]
+
+The degree line $602j^2+1822j-14597-1084t_j\ge8344j-42700$ uses the trivial valence bound $t_{12}\le30$ at twelve. Thus $16688E\le N(1000N+42700)$. Use also simplicity and at seven the absence of five equidistant points in three dimensions. At $N=8$, the endpoints $i,l$ of each contact have at least $j_i+j_l-8$ common neighbors, so $\sum t_i\ge\sum j_i^2-8E$, that is, $\sum(j_i^2-t_i-4j_i)\le0$. Since $j^2-t_j-4j\ge5j-27$ through seven, summing over the eight sites gives $10E\le216$, hence $E\le21$. The exact floor and cube checks complete the prefix.
+
+\subsection{Panel data and implementation index}\label{ca:programs}
+In Online Resource~2, under \texttt{certificates/evidence}, the program \texttt{compare.py} performs all interval comparisons. It imports \texttt{intervals.py} (arithmetic and basic spherical estimates), \texttt{fees.py} (fees, mixed caps, initial areas) and \texttt{links.py} (saturated links, net tables). The list \texttt{panels} contains Tables~\ref{tab:panelsA} and~\ref{tab:panelsB}. The routine \texttt{finite\_rows} performs the single split outside the crossing range and successive splits inside, then \texttt{corner\_test} checks the two endpoints. The one-extra ceiling is \texttt{with\_full}. For radial credits and the directional tests see \texttt{gains4}, \texttt{fan\_loss}, \texttt{seven\_loss} and \texttt{square\_loss}. The opening cut is \texttt{cut}. The cubic sign on chord intervals and the lag integrals are \texttt{harmonic} and \texttt{moments}. The routine \texttt{limit} checks Proposition~\ref{ca:aggregate} and the constants of Lemma~\ref{lem:special}. The polynomial inequalities of the initial-order comparison are checked by \texttt{prefix}, and the deficits at orders 2--18 by \texttt{finite}.
+
+\begin{table}[htbp]
+\caption{\label{tab:panelsA}Panels 1--19 in increasing order. The left endpoint in $n=N^{1/3}$ is included and the right endpoint is excluded. All columns are scaled as shown.}
+\centering
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$10^3n_L$ & $10^3n_R$ & $10^3c_0$ & $10^2\ell$ & $10^3\lambda$ & $10^6(A_*-5.55)$\\
+\midrule
+2660&3000&6240&531&656&94706\\
+3000&3300&6240&555&693&106850\\
+3300&3550&6240&579&724&106850\\
+3550&3830&6230&604&783&106850\\
+3830&4000&6225&620&822&106850\\
+4000&4100&6223&628&839&106850\\
+4100&4200&6220&634&852&106850\\
+4200&4600&6224&642&676&63407\\
+4600&4700&6222&652&683&67540\\
+4700&4800&6219&661&690&71698\\
+4800&4950&6214&676&699&78069\\
+4950&5100&6209&691&707&84528\\
+5100&5200&6207&700&713&88859\\
+5200&5500&6201&732&728&102317\\
+5500&6000&6195&762&776&106850\\
+6000&7000&6185&807&864&106850\\
+7000&8000&6180&885&879&106850\\
+8000&10000&6165&961&902&106850\\
+10000&12000&6153&1057&945&106850\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{\label{tab:panelsB}Panels 20--37 in increasing order. The left endpoint in $n=N^{1/3}$ is included and the right endpoint is excluded. All columns are scaled as shown.}
+\centering
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$10^3n_L$ & $10^3n_R$ & $10^3c_0$ & $10^2\ell$ & $10^3\lambda$ & $10^6(A_*-5.55)$\\
+\midrule
+12000&14000&6144&1174&975&106850\\
+14000&16000&6139&1277&987&106850\\
+16000&18000&6137&1375&992&106850\\
+18000&20000&6136&1457&996&106850\\
+20000&22000&6136&1534&1000&106373\\
+22000&24000&6136&1607&1003&106850\\
+24000&28000&6138&1710&1002&106850\\
+28000&32000&6141&1865&1004&106850\\
+32000&40000&6145&2039&1004&106850\\
+40000&55000&6153&2367&1003&106850\\
+55000&70000&6163&2626&1008&106850\\
+70000&100000&6163&3010&968&106849\\
+100000&150000&6167&3646&1029&106849\\
+150000&250000&6172&4710&989&106850\\
+250000&400000&6179&6621&1017&106850\\
+400000&650000&6186&9057&1027&106850\\
+650000&1000000&6192&12518&1007&106850\\
+1000000&2000000&6196&16683&1026&106850\\
+\bottomrule
+\end{tabular}
+\end{table}

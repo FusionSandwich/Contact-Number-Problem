@@ -1,0 +1,75 @@
+\subsection{Rectangle contacts and the flow}\label{ca:current}
+We prove Lemmas~\ref{lem:ring} and~\ref{lem:local-current}. Contact directions are unit vectors with pairwise products at most $1/2$, and two contacts of a site touch each other exactly when the product is $1/2$. A \emph{pattern} is a set of five contact directions $q,c_1,\ldots,c_4$ of one site, where $q$ belongs to a rectangle contact and $c_1,\ldots,c_4$ to the rectangle. The four $c_i$ have height $1/2$ over the plane $q^\perp$, and their bearings about $q$ have the gaps $\tau,\pi-\tau,\tau,\pi-\tau$. So all patterns are congruent, and a pattern contains no opposite directions.
+
+\subsubsection{One rectangle fixes a full shell}
+\begin{proof}[Proof of Lemma~\ref{lem:ring}]
+Let twelve contact directions contain a pattern. Choose coordinates with $q=(0,0,1)$ and the rectangle $(\pm1/\sqrt2,\pm1/2,1/2)$. Every other point of the sphere is
+\[
+ p(u,v)=\Bigl(\frac{\sqrt2\,u}{\alpha},\frac{2v}{\alpha},1-\frac2{\alpha}\Bigr),\qquad \alpha=1+\frac{u^2}2+v^2 .
+\]
+The separation from the rectangle is equivalent to $|u|+|v|\le1$. For two points $s=(u,v)$ and $s'=(u',v')$ it reads
+\[
+ \mathcal S(s,s')=2(u-u')^2+4(v-v')^2-\alpha\alpha'\ge0 .
+\]
+On the square $|u|+|v|\le1$ we have $1\le\alpha\le2$, so $\mathcal S$ is convex in each of its two arguments. Its maximum over a product of two boxes is therefore attained at corners. The FCC shell corresponds to the seven points $(0,\pm1)$, $(0,0)$, $(\pm\frac23,\pm\frac13)$. The HCP shell corresponds to $(0,\pm1)$, $(1,0)$, $(\frac2{11},\pm\frac3{11})$, $(-\frac23,\pm\frac13)$, or to the reflection of these points in $u$.
+
+\emph{Local uniqueness.} Suppose that seven separated points are matched to one of these three sets with largest coordinate error $\epsilon\le1/200$. Keep the constraints that hold with equality at the reference set, and let $A$ be the $18\times14$ matrix of their gradients. The displacement $\Delta$ satisfies $A\Delta\ge-28\epsilon^2$ in every component. Indeed the squared differences contribute a remainder of at most $24\epsilon^2$ and the product $\alpha\alpha'$ one of at most $4\epsilon^2$. Exact rational arithmetic shows that each coordinate of $\Delta$, with either sign, is a combination of the rows of $A\Delta$ with nonnegative coefficients of sum less than $7$. Hence $\epsilon\le196\,\epsilon^2$, and $\epsilon=0$.
+
+\emph{Exhaustion.} Cover the square $|u|+|v|\le1$ by a grid of closed boxes. For mesh $1/8$ or finer a box holds at most one of the seven points. The program lists all sets of seven boxes that are pairwise compatible at some pair of corners, and subdivides. After nine subdivisions every remaining set lies within $1/200$ of one of the three reference sets. All comparisons are between integers. So the shell is that of FCC or HCP, and the site is protected.
+\end{proof}
+
+\subsubsection{Unions of patterns}
+\begin{lemma}\label{lem:unions}
+Let a site have at most eleven contacts and at least one rectangle contact, and let $\mathcal W$ be the union of its patterns. Then $\mathcal W$ is congruent to one of the ten sets of Table~\ref{tab:unions}, or $\mathcal W$ consists of two disjoint patterns. In the second case the site has at least ten contacts and $|\sum_{q\in\Pi_i}q|\le2$.
+\end{lemma}
+\begin{table}[htbp]\caption{Unions of patterns with at most eleven directions, up to isometry. Here $n_c$ is the number of directions and $\nu_c=|\sum_{q\in\Pi}q|$.}\label{tab:unions}\centering
+\small\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+ $c$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\midrule
+ $n_c$ & 5 & 7 & 8 & 8 & 9 & 9 & 10 & 10 & 10 & 11\\
+ $\nu_c^2$ & 1 & 3 & 8 & $4/3$ & 6 & 4 & 9 & 0 & $4/3$ & 9\\
+\bottomrule\end{tabular}\end{table}
+\begin{proof}
+All ten sets lie in the FCC or the HCP shell, and they are the unions of patterns with fewer than twelve directions there. In suitable coordinates their products are multiples of $1/18$. Start with one pattern and attach another that shares a direction with the current set.
+
+If two directions are shared, they are not opposite in the new pattern, so its position is determined up to finitely many choices. If exactly one direction is shared, the sizes allow only $5+5$ and $7+5$ directions, and the new pattern can still turn about the common direction. The set of admissible angles is bounded by equalities between products and $1/2$. At every admissible endpoint the program finds two active constraints with derivatives of opposite sign, so no arc of admissible angles exists. In all cases it decides the signs exactly in integers and square roots of integers. Every admissible position gives a set of the table.
+
+It remains to consider patterns that are not connected by shared directions. Two disjoint connected unions have at most eleven directions only if both are single patterns. Then $\Pi_i$ has two elements, and there are at least ten contacts.
+\end{proof}
+
+\subsubsection{The local inequality}
+\begin{proof}[Proof of Lemma~\ref{lem:local-current}]
+The case $\Pi_i=\emptyset$ is treated in Section~\ref{sec:current}. A special site belongs to it, since the list \eqref{link:square} contains no pattern. Let $\Pi_i\ne\emptyset$, and let $\nu$ be $\nu_c$ for the class $c$ of the site, or $2$ for two disjoint patterns. We need \eqref{eq:norm-current}, that is,
+\begin{equation}\label{eq:rows}
+ |\mathbf a_i|+\lambda z_i\le\beta m_i-\kappa\nu .
+\end{equation}
+\emph{Net tables.} Let the site have $j$ contacts and $k$ extras. The largest value of $a-a^2/S+\lambda z$ over all bins of the list $Z_{j,k^\ast}$ bounds the left side of \eqref{eq:rows}. It is at most the right side for all but $35$ triples $(c,j,k)$, which are listed in Table~\ref{tab:rows} and have $k\le2$. In the program $\kappa$ is replaced by the larger number $0.0495$, and right sides are rounded down.
+
+\emph{Search.} For the listed triples we use that $n_c$ of the contacts are known. Let $c_1,\ldots,c_{j}$ be the contact directions, with the first $n_c$ fixed, and let the extras be $d_1u_1,\ldots,d_ku_k$ with $1\le d_l\le1.26$. Let $y$ be the area of the directions that lie outside the caps of radius $\arccos(1/r)$ about the $c_s$ and $\arccos(d_l/r)$ about the $u_l$, and put $y'=\min(y,2\pi)$. If $g_l$ contacts touch the $l$th extra and $b_l$ is the fee at distance $d_l$, then
+\begin{equation}\label{eq:searchbound}
+ |\mathbf a_i|+\lambda z_i\le r^2y'\Bigl(1-\frac{y'}{4\pi}\Bigr)+\frac\lambda2\sum_{l=1}^kg_lb_l .
+\end{equation}
+Here the received fees are dropped, and $g_l\le5$, or $g_l\le4$ if $d_l\ge1.0515$. The first term increases with the area, so other sites can only lower it. The program shows that the right side is at most the bound of Table~\ref{tab:rows} for all positions in which the sites are separated.
+
+It covers the sphere by the six faces of a cube, divided into squares, and the distances by intervals. A node of the search assigns a cell to some of the free contacts and extras. If all points of a cell lie within angular distance $\rho$ of its center, a cap of radius $\alpha'$ about any of them contains the cap of radius $\alpha'-\rho$ about the center. So the free area is at most that of finitely many fixed caps. A node is closed if the bound holds with the largest fees possible for all objects, including those not yet placed, or if two of its cells violate the separation. Otherwise a further object is placed or a cell is divided. Every branch ends in this way.
+
+The free area is computed from its boundary. If $o$ is a unit vector and $o\cdot x>-1$, the form $(o\times x)\cdot dx/(1+o\cdot x)$ has the area element as its differential. We take $-o$ to be the first fixed direction, which is covered. On each circle the form has an elementary primitive. All operations are carried out in double precision with outward rounding by one unit in the last place, and the series for the inverse tangent, sine and cosine carry an explicit error of $2^{-38}$.
+\end{proof}
+\begin{table}[htbp]\caption{Triples settled by the search. The bound is that of \eqref{eq:rows}, rounded down.}\label{tab:rows}\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{\qquad}lr@{\qquad}lr@{}}\toprule
+$(c,j,k)$&bound&$(c,j,k)$&bound&$(c,j,k)$&bound\\\midrule
+$(0,7,2)$&6.10049&$(1,9,1)$&3.60426&$(3,9,1)$&3.63284\\
+$(0,8,1)$&4.87049&$(2,8,0)$&4.77999&$(4,9,0)$&3.56875\\
+$(0,8,2)$&4.87049&$(2,8,1)$&4.77999&$(4,9,1)$&3.56875\\
+$(0,9,0)$&3.64049&$(2,8,2)$&4.77999&$(4,10,0)$&2.33875\\
+$(0,10,0)$&2.36100&$(2,9,0)$&3.54999&$(5,9,0)$&3.59099\\
+$(1,7,0)$&6.06426&$(2,9,1)$&3.54999&$(5,9,1)$&3.59099\\
+$(1,7,1)$&6.06426&$(2,10,0)$&2.31999&$(5,10,0)$&2.36099\\
+$(1,7,2)$&6.06426&$(2,10,1)$&2.31999&$(6,10,0)$&2.31149\\
+$(1,8,0)$&4.83426&$(3,8,0)$&4.86284&$(6,10,1)$&2.31149\\
+$(1,8,1)$&4.83426&$(3,8,1)$&4.86284&$(6,11,0)$&1.08149\\
+$(1,8,2)$&4.83426&$(3,8,2)$&4.86284&$(9,11,0)$&1.08149\\
+$(1,9,0)$&3.60426&$(3,9,0)$&3.63284&&\\
+\bottomrule\end{tabular}
+\end{table}
+For two disjoint patterns only $(j,k)=(10,0)$ is not settled by the net tables. The row $(0,10,0)$ has the smaller bound that this case requires, and it covers every site that contains a pattern.

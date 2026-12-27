@@ -1,0 +1,37 @@
+\section{How far can the method go?}\label{sec:reach}
+The limits in Theorems~\ref{claim:A}(ii) and~\ref{claim:C}(ii) have the form $W(v)/B$, where $v$ is the cell volume credited to each site and $B$ is the charge per missing contact. The charge covers the contributions of the exposed patches to the translation loss. For long translations these tend to the lengths of the vector areas $\mathbf a_i$ of the patches (Section~\ref{audit:chord}). Face-centered cubic clusters show how far sharper local estimates could raise the quotient.
+\begin{proposition}[A ceiling for the method]\label{prop:reach}
+Fix a radius $r\ge\sqrt2$. Let $V$ be the volume of the union of the balls of radius $r$ about the doubled points of $X$, and let $\mathbf a_i$ be the integral of the unit normal over the exposed part of the $i$th sphere. Suppose that constants $v,B>0$ and $c'\ge0$ satisfy
+\begin{equation}\label{eq:reach}
+ V\ge vN-c'D(X),\qquad \sum_i|\mathbf a_i|\le 2B\,D(X)
+\end{equation}
+for every finite unit-separated set $X$. Then $v\le4\sqrt2$ and $B\ge2/\sqrt3$. Consequently
+\[
+ \frac{W(v)}{B}\le\frac{\sqrt3}{2}K=(54\sqrt3\,\pi)^{1/3}=6.648159\ldots .
+\]
+\end{proposition}
+\begin{proof}
+For $k\ge1$ let $X_k$ consist of the points $(a,b,c)/\sqrt2$ with integers $a+b+c$ even and $|a|+|b|+|c|\le2k$. A site with $|a|+|b|+|c|\le2k-2$ has twelve contacts. The other $16k^2+2$ sites lie on the eight facets of an octahedron. All but $O(k)$ of them have no zero coordinate, and such a site has nine contacts. Hence $N=16k^3/3+O(k^2)$ and $2D(X_k)=48k^2+O(k)$. In doubled coordinates the cell of a site with twelve contacts is a rhombic dodecahedron of volume $4\sqrt2$ and circumradius $\sqrt2\le r$. Thus $V=4\sqrt2\,N+O(k^2)$, and the first condition gives $v\le4\sqrt2$.
+
+To bound $B$, take a facet site with no zero coordinate, move its doubled center to the origin, and let $\nu$ be the outward normal of the facet. Its six neighbors in the facet are at distance two. Their bisectors bound a regular hexagon $\Pi$ in $\nu^\perp$, of inradius one, circumradius $2/\sqrt3$ and area $2\sqrt3$. Consider a point $x=p+t\nu$ with $p\perp\nu$ on the sphere of radius $r$. If $p\notin\Pi$, one of the six neighbors is closer to $x$ than the origin, so $x$ is covered. Let $p$ be interior to $\Pi$. If $t>0$ then $x$ is exposed. Indeed another center $c$ in the plane of the facet has $\|x-c\|>\|x\|$ since $\|p-c\|>\|p\|$. Every remaining center has $c\cdot\nu\le-\sqrt{8/3}$, so $\|x-c\|^2\ge(t-c\cdot\nu)^2>t^2+8/3>t^2+\|p\|^2$. If $t<0$, use the three neighbors $c_j=(2/\sqrt3)e_j-\sqrt{8/3}\,\nu$, where the unit vectors $e_j\perp\nu$ make angles $2\pi/3$. Some $e_j\cdot p\ge\|p\|/2$, and therefore
+\[
+ \max_j x\cdot c_j\ge \frac{\|p\|}{\sqrt3}+\sqrt{\tfrac83}\sqrt{r^2-\|p\|^2}\ge2=\tfrac12\|c_j\|^2 .
+\]
+The last step holds since the middle expression is concave in $\|p\|\in[0,2/\sqrt3]$ and is at least $4/\sqrt3$ and $2$ at the two ends. Equality requires $r=\sqrt2$ and a vertex of $\Pi$. So $x$ is covered up to a null set.
+
+The exposed part of this sphere is thus the graph over $\Pi$ on the outer side, and $\nu\cdot\mathbf a_i$ is the area $2\sqrt3$ of $\Pi$. Hence $16k^2\cdot2\sqrt3-O(k)\le\sum_i|\mathbf a_i|\le48k^2B+O(k)$, which gives $B\ge2/\sqrt3$. Finally $W$ is increasing, $W(4\sqrt2)=K$ and $K^3(\sqrt3/2)^3=54\sqrt3\,\pi$.
+\end{proof}
+The proposition is not an upper bound for $\kappa_3$, and it is not used in the proofs of the theorems. It describes long translations. The other variants of the method do not pass the ceiling either.
+\begin{remark}\label{rem:variants}
+\begin{enumerate}
+\item[(a)] \emph{Bounded translations.} Suppose that $\ell$ stays bounded while $k$ grows, and that \eqref{eq:reach} is required with $\mathcal L(F_i)$ in place of $|\mathbf a_i|$. A translation by $s$ removes at least length $s$ from every chord of the union longer than $s$. By Cauchy's projection formula the mean translation loss, multiplied by $4/\mathbb Es$, is thus at least the area $32\sqrt3\,k^2$ of the facets up to $o(k^2)$. By the proof of Proposition~\ref{audit:loss} it is at most $\sum_i\mathcal L(F_i)$, so again $B\ge2/\sqrt3$.
+\item[(b)] \emph{Smaller radii.} Let $r<\sqrt2$ and $\ell=o(k)$. Then the union leaves holes in the cluster whose total volume is of order $k^3$. The mean translation loss is also of this order, and after multiplication by $4/\mathbb Es$ it is much larger than $D(X_k)$. So the second condition in \eqref{eq:reach} fails.
+\item[(c)] \emph{The flow of Section~\ref{sec:current}.} Suppose that \eqref{eq:local-current} holds with some $\beta$ and $\kappa=\sqrt2\,\varepsilon$ at the facet site above. Its rectangle contacts are the three contacts below the facet, and $\nu\cdot q=-\sqrt{2/3}$ for each of them. With $z_i=0$ and $e=\nu$ the inequality reads $2\sqrt3+\kappa\sqrt6\le3\beta$, that is, $(1+\varepsilon)/\beta\le\sqrt3/2$. So $\varrho K/\beta$ cannot pass the ceiling.
+\end{enumerate}
+\end{remark}
+The proposition helps to separate two sources of slack in our bounds.
+
+\emph{Local slack.} The assisted proof has $v=4\sqrt2$ and $B=1.23$. The first value is best possible, and the second would be best possible at $2/\sqrt3=1.1547\ldots$. The analytical proof has $v=5.535$ and $B=B_*=1.4217\ldots$. In the assisted proof the constant $1.23$ is needed for two kinds of sites, those with nine contacts and no extra and those with seven contacts and two extras (Proposition~\ref{ca:aggregate}). Sharper bounds for the exposed areas or the payments at these sites, or for the vector areas of their patches, could improve the limits in Theorems~\ref{claim:C}(ii) and~\ref{claim:D}. Other cases are almost as large and would have to be improved as well. The ceiling is the most that can be reached in this way.
+
+\emph{Global slack.} At the orders $N=|X_k|$ the clusters $X_k$ give $d_3(N)\le D(X_k)/N^{2/3}\to\sqrt[3]{486}$. This exceeds the ceiling by the factor $1.18\ldots$, the ratio of the surface areas of a regular octahedron and a ball of equal volume. For these clusters all the slack thus comes from comparing the union with a ball. The surface of a dense cluster has preferred directions, and a bound beyond $6.648\ldots$ by this approach would have to take this into account.
+

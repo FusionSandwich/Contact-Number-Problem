@@ -1,0 +1,835 @@
+\clearpage
+\section{Estimates for the analytical proof}\label{ana:extra}
+The radius is $r=16/9$. As in Section~\ref{hand:pole}, $T=2\pi$ and $\tau=\arccos(1/3)$. No calculation here uses the interval programs or an external packing theorem. Supplement~\ref{ana:cells} proves the volume bounds. Supplements~\ref{hand:start}--\ref{hand:winding} prove Proposition~\ref{hand:exposed}, Supplement~\ref{ana:chords} the volume and chord estimates of Section~\ref{hand:moment}, and Supplement~\ref{hand:trials} the endpoint tests. Table~\ref{tab:bnames} lists the letters that occur in more than one of these parts.
+
+\begin{table}[htbp]\caption{Letters used throughout Supplement~\ref{ana:extra}.}\label{tab:bnames}\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{0.74\linewidth}@{}}\toprule
+Letter & Meaning\\\midrule
+$R,\alpha$ & radius of the caps at the start and at the end\\
+$C_0,L$ & area of one cap at the start, and largest overlap of two\\
+$\mathcal G(j,e),\mathcal G_j$ & bounds for the free area at the start, with $e$ overlaps or with the largest planar number of overlaps\\
+$f_*$ & the bound for the free area at the start that is used in a given row\\
+$y,P$ & free area and perimeter at radius $v$\\
+$Y,M$ & free area at the end, and the value $mb/r^2$ that it must not exceed\\
+$\theta(v)$ & smallest possible exterior turn at radius $v$\\
+$J,z$ & the quantity $T-y+P\cot v$ of Lemma~\ref{lem:motion}, and $z=J/\theta$, which does not increase\\
+$P_*,P_c$ & bounds for the final perimeter from the first comparison (Supplement~\ref{hand:motion}) and from the sharper one (Supplement~\ref{hand:ordinary})\\
+$L_0,U_*,U_c$ & perimeter of a disconnected union from below, and of the comparison from above\\
+$Q_5,Q_6$ & area bounds for a disk with five or six arcs, by reflection\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Truncated Voronoi cells}\label{ana:cells}
+Let $s=\sqrt{3/2}$ and let $P$ be the actual Voronoi cell at a
+doubled center translated to zero. Its cutters are the planes
+$x\cdot v\le q$ for other doubled centers $2qv$.
+Only $1\le q<s$ can cut $P\cap B(0,s)$. In the face plane at
+$qv$, every other cutting line is at distance at least
+\[
+ h(q)=\frac{2-q^2}{\sqrt{4-q^2}}
+\]
+from the point $qv$, on the far side. To verify this, a center $2bu$ with $c=u\cdot v$ gives line distance $(b-qc)/\sqrt{1-c^2}$ and $c\le(q^2+b^2-1)/(2qb)$. The derivative of the distance in $c$ has the sign of $bc-q$, so its minimum over $c$ is $\sqrt{b^2-q^2}$, at $c=q/b$. If $b\ge\sqrt{q^2+1}$, this is at least one. Otherwise the upper bound on $c$ is below $q/b$, the distance decreases up to it, and we substitute that bound. The result increases with $b\ge1$ and takes the
+value $h(q)$ at $b=1$. Parallel planes cause no cut in the disk.
+
+Two face cutting lines cannot intersect inside $B(0,s)$.
+At an intersection the point $c$ is equally distant from four doubled centers $p_1,\dots,p_4$, one of which is the origin. If this distance is $\varrho$, then
+\[
+ \sum_{i<j}|p_i-p_j|^2=4\sum_i|p_i-c|^2-\Bigl|\sum_i(p_i-c)\Bigr|^2\le16\varrho^2 .
+\]
+The six squared distances on the left are at least four, so $\varrho^2\ge6(4)/16=3/2$. Therefore the clipped segments in the face
+disk of radius $M(q)=\sqrt{s^2-q^2}$ are disjoint after removal
+of redundant nested cuts. The face decomposes into full sectors
+and sectors clipped by one chord.
+
+On a half-sector of half-angle $\psi$, its planar radial limit
+at angular fraction $x\in[0,1]$ is
+$M(q)\cos\psi/\cos(x\psi)$, with
+\[
+ \psi\le\omega(q):=\arccos\min\{1,h(q)/M(q)\}.
+\]
+\begin{proof}[Proof of Proposition~\ref{ana:floors}]
+On each sector compare the volume per unit solid angle with that of the widest allowed clip at $q_*=1$. For $q>9/8$ one can instead use $q_*=9/8$. The two normalized ratios (multiplied by $2T$) exceed $5.3727$ and $6.695$, respectively. The first gives the general bound.
+
+For a full site, use the tangent bound on contact sectors from Supplement~\ref{ana:sector}, which also proves both ratio comparisons. Each contact face requires a baseline solid angle below $0.937976$ in the comparison at normalized rate $5.37275$. Additional solid angle has marginal rate at least $6.677$, including any direction reaching $s$ without a cut. The pole estimate places every noncontact cutter beyond $9/8$. Summation gives the strict lower bound
+\[
+ 6.677-(6.677-5.37275)\,12(0.937976)/(2T)>5.5087.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{ana:clean}]
+Set $g_0=1/s$ and $R_0=\arccos g_0$.
+At radius $s$, the twelve contact cuts have angular radius $R_0$.
+Triple intersections of the corresponding removed caps have
+zero volume and zero spherical area: a strict triple cut would
+put a point within radius $s$ of four doubled centers,
+contradicting the same bound.
+
+Let $a$ count unit pairs in the link and $e$ pairs with chord
+less than $2\sin R_0$. The graph of these $e$ pairs is the \emph{short graph}, and its edges, triangles and quadrilaterals are called short. Since $2\sin R_0=2/\sqrt3$, these pairs are those with product above $1/3$. The short graph is embedded with empty
+minor triangles, by the clearance argument in Supplement~\ref{app:pole} with
+$p=1/3$ and ordinary product bound $1/2$. At a clean vertex
+there are at most four unit link neighbors. Five unit spokes
+would have azimuthal gaps at least $\tau$, with at least one gap
+strictly larger than $\tau$ and all at most $T-4\tau$. That pair has
+nonunit chord at most $\sqrt{32/27}<9/8$, forbidden by cleanliness.
+Six unit spokes cannot fit. Thus $a\le24$ and $e\le30$.
+
+At $a=24$ the better estimate $e\le28$ holds. Indeed, otherwise some vertex with four unit spokes and one longer spoke is surrounded by triangles. Its angles cannot sum to $T$ whether zero, one or several opposite sides are long. Supplement~\ref{ana:cleanangles} gives the count and angle bounds.
+
+Let $f$ be the angular free area after contact cuts at $s$.
+An ordinary unit overlap lens is less than $0.0842468$, and a
+nonunit short lens at a clean site is less than $0.007633$.
+Since each contact cap has area greater than $1.1529859$,
+\[
+ 0\le f\le f_a:=2T-12(1.1529859)+0.0842468a
+                  +0.007633(e_*-a),\quad
+ e_*=\begin{cases}30&a<24,\\28&a=24.\end{cases}
+\]
+In particular $a\ge14$, since $f_{13}<0$.
+The volume before noncontact cuts exceeds
+$5.505802+0.0035653a$.
+The first term is a ball minus twelve whole caps. The contribution
+of a unit overlap lens is exactly
+\[
+ \frac{s^3L-2(s^2-1)(R_0-\sin R_0\cos R_0)}3>0.0035653,
+ \qquad L=T/3-4g_0R_0,
+\]
+by coning its spherical and planar boundary pieces from the center.
+
+Every further cutter has $9/8<q<s$. Its removed angular cap has
+radius $h=\arccos(q/s)$, area $w=T(1-q/s)$, and axis at angular
+distance at least $\gamma=\arccos(q/2)$ from any ordinary ray.
+These extra caps are mutually disjoint: their axes have separation
+at least $\arccos(1-1/(2s^2))>2\arccos((9/8)/s)$, since the cosine
+bound $(q_1^2+q_2^2-1)/(2q_1q_2)$ increases in each $q_i$ on $[9/8,s]$
+(its $q_1$-derivative has the sign of $q_1^2-q_2^2+1\ge81/64-1/2>0$).
+At most five ordinary caps meet one extra cap. Their axial
+projections lie between $\cos(R_0+h)>0.521$ and $q/2<0.613$;
+their azimuthal cosine is at most
+$(0.5-0.521^2)/(1-0.521^2)<0.5$.
+
+Let $L_q$ be the mixed lens at the smallest allowed separation
+$\gamma$. Then
+\[
+ w-5L_q\ge 0.460\frac{s-q}{s-9/8}=:y(q).
+\]
+Indeed $w/(s-q)$ is constant, and $L_q/(s-q)$ is nonincreasing by the differentiation in Supplement~\ref{ana:mixedlens}. Thus the endpoint $9/8$ suffices.
+
+The disjoint extra caps use disjoint subsets of the contact-free
+area, so $\sum y(q)\le f_a$. An entire extra cap removes at most
+\[
+ K(y)=\frac{\pi v^2(3s-v)}3,
+ \qquad v=(s-9/8)y/0.460.
+\]
+This function is increasing and convex on $[0,0.460]$.
+Since $f_a<0.920$, concentrating mass into entries of size $0.460$
+therefore bounds their total loss above by
+$K(\min(f_a,0.460))+K((f_a-0.460)_+)$.
+The resulting lower volume
+\[
+ 5.505802+0.0035653a
+       -K(\min(f_a,0.460))-K((f_a-0.460)_+)
+\]
+is concave separately on the integer ranges $14\le a\le19$
+and $20\le a\le23$. At $a=14,19,20,23,24$ it exceeds,
+respectively, $5.5555,5.5431,5.5396,5.5383,5.5356$.
+\end{proof}
+
+
+\subsubsection{Clipped sectors and marginal volume}\label{ana:sector}
+Use $q,s,h,M,\psi,\omega$ from Supplement~\ref{ana:cells}. For a comparison $q_*\le q$, the ideal sector uses $\psi=\omega(q_*)$.
+Its full-turn solid angle and volume are
+\[
+ A_{q_*}=T\left(1-
+ \frac{\arcsin(q_*\sin\omega/\sqrt{q_*^2+h(q_*)^2})}{\omega}\right),
+ \]
+\[ V_{q_*}=\frac{Tq_*h(q_*)^2\tan\omega}{6\omega},
+ \quad B_{q_*}=\frac{2T V_{q_*}}{A_{q_*}}.
+\]
+These are obtained by integrating to $h/\cos\varphi$ over
+$0\le\varphi\le\omega$. Numerically,
+\[
+ 0.93797<A_1<0.938,\quad B_1>5.3727,
+ \qquad B_{9/8}>6.695.
+\]
+
+For completeness the comparison is on actual clipped sectors,
+not on an artificial cell. The ratio $h(q)/M(q)$ increases in
+$q$. Retain the ideal normalized shape for $q_*$ in each actual
+half-sector. With planar radius $M(q)y$, the solid-angle density
+is $qM(q)^2y/(q^2+M(q)^2y^2)^{3/2}$. Its ratio to the density
+at $q_*$ increases in $y$, while the spatial radius also
+increases at fixed $y$. Nonnegative covariance of increasing
+functions therefore bounds the mean volume per solid angle
+below by $B_{q_*}/(2T)$. Added points have spatial radius at
+least $\sqrt{q_*^2+h(q_*)^2}$. Unassigned directions reach $s$.
+These lower radii also have normalized volume greater than
+$B_{q_*}$ for $q_*=1,9/8$. Taking $q_*=1$ on every face proves
+\[
+ |P\cap B(0,s)|>5.3727.
+\]
+
+\paragraph*{The improved full-cell floor.}
+On a contact face put $R_0=\tfrac12\arccos(1/3)$.
+For a clipped half-sector of half-angle $v\in[0,R_0]$, the
+solid angle and volume per unit azimuth are
+\[
+ a(v)=1-\frac{\arctan(\tan v/s)}v,
+ \qquad b(v)=\frac{(s^2-1)\sin(2v)}{12v},
+\]
+with limiting values at zero. If $a_1=(va)'$, $b_1=(vb)'$, then
+\[
+ a_1=1-\frac{s}{1+(s^2-1)\cos^2v},\quad
+ b_1=\frac{s^2-1}{6}\cos(2v),\quad
+ \frac{b_1'}{a_1'}=
+ \frac{(1+(s^2-1)\cos^2v)^2}{3s}.
+\]
+The last expression decreases. Integration by parts shows that
+$b'/a'$ is its weighted mean with weight $-v a_1'(v)$, so it
+also decreases. At $R_0$,
+\[
+ 2T\frac{b(R_0)-b_1(R_0)}{a(R_0)-a_1(R_0)}>6.677,
+ \quad Ta(R_0)<0.937976,
+ \quad\frac{2Tb(R_0)}{a(R_0)}>5.37275.
+\]
+Consequently
+$b(v)\ge b(R_0)+6.677(a(v)-a(R_0))/(2T)$.
+At a full site all other faces have $q>9/8$. Their comparison
+ratio exceeds $6.695>6.677$. Summing the twelve contact
+baselines and all remaining directions gives
+\[
+ |P\cap B(0,s)|>
+ 6.677-(6.677-5.37275)\frac{12(0.937976)}{2T}
+ >5.5087.
+\]
+
+
+
+\subsubsection{The extremal clean link}\label{ana:cleanangles}
+Use the counts $a,e$ and angle $\tau$ from Proposition~\ref{ana:clean} and its proof. If $a=24$, then $e\le28$. Otherwise every vertex has four unit
+spokes and at most one additional short spoke: the lower angle
+bound $\arccos(7/16)$ excludes degree six. At $e\ge29$ the graph
+is connected and has at most one quad. At least ten vertices
+have degree five, so one is surrounded. At it there are four
+unit spokes and one long spoke, the latter having product in
+$(1/3,47/128)$. 
+If all opposite sides are unit, the angle sum is at most $5\tau<T$.
+With one long opposite side the two possible upper bounds are
+\[
+ A(1/2,1/2;1/3)+2A(1/2,47/128;1/2)+2\tau<6.256,
+\]
+\[
+ A(1/2,47/128;1/3)+A(1/2,47/128;1/2)+3\tau<6.244.
+\]
+With at least two long opposite sides the sum is at least
+$3\tau+2A(1/2,1/3;47/128)>6.338>T$.
+The minimizing placement is adjacent to the long spoke, since
+\[
+ A(1/2,1/3;47/128)-A(1/2,1/3;1/2)
+ <A(1/2,1/2;47/128)-\tau.
+\]
+Monotonicity in spoke and opposite products proves these bounds
+on the entire boxes. None of the angle sums can equal $T$.
+
+
+\subsubsection{A mixed lens at the truncation radius}\label{ana:mixedlens}
+Use $R_0,g_0,h,\gamma,w,L_q$ from the proof of Proposition~\ref{ana:clean}. For explicit verification, if $c=\cos h$, then
+\[
+ L_q=2\pi-2g_0 A-2cB-2C,
+\quad
+ A=\arccos\frac{c-g_0\cos\gamma}{\sin R_0\sin\gamma},
+\]
+\[
+ B=\arccos\frac{g_0-c\cos\gamma}{\sin h\sin\gamma},\qquad
+ C=\arccos\frac{\cos\gamma-g_0c}{\sin R_0\sin h},
+\]
+on the intersecting range, and $L_q=0$ after intersection ceases.
+At $q=9/8$, $L_q<0.010264$ and $w>0.51171$.
+If $b$ is the half-bearing on the extra circle, smaller radial
+circles have no larger half-bearing. Hence
+\[
+ L_q\le2b(\cos(\gamma-R_0)-\cos h)\le b(1-\cos h).
+\]
+For the second inequality it suffices to use
+$1-\cos(\arccos(s/2)-R_0)>0.53(1-(9/8)/s)$.
+Shrinking the extra radius and moving its axis gives
+\[
+ -L_q'\ge2b\sin h
+ \left(\frac1{\sqrt{s^2-q^2}}-\frac1{\sqrt{4-q^2}}\right)
+ \ge\frac{L_q}{s-q},
+\]
+because the ratio of these square roots is less than $0.293$.
+Thus $L_q/(s-q)$ is nonincreasing. Since $w/(s-q)=T/s$,
+the displayed bound on $w-5L_q$ follows throughout the interval,
+including after the lens vanishes.
+
+
+\subsection{Starting orders}\label{hand:prefix}
+Write $T=2\pi$, $\tau=\arccos(1/3)$, $a=3\tau-\pi$ and $\eta=T-5\tau$. In the graph on unit directions joining products above $1/3$ by minor arcs, no crossing or intervening vertex is possible. Each edge is covered by the two end caps of radius $R=\tau/2$, while a third vertex has product at most $0.5/\cos R<\cos R$ throughout the edge. Every triangle bounds its empty minor side by the convex combination estimate. Valences are at most five by the bearing formula below.
+
+The bearing with spoke products $x,y$ and opposite product $b$ has cosine $(b-xy)/\sqrt{(1-x^2)(1-y^2)}$. Minor triangles have angles between $\arccos(7/16)$ and $\arccos(1/9)$, by the angle formula, hence valence at most five and exactly five for surrounded vertices. If all faces of a component with $q\ge4$ vertices were triangles, every vertex would be surrounded and have valence exactly five. By Euler's formula $5q=2(3q-6)$, so $q=12$. For $4\le j\le11$ a connected graph therefore has at most $3j-7$ edges. Disconnected graphs with $j\ge6$ have at most $3j-10$ edges by summing over components, using $0,1,3$ for sizes one through three. At five vertices eight edges would give one face with a boundary walk of length four, and at least one surrounded vertex. This is impossible with only four possible neighbors. So $e\le7$ there.
+
+\begin{proof}[Proof of Proposition~\ref{hand:prefixprop}]
+Let $q$ denote squared intersite distance in the original coordinates.
+For a pair with $q>1$, the number $k$ of common contacts is at most five. For $k\ge2$ the contacts lie on a circle of radius $\sqrt{1-q/4}$, so $1\le2\sqrt{1-q/4}\sin(\pi/k)$. For $k\ge5,4,3,2,1$ the resulting upper endpoints for $q$ are respectively $2-2/\sqrt5,2,8/3,3,4$.
+
+With $t'=1.692\sqrt q$ set
+\[G(t')=1.005(4.8\sin(2t')+1.8\sin(3t')),\qquad
+ g(q)=G(t')/t',\qquad g(0)=15.075.\]
+
+Then $g(1)<-1.683$ and $1-g(q)\ge0.535k$ for $q>1$. For the sign test, compare $G(t')$ with $(1-0.535k_{\max})t'$ between successive circle thresholds, then with $t'$ beyond them. The derivative of the difference is cubic in $\cos t'$. Supplement~\ref{ana:sign} checks its extrema, including the tail.
+
+Since $g$ is a positive combination of $\sin(\lambda\sqrt q)/(\lambda\sqrt q)$, the ordered sum over all sites including the diagonal is nonnegative. Average the square modulus of $\sum_x \exp(i\lambda v\cdot x)$ over uniform directions $v$.
+
+\textbf{Link count.} For $j$ contact rays with $e$ unit chords we use
+\[j(j-1)-2e\ge 10j-50 .\]
+
+In fact the bounds on $e$ for $j=0,\ldots,11$ are
+\[
+ t_j=(0,0,1,3,5,7,9,11,13,16,20,25).
+\]
+These values are used only in this supplement. They are weaker than \eqref{link:edges} at $j=9,10,11$. At twelve use planarity. To see why the bounds improve on planarity, every vertex must meet a nontriangle, since no multiple of $\tau$ through $5\tau$ fills a turn. If the graph is two-connected, the boundaries of the $h$ nontriangles, of lengths $l_i$, thus contain every vertex. So $\sum_i l_i\ge j$, and
+\[
+ k'=3j-6-e=\sum_i(l_i-3),\qquad k'+3h\ge j.
+\]
+The surviving short lists fail spherical area tests except for a hexagon and quadrilateral requiring a separate angle argument. Supplement~\ref{ana:unit} gives the lists, cut-vertex reductions and the quadrilateral argument. It also shows that at seven with eleven unit edges and no other chord through $9/8$ the only nontriangle is a heptagon.
+
+Now sum the link count over all sites, with $\sum j=2E$. An ordered noncontact pair with $k$ common contacts is counted in exactly $k$ links, so
+\[0.535(20E-50N)
+ \le \sum_{q>1}(1-g(q))
+ \le N^2+14.075N-2.683(2E),\]
+with the sum over ordered pairs. This is the claimed contact comparison. At $N=8,\ldots,27$ the corresponding integer deficit floors are
+\[24,27,29,31,33,35,37,38,40,41,43,44,45,46,46,47,48,48,48,49 .\]
+
+The ratio $D/N^{2/3}$ is smallest at $N=27$, so it is at least $49/9>5.36$ there. Simplicity gives $D\ge N(13-N)/2$ through seven, also sufficient from two.
+
+\end{proof}
+\subsubsection{Trigonometric comparison for the starting orders}\label{ana:sign}
+Use $G,g,t^\prime$ and the multiplicity intervals in Supplement~\ref{hand:prefix}. Here is a short sign proof. The upper bounds for $g(q)$ at $q=1$ and at the five successive endpoints are $-1.6836,-1.9218,-1.4205,-0.6054,-0.3089,0.3090$. The five intervals between these points have $k_{\max}=5,4,3,2,1$. On each of them compare $G(t')-\lambda t'$ to zero with $\lambda=1-0.535k_{\max}$ for its upper possible multiplicity. Its derivative is
+\[1.005[9.6(2x^2-1)+5.4(4x^3-3x)]-\lambda,\qquad x=\cos t'.\]
+
+On $[-1,\cos(1.692)]$ this cubic first increases then decreases, starting positive. Up to $t'=\pi$ a sign change can only be from negative to positive as $t'$ increases, and through $3.384$ the derivative remains positive after $\pi$. Hence only the endpoints matter.
+
+For larger arguments use $\lambda=1$. From $3.384$ to $2\pi$ the derivative has two zeros, since the cubic has one maximum followed by one minimum on $[-1,1]$, with signs $+,-,+$ at $-1,0,1$. The maximum of $G(t')-t'$ in the interior is at the first zero, in $[4.16,4.17]$ by the endpoint derivative signs. At $4.164$ the value is below $-0.0063$ and the absolute derivative below $0.009$. The second derivative has magnitude below 36, so the maximum is negative by Taylor's formula. Between $2\pi$ and $6.633$ the derivative stays positive, and at and beyond $6.633$ the amplitude bound suffices.
+
+\subsubsection{Unit edges and the exceptional face lists}\label{ana:unit}
+Take $\tau,a,T$ as in Supplement~\ref{hand:prefix}. We first prove the inequality $j(j-1)-2e\ge10j-50$ and then sharpen the bound at six. We argue as follows. The graph drawn by minor arcs is planar by separation, with angles at least $\tau$ and valences at most five. We need $e\le10,11,13,16,20,25$ at $j=6,7,8,9,10,11$, respectively. The bound at six is lowered to nine below. For $j\le5$ the stated small graph bounds suffice and at twelve planarity suffices. A disconnected graph or cut vertex cannot violate the bounds, by splitting and adding the bounds at smaller sizes (through five use the bounds just proved). For a two-connected graph every face has a simple boundary. Triangles have angle $\tau$ and area $a$, so every vertex belongs to some nontriangle since no multiple through $5\tau$ fills a turn.
+
+For a violation, the defect $k=3j-6-e$ is at most $1,3,4,4,3,1$ at the six respective orders. For $h$ nontriangles of lengths $l_i$ we have $\sum(l_i-3)=k$, $k+3h\ge j$, and $f=2j-4-k-h$ triangles. At six and eleven coverage is impossible. At the other orders a single face cannot cover the vertices. For lists containing only fours and fives, the possible counts $(a_4,a_5)$ are
+\[(2,0),(3,0),(4,0),(1,1),(2,1),(0,2).\]
+
+Each quadrilateral and pentagon has area at most $1.600,2.820$ respectively or complementary area at most that much, by perimeter isoperimetry. Each face of length $l$ has area at least $0.164l$ by disjoint sectors of radius $\pi/6$ and angle at least $\tau$ (a nonincident unit edge cannot enter those disks). A major face is impossible since $0.551 f+0.164(4a_4+5a_5-l)$ exceeds the corresponding complementary bound for every allowed $j$. With all faces minor, $0.552 f+1.600a_4+2.820a_5<4\pi$ in the same six cases.
+
+The only other violating list is $(6,4)$ at eight or nine. The quadrilateral is minor by the triangle areas. For opposite products $p_1,p_2$, the two vertices with product $p_2$ are the reflections across the plane spanned by the first pair, with sum equal to the first sum divided by $1+p_1$. Thus $p_2=-p_1/(1+p_1)$ and both products are in $[-1/3,1/2]$. The diagonals meet at their common midpoint direction, so the minor quad is convex in the hemisphere around that direction. Neither diagonal is a unit edge. Its angles have cosines $(4p_i-1)/3$ and lie in $[\tau,2\tau]$. Any vertex off the hexagon therefore has four triangles, since $2\pi-3\tau>2\tau$. Two such vertices cannot be adjacent because both opposite products would equal $(1+3\cos(4\tau))/4>0$. At least two are required. An opposite pair has valences five, is nonadjacent and has at most two common neighbors by intersecting two planes with the sphere. This requires eight other vertices, impossible. This proves the link count.
+
+
+Here is the improvement at six. Ten edges at six would be two-connected by splitting at a cut vertex, and would require either one pentagon missing a vertex or two quadrilaterals and four triangles. The quadrilaterals are minor by the triangle areas and even the two area upper bounds $1.600$ plus four triangle areas fail to fill the sphere. In a unit graph every vertex must meet a nontriangle, since at most five angles $\tau$ do not fill a turn.
+
+At seven suppose eleven edges are unit and no nonunit chord is at most $9/8$. A nonunit chord of at most $9/8$ would give the site a payment under the rule of Section~\ref{hand:exposure}. In this supplement we call a payment that a site receives a \emph{receipt}, so $\iota=1$ means a receipt and $\iota=0$ no receipt. This graph is two-connected by the six bound and splitting. The nontriangle lists with excess four are $(7),(6,4),(5,5),(5,4,4),(4,4,4,4)$. The last three fail the same area test above. Explicitly their triangle counts are $4,3,2$ and the complement of any four or five exceeds its minor bound $1.600,2.820$ using $0.551$ per triangle and $0.164$ per other nontriangle side. The sum of all minor bounds with $0.552$ per triangle falls short of $2T$. For $(6,4)$ a vertex off the hexagon has four triangles by the minor unit quadrilateral angle bound $\le2\tau$ above (the complement of the quad includes four triangles). But any four consecutive unit triangles give a receipt. Their five rim rays have four gaps $\tau$ around the hub, so the closing chord has square $2-2(0.25+0.75\cos(4\tau))=32/27$. Since $32/27<(9/8)^2$, this contradicts the assumption. Hence only the list $(7)$ remains.
+
+
+\subsection{Area at the start}\label{hand:start}
+This and the next four subsections prove Proposition~\ref{hand:exposed}.
+Put $\alpha=\arccos(9/16)$ and $m=12-j$. For $5\le j\le11$ let $k$ count sites at original distances in $(1,9/8]$. Payments, $\iota$ and $z_i$ are as in Section~\ref{hand:exposure}. The local constants $b$ in Table~\ref{tab:local} will give $a_i\le mb$ for actual exposed area. Write $M=mb/r^2$ and $u=a_i/(mb)$.
+
+Use $\tau=\arccos(1/3)$, $R=\tau/2$, $g=\cos R$, $C_0=T(1-g)$, $L=T/3-4gR$, $H(y)=\sqrt{y(2T-y)}$ and
+\[\mathcal G(j,e)=2T-jC_0+eL,\qquad
+ \Phi(f)=T-(T-f)\cos(\alpha-R)-H(f)\sin(\alpha-R)\]
+for $f>T(1-\cos(\alpha-R))$, and $\Phi(f)=0$ for smaller $f$. The initial contact caps have radius $R$ and their overlap graph joins products strictly greater than $1/3$ on the unit sphere. This is the short graph of Supplement~\ref{ana:cells}. It is embedded, and every three-cycle bounds an empty minor triangle. With $e$ edges the initial free area is at most $\mathcal G(j,e)$ by the lens inequality. Every point of a free set at radius $\alpha$ is at distance at least $\alpha$ from all contact directions. So its open $(\alpha-R)$-neighborhood is free at radius $R$, and the neighborhood bound of Section~\ref{audit:average} applies. Thus $Y\le\Phi(f)$ given initial free area at most $f$. The function $\Phi$ is convex and nondecreasing. For face restrictions all areas and perimeters during the motion refer to the retained free components.
+
+A distinction will matter when the graph has several faces. A global area estimate can be used with any additional cutters. For an estimate on just the surviving faces, we must check that no free point can cross a graph edge as the caps grow.
+
+\textbf{Quadrilateral coverage.} Every short quad's minor region is covered at $\alpha$. For its cyclic vertices $a,b,c,d$, $(a+c)\cdot(b+d)>4/3$. On the other hand this product is at most $|a+c|\,|b+d|=2\sqrt{(1+a\cdot c)(1+b\cdot d)}$. Hence one diagonal, say $ac$, has product $a\cdot c>-1/3$. In either triangle with that diagonal, any convex combination with weight $v$ at the remaining vertex has squared norm at least
+\[(1-v)^2/3+2v(1-v)/3+v^2\ge1/3 .\]
+
+Normalization puts it strictly inside a cap since $1/\sqrt3>9/16$. These two minor triangles cover the small side of the walk even for a nonconvex quad. Indeed the endpoints lie in the open hemisphere about $a+c$, and in its central projection the two planar triangles fill the interior modulo two. A retraced side creates no additional interior. This hemisphere gives the small side since the other contains a hemisphere. For triangles use the corresponding norm bound $\sqrt5/3$.
+
+\begin{proposition}[Starting areas]\label{ana:start}
+At $j=6,\ldots,11$ the relevant free area at radius $R$ for the ordinary terminal region is at most, respectively,
+\[
+ 6.432,\quad5.448,\quad4.541,\quad3.622,\quad2.722,\quad1.822.
+\]
+For the entire free set at $j=5,\ldots,11$ one may use
+\[
+ 7.392,\quad6.432,\quad5.507,\quad4.607,\quad3.791,\quad2.975,\quad2.075 .
+\]
+\end{proposition}
+\begin{proof}
+For at most $9,11,14,17,20,23$ edges at degrees six through eleven, use $\mathcal G(j,e)$. Above those thresholds Euler's formula leaves only
+$(4),(5),(4,4),(6),(4,5),(4,4,4)$ as nontriangle lists. In the multiple-face cases the quads are minor and covered, leaving at most one survivor. Its required neighborhood stays inside that face because the edges remain covered.
+
+For a surviving walk of length $l$ and area $A'$ the initial free area is at most
+\[
+ gA'-(l-2)C_0/2+lL/2-\frac{L}{2(\tau-\pi/3)}(H(A')-l\pi/3)_+.
+\]
+Indeed subtract sectors of angle sum $(l-2)\pi+A'$ and add at most half a lens per side, using convexity of the lens in side length and perimeter at least $\max(l\pi/3,H(A'))$. Surrounded vertices force extra triangle area or a loss of lens overlap. Supplement~\ref{ana:faces} gives these charges and checks the lists and values. For the global estimate it bounds the edge counts by $7,10,12,15,19,23,26$ and deducts a lens loss exceeding $0.0594$ at six with ten edges.
+\end{proof}
+
+When $k=0$ and a site of degree six through nine receives no payment ($\iota=0$), there is no nonunit link chord through $9/8$. Each nonunit short edge thus loses at least $0.0766$ from the maximum lens $L$. Indeed the lens at chord $d$ is
+\[L(d)=T-4g\arccos\frac{d\cot R}{\sqrt{4-d^2}}-4\arcsin\frac d{2\sin R}\]
+through $d=2\sin R$ and decreases by differentiation. At $9/8$ it is below $0.007633$ whereas $L>0.0842467$.
+
+At eight use $e\le15$ (Supplement~\ref{ana:faces} excludes $e\ge16$) and at most thirteen unit edges, giving $\mathcal G(8,e)-0.0766(e-13)_+<4.454$. At nine we refine the bound in Supplement~\ref{hand:polygon}.
+
+\paragraph*{Six and seven without a payment.}
+For these rows use $6.331,5.3465$, except for the paths and star described below. The improvement comes from discarding the short triangles, all covered at the terminal radius. The sector calculation outside them gives
+\[
+ \mathcal G(j,e)-g\sum_\triangle(A_\triangle-a)
+ -\tfrac12\sum_{\text{nontriangle sides}}(L-L(d))
+\]
+as an upper bound, with $a=3\tau-\pi$. A nonunit side costs at least $0.0451$ in a triangle and $0.0383$ elsewhere. In the tight case of two nonunit edges among $10,12$ short edges, respectively, at least one of the four incidences is triangular whenever exposure survives and the unit counts are at most $8,10$. Thus the deduction reaches $0.1600$.
+
+With $9,11$ unit edges, respectively, only a chain of unit triangles or the six-vertex star survives. A fan of four triangles would give a forbidden closing chord $\sqrt{32/27}$. For these exceptional links reflection gives nonedge chords at least $\sqrt{8/3}$, so only unit pairs overlap at radius $0.91$. Inclusion--exclusion there and the neighborhood bound give terminal areas below $3.61839,2.51927$ respectively, both below $0.94M$. Supplement~\ref{ana:paths} verifies the incidences, the smaller counts and these exceptional cases.
+
+\subsubsection{Mixed caps and multiple extras}
+
+Put $w=k+\tfrac14\#\{1<d\le1.052\}$ counting extras with multiplicity. For $k=1$ round the one extra distance up to $D=9/8$. For $k\ge2$ round each up to $D=1.052$ or $9/8$, whichever is first available. Rounding up makes the cap of an extra smaller, so the free area can only grow. The value $1.052$ is just above $\sqrt{2-2/\sqrt5}$. Beyond this distance an extra has at most four common contacts with the site instead of five. Use
+\[\delta_D=\alpha-\arccos(D/r),\qquad h_D=R-\delta_D .\]
+
+Each ordinary radius $v$ on $R\le v\le\alpha$ is paired with artificial extra radius $v-\delta_D$. The artificial terminal cap is contained in the actual cut. The neighborhood comparison therefore applies to the mixed family.
+
+For $k=1$ use the \textbf{global} initial bounds above minus $0.497$. Indeed $h_{9/8}>0.52770$, its cap area exceeds $0.85473$ and the distance from its center to any ordinary ray is at least $\gamma=\arccos(9/16)$. The ordinary overlapping rays have projections on its axis in $[\cos(R+h_{9/8}),9/16]$ with lower endpoint above $0.4146$. The bearing cosine between two such rays is at most $(0.5-X^2)/(1-X^2)$ for $X=\cos(R+h_{9/8})$, by monotonicity on this rectangle. Thus at most five meet the extra. Each unequal lens is bounded above by $0.07137$. For verification use $h=h_{9/8}$ and
+\[\begin{gathered}\mathcal A(x,y;z)=\arccos\frac{\cos z-\cos x\cos y}{\sin x\sin y},\quad\\
+ L_{\rm mix}=T-2\big(g\mathcal A(R,\gamma;h)+\cos h\,\mathcal A(h,\gamma;R)+\mathcal A(R,h;\gamma)\big).\end{gathered}\]
+
+This sector formula subtracts the two triangles of the kite. The lens is largest at minimum separation by reflection across the bisector of two positions of one center, pairing gained points with points at least as close to the fixed center. Hence the subtraction exceeds $0.85473-5(0.07137)>0.497$.
+
+For $k\ge2$ the overlap graph is embedded since $1-1/(2(9/8)^2)<2/3$. In detail, an overlapping pair has angular separation below $2R$, so its minor arc stays in the union of the two open caps of radius $R$. A third center has product below $g$ with every point on the arc, by normalizing convex combinations of the endpoints and using the product bound $<g^2$. Nonincident arcs therefore cannot cross. Each mixed lens is at most $L$. Indeed for $D,E$ drawn from $1,1.052,9/8$, with $\delta_1=0$, the separation is at least
+\[\arccos((D^2+E^2-1)/(2DE))\ge\pi/3-\delta_D-\delta_E.\]
+
+The first comparison uses monotonicity of the product bound on this box. In the second the slacks in the two ordinary-extra cases exceed $0.0055,0.0139$, and the three extra-extra slacks exceed $0.0150,0.0287,0.0494$ in increasing lexicographic order. If necessary move the centers apart along their great circle to separation $\pi/3$, moving each by at most its own $\delta_D$ while enlarging both radii to $R$. The new caps contain the original ones by the triangle inequality. Since $T(1-\cos h_D)-3L$ exceeds $0.75125$ for $1.052$ and $0.601$ for $9/8$, planarity gives
+\[f\le \mathcal G_j-0.601w,\qquad \mathcal G_j=2T-jC_0+\max(0,3j-6)L .\]
+
+This accounts for the larger possible number of common neighbors in the first interval.
+\subsubsection{Starting areas by face type}\label{ana:faces}
+We detail Proposition~\ref{ana:start} in the notation of Supplement~\ref{hand:start}, with $a=3\tau-\pi$ and $\eta=T-5\tau$. Each short triangle has area at most $E(1/3,1/3,1/3)<0.82$ by the derivative of the area formula in Supplement~\ref{app:pole}. Each nontriangle of length $l$ has area at least $((l-2)C_0-lL)/(2g)$ by the sector argument below. Two quadrilaterals as the only nontriangles are impossible at six through eight. A four-walk has area below $2.39$ or above $2T-2.39$ by perimeter isoperimetry with length $4\tau$. The other faces in the major case have at least four triangles of area $\ge a$ and another quad of area at least $(C_0-2L)/g>1.20$ by the sector bound. In the minor case even eight triangles each of area below $0.82$ (set all side cosines to $1/3$) and two quads fail to fill the sphere. Perimeter isoperimetry applies to walks by counting both sides of slits, or by thickening the boundary on its exterior side, with first-order area at most the walk length times the thickness.
+
+For $6\le j\le11$ above $e=9,11,14,17,20,23$, respectively, the Euler count leaves only the nontriangle lists $(4),(5),(4,4),(6),(4,5),(4,4,4)$. In the multiple-face cases every quad is minor. Its complement contains at least four triangles and another nontriangle of initial sector area lower bound at least $(C_0-2L)/g>1.20$, exceeding the possible small side $2.39$ together. For the list $(4,4,4)$ at seven there are four triangles. Hence there is at most one surviving face. The same conclusion at degree six above nine only needs $(4),(5),(4,4)$. This eliminates the multiple-opening restriction on the perimeter calculation.
+
+For a single pentagon at six or single hexagon at seven we can also bound the \textbf{whole} initial area. A surrounded vertex supplies a lens loss greater than $0.0594$. To see this let $w$ be squared edge chord minus one on each of its five opposite edges. Each angle is at most $\tau+x=\arccos((1-2w)/3)$, so the $x$ sum to at least $\eta$. The lost lens $L-L_{(1-w)/2}$ at the present $R$ has derivative $2\sqrt{1/3-w}/((3-w)\sqrt{1+w})$ in $w$. This is positive with logarithmic derivative at most $-1.5$. Since $dw/dx\ge\sqrt2$ and $(\log(dw/dx))'\le0.36$, loss is concave in $x$. The chord up to $\eta$ and monotonicity beyond give a total at least the loss at $\eta$, greater than $0.0594$.
+
+A vertex whose faces are all triangles forces extra triangle area. We show that the extra area is at least $0.04$ for each such vertex. For a triangle each angle $A$ can be assigned $0.04\min(1,(A-\tau)_+/\eta)$ above the base area $a$. With one positive charge use the included-angle formula $2\arctan(k\sin A/(1+k\cos A))$, increasing in the product $k$ of the half-spoke tangents. At $k=1/3$ the lower curve increases and is concave through $\arccos(1/9)$ and exceeds $a+0.04$ at $\tau+\eta$. With two positive charges the third angle is at least $\arccos(0.5\sin A\sin B-\cos A\cos B)$. The argument lies in $[0.33,0.5]$, with absolute partial derivatives at most $0.5$, so the resulting area increases faster than $0.04/\eta$ in both variables. At $\tau,\tau$ it equals $a$. With three charges use spherical excess. This gives $0.04$ per vertex surrounded by triangles, since all such vertices have five incident angles.
+
+For this face calculation alone write $C=C_0$, $k=3j-6-e=\sum(l_i-3)$ by Euler, and $h$ for the number of nontriangular walks. For a walk of length $l$ and area $A$ its initial free area is at most
+\[F_l(A)=gA-(l-2)C/2+lL/2
+     -\frac{L}{2(\tau-\pi/3)}(H(A)-l\pi/3)_+ .\]
+
+Indeed the sectors inside use angle sum $(l-2)\pi+A$ by spherical excess with face multiplicities. Subtract at most a half-lens per side. The lens is convex in side length $d$ by its derivative $-2\sqrt{\sin^2 R-\sin^2(d/2)}/\cos(d/2)$, so use its endpoint chord and perimeter at least $\max(l\pi/3,H(A))$. In particular each walk has area at least $B_l=((l-2)C-lL)/(2g)$. Put $I=(j-3h-k)_+$. By the corner bound, the surrounded vertices require at least $0.04 I$ extra triangular area. Therefore for the surviving walk $i$ use
+\[A\le A_* = 2T-(2j-4-h-k)a-0.04 I-\sum_{\nu\ne i} B_{l_\nu}.\]
+
+For $l=4,5$ omit the positive-part operation (retaining the signed term) and take the larger value at $0,A_*$ by convexity. At $l=6$ omit the last term entirely. These are upper bounds on initial free area in the surviving walk.
+
+For $j=6,\ldots,11$, if $e\le9,11,14,17,20,23$ respectively the global formula $\mathcal G(j,e)$ suffices. Otherwise the preceding face tests, with the five-spoke loss for a pentagon at six or hexagon at seven, bound the initial free area relevant to terminal exposure. In order the upper bounds are
+\[6.432,\quad 5.448,\quad 4.541,\quad 3.622,\quad 2.722,\quad 1.822.\]
+
+For example the hexagon bounds at eight through eleven are $4.541,3.608,2.676,1.743$. In a multiple-face case follow the only possible survivor. All graph edges stay covered, so its open neighborhood required at the start stays in the chosen face. For a global estimate in the presence of extras the edge counts must instead bound the entire free area.
+
+We also need \textbf{global} bounds for use when a noncontact is present. A single quad is impossible for $6\le j\le9$, since its complement consists of $2j-6$ triangles with areas between $0.551$ and $0.82$, while the quad or its complement has area below $2.39$. At eight a single pentagon is impossible too. Perimeter isoperimetry bounds its smaller side by $T-\sqrt{T^2-25t^2}<5.020$. Its complement has nine triangles of total area at most $9(0.82)$ and at least $9a+3(0.04)>5.020$ by the surrounded charges of the sector argument, ruling out both sides. Two quads alone at six through eight are impossible by the sector argument area test. In a single pentagon at six or seven a surrounded vertex costs at least $0.0594$ in lenses by the sector argument.
+
+At seven the case $e=13$ cannot occur. The graph is connected and would have just a pentagon or two quads as nontriangles. The two-quad case was excluded above. In the pentagon case at least two vertices are surrounded. Each has valence five, since the short triangle angles lie between $\arccos(7/16)$ and $\arccos(1/9)$. Their incident edges have union of size at least nine, whereas only eight edges remain off the pentagon. The pentagon is simple, since the connected graph has no leaf (deleting one would leave twelve edges at six, impossible by the sector argument), and a repeated vertex would require a subwalk of length two. Hence $e\le12$. For the \textbf{global} initial bounds at degrees five through eleven use
+\[7.392,\quad6.432,\quad5.507,\quad4.607,\quad3.791,\quad2.975,\quad2.075 .\]
+
+Indeed use $e\le7,10,12,15,19,23,26$ respectively and the single surrounded lens loss at six when $e=10$.
+
+\subsubsection{Six and seven without transfers}\label{ana:paths}
+Use the short graph, lens $L(d)$ and sector estimate of Supplement~\ref{hand:start} and Supplement~\ref{ana:faces}.
+
+\textbf{Removing the short triangles at the start.} At six and seven without a receipt we will use $6.331,5.3465$ respectively. First assume at most $8,10$ unit edges in the respective cases. With at most $9,11$ short edges the claimed bounds follow directly by the preceding lens deduction. The only remaining edge counts are $10,12$. At least two short edges are then nonunit. With three or more the same lens deduction suffices, so suppose there are exactly two. The short graph is connected and has minimum degree at least two by the smaller-order edge bounds. In particular a leaf would leave at least nine edges at five or eleven at six.
+
+The nontriangle face lists are $(5),(4,4)$ at six and $(6),(4,5),(4,4,4)$ at seven by Euler. The two-quadrilateral case is impossible by the sector argument. In the three-quadrilateral case they are minor and covered at $\alpha$ by the initial area bounds, so no terminal area survives. In the remaining lists there is at least one triangular incidence of a nonunit edge. Otherwise all triangle sides would be unit, so every vertex would meet a nontriangle since five angles $\tau$ fall short of a turn. This excludes a single pentagon or hexagon. In $(4,5)$ there are only two vertex occurrences beyond the required seven. A nonunit edge with both sides nontriangular requires at each end two nontriangle corners since the degree is at least two. The two distinct nonunit edges have at least three distinct ends, which would require at least three excess occurrences.
+
+Every short triangle is covered at the terminal radius by normalization of convex combinations as in the initial area bounds. Retain at the start only the free area in the nontriangular faces. Writing $a=3\tau-\pi$, and $A_\triangle$ for triangle area, this area is bounded above by
+\[\mathcal G(j,e)-g\sum_\triangle(A_\triangle-a)
+ -\tfrac12\sum_{\text{nontriangle sides}}(L-L(d)).\]
+
+Indeed the sector angles outside triangles sum to $jT-\sum_\triangle(\pi+A_\triangle)$. By the clearance proof of the sector argument each nontriangle side costs at most a half-lens of overlap. Substitute $\pi(1-g)-ga=3L/2$. Throughout the motion every edge is covered, so the free regions under consideration cannot cross into a discarded face. The same neighborhood inequality holds since the whole open neighborhood required by each surviving point avoids the starting graph and stays in its face. The excluded caps are connected from the start in these cases. Thus one can use exactly the disk evolution below on these retained components.
+
+Each nonunit triangle side contributes at least $0.0451$ in the first deduction, and each nonunit side on a nontriangle contributes at least $0.0383$ in the second. To check the former, triangle area is increasing as any of the products $x,y,z\in[1/3,1/2]$ decreases, by the derivative sign of
+\[E(x,y,z)=2\arctan\frac{\sqrt{1+2xyz-x^2-y^2-z^2}}{1+x+y+z}.\]
+
+For $h=1,2,3$ put $h$ of these products at $47/128=1-(9/8)^2/2$ and the rest at $1/2$. The lower bounds for $g(E-a)/h$ are $0.04513,0.05057,0.05545$ respectively. In all there are four nonunit side incidences, at least one triangular. Thus we can deduct at least $0.0451+3(0.0383)=0.1600$ from $\mathcal G(6,10)<6.49093$ or $\mathcal G(7,12)<5.50644$, as claimed.
+
+\textbf{Equality cases without a receipt.} At seven, eleven unit edges force a triangulated heptagon by Supplement~\ref{ana:unit}, since a fan of four consecutive triangles has closing chord $\sqrt{32/27}\in(1,9/8]$. For completeness, at six with nine unit edges the graph is two-connected by splitting at any cut vertex and using $0,1,3,5,7$ as the smaller-order maxima. Its nontriangle lists are $(6),(5,4),(4,4,4)$ by Euler and the fact that five equilateral angles $\tau$ do not fill a turn. Three quads fail the minor-side area test above (there are two triangles). In $(5,4)$ the quad is minor because the three triangles alone have area above $1.600$. A vertex off the pentagon would require at least four triangles by the unit quadrilateral angle bound $\le2\tau$ above. Thus only a triangulated hexagon remains.
+
+In a triangulated hexagon or heptagon without a fan every vertex has valence at most four. If one triangle has three neighbors, its three vertices are saturated, giving the six-vertex star. Otherwise the dual tree is a path. Number consecutive triangles $012,123,234$ after choosing the first shared edge order. The vertex with four neighbors cannot be used again, forcing the next triangle $345$ and, at seven, $456$. Reflection across the common edge plane gives $v_{i+3}=2(v_{i+1}+v_{i+2})/3-v_i$. Products at offsets three through six are $-1/3,-7/18,-53/54,-47/81$. In the star each reflected tip has product $-1/3$ with the opposite vertex and $-7/18$ with either other tip by the same reflection. Every nonedge therefore has chord at least $\sqrt{8/3}$.
+
+Start these cases at $v=0.91$, so $2\sin v<\sqrt{8/3}$. Only unit pairs overlap. Put $C_v=T(1-\cos v)$ and let $L_v$ be the lens $L(1)$ displayed in Supplement~\ref{hand:start}, with $R,g$ replaced by $v,\cos v$. Each of the $j-2$ triangle triples contributes $J_v=3\tau \cos v-\pi+3L_v/2$ by inclusion-exclusion inside the covered triangle as follows. The normalized convex hull has norm before normalization at least $\sqrt{2/3}$, so the triangle is covered. Its three sectors and inward half-lenses fit inside the triangle. The opposite cap cannot reach the far side of an edge, so the threefold intersection lies inside. Apply inclusion--exclusion to the triangle and use spherical excess. The fit tests are $\cos v>1/\sqrt3$ for the opposite edge and $\arcsin(\sin v/\sin(\pi/3))<1.148<\tau$ for the half-lenses. There is no four-clique. Thus initial free area
+\[2T-jC_v+(2j-3)L_v-(j-2)J_v\]
+is below $3.984193$ at $j=6$ and $2.845531$ at $j=7$. Applying $\Phi$ with $v$ in place of $R$ gives terminal area below $3.61839,2.51927$. Here use the exact formula before rounding. Both are below $0.94M$ for the no-receipt rows below. No perimeter estimate is needed for these paths or the star.
+
+
+\subsection{Perimeter with one smaller cap}\label{hand:motion}
+
+Large terminal area leaves little room for perimeter during growth. We quantify this by integrating a putative excess of terminal perimeter backwards to the starting radius, where it would violate the area bound. We first treat $k=1$. There is just one smaller cap and it keeps the same center for all radii. Write $\delta=\delta_{9/8}$, $c_0=\cos\alpha$, $s_0=\sin\alpha$. A radius $v$ is regular if the boundary circles meet transversally there and no three meet in a point. At each regular radius the exterior turns $t$ on the free side satisfy \[t\ge\theta(v)=2\arcsin(\mu/\sin v),\qquad \mu=0.48 .\]
+
+At an intersection of two contact caps this holds even with $0.5$. At an intersection with the smaller cap the squared half-turn sine is at least $(\cos\delta-9/16)/(2\sin v\sin(v-\delta))$ by the cosine law. The ratio $\sin(v-\delta)/\sin v$ increases, and
+\[\sqrt{\frac{(\cos\delta-9/16)\sin\alpha}{2\sin(\alpha-\delta)}}>0.4811 .\]
+
+Lemma~\ref{lem:motion} applies with just one nonzero offset. Thus $J=T-y+\cot v\,P$ satisfies $(J/\theta)'\le0$ on connected stages with positive free area.
+
+These formulas pass through isolated changes by continuity of $y,P$, the latter by integrating visible azimuth on each moving circle (ties have measure zero). Pair tangencies give finitely many events. For a triple, an intersection point $p$ solves $v_i\cdot p=\cos(v-\delta_i)$ with fixed cap centers $v_i$ and offsets $0$ or $\delta$. For three independent normals the solution is linear in $\cos v,\sin v$. Identical unit length would require its coefficient vectors to be orthonormal. Each unit normal would then equal the combination prescribed by $(\cos\delta_i,\sin\delta_i)$, impossible for two distinct ordinary normals. For dependent normals there is no antipodal pair at a simultaneous intersection. Identical consistency would give a linear map from their plane taking the three normals to these coefficient pairs. Preservation of norm on three distinct projective lines implies an isometry by the quadratic form test, again impossible. This excludes nonisolated events.
+
+Put
+\[\begin{gathered}\omega(v)=\arccos\frac{\mu\cot v}{\sqrt{1-\mu^2}},\quad\\
+ B(v)=\theta(v)-\cos v(\pi-2\omega(v)),\quad\\
+ b_*=\cos R/c_0,\quad \Delta=b_* B(\alpha)-B(R),\end{gathered}\]
+\[z_*(y)=\frac{f_*-T-b_*(y-T)}{\Delta},\qquad
+ P_*(y)=\tan\alpha\,[z_*(y)\theta(\alpha)-T+y].\]
+
+Here $f_*$ is the starting upper bound. We have $0.65702<\Delta<0.65703$ and $2.736<b_*\theta(\alpha)/\Delta<2.737$. For ordinary-only rows use $\mu=0.5$ and $0.69184<\Delta<0.69185$. Both $z_*$ and $P_*$ decrease. Take $Y_0=0.94M$ for $k=0$ at degrees five through eight and $k=1$ at five through seven, and $Y_0=M$ otherwise. For a terminal area $Y\ge Y_0$ we claim $P(\alpha)\le P_*(Y)$. Indeed $(B(v)/\cos v)'=\theta(v)\sin v/\cos^2v$ and $((y-T)/\cos v)'=-J\sin v/\cos^2v$. Suppose instead that $P(\alpha)>P_*(Y)$. Integrating backwards from $\alpha$ on a connected terminal interval, we find that $y$ is strictly above
+\[T+(Y-T)\cos v/c_0+z_*(Y)[B(\alpha)\cos v/c_0-B(v)]\]
+At $v=R$ this expression equals $f_*$. So the free area at the start would exceed $f_*$, a contradiction.
+
+If disconnected, split the excluded union into two nonempty groups. Each has area at least $C'=0.854$ (ordinary-only $1.1529$). Spherical isoperimetry and concavity give perimeter at least $H(C')+H(C'+y)$. This exceeds the comparison perimeter throughout disconnected stages by the following two tests. Set $v_i=R+i(\alpha-R)/4$, and define
+\[\begin{gathered}L_0=H(C')+\min(H(C'+Y_0),H(C'+f_*)),\qquad\\
+ U_*=\max_{0\le i<4}\sin v_{i+1}\left(\frac{P_*(Y_0)}{s_0}+2z_*(Y_0)(\omega(\alpha)-\omega(v_i))\right).\end{gathered}\]
+
+The latter upper bound follows by differentiating the comparison and using monotonicity in $Y$. Tables~\ref{tab:mixedcaps} and~\ref{tab:ordcaps} give $L_0>U_*$. Thus disconnection at the end already gives $P>P_*(Y)$ and a contradiction by integration, and any earlier disconnection also continues the strict backward inequality. In all cases a violation would give $y(R)>f_*$. The argument uses the entire sphere for the mixed calculation.
+
+\subsubsection{Terminal test and the mixed reflection}\label{sec:mixed-reflection}
+
+Suppose $Y>M$. The excluded union is connected at the end by the preceding test. By Gauss--Bonnet a free disk of area $y_i$ and perimeter $p_i$ has turn sum $T-y_i+\cot\alpha\,p_i+D_{0,i}$. A disk with one whole circle and no turns would have area above $T$, impossible here. Each disk's turn sum is at most
+\[\mathcal T=z_*(M)\theta(\alpha)+0.138\,kP_*(M)
+       +\max(0,\Phi(f_*)-\cot\alpha\,H(\Phi(f_*)))\qquad(k=0,1).\]
+
+Indeed $\cot(\alpha-\delta)-\cot\alpha<0.137$. The contribution $\cot\alpha\,p_i-y_i$ from any other disk is nonnegative up to $y_i=2Tc_0^2$ by isoperimetry. At most one exceeds this threshold since $Y\le\Phi(f_*)<5.156$, and concavity gives the last term. Thus the ordinary rows below allow at most five turns per disk since $6\theta(\alpha)>7.7933$ there. The mixed rows allow at most six since $7\theta(\alpha)>8.671$ there. If $\alpha$ is not regular, take regular radii tending to it from below. Under the strict hypothesis $Y>M$, the turn and perimeter tests keep their slack by continuity, including the disconnected exclusion. Equivalently one can run the comparison to those nearby endpoints with the same fixed $\delta$ and starting caps.
+
+The next lemma is the analogue of Lemma~\ref{lem:closedpolygon} for curves made of circular arcs.
+\begin{lemma}[Signed area under reflection]
+A closed piecewise circular curve of length $p<T$ has signed area modulo $2T$ in $[-\Psi(p),\Psi(p)]$ with $\Psi(p)=T-\sqrt{T^2-p^2}$. 
+\end{lemma}
+\begin{proof}
+Cancel retracings, split at crossings and decompose the finite directed graph into simple loops. The smaller area of each loop is bounded by spherical isoperimetry. Convexity of $\Psi$ through zero implies superadditivity on this interval. Area is additive modulo the sphere area, and the small representative is continuous under any continuous deformation keeping length below $T$, since the intervals about different multiples of $2T$ are disjoint. One may first perturb coinciding pieces and then pass to the limit. \end{proof}
+
+For perimeter $p<T$ and arc azimuth $q$ let
+\[\begin{gathered}\Psi(p)=T-\sqrt{T^2-p^2},\quad\\
+ D_c(q)=2\arctan(c\tan(q/2))-cq,\quad\\
+ Q_\nu(p)=\Psi(p)-2\nu D_{c_0}(p/(\nu s_0)).\end{gathered}\]
+
+The right part of Figure~\ref{fig:cap} shows the reflection.
+
+Here $D_c(q)$ is the area between the minor geodesic and the small-circle arc of azimuth $q$ on a circle of polar radius $\arccos c$. Indeed subtract the isosceles spherical triangle from the sector $q(1-c)$ and use the cosine law for the half triangle. Use the continuous value $D_c(\pi)=\pi(1-c)$. The following reflection applies to either circle. Reflecting a subarc with azimuth $q\le\pi$ in its great-circle chord plane gains twice $D_c(q)$ in signed area, with the same length. The gain adds over the subarcs by signed area even with crossings, and the isoperimetric upper bound $\Psi(p)$ applies on the same area branch by continuously growing the reflected subarcs from zero. For a given length $l$ we have
+\[\frac{d}{dc}D_c(l/\sqrt{1-c^2})=
+ \frac{2\tan(q/2)-q}{1+c^2\tan^2(q/2)}\ge0,\qquad q=l/\sqrt{1-c^2}\le\pi .\]
+
+Hence the gain is at least the ordinary-circle gain for the same length. For the mixed comparison, if one arc exceeds a semicircle, that semicircle alone suffices since $\pi(1-81/128)>1.15>6D_{c_0}(T/(6s_0))$. Otherwise use convexity of $D_{c_0}$ and pad by zero lengths to six. We get $Q_6(p)$ as an upper bound on disk area. It is increasing and convex from zero. Indeed its second derivative is $\Psi''$ minus a term, and this term
+\[\frac{2c_0}{6}\frac{w(1+w^2)}{(1+c_0^2 w^2)^2},\qquad w=\tan(p/(12s_0))\]
+is increasing through $w=0.735$ and below $0.155$ at $p=T$, whereas $\Psi''\ge1/T>0.159$. Consequently the sum of all disk areas is bounded by $Q_6(P_*(M))$.
+
+For ordinary caps the same argument with five turns gives $Q_5$. Its subtracted second derivative is below $0.128$ through 4 and $0.247$ through $T$ by the displayed derivative with 5 replacing 6. Compare $\Psi''\ge0.159,0.347$ on the two successive intervals. The semicircle gain $D_{c_0}(\pi)>1.374>5D_{c_0}(T/(5s_0))$ suffices. Supplement~\ref{ana:ordinaryrows} evaluates $Q_6$ with one extra at degrees five through eleven and $Q_5$ without extras at five, nine (with receipt), ten and eleven. In each case $L_0>U_*$ and the resulting area bound is strictly below $M$. This contradicts $Y>M$.
+
+\subsubsection{Mixed and ordinary reflection tests}\label{ana:ordinaryrows}
+Use the quantities of Supplement~\ref{hand:motion}. Table~\ref{tab:mixedcaps} uses $Q_6$ with one extra and Table~\ref{tab:ordcaps} uses $Q_5$ without extras. The last column of each uses unrounded $P_*(M)$.
+
+\begin{table}[htbp]\caption{Mixed cap comparisons and area tests.}\label{tab:mixedcaps}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+ $k$ & $j$ & $f_*$ & $b$ & $M>$ & $L_0>$ & $U_*<$ & $\mathcal T<$ & $P_*(M)<$ & Area below \\\midrule
+ 1 & 5 & 6.895 & 2.039 & 4.5160 & 9.27 & 8.96 & 7.39 & 6.208 & 4.491 \\
+ 1 & 6 & 5.935 & 1.882 & 3.5728 & 9.09 & 8.97 & 7.59 & 5.955 & 3.561 \\
+ 1 & 7 & 5.010 & 1.729 & 2.7353 & 8.758 & 8.748 & 8.08 & 5.530 & 2.731 \\
+ 1 & 8 & 4.110 & 1.575 & 1.9933 & 8.42 & 7.89 & 8.33 & 4.930 & 1.990 \\
+ 1 & 9 & 3.294 & 1.459 & 1.3849 & 7.97 & 7.41 & 8.36 & 4.222 & 1.383 \\
+ 1 & 10 & 2.478 & 1.333 & 0.8435 & 7.45 & 6.69 & 8.18 & 3.342 & 0.842 \\
+ 1 & 11 & 1.578 & 1.079 & 0.3413 & 6.84 & 5.57 & 7.69 & 2.130 & 0.3412 \\
+\bottomrule\end{tabular}\end{table}
+
+The columns of Table~\ref{tab:ordcaps} give $j,f_*,b,L_0,U_*,M,J,P$ and the area bound, with the same strict directions.
+
+\begin{table}[htbp]\caption{Ordinary cap comparisons and terminal bounds.}\label{tab:ordcaps}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+ $j$ & Initial $f_*$ & $b$ & Lower & Upper & $M>$ & $J<$ & $P<$ & Area below \\\midrule
+ 5 & 7.392 & 2.264 & 9.48 & 9.02 & 5.0144 & 5.540 & 6.278 & 4.744 \\
+ 9 & 3.622 & 1.676 & 8.81 & 7.86 & 1.5908 & 7.792 & 4.555 & 1.499 \\
+ 10 & 2.722 & 1.534 & 8.33 & 7.15 & 0.9707 & 7.792 & 3.644 & 0.936 \\
+ 11 & 1.822 & 1.407 & 7.81 & 6.11 & 0.4451 & 7.535 & 2.493 & 0.445 \\
+\bottomrule\end{tabular}\end{table}
+
+Here $J$ bounds $\theta(\alpha)z_*(M)$, with the possible negative contribution of another disk bounded by $0.96$ at five and zero from nine. These rows give $Y\le M$.
+
+\subsection{An improved perimeter bound for ordinary caps}\label{hand:ordinary}
+
+This subsection sharpens the perimeter bound of Supplement~\ref{hand:motion} for $k=0$ and $j=6,7,8$. The starting bounds $f_*$ are those of Supplement~\ref{hand:start}, in the faces retained there. The exceptional paths and the star of Supplement~\ref{ana:paths} need no perimeter bound. Their terminal areas are below $3.61839$ at six and $2.51927$ at seven contacts, and both are below $0.94M$, where $M=mb/r^2$ with the $b$ below. In all other cases we follow the caps as in Supplement~\ref{hand:motion}, with $\mu=1/2$. Write $y,P$ for angular free area and perimeter,
+\[\begin{gathered}\theta(v)=2\arcsin(1/(2\sin v)),\quad\\
+ \rho(v)=2\tan(\theta(v)/2)/\theta(v),\quad\\
+ J=T-y+\cot v\,P,\quad z=J/\theta(v).\end{gathered}\]
+
+On a connected interval for the excluded caps, $J'=-\cot v\sum 2\tan(t/2)$, where the exterior turns satisfy $t\ge\theta$. The free components are disks. This holds also when starting faces have been discarded as above. The ordinary estimate makes $z$ nonincreasing.
+
+\textbf{Integer number of turns.} When $5<z<6$,
+\[\sum 2\tan(t/2)\ge 10\tan(\theta/2)+(J-5\theta)\sec^2(\theta/2).\]
+
+For one disk there are at most five turns, and they sum to $J$ by Gauss--Bonnet. Add zeros to get five turns. The function $2\tan(t/2)$ is convex, so it lies above its tangent line at $\theta$. Sum the five tangent inequalities. With two or more disks, Gauss--Bonnet gives total turn at least $J+T$, so the left side is at least $\rho(J+T)$. The excess required above $\rho J$ is at most $\theta\sec^2(\theta/2)-2\tan(\theta/2)$, increasing up to $2\pi/3$ and there below $4.92<T$. This proves the turn bound. Since $\theta'=-2\cot v\tan(\theta/2)$, we have
+\[z'\le(z-5)\rho'/\rho\quad(5<z<6).\]
+
+So $(z-5)/\rho$ does not increase with $v$. Backward from a terminal value $z_\alpha>5$, this gives
+\[z(v)\ge5+\min(1,(z_\alpha-5)\rho(v)/\rho(\alpha))\]
+until disconnection. Once six is reached use ordinary monotonicity. The continuity and finite-event arguments are those of the moving-cap comparison.
+
+\subsubsection{Integrating without a grid of radii}
+
+Take $h=R$ for six and seven, $h=0.82$ for eight. Define
+\[\begin{gathered}B(v)=\theta(v)-\cos v\,(\pi-2\arccos(\cot v/\sqrt3)),\quad\\
+ d(v)=g[B(\alpha)/c_0-B(v)/\cos v],\qquad \Delta=d(R),\end{gathered}\]
+\[e(v)=\frac{4g}{3\rho(\alpha)}
+ \left(\frac{\sqrt{s_0^2-1/4}}{c_0}
+       -\frac{\sqrt{\sin^2v-1/4}}{\cos v}\right),\quad
+ a_h=\rho(\alpha)/\rho(h),\]
+\[l(v)=\min(\rho(v)/\rho(\alpha),1/a_h),\qquad
+ D_h(v)=e(\max(v,h))+\frac{(d(v)-d(h))_+}{a_h}.\]
+
+The last function is the integral from $v$ to $\alpha$ of $g\theta(w)l(w)\sin w/\cos^2w$, by differentiation. Similarly $d$ uses $l=1$. For $h=R,0.82$ respectively,
+\[\begin{gathered}0.70689<a_h<0.70690,\quad 0.93935<a_h<0.93937,\qquad\\
+ D_h(R)/\Delta\in(1.09966,1.09967),\ (1.04489,1.04491).\end{gathered}\]
+
+For terminal area $Y$ put
+\[\begin{gathered}z_o(Y)=\frac{f_*-T-(g/c_0)(Y-T)}{\Delta},\quad\\
+ Z(Y)=5+(z_o(Y)-5)\Delta/D_h(R),\qquad\\
+ P_c(Y)=\tan\alpha[\theta(\alpha) Z(Y)-T+Y].\end{gathered}\]
+
+Here $l(v)$ comes from the lower bound for $z(v)-5$ found above, $Z(Y)$ is the largest terminal value of $z$ that the starting bound then allows, and $P_c(Y)$ is the matching perimeter. Our claim is $P(\alpha)\le P_c(Y)$ when $Y\ge Y_0$, with $Y_0=0.94M$ at six and $M$ at seven and eight. If $z_o(Y)\le5$, the old comparison with $z_o$ suffices. Otherwise $Z(Y)-5\le a_h$ by the tests below. Suppose that $P(\alpha)>P_c(Y)$. Going backwards from $\alpha$ while the caps are connected, $J$ is then at least
+\[J_c(v)=\theta(v)[5+(Z(Y)-5)l(v)]\]
+with strict inequality near the terminal end. Integrating $((y-T)/\cos v)'=-J\sin v/\cos^2v$ gives $y$ strictly above the comparison
+\[y_c(v)=T+\frac{\cos v}g[(Y-T)g/c_0+5d(v)+(Z(Y)-5)D_h(v)]\]
+whose value at $R$ is $f_*$. Its perimeter is $p_c(v)=\tan v(J_c(v)-T+y_c(v))$. It decreases as a function of $Y$ for fixed $v$. Indeed $\theta(v)l(v)+D_h(v)\ge\theta(\alpha)$, and $(g/c_0)\theta(\alpha)/D_h(R)>2.47$. Also $(p_c/\sin v)'=J_c'/\cos v\le0$ within each smooth piece. For the old comparison replace $l$ by one and $D_h$ by $d$. It agrees with the new one at $z_o=5$, so the same upper test at $Y_0$ dominates both.
+
+On a disconnected interval the global perimeter is at least $H(1.1529)+H(1.1529+y)$, $H(y)=\sqrt{y(2T-y)}$, by the moving-cap comparison. This is only needed in global starting comparisons. Take
+\[\begin{gathered}L_0=H(1.1529)+\min(H(1.1529+Y_0),H(1.1529+f_*)),\quad\\
+ U_c=\max_{0\le i<8}\frac{\sin v_{i+1}}{\sin v_i}p_c(v_i;Y_0),\\
+ \quad v_i=R+i(\alpha-R)/8 .\end{gathered}\]
+
+Then $L_0>U_c$ as below. Thus on every earlier disconnected interval the strict backward comparison continues by $y'=-P$. Disconnection at the terminal end would itself force a strict violation. This proves the claim, as in the moving-cap comparison.
+
+\subsection{The terminal tests and the five-sided shortcut}\label{hand:polygon}
+
+For a supposed $Y>M$ the excluded union is connected at the terminal end, $P\le P_c(M)<T$, and each free disk has at most five turns. For the last statement use the moving-cap comparison with $J\le\theta(\alpha)Z(M)$. At six the other disks add a possible correction below $0.20$, at seven and eight none, and $6\theta(\alpha)>7.7933$. At singular radii pass from below by continuity with the indicated strict slack, as above. At seven and eight the signed reflection bound $Q_5$ of the moving-cap comparison suffices. At six the ordinary shortcut loses too much area by ignoring the number of sides of the straightened curve.
+
+Apply Lemma~\ref{lem:closedpolygon} to the straightened boundary. For five sides the increasing bound is
+$F_5(p)=10\arcsin(\cos(\pi/5)/\cos(p/10))-3\pi$.
+
+\textbf{Application.} Write $D(q)=2\arctan(c_0\tan(q/2))-c_0q$ through $\pi$, $d(q)=2\arcsin(s_0\sin(q/2))$, and $\Psi(p)=T-\sqrt{T^2-p^2}$. On a disk of perimeter $p$ with at most five arcs of azimuth at most $\pi$, replace them by their chords. The gain in signed area is the sum of $D$, and the new length the sum of $d$. The continuous sweep works here by straightening growing subarcs, with length never increasing. By convexity of $D$ and concavity of $d$ on this interval and zero padding,
+\[y_i\le L_5(p)=F_5(5d(q))-5D(q),\qquad q=p/(5s_0).\]
+
+If an arc exceeds a semicircle, shortcut just a semicircle. Its savings in length and area exceed $0.650,1.374$ respectively. If all disk perimeters are at most $5.7$, use $\Psi(5.7)+\Psi(0.584)<3.667$. Otherwise take the largest disk. The long-arc alternative there gives at most $\Psi(6.28-0.650)-1.374+\Psi(0.584)<2.3$ in total. In the other case $L_5(p)+\Psi(P_c(M)-p)$ increases for $5.7\le p\le P_c(M)$, since $5d(q)>5.53$, $F_5'(5d(q))>1$, $d'(q)/s_0>0.88$, $D'(q)/s_0<0.33$ and $\Psi'(0.584)<0.094$. Hence $L_5(P_c(M))$ suffices in the last case.
+
+For both receipt choices at six through eight, the substitutions in Supplement~\ref{ana:improvedrows} give $L_0>U_c$, $5+(Z(Y_0)-5)/a_h<6$, and area strictly below $M$ under the contrary hypothesis. Thus $Y\le M$.
+
+\textbf{Nine contacts with no receipt.} Use $f_*=3.5452$. With at most seventeen short edges, the sixteen-unit bound and lens loss of the initial area estimates give $\mathcal G(9,17)-0.0766<3.5452$. With nineteen edges use the covered quadrilaterals or pentagon bound $3.420$. With eighteen, three or more nonunit short edges suffice by the same lens deduction. If exactly two are nonunit, the face estimates handle the lists $(4,5),(4,4,4)$ by the single-face bound $3.467$ or complete coverage. A lone hexagon would leave a vertex surrounded by five triangles. The following angle count shows that this is impossible.
+
+Put $\tau=\arccos(1/3)$, $p_0=1/3$ and $z_0=47/128$, and let
+\[A(x,y;b)=\arccos\frac{b-xy}{\sqrt{(1-x^2)(1-y^2)}} .\]
+The two nonunit edges have products in $(p_0,z_0)$, all other short edges have product $0.5$. At the surrounded vertex with no nonunit opposite edge the sum is at most $5\tau$. With a nonunit opposite edge and all five spokes unit it is at least $4\tau+A(0.5,0.5;z_0)>6.337$. With one nonunit spoke and one nonunit opposite, the two possible sums are bounded above by
+\[\begin{gathered}A(0.5,0.5;p_0)+2A(0.5,z_0;0.5)+2\tau<6.256,\\
+ A(0.5,z_0;p_0)+A(0.5,z_0;0.5)+3\tau<6.244.\end{gathered}\]
+
+These follow by monotonicity in each spoke on this box. None equals $T$. With this starting bound the ordinary moving-cap tests at $b=1.620$ give lower and upper disconnected bounds $>8.78,<7.80$, turn sum below $7.792$, perimeter below $4.478$, reflected area below $1.443<M$.
+\subsubsection{The six improved perimeter tests}\label{ana:improvedrows}
+Table~\ref{tab:improved} evaluates Supplements~\ref{hand:ordinary} and~\ref{hand:polygon}, with $L_5$ and the long-arc alternatives at six and $Q_5$ elsewhere.  The column headed ``back'' bounds $5+(Z(Y_0)-5)/a_h$ above. Use unrounded $P_c(M)$ in the final area functions.
+
+\begin{table}[htbp]\caption{Improved ordinary tests by degree and receipt.}\label{tab:improved}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+ $j,\iota$ & $f_*$ & $b$ & $L_0>$ & $U_c<$ & back below & $M>$ & $\theta(\alpha)Z(M)<$ & $P_c(M)<$ & Area below \\\midrule
+ 6,0 & 6.331 & 2.028 & 9.72 & 9.24 & 5.85 & 3.8500 & 6.701 & 6.272 & 3.839 \\
+ 6,1 & 6.432 & 2.0875 & 9.75 & 9.16 & 5.75 & 3.9629 & 6.593 & 6.280 & 3.863 \\
+ 7,0 & 5.3465 & 1.848 & 9.51 & 8.57 & 5.90 & 2.9235 & 7.316 & 5.815 & 2.913 \\
+ 7,1 & 5.448 & 1.909 & 9.54 & 8.54 & 5.83 & 3.0200 & 7.250 & 5.860 & 3.001 \\
+ 8,0 & 4.454 & 1.719 & 9.17 & 8.06 & 5.993 & 2.1756 & 7.706 & 5.289 & 2.160 \\
+ 8,1 & 4.541 & 1.775 & 9.20 & 8.09 & 5.97 & 2.2464 & 7.677 & 5.351 & 2.231 \\
+\bottomrule\end{tabular}\end{table}
+
+
+\subsection{Six contacts without a payment}\label{hand:winding}
+
+The perimeter test alone leaves a narrow interval near full exposure. A disk in that interval would have exactly five arcs. Its centers would wind about an unused contact direction, yet their allowed bearings cannot produce a full turn. Use $A(x,y;b)$ from Supplement~\ref{app:pole} for a bearing (Figure~\ref{fig:wind}).
+
+\begin{proof}[Proof of Proposition~\ref{hand:exposed}(a)]
+Put $b=2.028$ and $M=6b/r^2$. The exceptional paths and star of the initial area estimates have smaller area already. Suppose the terminal ordinary free area $Y$ exceeds $Y_*=0.9931M>3.8234$. It is at most $M<3.851$ by the five-sided test. Use the same parent region, including retained faces where applicable. The bounds of the improved perimeter estimate at $Y_*$ with $f_*=6.331$ give
+\[\theta(\alpha)Z(Y_*)<6.7659,\qquad P_c(Y_*)<6.3295 .\]
+
+Here $\theta(\alpha)$ denotes the minimum turn $2\arcsin(1/(2s_0))$. The caps are connected at the end by the improved perimeter estimate, and the free components are disks. We work at a regular radius, or sufficiently near $\alpha$ from below, keeping the strict bounds $P<6.330$, $J=T-Y+\cot v\,P<6.766$, $Y<3.852$. Here $v$ is the regular radius, $c_v=\cos v$ and $s_v=\sin v$. The endpoint $\alpha$ stays fixed. Connectivity near the endpoint follows from the strict disconnected-perimeter test in Supplement~\ref{hand:ordinary}, or from the retained connected graph. Discarded triangular faces are covered strictly. All the following strict estimates persist in this passage.
+
+There is a free disk of perimeter $p'>5.7$. Otherwise spherical isoperimetry gives at most $\Psi(5.7)+\Psi(0.630)<3.672$, where $\Psi(p)=T-\sqrt{T^2-p^2}$. Other disks have total area below $0.032$ by the same inequality. Their contributions $\cot v\,p_i-y_i$ are nonnegative. Thus our disk has area above $3.791$, and total turn at most $J<6.766$ by Gauss--Bonnet. It has at most five turns.
+
+\textbf{At least five turns.} For at most four arcs use the five-sided test's straightening functions
+\[D(q)=2\arctan(c_v\tan(q/2))-c_vq,\qquad d(q)=2\arcsin(s_v\sin(q/2))\]
+on azimuths $0\le q\le\pi$, with endpoint limits. Straightening gains $D(q)$ in signed area and saves $s_vq-d(q)$ in length. The saving is at least $0.34D(q)$ by differentiation. In fact the derivative ratio is $c_v/(s_v(1+\zeta))$ where $\zeta=d'(q)/s_v\le1$. If an arc is at least a semicircle, or total available gain reaches $1.3$, straighten successive subarcs until the gain is $1.3$. This gives signed area at most $\Psi(6.330-0.34(1.3))<4.10$, contradicting $3.791+1.3$. The signed area is on the small branch since the original area plus gain is below $T$. Only the shortened length needs to be below $T$ for this test.
+
+Otherwise straighten every arc. By concavity of $d$ and convexity of $D$, padding to four, the new length is at most $4d(6.330/(4s_v))<5.95$, and the gain at least $4D(5.7/(4s_v))>0.765$. This gives area at most $\Psi(5.95)-0.765<3.51$ for the original disk. A whole boundary circle cannot have area below $T$ on the free side. This proves the assertion.
+
+\textbf{The five centers and the missing direction.} In boundary order join the centers of the five arcs by minor great-circle segments, allowing repeats. At a turn between centers of chord $b'$ the turn is $2\arcsin(b'/(2s_v))$. Two nonunit steps would give total turn at least
+\[3\theta(v)+4\arcsin((9/8)/(2s_v))>6.88.\]
+
+Thus at most one step is nonunit. From the turn bound its chord is at most $2s_v\sin((6.766-4\theta(v))/2)<1.1696$, with product $>0.316$ and spherical length $<1.250$. The closed walk therefore has length below $4\pi/3+1.250<5.44$.
+
+Choose any contact center $w$ missing from this walk of five among six. We show the walk winds nontrivially about $w$ relative to $-w$. Orient the free disk positively. Add to the disk the sectors from each circular arc to its own center, then the minor triangles from each turn point to the two successive centers. This gives a nonnegative area chain whose boundary is precisely the center walk. Indeed the arcs run clockwise around their cap centers. At a positive turn the two center directions occur in positive order in the tangent plane of the turn point, so the triangle cancels the two radial segments. Each sector excludes $w$ since the contact directions are at least $\pi/3$ apart. Each triangle lies in the closed cap of radius $v$ around its turn point by convexity, which excludes $w$ by strict nonincidence at a regular turn. The free disk excludes $w$ too. Hence the chain has multiplicity zero near $w$ and total area greater than $3.791$.
+
+A closed walk of length below $T$ lies in an open hemisphere. Take two points half a traversal apart. Their sum has positive product with every point on both halves, by the bound on the sum of the two distances. The chain has constant multiplicity on the opposite hemisphere. If this were zero, its signed area would have absolute value at most $\Psi(5.44)<3.14$. Indeed split the polygon into simple loops in the open hemisphere after cancelling retracings, and use spherical isoperimetry and superadditivity of $\Psi$ as in the signed-area argument. Thus the opposite multiplicity is positive, $w$ lies in the open hemisphere, and $-w$ has positive multiplicity. The difference is, up to sign, the winding about the axis through $w$ by counting crossings of a meridian. This argument covers repeated centers.
+
+Each point of the walk is at distance $>0.90$ from $w$. Normalize a convex combination along any step and use the product bound $0.5/\sqrt{1-1.170^2/4}<\cos(0.90)$. Each vertex is also at distance at most $5.44/2-0.90=1.82$ from $w$. Indeed its opposite azimuth meets the walk by winding. The two distances to $w$ then add to at most $5.44/2$, since the vertices and that intersection lie in a common hemisphere containing $w$. More explicitly, the distances add to less than $\pi$ because the shorter arc between opposite azimuths cannot pass through $-w$ in this hemisphere. The distance between the two walk points is at most half the length. Call $w\cdot v$ the spoke product of a vertex $v$ of the walk, and call this spoke unit if $v$ and $w$ are at chord one. Spoke products therefore lie in $[-0.25,0.5]$. There is no payment, so a nonunit chord exceeds $9/8$. Hence a nonunit spoke has absolute product at most $z_0=47/128$.
+
+Each minor step projects onto the positive span of its endpoints in the plane perpendicular to $w$. It avoids both poles, so its azimuthal change has magnitude equal to the bearing and is less than $\pi$. This holds also for a repeated center. Taking absolute values of the two spoke products can only increase $A$. The bearing decreases in the opposite product, so use $0.5$ for a unit step and $0.316$ as a lower bound for any other step.
+
+\textbf{Maximizing the bearing.} Let $\gamma\in\{0.316,0.5\}$ now denote the opposite product used in this bound. Consider the rectangle $[0,X]\times[0,Y]$ with $X,Y\in\{z_0,0.5\}$. Throughout it
+\[
+ Q=1-x^2-y^2-\gamma^2+2\gamma xy\ge\tfrac14,\qquad
+ A_x=\frac{y-\gamma x}{(1-x^2)\sqrt Q},\quad
+ A_y=\frac{x-\gamma y}{(1-y^2)\sqrt Q}.
+\]
+An interior critical point would have $y=\gamma x$ and $x=\gamma y$, so $x=\gamma^2x$, impossible for $x>0$ and $0<\gamma <1$. On either axis $A\le A(0,0;\gamma)$. On the edge $x=X$ we have $X-\gamma y\ge z_0-1/4>0$, so the maximum there is at $y=Y$. The other far edge is identical after exchanging coordinates. Finally,
+\[
+ XY\ge z_0^2>\tfrac18\ge \gamma \bigl(1-\sqrt{(1-X^2)(1-Y^2)}\bigr).
+\]
+Hence $A(X,Y;\gamma)\ge A(0,0;\gamma)$, and the largest value of $A$ on the rectangle is $A(X,Y;\gamma)$.
+
+For $\gamma\in\{0.316,0.5\}$, $y\in\{z_0,0.5\}$ and $z_0\le x\le0.5$ the derivative $\partial_xA(x,y;\gamma)$ has the sign of $y-\gamma x\ge z_0-1/4>0$, as in Supplement~\ref{app:pole}. Hence raising all but one nonunit spoke value from $z_0$ to $0.5$ can only increase the bound, and it suffices to treat one nonunit spoke. With a nonunit spoke the total of absolute increments is therefore bounded above by the larger of
+\[\begin{gathered}A(0.5,0.5;0.316)+2A(0.5,z_0;0.5)+2\tau<6.279,\\
+ A(0.5,z_0;0.316)+A(0.5,z_0;0.5)+3\tau<6.266 .\end{gathered}\]
+
+Here $\tau=\arccos(1/3)$. Both contradict winding. With all spokes unit, five unit steps give at most $5\tau<T$. For a single nonunit step let $h$ be its bearing. We have $\tau<h<\pi$, so with both signs present the magnitude of the sum is at most $2\tau+h<T$. With a common sign its magnitude is at least $4\tau+A(0.5,0.5;z_0)>6.337$ and below $2T$. \end{proof}
+
+\subsubsection{Several extras and a close extra}\label{hand:several}
+For multiple extras put $w=k+\tfrac14\#\{d:1<d\le1.052\}$ counting each site separately. In particular $4w$ bounds the number of available slots. For $j=5,\ldots,11$ the multiple-extra values of $b$ round $r^2\Phi(\mathcal G_j-1.202)/m$ upwards.
+
+The free area is nonnegative, so the bound $f\le\mathcal G_j-0.601w$ of Supplement~\ref{hand:start} gives $0.601w\le\mathcal G_j$. Since $4w$ is an integer,
+\[w\le K_j=\tfrac14\lfloor 4\mathcal G_j/0.601\rfloor,\qquad
+ 0\le \mathcal G_j-0.601K_j<0.601/4<T(1-\cos(\alpha-R)).\]
+
+The bound already vanishes at this last endpoint. By convexity $u\le(K_j-w)/(K_j-2)$.
+
+For $k=1,j\ge6$ split according to whether the distance exceeds $1.052$. Above it at most four common unit neighbors can use this pair by the circle bound. For distances at most $1.052$ put $\beta_j=0.97$ for $j\le10$ and $\beta_{11}=0.90$. We claim that then $u\le\beta_j$. Use the same mixed cap of the initial area estimates, rounded to $9/8$ and of area above $0.85473$, but now the initial separation is at least $\arccos(0.526)$, since $1.052/2=0.526$. Its mixed lens is below $0.04629$ by that section's formula, so the starting-area deduction is at least $0.85473-5(0.04629)>0.623$. Use the moving-cap comparison with this smaller starting bound and test at $Y_0=\beta_j M$ with $M=mb/r^2$. The disconnected upper test uses eight equal intervals instead of four. The radius, speed, turn estimates and terminal six-arc comparison are unchanged.
+
+Supplement~\ref{ana:payrows} gives $L_0>U_*$, turn below $7\theta(\alpha)$ and $Q_6(P_*)<Y_0$ in each of the six rows. This excludes $Y>Y_0$.
+
+For $k\ge2,j\ge6$ take the mixed graph of Supplement~\ref{hand:start}. If exposure is positive it has at most $3(j+k)-7$ edges. Otherwise equality in the planar bound would triangulate the sphere. Each triangle has pair products above $1/3$ and any normalized convex combination has product at least $\sqrt5/3$ with some vertex. No other vertex can lie there since distinct vertices have products below $2/3<\sqrt5/3$, so the minor triangles are the faces. All are covered even at the smallest terminal radius with cosine $81/128<\sqrt5/3$. This proves the missing edge. Thus the planar bound improves to
+\[f\le \mathcal G_j-0.601 w-0.0842467,\qquad
+ w=k+\tfrac14\#\{\text{extras of distance at most }1.052\}\]
+when exposure is positive. At $w=2$, dividing $r^2\Phi$ of this bound by $mb$ gives upper bounds $0.978,0.973,0.965,0.950,0.915,0.761$ at $j=6,\ldots,11$. At $w=K_j$ the old bound is already zero. Convex interpolation therefore gives
+\[0\le u\le\rho_j=0.98,\qquad w\le K_j-(K_j-2)u/\rho_j .\]
+
+At zero exposure retain the old discrete bound on $w$. For $j=5$ retain $\rho_5=1$ and the old one-extra payment.
+\subsubsection{A close extra neighbor}\label{ana:payrows}
+Apply the comparison of Supplement~\ref{hand:motion} at $Y_0=\beta_jM$, for $k=1$ and extra distance at most $1.052$. The starting allowance uses the deduction $0.623$. Table~\ref{tab:close} gives the values.
+
+\begin{table}[htbp]\caption{Turn and perimeter checks for a close extra neighbor.}\label{tab:close}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+ $j$ & $f_*$ & $Y_0>$ & $L_0>$ & $U_*<$ & Turn below & $P_*<$ & $Q_6(P_*)<$ \\\midrule
+ 6 & 5.809 & 3.465 & 9.13 & 7.76 & 7.63 & 5.879 & 3.38 \\
+ 7 & 4.884 & 2.653 & 8.79 & 7.64 & 8.05 & 5.390 & 2.53 \\
+ 8 & 3.984 & 1.933 & 8.38 & 7.29 & 8.23 & 4.733 & 1.81 \\
+ 9 & 3.168 & 1.343 & 7.93 & 6.77 & 8.20 & 3.978 & 1.22 \\
+ 10 & 2.352 & 0.818 & 7.43 & 6.03 & 7.97 & 3.058 & 0.71 \\
+ 11 & 1.452 & 0.307 & 6.80 & 5.00 & 7.51 & 1.868 & 0.27 \\
+\bottomrule\end{tabular}\end{table}
+
+
+\subsection{Volume and chord estimates}\label{ana:chords}
+For $k\le1$ put $b'=j+k$ and integrate the loss from at most $j+k$ cutters through $s=9/8$, replacing each by a contact. For $k\ge2$ use $s=1.04,1.06,1.08,1.10,1.10,1.12,1.12$ in order from five contacts and put $b'=8+4\sqrt3$ in place of $j+k$. In both cases the inner volume is at least \[\pi[4s^3-b'(s-1)^2(2s+1)]/3.\]
+This is the volume of the ball of radius $s$ minus $b'$ caps of height $s-1$.
+
+For the second count, disjoint unit balls at the other doubled centers cut disjoint caps on the sphere of radius $\sqrt3$, with cosine $(2q+1/q)/(2\sqrt3)$ at original distance $1\le q\le s$. At radius $v\le s$ the lost fraction is at most $(v-q)_+/(2v)$. Its ratio to the disjoint cap fraction is largest at $q=1$ by convexity of the cosine function of $q$ (compare its tangent at $q$ with its value at $v$). This gives the indicated count by integration. Now apply the volume bound of Section~\ref{common:patch}. It is concave in $y$, so it lies above its chord between $y=0$ and $y=M$, and we use this chord. Round down to the tabulated endpoints and use the separate volume floor at zero actual exposure.
+
+Here $U_0=5.372$ for $k\le1$, and at $k\ge2$ the intercepts are $4.914,5.063,5.184,5.275,5.275,5.335,5.335$. With displacement $\ell=d n^{2/3}$, $\xi=r/\ell$, take $\mathcal K_i$ as in Section~\ref{hand:moment}. The \emph{split rows} are those with $k=0$, $5\le j\le8$, and those with $k=1$, $5\le j\le7$. Use the lower piece $Q=(1-16\xi/9)(2u-1)$ for $u\le0.94$ in the split rows and for all $u\le1$ in the other rows. For $u\ge 0.94$ in the split rows use
+\[\mathcal K_i\ge Q=(1-8\xi/3)(2u-1)+(4\xi/3)(I-P'(1-u)).\]
+
+Table~\ref{tab:lags} lists the lags and bounds. A slash in either of its last two columns separates no receipt ($\iota=0$) from a receipt ($\iota=1$), in that order.
+
+\begin{table}[htbp]\caption{Integration lags and bounds for the chord correction.}\label{tab:lags}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrr@{}}\toprule
+ $k$ & $j$ & Lag $v$ & $I$ & $P'$ \\\midrule
+ 0 & 5 & 2.40 & 0.941 & 4.73 \\
+ 0 & 6 & 1.94 & 0.983 / 0.982 & 4.92 / 4.79 \\
+ 0 & 7 & 1.56 & 0.999 / 1.000 & 5.82 / 5.65 \\
+ 0 & 8 & 1.30 & 1.014 / 1.014 & 6.33 / 6.14 \\
+ 1 & 5 & 2.40 & 0.968 & 5.27 \\
+ 1 & 6 & 1.94 & 1.029 & 5.51 \\
+ 1 & 7 & 1.56 & 1.065 & 6.22 \\
+\bottomrule\end{tabular}\end{table}
+
+For $j=5$ use the residual $2-\delta$ with no constant or cubic subtraction. Apply \eqref{common:cross} through the tabulated lag, using $2u-1\le u^2$ on the constant part of the chord kernel. The integrals and directed comparisons are
+\[\begin{gathered}B_v=2(1-\cos v)-8\sin^3(v/2)/3,\quad\\
+ C_v=vB_v-2(v-\sin v)+8(4/3-2\cos(v/2)+2\cos^3(v/2)/3)/3,\end{gathered}\]
+\[I\le T(MB_v-P_0 C_v/\pi)/M^2,\qquad
+  P'\ge T(2MB_v+P_1 C_v/\pi)/M^2.\]
+Here $P_0$ and $P_1$ are the perimeter constants defined below.
+
+At six through eight put $a=0.116$, $b_3=0.177$, $P_3(x)=(5x^3-3x)/2$. For unit vectors with product $x$ the residual
+\[\Theta=2-\sqrt{2-2x}-a-b_3P_3(x)\]
+is nonnegative. Use $\sqrt{2-2x}\le t/2+(1-x)/t$ with $t=1.884$. The resulting cubic lower bound is concave on $[0,1]$ with positive endpoints. On $[-1,0]$ it is convex with minimum between $-0.78,-0.77$ by derivative signs. At $-0.775$ its value exceeds $0.000069$ and its derivative has magnitude below $0.0011$. A convex function lies above its tangent, and on $[-0.78,-0.77]$ this tangent is positive.
+
+Lemma~\ref{lem:cube} applies to uniform samples on the actual patch. Multiply by its squared angular area to recover the nonnegative ordered integral of $P_3$. For an empty patch it vanishes.
+
+Retain the constant $a$ on all ordered pairs, bound $u^2$ by $2u-1$ from below, and integrate only $\Theta$ out to the stated lag. As in the crossing bound the overlap integral at lag $t$ is at least
+\[(2u-1)M-t(P_0+P_1(1-u))/\pi.\]
+
+Indeed \eqref{common:cross} uses $2uM-Y\ge(2u-1)M$ and the parent perimeter. Here $P_0=P(M)$, $P_1=P(0)-P(M)$ by affine extension of the indicated perimeter upper bound. Use $P_c$ from the moving-cap derivation for ordinary six. For all other rows use the moving-cap comparison's original $P_*$ with the current $M,f_*$. For ordinary seven and eight its four-interval disconnected lower and upper tests at $0.94M$ give respectively $>9.44,<9.35$ and $>9.10,<8.99$ across both receipt choices. For the mixed rows use the original mixed comparison. Only the parent perimeter is used.
+
+For scalar evaluation put $B_v,C_v$ equal to the two lag integrals above and define, with $x=\cos v$,
+\[G=(1-x^2)(5x^2-1)/8,\qquad
+ B'=B_v-a(1-x)-b_3G,\]
+\[C'=C_v-a(\sin v-vx)-b_3\left[vG-(v/8+\sin(2v)/4-5\sin(4v)/32)/8\right].\]
+
+These integrate $\Theta(t)\sin t$ and $t\,\Theta(t)\sin t$, with $x=\cos t$, from zero to $v$. Multiplication by $T/M^2$ and the overlap line above gives the table by rounding
+\[I\le a+T(MB'-P_0 C'/\pi)/M^2,\qquad
+ P'\ge2a+T(2MB'+P_1 C'/\pi)/M^2 .\]
+
+The cubic term only sharpens the lower bound. It needs no further count of contacts.
+
+
+\subsection{The finite ranges of the transfer}\label{hand:trials}
+For the trials in Table~\ref{tab:trials} replace $9\pi/2$ by $14.137$ in $(\Gamma)$. Check $c=c_*$ at the ends of the $u$ pieces. Replace the last endpoint by $0.9931$ at $(j,k,\iota)=(6,0,0)$ and by $0.98$ at $k\ge2,j\ge6$. Insert the additional endpoint $\beta_j$ at $j\ge6,k=1$ using the larger payment there. Its test also covers the smaller payment by continuity from the right. At $u=1$ on those rows use the smaller payment. These changes give 76 choices on the first band and 66 thereafter.
+
+\begin{table}[htbp]\caption{Trials for the finite comparison. The last column concerns interior tests.}\label{tab:trials}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrr@{}}\toprule
+ $n$ & $c_*$ & $d$ & $\lambda$ & $\epsilon$ & Interior \\\midrule
+ 3--4 & 5.322 & 2.5 & 0.135 & 0.048 & 1 \\
+ 4--10.07 & 5.32156 & 2.279 & 0.16206 & 0.00003 & 1 \\
+ 10.07--11.561 & 5.30125 & 2.276 & 0.166 & 0.000005 & 0 \\
+ 11.561--36 & 5.261 & 2.24 & 0.1775 & 0.00014 & 17 \\
+ 36 upward & 5.261 & 2.09 & 0.177 & 0.00073 & 26 \\
+\bottomrule\end{tabular}\end{table}
+
+Every entry is an inequality on the whole closed interval. Here is the rational test in full. Write $\widehat{\Upsilon}=c_* {\Upsilon}$, $\widehat B=c_*B$, $\mathcal H=0.3491d^2+c_*{\Xi}/d$. At the six ends $n=3,4,10.07,11.561,36,\infty$ of the bands take, in order,
+\[h=0.4807499,\ 0.3968503,\ 0.2144439,\ 0.1955854,\ 0.0917203,\ 0 .\]
+
+These round $x^{2/3}$ upward. Reduce nonzero entries by $10^{-7}$ when $\mathcal H<0$. Check
+\[(\widehat B+\mathcal H h+\epsilon)^3<14.137(A+\widehat{\Upsilon}x)^2 .\]
+
+The arguments are positive by $A-2(5.322)(A-4.914)/3>0$. The only interior minima needing tests have positive $\widehat{\Upsilon},\mathcal H$ and a change from negative to positive in
+\[(14.137\widehat{\Upsilon}^3-\widehat{\Upsilon}\mathcal H^3)x-A\mathcal H^3\]
+as $x$ increases on the reciprocal interval. Check $(\widehat B+\epsilon)^3<A^2(14.137-\mathcal H^3/\widehat{\Upsilon}^2)$ there by differentiation. For example the fourth band's closest test is the six with a receipt at $u=1$, upper piece. It has $\widehat{\Upsilon}=12.210781$, an interior critical point $x_0$ with $26.01<1/x_0<26.02$, and gap above $0.000142$. The fifth band's closest is seven with one extra at $u=1$, $61.85<1/x_0<61.86$ and gap above $0.000739$.
+
+The bands meet at $N=27$, $64$, $10.07^3=1021.147343$, $11.561^3=1545.205351481$ and $36^3=46656$. The last interval is unbounded.
+
+
+
+\subsubsection{Two extensions by integer floors}\label{ana:floors50}
+A comparison at a slightly smaller trial coefficient can give exactly the desired integer conclusion. For each indicated $N$, the floor of the trial times $N^{2/3}$ equals that for the target $5.32156$ on the first three rows and $5.30125$ on the last three. Thus a least failure of the stated target would have $c$ at most the trial. In particular the deletion argument still uses the stated target, which only jumps down at the joins.
+
+The six trial bands and all 50 floors appear in Tables~\ref{tab:exttrials} and~\ref{tab:extfloors}. In Section~\ref{hand:transfer}, the target is $5.32156$ for the first three rows and $5.30125$ for the last three. Each $n$ interval in Table~\ref{tab:exttrials} encloses the corresponding cube roots.
+
+\begin{table}[htbp]\caption{Trials for the two integer extensions.}\label{tab:exttrials}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrr@{}}\toprule
+ Integers & $n$ interval & Trial & $d$ & $\lambda$ & $\epsilon$ \\\midrule
+1022--1028 & 10.07--10.093 & 5.32114 & 2.279 & 0.16213 & 0.00007 \\
+1029--1034 & 10.093--10.113 & 5.32061 & 2.279 & 0.16218 & 0.00033 \\
+1035--1044 & 10.113--10.146 & 5.31959 & 2.279 & 0.16227 & 0.00097 \\
+1546--1550 & 11.561--11.573 & 5.301156 & 2.276 & 0.166028 & 0.00001 \\
+1551--1560 & 11.573--11.598 & 5.300781 & 2.276 & 0.166085 & 0.00009 \\
+1561--1572 & 11.598--11.628 & 5.300457 & 2.276 & 0.166153 & 0.00009 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[htbp]\caption{Common floors for the trial and target coefficients.}\label{tab:extfloors}\centering
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rl@{}}\toprule
+Orders & Common floors in increasing order of $N$ \\\midrule
+1022--1028 & 539 540 540 540 541 541 542 \\
+1029--1034 & 542 542 543 543 543 544 \\
+1035--1044 & 544 544 545 545 545 546 546 546 547 547 \\
+1546--1550 & 708 709 709 709 710 \\
+1551--1560 & 710 710 710 711 711 711 712 712 712 713 \\
+1561--1572 & 713 713 713 714 714 714 715 715 715 716 716 716 \\
+\bottomrule\end{tabular}\end{table}
+
+Each integer $h$ in Table~\ref{tab:extfloors} is checked by $h^3\le c_{\rm trial}^3N^2\le c_{\rm target}^3N^2<(h+1)^3$. For these six bands alone replace $14.137,0.3491$ by $14.13716,0.349066$, still strictly favorable by the bounds on $\pi$. Apply exactly the same cube tests. The upper roundings for $x^{2/3}$ at the four successive endpoints in each group are
+\[\begin{gathered}0.2144439,\ 0.2141180,\ 0.2138356,\ 0.2133717,\qquad\\
+ 0.1955854,\ 0.1954502,\ 0.1951692,\ 0.1948334 .\end{gathered}\]
+
+No interior tests occur here. There are 132 endpoint tests per interval. This proves the extensions through 1044 and 1572. The fourth band of the main table applies from 1573, so none of these improvements requires a gap in the weaker coefficient.

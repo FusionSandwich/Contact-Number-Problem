@@ -1,0 +1,122 @@
+\subsection{Large orders and the two-square link}
+\label{sec:square-price}
+We now prove the bound $d_3(N)>G(N)$ for $N\ge11^9$, and with it the limit. In the limit $\ell\to\infty$ the chord bound \eqref{eq:chordbound} charges a site for $a-a^2/S$, where $S=S_r=2Tr^2$. If the following holds at every deficient site, averaging gives the limit $K/\beta$. So we want
+\begin{equation}\label{eq:target}
+ a_i-\frac{a_i^2}S+\lambda z_i\le\beta m_i,\qquad\beta=1.23,
+\end{equation}
+at every deficient site, with one multiplier $\lambda$. The net tables show that this holds at every ordinary site. It fails at special sites. Their link has two square faces and no pair of contacts that could pay a fee, and the exposed region, called the opening, is large. There $m=4$ and $z=0$, and the left side can reach $4.9408$, whereas $4\beta=4.92$. We first describe these sites and then use the vector area of their patch.
+
+\subsubsection{The volume defect}\label{subsec:defect}
+Inequality \eqref{eq:target} treats every cell as if it had volume $A=4\sqrt2$. Some cells are smaller, and we add the term $0.010\,L_i$ to pay for them. Apply \eqref{ca:volume} with $A_*=A$. If the pair chosen by a full site contains $i$, then its other end is an extra of $i$, and the full site is a common contact of $i$ and this extra. An extra has at most five common contacts with $i$, and the full site is one of the $j_i$ contacts of $i$. So $H_i=\min(j_i,5k_i)$ is allowed there. For any lower bound $U_i$ on the cell volume of a deficient site put
+\begin{equation}\label{eq:square-volume}
+ L_i=\bigl[A-U_i+(A-5.55)H_i/2\bigr]_+,\qquad\text{so that}\qquad
+ AN-V\le\sum_{m_i>0}L_i .
+\end{equation}
+For $U_i$ take $5.55$ if the site has no exposed part. Otherwise take the largest of $5.55$ and the bounds of Section~\ref{common:patch} for $s=1,1.02,\ldots,1.24$, with
+\begin{equation}\label{eq:radial}
+ L_s=\frac{2Ts^3}{3}-bT\left(\frac{s^3-1}{3}-\frac{s^2-1}{2}\right),\qquad b=12 .
+\end{equation}
+Here $b=12$ counts the neighbors in units of one contact. Indeed at radius $t'$ with $1<t'\le s$, a site at distance $d'$ cuts off a cap whose area is $(t'-d')_+/(t'-1)$ times the area cut off by a contact. If $d'<t'$, this factor is at most $(1.26-d')/0.26$. By \eqref{eq:H1} the sum of the factors is therefore at most $12$.
+
+\subsubsection{The two-square opening}\label{subsec:square-opening}
+In original units let
+$X_i=P_i/\sqrt{18}$, indexed from zero, where
+\[
+\begin{aligned}
+P_0,\ldots,P_3&=(3,0,3),\ (0,3,3),\ (0,-3,3),\ (-3,0,3),\\
+P_4,\ldots,P_7&=(4,1,-1),\ (1,4,-1),\ (3,-3,0),\ (-3,3,0).
+\end{aligned}
+\]
+The two-square link consists of these eight contact rays up to an
+orthogonal transformation. Its thirteen unit edges are the only
+pairs at distance below $\sqrt2$. A site is special if it
+has this link and $k=0$. It neither receives nor sends a fee, so $z=0$.
+Indeed no two of its contact neighbors are at a distance in $(1,1.26]$. It is also not an end of such a pair at another site, since the other end would be an extra. Further sites at distances above $1.26$
+can still decrease its exposed area.
+
+Take $X_6=-X_7$ as polar axis. The pairs $(0,1),(2,3),(4,5)$
+each have heights $1/2,-1/2$ with a common bearing (angle about this axis), the three
+bearings being $0,-\tau,\tau$. These assertions follow by taking
+scalar products with the axis and between the projected vectors.
+
+
+We call the contacts $X_6$ and $X_7$ the poles. Each of the three pairs with a common bearing is called a column. Let $x$ be the absolute value of the coordinate along the axis of a point on the sphere of radius $r$. The caps of the two poles cover the points with $x>1$, so only the band $0\le x\le1$ remains. At height $x$ each column excludes an interval of bearings of half-width
+\[
+ \omega_r(x)=\arccos\frac{2-x}{\sqrt{3(r^2-x^2)}} .
+\]
+Indeed the site of the column on the same side of the equator imposes the stronger of the two constraints.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\linewidth]{squarefig.pdf}
+\caption{The two-square link and its opening at $r=1.588$. Left: the eight contact directions of a special site, seen from the side of the two squares (hatched). Edges join contacts that touch each other. Right: the sphere of the same site from the opposite side. The shaded region is the opening, the only part that the eight contacts leave free. Both pictures are azimuthal projections with true distances from the center.}\label{fig:squares}
+\end{figure}
+Figure~\ref{fig:squares} shows the link and the free region that we now compute.
+
+The width increases since $r^2>2x$, and $\tau/2<\omega_r(0)\le\omega_r(x)<\pi/2$. Hence the intervals of neighboring columns overlap, and only one free interval of length $T-2\tau-2\omega_r(x)$ remains. The area element on each side of the equator is $r\,dx\,d\phi$ in bearing $\phi$. With only the eight contacts the area is
+\begin{equation}\label{eq:square-area}
+\begin{aligned}
+ A_\square(r)&=2r\int_0^1 (T-2\tau-2\omega_r(x))\,dx\\
+ &=Tr^2-12r\{r\arctan(r\tan w)-w\}+2r(\pi-2\tau),\\
+ w&=\arcsin\bigl(1/\sqrt{3(r^2-1)}\bigr).
+\end{aligned}
+\end{equation}
+
+For $r=1.588$ this gives $6.1243<A_\square<6.1244$ and an angular area below $2.429$. An extra would reduce the angular area to less than $2.329$ (Supplement~\ref{ca:opening}).
+
+The opening is elongated. It is symmetric in the height and in the bearing, so its vector area points in the direction $e$ of bearing $\pi$ on the equator. The same integration gives its length
+\begin{equation}\label{eq:square-vector}
+\begin{aligned}
+ a_\square^*&=4\int_0^1\sqrt{r^2-x^2}\,\sin(\tau+\omega_r(x))\,dx\\
+ &=\frac4{3\sqrt3}\left(3\sqrt2+\frac{\sqrt{q-1}+q\arcsin(1/\sqrt q)}2\right),\qquad q=3(r^2-1),
+\end{aligned}
+\end{equation}
+and $4.848<a_\square^*<4.849$. This is smaller than $4\beta=4.92$. The chord bound \eqref{eq:chordbound} can only give $4.9408$, which is also the vector area length of a round cap of the same area. The difference comes from entries at one end of the opening that cancel exits at the other end.
+
+For a special site $H_i=0$, and $L_i=0$ in the bins $1500$ through $2429$.
+\begin{lemma}[Charge of a special site]\label{lem:special}
+Let $\ell\ge144r$, $h=r/\ell$ and $p=16h/9$. At every special site the patch $F$ satisfies
+\[
+ \mathcal L(F)+0.010\,L\le4(\beta+0.27p),
+\]
+where $L\ge0$ is the volume defect $L_i$ of this site, defined in \eqref{eq:square-volume}.
+\end{lemma}
+\begin{proof}
+If the exposed area $a$ is at most $6.08$, use \eqref{eq:chordbound}. Section~\ref{common:patch} shows that the double integral in \eqref{eq:chordbound} is at least $\omega_h\sigma(F)^2$, and $\omega_h\ge1-p$. Hence $\mathcal L(F)\le a-(1-p)a^2/S\le4.9136+1.167p$. Since $H_i=0$ and $U_i\ge5.55$, also $0.010L\le0.0011$. Here $p\le0.0124$, so the sum is below $4.92+1.08p$.
+
+If $a>6.08$, then the angular area exceeds $2.41$, so $L=0$, and the sites beyond distance $1.26$ remove a set of area $\eta\le0.0444$ from the opening. Every normal $u$ in the opening has $e\cdot u>0.31$. If $\mathbf w$ is the vector area of the removed set, then $|\mathbf w|\le\eta$ and $e\cdot\mathbf w\ge0.31\eta$, so
+\[
+ |\mathbf a|^2=|a^*_\square e-\mathbf w|^2\le(a_\square^*)^2-0.62\,a_\square^*\eta+\eta^2\le(a_\square^*)^2 .
+\]
+Lemma~\ref{lem:vectorarea} compares $\mathcal L(F)$ with $|\mathbf a|$. In the present range it gives $\mathcal L(F)\le a_\square^*+11.7h$. At $h=1/144$ this is below $4.9303$, while $4\beta+1.08p$ exceeds $4.9333$. Both sides are linear in $h$, and at $h=0$ the left side is below $4.849$. Figure~\ref{fig:opening} compares the three bounds.
+\end{proof}
+
+\subsubsection{Ordinary sites}\label{subsec:square-aggregate}
+
+
+\begin{proposition}[Ordinary sites]\label{ca:aggregate}
+Let $\lambda=1.0315$ and $0\le p\le0.013$. At every ordinary site
+\begin{equation}\label{eq:ordinary}
+ a_i-(1-p)\frac{a_i^2}S+\lambda z_i+0.010\,L_i\le(\beta+0.27p)\,m_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{link:tables} it suffices to check the inequality for every list $Z_{j,k^\ast}$ and every bin, with the largest $z$ (from $Z^{\rm o}_{8,0}$ at eight contacts without extras) and the volume bound listed for that bin, and with the largest value of the area terms in the bin. Both sides are affine in $p$, so $p=0$ and $p=0.013$ suffice. The routine \texttt{limit} in \texttt{compare.py} does this in rational arithmetic with outward rounding. The largest ratio of the left side to $m_i$ is $1.22999310$ at $p=0$ and $1.23346064$ at $p=0.013$, against $1.23$ and $1.23351$. The first occurs at nine contacts without extras in bin $1715$ (where $z\le-0.045$), the second at seven contacts with two extras in bin $2673$.
+\end{proof}
+The first case shows how the pieces fit together. A site with nine contacts and no extra has $m_i=3$, so it may cost at most $3\beta=3.69$. In bin $1715$ the angular area is less than $y=1.716$, which gives the area $a=r^2y=4.3273$. The chords in the patch save $a^2/S=0.5909$. The area alone would thus cost $3.7364$, which is too much. But for an exposed area of this size some contact neighbors must lie at distances between $1$ and $1.26$ from each other, and such pairs pay the site a fee. The list shows that it receives at least $0.045$, so $\lambda z\le-0.0464$. The total is $3.68998$, and $L_i=0$ in this bin.
+
+\subsubsection{The bound for $N\ge11^9$}\label{subsec:square-tail}
+Let $n=N^{1/3}$ and $t=N^{-1/9}\le1/11$, and take $\ell=d_0/t^2$ with $d_0=1.89$. Then $h=r/\ell<1/144$ and $p=16h/9<0.0124$. In \eqref{eq:patchwise} bound $\mathcal L(F_i)$ by Lemma~\ref{lem:special} at special sites. At ordinary sites use \eqref{eq:chordbound} with $\mathcal K_i\ge(1-p)u^2$ and then \eqref{eq:ordinary}. Full sites contribute nothing. The payments cancel in the sum, and $\sum m_i=2D$. After division by $2n^2$,
+\begin{equation}\label{eq:square-sum}
+ K\left(\frac{V}{NA}\right)^{2/3}\le\frac{\pi d_0^2t^2}{9}+\frac{D}{n^2}(\beta+0.27p)-\frac{0.010}{2n^2}\sum_{m_i>0}L_i .
+\end{equation}
+Put $v=V/(NA)\ge5.55/A$. If $v\ge1$, the left side is at least $K$. If $v<1$, concavity gives $v^{2/3}\ge1-0.675(1-v)$, and the left side is at least $K-0.675K\sum L_i/(AN)$ by \eqref{eq:square-volume}. Since $2(0.675)K/(An)<0.010$ for $n\ge216$, and here $n\ge1331$, the last sum in \eqref{eq:square-sum} covers this loss, and
+\[
+ \frac D{N^{2/3}}\ge\frac{K-\pi d_0^2t^2/9}{\beta+0.27p}=G(N).
+\]
+The inequality is strict because the proofs of \eqref{eq:ordinary} and Lemma~\ref{lem:special} give strict inequality, and there is at least one deficient site. This proves Theorem~\ref{claim:C}(ii) for $N\ge11^9$. Taking the infimum at each order and then the lower limit gives $\kappa_3\ge K/\beta$.
+\begin{figure}[tbp]
+\centering
+\includegraphics{opening.pdf}
+\caption{Charge of a special site with the full opening, against $h=r/\ell$. The upper line is the chord bound \eqref{eq:chordbound}. The dashed line is the allowance $4(\beta+0.27p)$. The dotted line is the bound $a_\square^*+11.7h$ from the vector area. Dots are numerical values of $\mathcal L$, for illustration only.}\label{fig:opening}
+\end{figure}

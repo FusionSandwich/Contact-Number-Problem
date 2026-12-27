@@ -1,0 +1,221 @@
+\newlabel{sec:introduction}{{1}{1}{Introduction}{section.1}{}}
+\newlabel{eq:degree-identity}{{1}{2}{Introduction}{equation.1.1}{}}
+\newlabel{eq:extremal}{{2}{2}{Introduction}{equation.1.2}{}}
+\newlabel{claim:A}{{1.1}{2}{}{theorem.1.1}{}}
+\newlabel{claim:C}{{1.2}{2}{Computer-assisted}{theorem.1.2}{}}
+\newlabel{claim:D}{{1.3}{3}{Computer-assisted}{theorem.1.3}{}}
+\newlabel{fig:landscape}{{1}{3}{Coefficients $q$ with $6N-E\ge qN^{2/3}$. Filled dots are lower bounds: Bezdek and Reid for arbitrary and for lattice packings, the two parts of Theorems~\ref {claim:A} and~\ref {claim:C}, and Theorem~\ref {claim:D}. Strachan's bound $5.345\ldots $ for the face-centered cubic lattice would lie next to Theorem~\ref {claim:A}(ii) and is not drawn. Open squares are values attained along infinite sequences of face-centered cubic clusters. The dashed line marks the ceiling $(54\sqrt 3\,\pi )^{1/3}=6.648\ldots $ of Proposition~\ref {prop:reach}, which applies to this method only}{figure.1}{}}
+\newlabel{sec:idea}{{1.1}{3}{The idea of the proofs}{subsection.1.1}{}}
+\newlabel{tab:map}{{1}{5}{What the three theorems use. All of them use Proposition~\ref {audit:loss}, Lemmas~\ref {lem:volume}--\ref {lem:cube}, \ref {lem:motion} and~\ref {lem:closedpolygon}, Riesz rearrangement and the spherical isoperimetric inequality}{table.1}{}}
+\newlabel{audit:common}{{2}{5}{A common geometric reduction}{section.2}{}}
+\newlabel{audit:chord}{{2.1}{5}{Translation loss, patch by patch}{subsection.2.1}{}}
+\newlabel{fig:union}{{2}{6}{A planar analogue of the reduction (schematic): disks of radius $r=16/9$ about doubled centers of a piece of the triangular lattice. The shaded region is the union $U$, thin lines bound the cells, and the outer arcs are exposed. The marked site $i$ on the top face has two missing contacts. Dashed lines join it to the two empty lattice positions (open circles), and the thickest arc is its exposed part. Interior sites have no exposed boundary}{figure.2}{}}
+\newlabel{eq:patchterm}{{3}{6}{Translation loss, patch by patch}{equation.2.3}{}}
+\newlabel{audit:loss}{{2.1}{6}{Translation loss}{theorem.2.1}{}}
+\newlabel{eq:patchwise}{{4}{6}{Translation loss}{equation.2.4}{}}
+\newlabel{eq:chordbound}{{5}{6}{Translation loss}{equation.2.5}{}}
+\newlabel{audit:translation}{{6}{6}{Translation loss}{equation.2.6}{}}
+\newlabel{eq:losslower}{{7}{7}{Translation loss, patch by patch}{equation.2.7}{}}
+\newlabel{fig:chord}{{3}{8}{Chords of one patch (schematic). Left: a line enters and leaves one sphere at exposed points with directions $u,v$, so the chord has length $r\delta $. Right: the chord (original) and its copy shifted by $s>r\delta $ (translated). Only the length $r\delta $ is lost. Counting $s$ at the entry overestimates this by $s-r\delta $ (saving)}{figure.3}{}}
+\newlabel{lem:vectorarea}{{2.2}{8}{Long translations}{theorem.2.2}{}}
+\newlabel{audit:average}{{2.2}{8}{Averaging}{subsection.2.2}{}}
+\newlabel{input:iso}{{2.2}{9}{Spherical isoperimetry}{section*.3}{}}
+\newlabel{common:patch}{{2.3}{9}{Volume and chords of one exposed patch}{subsection.2.3}{}}
+\newlabel{lem:volume}{{2.3}{9}{Volume from exposure}{theorem.2.3}{}}
+\newlabel{fig:shell}{{4}{10}{A contact cutter in a radial plane through the doubled center $O$. The solid ray reaches $A$ at radius $r$, the dashed ray reaches $B$ at $t'$. Their angles to the contact direction are $\alpha =\arccos (1/r)$ and $\arccos (1/t')$. On the right the gray arc has length $\Delta (t')$ on the unit sphere. The black arc shows directions already free of this cutter, and there $A$ and $B$ denote the directions of the points $A$ and $B$. A contact cutter ($q=1$) is the worst case}{figure.4}{}}
+\newlabel{lem:chord}{{2.4}{10}{Mean chord}{theorem.2.4}{}}
+\newlabel{common:basic}{{8}{11}{Chords}{equation.2.8}{}}
+\newlabel{lem:cross}{{2.5}{11}{Chords and perimeter}{theorem.2.5}{}}
+\newlabel{common:cross}{{9}{11}{Chords and perimeter}{equation.2.9}{}}
+\newlabel{lem:cube}{{2.6}{11}{Cubic average}{theorem.2.6}{}}
+\newlabel{lem:motion}{{2.7}{12}{Cap motion}{theorem.2.7}{}}
+\newlabel{lem:closedpolygon}{{2.8}{13}{Closed spherical polygons}{theorem.2.8}{}}
+\newlabel{sec:profiles}{{2.6}{14}{The two profiles}{subsection.2.6}{}}
+\newlabel{def:first}{{2.6}{14}{The two profiles}{section*.5}{}}
+\newlabel{tab:base}{{2}{14}{The analytical profile $F$. Use the largest applicable value}{table.2}{}}
+\newlabel{def:second}{{2.6}{14}{The two profiles}{section*.6}{}}
+\newlabel{eq:second-profile}{{10}{14}{The two profiles}{equation.2.10}{}}
+\newlabel{sec:hand}{{3}{14}{Proof of Theorem~\ref {claim:A}}{section.3}{}}
+\newlabel{tab:steps}{{3}{15}{Steps of $G$ below $11^9$. Each value holds from the listed order up to the next listed order, and the last one up to $11^9-1$. The list runs down each pair of columns, from left to right}{table.3}{}}
+\newlabel{fig:profiles}{{5}{15}{Strict lower bounds at integer orders. The left panels magnify the early steps on separate scales. On the right, dotted lines give the uniform bounds and dashed lines mark the limits $C$ and $K/\beta $. Solid segments show constant values, thin risers mark jumps, and dots sample the exact formulas at integer orders. The tick at 64 marks where $F$ drops to $5.32156$. The tick at 75 marks where $G$ rises again, since sites of degree five are excluded there in the assisted proof}{figure.5}{}}
+\newlabel{hand:pole}{{3.1}{15}{Full sites and cell volumes}{subsection.3.1}{}}
+\newlabel{lem:pole}{{3.1}{15}{Strict pole estimate}{theorem.3.1}{}}
+\newlabel{tab:notation}{{4}{16}{Notation for the reduction and its two applications}{table.4}{}}
+\newlabel{ana:floors}{{3.2}{17}{Cell floors}{theorem.3.2}{}}
+\newlabel{ana:clean}{{3.3}{17}{Clean cell}{theorem.3.3}{}}
+\newlabel{hand:exposure}{{3.2}{17}{How much surface can a deficient site expose?}{subsection.3.2}{}}
+\newlabel{hand:exposed}{{3.4}{17}{Exposure}{theorem.3.4}{}}
+\newlabel{tab:local}{{5}{18}{Exposure and volume bounds by degree and number of extras. A slash separates $\iota =0$ (left) from $\iota =1$ (right)}{table.5}{}}
+\newlabel{fig:cap}{{6}{19}{Cap growth and straightening in a gnomonic chart centered at the cap pole. The dashed arc marks an earlier radius. On the right the dashed segment represents the shorter great-circle path. Replacing the solid arc by it adds the shaded region to the free side. In this chart great circles are straight lines, while areas and lengths are distorted. The angle $q$ is the azimuth of the arc about the pole. Reflecting the solid arc across the dashed segment gains twice the shaded area}{figure.6}{}}
+\newlabel{fig:wind}{{7}{20}{Topology of the hypothetical five-arc disk (schematic). Adding sectors and turn triangles cancels the interior edges and leaves the center walk. The second panel illustrates winding in projection perpendicular to $w$. Only the axis is marked, since $w$ and $-w$ project to the same point. The proof allows repeated centers}{figure.7}{}}
+\newlabel{hand:moment}{{3.3}{20}{Volume, chords and shared payments}{subsection.3.3}{}}
+\newlabel{eq:Kaffine}{{11}{21}{Volume, chords and shared payments}{equation.3.11}{}}
+\newlabel{hand:shared}{{3.3.1}{21}{Using the same pair twice}{subsubsection.3.3.1}{}}
+\newlabel{hand:transfer}{{3.4}{21}{The averaging argument}{subsection.3.4}{}}
+\newlabel{hand:prefixprop}{{3.6}{23}{Starting orders}{theorem.3.6}{}}
+\newlabel{hand:root}{{3.4.2}{23}{The curves and the limit}{subsubsection.3.4.2}{}}
+\newlabel{sec:assisted}{{4}{24}{Proof of Theorems~\ref {claim:C} and~\ref {claim:D}}{section.4}{}}
+\newlabel{ca:imports}{{4.1}{25}{Three imported local estimates}{subsection.4.1}{}}
+\newlabel{eq:H1}{{12}{25}{Three imported local estimates}{equation.4.12}{}}
+\newlabel{input:shell}{{4.1}{25}{Three imported local estimates}{section*.7}{}}
+\newlabel{thm:hales-shell}{{4.1}{25}{Hales {\cite [Theorem~3 and Lemmas~8--10]{HalesLocal}}}{theorem.4.1}{}}
+\newlabel{lem:nativecell}{{4.2}{25}{Cell of a protected site}{theorem.4.2}{}}
+\newlabel{input:truncation}{{4.1}{26}{Three imported local estimates}{section*.8}{}}
+\newlabel{ca:volume}{{13}{26}{Three imported local estimates}{equation.4.13}{}}
+\newlabel{link:geometry}{{4.2}{26}{Local cases and the net tables}{subsection.4.2}{}}
+\newlabel{eq:netidea}{{14}{27}{Payments}{equation.4.14}{}}
+\newlabel{link:coverage}{{4.2.2}{28}{The net tables}{subsubsection.4.2.2}{}}
+\newlabel{link:tables}{{4.3}{28}{Coverage of the tables}{theorem.4.3}{}}
+\newlabel{sec:square-price}{{4.3}{28}{Large orders and the two-square link}{subsection.4.3}{}}
+\newlabel{eq:target}{{15}{28}{Large orders and the two-square link}{equation.4.15}{}}
+\newlabel{subsec:defect}{{4.3.1}{28}{The volume defect}{subsubsection.4.3.1}{}}
+\newlabel{eq:square-volume}{{16}{28}{The volume defect}{equation.4.16}{}}
+\newlabel{eq:radial}{{17}{29}{The volume defect}{equation.4.17}{}}
+\newlabel{subsec:square-opening}{{4.3.2}{29}{The two-square opening}{subsubsection.4.3.2}{}}
+\newlabel{fig:squares}{{8}{30}{The two-square link and its opening at $r=1.588$. Left: the eight contact directions of a special site, seen from the side of the two squares (hatched). Edges join contacts that touch each other. Right: the sphere of the same site from the opposite side. The shaded region is the opening, the only part that the eight contacts leave free. Both pictures are azimuthal projections with true distances from the center}{figure.8}{}}
+\newlabel{eq:square-area}{{18}{30}{The two-square opening}{equation.4.18}{}}
+\newlabel{eq:square-vector}{{19}{30}{The two-square opening}{equation.4.19}{}}
+\newlabel{lem:special}{{4.4}{30}{Charge of a special site}{theorem.4.4}{}}
+\newlabel{subsec:square-aggregate}{{4.3.3}{31}{Ordinary sites}{subsubsection.4.3.3}{}}
+\newlabel{ca:aggregate}{{4.5}{31}{Ordinary sites}{theorem.4.5}{}}
+\newlabel{eq:ordinary}{{20}{31}{Ordinary sites}{equation.4.20}{}}
+\newlabel{subsec:square-tail}{{4.3.4}{31}{The bound for $N\ge 11^9$}{subsubsection.4.3.4}{}}
+\newlabel{fig:opening}{{9}{32}{Charge of a special site with the full opening, against $h=r/\ell $. The upper line is the chord bound \eqref {eq:chordbound}. The dashed line is the allowance $4(\beta +0.27p)$. The dotted line is the bound $a_\square ^*+11.7h$ from the vector area. Dots are numerical values of $\mathcal L$, for illustration only}{figure.9}{}}
+\newlabel{eq:square-sum}{{21}{32}{The bound for $N\ge 11^9$}{equation.4.21}{}}
+\newlabel{ca:finite}{{4.4}{32}{The finite range}{subsection.4.4}{}}
+\newlabel{ca:joins}{{4.4.1}{33}{Starting orders}{subsubsection.4.4.1}{}}
+\newlabel{ca:branches}{{4.4.2}{33}{What a panel tests}{subsubsection.4.4.2}{}}
+\newlabel{ca:panel}{{4.6}{33}{Panel comparison}{theorem.4.6}{}}
+\newlabel{sec:current}{{4.5}{34}{A larger limit from a flow along contacts}{subsection.4.5}{}}
+\newlabel{eq:second-moment}{{22}{35}{Rectangle contacts}{equation.4.22}{}}
+\newlabel{lem:ring}{{4.7}{35}{Full sites}{theorem.4.7}{}}
+\newlabel{lem:local-current}{{4.8}{35}{Deficient sites}{theorem.4.8}{}}
+\newlabel{eq:local-current}{{23}{35}{Deficient sites}{equation.4.23}{}}
+\newlabel{eq:norm-current}{{24}{35}{Rectangle contacts}{equation.4.24}{}}
+\newlabel{eq:brenier}{{25}{36}{Proof of Theorem~\ref {claim:D}}{equation.4.25}{}}
+\newlabel{rem:current-scope}{{4.9}{36}{}{theorem.4.9}{}}
+\newlabel{sec:reach}{{5}{37}{How far can the method go?}{section.5}{}}
+\newlabel{prop:reach}{{5.1}{37}{A ceiling for the method}{theorem.5.1}{}}
+\newlabel{eq:reach}{{26}{37}{A ceiling for the method}{equation.5.26}{}}
+\newlabel{rem:variants}{{5.2}{38}{}{theorem.5.2}{}}
+\newlabel{decl:data}{{5}{39}{Data and code availability}{section*.14}{}}
+\newlabel{decl:code}{{5}{39}{Data and code availability}{section*.14}{}}
+\newlabel{app:pole}{{A}{40}{Proof of the strict pole estimate}{appendix.a.A}{}}
+\newlabel{tab:polecases}{{S1}{40}{The cases of the pole estimate. A triangulation of thirteen vertices has $33$ edges, and $k$ is the number of edges that are missing. The available area is the constant $0.4381$ in \eqref {pole-area-budget}}{table.sup.1}{}}
+\newlabel{pole-area-budget}{{{P}}{43}{The basic area inequality}{AMS.19}{}}
+\newlabel{lem:develop}{{A.1}{46}{}{theorem.a.A.1}{}}
+\newlabel{pole-corner-surplus}{{{R}}{47}{A second lower bound for the surplus}{AMS.24}{}}
+\newlabel{fig:pole}{{S1}{49}{The walk $\gamma $ around the quadrilateral (left) and its development on the icosahedron when $q_2,q_3,q_4$ have degree five (right). Only the triangles next to $Q$ are drawn. The images of $q_1,q_2,q_3,q_4$ are $a,b,c,a$, and after one turn $q_1$ is at $b$. The face $D$ takes the place of $Q$. Schematic}{figure.sup.1}{}}
+\newlabel{ana:extra}{{B}{51}{Estimates for the analytical proof}{appendix.a.B}{}}
+\newlabel{tab:bnames}{{S2}{51}{Letters used throughout Supplement~\ref {ana:extra}}{table.sup.2}{}}
+\newlabel{ana:cells}{{B.1}{51}{Truncated Voronoi cells}{subsection.a.B.1}{}}
+\newlabel{ana:sector}{{B.1.1}{53}{Clipped sectors and marginal volume}{subsubsection.a.B.1.1}{}}
+\newlabel{ana:cleanangles}{{B.1.2}{54}{The extremal clean link}{subsubsection.a.B.1.2}{}}
+\newlabel{ana:mixedlens}{{B.1.3}{55}{A mixed lens at the truncation radius}{subsubsection.a.B.1.3}{}}
+\newlabel{hand:prefix}{{B.2}{55}{Starting orders}{subsection.a.B.2}{}}
+\newlabel{ana:sign}{{B.2.1}{56}{Trigonometric comparison for the starting orders}{subsubsection.a.B.2.1}{}}
+\newlabel{ana:unit}{{B.2.2}{57}{Unit edges and the exceptional face lists}{subsubsection.a.B.2.2}{}}
+\newlabel{hand:start}{{B.3}{58}{Area at the start}{subsection.a.B.3}{}}
+\newlabel{ana:start}{{B.1}{59}{Starting areas}{theorem.a.B.1}{}}
+\newlabel{ana:faces}{{B.3.2}{61}{Starting areas by face type}{subsubsection.a.B.3.2}{}}
+\newlabel{ana:paths}{{B.3.3}{63}{Six and seven without transfers}{subsubsection.a.B.3.3}{}}
+\newlabel{hand:motion}{{B.4}{65}{Perimeter with one smaller cap}{subsection.a.B.4}{}}
+\newlabel{sec:mixed-reflection}{{B.4.1}{67}{Terminal test and the mixed reflection}{subsubsection.a.B.4.1}{}}
+\newlabel{ana:ordinaryrows}{{B.4.2}{68}{Mixed and ordinary reflection tests}{subsubsection.a.B.4.2}{}}
+\newlabel{tab:mixedcaps}{{S3}{69}{Mixed cap comparisons and area tests}{table.sup.3}{}}
+\newlabel{tab:ordcaps}{{S4}{69}{Ordinary cap comparisons and terminal bounds}{table.sup.4}{}}
+\newlabel{hand:ordinary}{{B.5}{69}{An improved perimeter bound for ordinary caps}{subsection.a.B.5}{}}
+\newlabel{hand:polygon}{{B.6}{71}{The terminal tests and the five-sided shortcut}{subsection.a.B.6}{}}
+\newlabel{ana:improvedrows}{{B.6.1}{72}{The six improved perimeter tests}{subsubsection.a.B.6.1}{}}
+\newlabel{tab:improved}{{S5}{73}{Improved ordinary tests by degree and receipt}{table.sup.5}{}}
+\newlabel{hand:winding}{{B.7}{73}{Six contacts without a payment}{subsection.a.B.7}{}}
+\newlabel{hand:several}{{B.7.1}{75}{Several extras and a close extra}{subsubsection.a.B.7.1}{}}
+\newlabel{ana:payrows}{{B.7.2}{76}{A close extra neighbor}{subsubsection.a.B.7.2}{}}
+\newlabel{tab:close}{{S6}{76}{Turn and perimeter checks for a close extra neighbor}{table.sup.6}{}}
+\newlabel{ana:chords}{{B.8}{76}{Volume and chord estimates}{subsection.a.B.8}{}}
+\newlabel{tab:lags}{{S7}{77}{Integration lags and bounds for the chord correction}{table.sup.7}{}}
+\newlabel{hand:trials}{{B.9}{78}{The finite ranges of the transfer}{subsection.a.B.9}{}}
+\newlabel{tab:trials}{{S8}{79}{Trials for the finite comparison. The last column concerns interior tests}{table.sup.8}{}}
+\newlabel{ana:floors50}{{B.9.1}{79}{Two extensions by integer floors}{subsubsection.a.B.9.1}{}}
+\newlabel{tab:exttrials}{{S9}{79}{Trials for the two integer extensions}{table.sup.9}{}}
+\newlabel{tab:extfloors}{{S10}{80}{Common floors for the trial and target coefficients}{table.sup.10}{}}
+\newlabel{hand:cutoffs}{{C}{80}{Five further entries of the first profile}{appendix.a.C}{}}
+\newlabel{tab:permanent}{{S11}{80}{Further constant entries of $F$ and two sufficient starts}{table.sup.11}{}}
+\newlabel{tab:thresholds}{{S12}{81}{Real thresholds and directed bounds on consecutive gaps}{table.sup.12}{}}
+\newlabel{cut:integral}{{C.1}{82}{Earlier orders from integrality}{subsection.a.C.1}{}}
+\newlabel{tab:blocks}{{S13}{82}{First floors, block starts and signed gap bounds}{table.sup.13}{}}
+\newlabel{app:links}{{D}{83}{The net tables}{appendix.a.D}{}}
+\newlabel{tab:words}{{S14}{83}{Words used in Supplement~\ref {app:links}}{table.sup.14}{}}
+\newlabel{link:example}{{D.1}{84}{One site followed from start to finish}{subsection.a.D.1}{}}
+\newlabel{tab:cases}{{S15}{84}{The cases of the net tables. The third column says which upper bound for the start is used, and the last one names the routine in \texttt {certificates/evidence}}{table.sup.15}{}}
+\newlabel{link:draw}{{D.2}{85}{How many contacts can touch each other}{subsection.a.D.2}{}}
+\newlabel{link:planarlemma}{{D.1}{85}{Angles and triangles}{theorem.a.D.1}{}}
+\newlabel{link:quadlemma}{{D.2}{85}{Quadrilaterals}{theorem.a.D.2}{}}
+\newlabel{link:quadangles}{{D1}{85}{Quadrilaterals}{equation.app.D.1}{}}
+\newlabel{link:edgelemma}{{D.3}{86}{Edges}{theorem.a.D.3}{}}
+\newlabel{link:edges}{{D2}{86}{Edges}{equation.app.D.2}{}}
+\newlabel{link:faces}{{D3}{86}{How many contacts can touch each other}{equation.app.D.3}{}}
+\newlabel{link:pentagon}{{D.2}{87}{A pentagon and a hexagon}{section*.28}{}}
+\newlabel{link:roots}{{D4}{87}{A pentagon and a hexagon}{equation.app.D.4}{}}
+\newlabel{link:trianglelemma}{{D.4}{88}{Triangles}{theorem.a.D.4}{}}
+\newlabel{fig:links}{{S2}{89}{The four kinds of saturated links, in an azimuthal projection of the sphere that is equidistant from the center of each picture. Shaded faces are triangles. In the fan the hub is in the middle. The strip is shown with eight contacts. In the two-square link the two squares meet in an edge}{figure.sup.2}{}}
+\newlabel{link:registry}{{D.3}{89}{Links with the largest number of edges}{subsection.a.D.3}{}}
+\newlabel{link:saturated}{{D.5}{89}{Saturated links}{theorem.a.D.5}{}}
+\newlabel{link:strip}{{D5}{89}{Saturated links}{Item.1}{}}
+\newlabel{link:square}{{D6}{89}{Saturated links}{Item.2}{}}
+\newlabel{link:twocommon}{{D.6}{90}{Extras at a saturated link}{theorem.a.D.6}{}}
+\newlabel{link:lens}{{D.4}{90}{Overlaps of caps}{subsection.a.D.4}{}}
+\newlabel{link:lenslemma}{{D.7}{90}{Two caps}{theorem.a.D.7}{}}
+\newlabel{link:triplelemma}{{D.8}{91}{Three caps}{theorem.a.D.8}{}}
+\newlabel{link:openings}{{D.9}{91}{Openings of saturated links}{theorem.a.D.9}{}}
+\newlabel{link:ceilings}{{D7}{91}{Openings of saturated links}{equation.app.D.7}{}}
+\newlabel{link:motion}{{D.5}{92}{How much must be free at the start}{subsection.a.D.5}{}}
+\newlabel{link:neighborhood}{{D8}{92}{How much must be free at the start}{equation.app.D.8}{}}
+\newlabel{link:turnlemma}{{D.10}{92}{Turns}{theorem.a.D.10}{}}
+\newlabel{tab:modes}{{S16}{92}{Parameters for the comparison. The number $\mu $ sets the smallest turn, $c_0$ is a lower bound for the area of each cap at $R$, $\kappa $ is an upper bound for the cotangents of the final radii, and $b$ is the number of boundary arcs tested in Supplement~\ref {link:polygon}. The last row is always available}{table.sup.16}{}}
+\newlabel{link:exceptional}{{D.11}{93}{Exceptional radii}{theorem.a.D.11}{}}
+\newlabel{link:connected}{{D.12}{93}{Connected comparison}{theorem.a.D.12}{}}
+\newlabel{link:speed}{{D9}{93}{How much must be free at the start}{equation.app.D.9}{}}
+\newlabel{link:disconnected}{{D10}{94}{How much must be free at the start}{equation.app.D.10}{}}
+\newlabel{link:ceilinglemma}{{D.13}{94}{Ceiling for $p$}{theorem.a.D.13}{}}
+\newlabel{link:polygon}{{D.6}{94}{Long perimeters from few arcs}{subsection.a.D.6}{}}
+\newlabel{link:manyturns}{{D11}{94}{Long perimeters from few arcs}{equation.app.D.11}{}}
+\newlabel{link:polygonbound}{{D12}{94}{Long perimeters from few arcs}{equation.app.D.12}{}}
+\newlabel{link:straight}{{D.14}{95}{Straightening}{theorem.a.D.14}{}}
+\newlabel{link:reflection}{{D.15}{95}{Reflection}{theorem.a.D.15}{}}
+\newlabel{link:one}{{D.6}{96}{One extra: the mixed circle}{section*.29}{}}
+\newlabel{link:actual}{{D.6}{97}{From the parent to the opening}{section*.30}{}}
+\newlabel{link:phi}{{D13}{97}{From the parent to the opening}{equation.app.D.13}{}}
+\newlabel{link:signed}{{D14}{97}{From the parent to the opening}{equation.app.D.14}{}}
+\newlabel{link:crossing}{{D15}{97}{From the parent to the opening}{equation.app.D.15}{}}
+\newlabel{link:fees}{{D.7}{97}{How much can be free at the start}{subsection.a.D.7}{}}
+\newlabel{link:sentlemma}{{D.16}{97}{What an extra can cost}{theorem.a.D.16}{}}
+\newlabel{link:mixed}{{D.7}{98}{The start $R$, with extras}{section*.31}{}}
+\newlabel{link:initial}{{D16}{99}{The start $R$, with extras}{equation.app.D.16}{}}
+\newlabel{link:planar}{{D17}{99}{The start $R$, with extras}{equation.app.D.17}{}}
+\newlabel{link:budget}{{D.7}{99}{Contacts only}{section*.32}{}}
+\newlabel{link:exact}{{D18}{99}{Contacts only}{equation.app.D.18}{}}
+\newlabel{link:vanishing}{{D.7}{100}{Cutting out quadrilaterals}{section*.33}{}}
+\newlabel{link:nets}{{D.8}{100}{From areas to nets}{subsection.a.D.8}{}}
+\newlabel{link:direction}{{D.9}{101}{Directional estimates for fans}{subsection.a.D.9}{}}
+\newlabel{link:coverageproof}{{D.10}{102}{Coverage of the net tables}{subsection.a.D.10}{}}
+\newlabel{ca:details}{{E}{103}{Certificates for the assisted comparisons}{appendix.a.E}{}}
+\newlabel{ca:shellcalc}{{E.1}{103}{Shell cells in doubled coordinates}{subsection.a.E.1}{}}
+\newlabel{ca:opening}{{E.2}{104}{Evaluation and clipping of the opening}{subsection.a.E.2}{}}
+\newlabel{ca:vector}{{E.3}{105}{Long translations and vector area}{subsection.a.E.3}{}}
+\newlabel{eq:mainpart}{{E19}{105}{Long translations and vector area}{equation.app.E.19}{}}
+\newlabel{ca:rows}{{E.4}{107}{Local rows for the finite panels}{subsection.a.E.4}{}}
+\newlabel{ca:moments}{{E.5}{109}{Chord corrections and the signed substitution}{subsection.a.E.5}{}}
+\newlabel{ca:prefix}{{E.6}{111}{The initial kernel comparison}{subsection.a.E.6}{}}
+\newlabel{ca:programs}{{E.7}{111}{Panel data and implementation index}{subsection.a.E.7}{}}
+\newlabel{tab:panelsA}{{S17}{112}{Panels 1--19 in increasing order. The left endpoint in $n=N^{1/3}$ is included and the right endpoint is excluded. All columns are scaled as shown}{table.sup.17}{}}
+\newlabel{ca:current}{{E.8}{112}{Rectangle contacts and the flow}{subsection.a.E.8}{}}
+\newlabel{tab:panelsB}{{S18}{113}{Panels 20--37 in increasing order. The left endpoint in $n=N^{1/3}$ is included and the right endpoint is excluded. All columns are scaled as shown}{table.sup.18}{}}
+\newlabel{lem:unions}{{E.1}{114}{}{theorem.a.E.1}{}}
+\newlabel{tab:unions}{{S19}{114}{Unions of patterns with at most eleven directions, up to isometry. Here $n_c$ is the number of directions and $\nu _c=|\sum _{q\in \Pi }q|$}{table.sup.19}{}}
+\newlabel{eq:rows}{{E20}{114}{The local inequality}{equation.app.E.20}{}}
+\newlabel{eq:searchbound}{{E21}{115}{The local inequality}{equation.app.E.21}{}}
+\newlabel{tab:rows}{{S20}{115}{Triples settled by the search. The bound is that of \eqref {eq:rows}, rounded down}{table.sup.20}{}}
+\newlabel{audit:tails}{{F}{115}{Finite checks and reproducibility}{appendix.a.F}{}}
+\newlabel{sec:replay}{{F}{115}{Finite checks and reproducibility}{appendix.a.F}{}}
+\newlabel{tab:index}{{S21}{116}{Where each computed statement is checked. Files without a path are in \texttt {certificates/evidence}}{table.sup.21}{}}
