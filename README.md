@@ -2,7 +2,7 @@
 
 How many pairs of balls can touch in a packing of $N$ equal balls in three dimensions?
 
-This repository holds the paper *Contact deficits in finite sphere packings in three dimensions* by Joshua Smandych (Polytechnique Montréal), version 5.5 of 26 December 2026, together with every program and Lean file that belongs to it. The paper is a preprint and has not been peer reviewed yet.
+This repository holds the paper *Contact deficits in finite sphere packings in three dimensions* by Joshua Smandych (Polytechnique Montréal), version 5.5, revised 27 December 2026, together with every program and Lean file that belongs to it. The paper is a preprint and has not been peer reviewed yet.
 
 ## Results
 
@@ -23,7 +23,7 @@ For comparison, the published bound for arbitrary packings was 0.926 ([Bezdek an
 |---|---|
 | [Article](paper/article.pdf) | 42 pages. Results, ideas and main proofs |
 | [Supplement](paper/supplement.pdf) | 80 pages. Longer calculations, part of the proof |
-| [Both together](paper/article-and-supplement.pdf) | 121 pages, with working links between the parts |
+| [Both together](paper/article-and-supplement.pdf) | 122 pages, with working links between the parts |
 
 New to the subject? Start with Section 1.1 of the article, which explains the method without formulas. Table 1 shows what each theorem rests on. To see how the computer-assisted part works, read Supplement D.1, which follows one ball through the calculation with numbers.
 
@@ -35,7 +35,7 @@ You need Python 3.12 or later. The main check takes about a minute.
 cd verification
 python3 -B checkfiles.py            # all files are intact
 python3 -B certificates/run.py      # Theorem 1.2, and the arithmetic of Theorem 1.1
-python3 -IB certificates/extra/printed.py   # optional: 981 inequalities as printed in the proof by hand
+python3 -IB certificates/extra/printed.py   # optional: 981 checks, including the archived comparison
 ```
 
 Theorem 1.3 also needs a C++17 compiler.
@@ -64,7 +64,7 @@ The [Lean file](verification/lean/PaperBv55.lean) has no `sorry` and no added ax
 ## What the proofs depend on
 
 * Theorem 1.1 uses only classical inequalities.
-* Theorems 1.2 and 1.3 use the annulus inequality from the proof of the Kepler conjecture, Hales' classification of twelve-neighbor shells and the cell-volume bound of Hales and McLaughlin. The full proof of the classification is [a preprint](https://arxiv.org/abs/1209.6043). Without it the method still gives a limit of 6.162.
+* Theorems 1.2 and 1.3 use the annulus inequality from the proof of the Kepler conjecture, Hales' classification of twelve-neighbor shells and the cell-volume bound of Hales and McLaughlin. The full proof of the classification is [a preprint](https://arxiv.org/abs/1209.6043). Using the published cell-volume bound without that classification still gives an asymptotic lower bound of 6.162…. The stronger flow estimate also uses the geometry of the classified shells.
 * The method cannot go beyond 6.648 (Section 5 of the article).
 
 ## Repository
@@ -76,6 +76,8 @@ The [Lean file](verification/lean/PaperBv55.lean) has no `sorry` and no added ax
 | [earlier](earlier/README.md) | Two older versions: the bound 4.0609… with its larger Lean library, and version 4.3 of this paper |
 
 ## Versions
+
+The 27 December revision of version 5.5 clarifies the chord calculation, the transport field and the flow argument. Table 2 drops a redundant curve. The analytical profile is unchanged at every order. Supplement F explains the extra comparison in the original verification transcript. The code, proof inputs and Lean project match the [26 December release](https://github.com/FusionSandwich/Contact-Number-Problem/tree/b45d3c3868f466e9ed2ea6187c6d5d51fa64d4d3/verification).
 
 Version 5.5 improves all four bounds for arbitrary configurations. A tighter estimate for the five overlapping caps increases the clean-cell allowance to 5.5395. The finite comparison now has 39 panels. The flow uses the exact coefficient 0.06082 already covered by the search. The analytical proof remains independent of the assisted estimates.
 

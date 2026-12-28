@@ -1,4 +1,6 @@
 \subsection{The two profiles}\label{sec:profiles}
+For the main bounds, read the tables first. Sections~\ref{hand:transfer}, \ref{sec:square-price} and~\ref{ca:finite} explain how to use them.
+
 \phantomsection\label{def:first}A profile is a lower bound for $d_3(N)$ that varies with $N$. We now define the two profiles $F$ and $G$. Both limits have the form $W(v)/B$, where $v$ is the cell volume credited to each site and $B$ bounds the charge per missing contact. The terms in powers of $t$ are corrections for finite $N$. Put $W(v)=(9\pi v^2/2)^{1/3}$ and $t=N^{-1/9}$. In the analytical bound, $A=5.5395$ is the cell volume used for sites with twelve contacts. The number $1.62$ bounds the exposed area per missing contact at a site with nine contacts and no extras that receives no payment (Section~\ref{hand:exposure}). The number $S=39.716$ is slightly larger than $4\pi r^2$ for $r=16/9$. With this $A$ and $S$ put
 \[
  B_*=1.62-3(1.62)^2/S,\qquad C=W(A)/B_*=5.324442162930\ldots .
@@ -11,9 +13,9 @@ Then $F(N)$ is the largest value that applies at $N$, taken from Table~\ref{tab:
 \toprule
 Orders & Coefficient & Orders & Coefficient\\\midrule
 $2$--$63$ & $5.322$ & $1573$ onward & $5.264$\\
-$64$--$1044$ & $5.32156$ & $64^3$ onward & $C-2.8t^2+7t^3$\\
+$64$--$1044$ & $5.32156$ & $64^3$ onward & $C-2.09t^2+3.8t^3$\\
 $1045$--$1572$ & $5.30125$ & $1000^3$ onward & $C-2.10t^2+6.8t^3$\\
- & & $64^3$ onward & $C-2.09t^2+3.8t^3$\\
+
 \bottomrule
 \end{tabular}
 \end{table}
@@ -39,8 +41,8 @@ First $N$&$G$&First $N$&$G$&First $N$&$G$&First $N$&$G$\\\midrule
 \bottomrule\end{tabular}\end{table}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{profile.pdf}
-\caption{Strict lower bounds at integer orders. The left panels magnify the early steps on separate scales. On the right, dotted lines give the uniform bounds and dashed lines mark the limits $C$ and $K/\beta$. Solid segments show constant values, thin risers mark jumps, and dots sample the exact formulas at integer orders. The tick at 64 marks where $F$ drops to $5.32156$. The tick at 75 marks where $G$ rises again, since sites of degree five are excluded there in the assisted proof.}
+\includegraphics[width=\linewidth]{Fig5.pdf}
+\caption{Strict lower bounds at integer orders. The left panels magnify the early steps. The vertical scales differ. Both right panels start at $N=100$, so the two panels for $G$ overlap through $150$. On the right, dotted lines give the uniform bounds and dashed lines mark the limits $C$ and $K/\beta$. Solid segments show constant values, thin risers mark jumps, and dots sample the exact formulas at integer orders. The tick at 64 marks where $F$ drops to $5.32156$. The tick at 75 marks where $G$ rises again, since sites of degree five are excluded there in the assisted proof.}
 \label{fig:profiles}
 \end{figure}
 

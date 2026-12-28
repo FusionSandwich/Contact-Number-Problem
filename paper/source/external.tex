@@ -4,17 +4,17 @@ This proof uses Section~\ref{audit:common}. It is independent of Section~\ref{se
 \subsection{Three imported local estimates}\label{ca:imports}
 This proof rests on three known local results. The first bounds the weight of nearby sites, the second identifies the cells that have the full close-packing volume, and the third is a volume bound for every cell.
 
-\emph{Annulus inequality.} For every finite unit-separated set $A$ with $1\le\|u\|\le63/50$ for all $u\in A$, Lemma~1 of Hales~\cite{HalesLocal} applied to $2A$ gives
+\emph{Annulus inequality.} For every finite unit-separated set $Y$ with $1\le\|u\|\le63/50$ for all $u\in Y$, Lemma~1 of Hales (\href{https://arxiv.org/abs/1209.6043v1}{arXiv:1209.6043v1}) applied to $2Y$ gives
 \begin{equation}\label{eq:H1}
- \sum_{u\in A}\frac{63-50\|u\|}{13}\le12.
+ \sum_{u\in Y}\frac{63-50\|u\|}{13}\le12.
 \end{equation}
-This is the local annulus inequality in the formal proof of the Kepler conjecture~\cite{Flyspeck} (see \href{https://arxiv.org/pdf/1501.02155v1}{arXiv:1501.02155v1}, Section~4.2, (1)). The version for saturated packings in \cite[Lemma~6.95]{HalesBook} also suffices. Extend $2A\cup\{0\}$ to a maximal two-separated set by unions of chains, then drop the terms of the added points, which are nonnegative.
+This is the local annulus inequality in the formal proof of the Kepler conjecture~\cite{Flyspeck} (see \href{https://arxiv.org/pdf/1501.02155v1}{arXiv:1501.02155v1}, Section~4.2, (1)). The version for saturated packings in \cite[Lemma~6.95]{HalesBook} also suffices. Extend $2Y\cup\{0\}$ to a maximal two-separated set by unions of chains, then drop the terms of the added points, which are nonnegative.
 
 \phantomsection\label{input:shell}\emph{Shell classification.} The second input is the following theorem of Hales.
-\begin{theorem}[Hales {\cite[Theorem~3 and Lemmas~8--10]{HalesLocal}}]\label{thm:hales-shell}
+\begin{theorem}[Hales, Theorem~3 and Lemmas~8--10 of \href{https://arxiv.org/abs/1209.6043v1}{arXiv:1209.6043v1}]\label{thm:hales-shell}
 Let $S$ be a set of twelve unit vectors in $\R^3$ such that any two distinct elements of $S$ are at distance exactly one or at least $1.26$. Then $S$ is orthogonally congruent to the set of twelve nearest neighbors of a site in the face-centered cubic (FCC) lattice or in the hexagonal close packing (HCP).
 \end{theorem}
-After doubling, the hypothesis is exactly Definition~1 of~\cite{HalesLocal}. There Theorem~3 gives tame contact, Lemmas~8--9 reduce the enumerated hypermaps to two by geometry and linear programming, and Lemma~10 gives congruence. The proof is computer-assisted (a hypermap enumeration and linear programs) and appears in the preprint~\cite{HalesLocal}. A sketch is published in~\cite{HalesFields}. Theorem~\ref{claim:C} depends on Theorem~\ref{thm:hales-shell} through Lemma~\ref{lem:nativecell}. Only this local statement is used, and other sites need not have twelve contacts.
+After doubling, the hypothesis is exactly Definition~1 of that preprint. There Theorem~3 gives tame contact, Lemmas~8--9 reduce the enumerated hypermaps to two by geometry and linear programming, and Lemma~10 gives congruence. The proof is computer-assisted (a hypermap enumeration and linear programs) and appears in full in that preprint. A sketch is published in~\cite{HalesFields}. Theorem~\ref{claim:C} depends on Theorem~\ref{thm:hales-shell} through Lemma~\ref{lem:nativecell}. Only this local statement is used, and other sites need not have twelve contacts.
 
 We next show that a full site has no exposed area. By \eqref{eq:H1} no further site lies at a distance strictly between $1$ and $1.26$ from it. Put the full site at the origin and suppose that a direction $v$ is strictly exposed. Then all scalar products of $v$ with the twelve contacts are strictly below $1/r$. So the point $(2/r)v$ is at distance more than one from all twelve. Its norm $2/r$ lies in $(1,1.26)$, so adding it violates \eqref{eq:H1}. The remaining exposed directions lie on circles, which have no area. Call a full site \emph{protected} when all pairs of its unit neighbors have distance one or at least $1.26$.
 

@@ -1,5 +1,5 @@
 from pathlib import Path as P
-import re,sys
+import re,sys,shutil
 root=P(__file__).parent
 main='front common profiles hand transfer external local squares finite current reach declarations'
 sup='poleproof handproof cutoffs links coverage extraCA currentproof replay'
@@ -10,18 +10,19 @@ def save(name,s):
  if '--write' in sys.argv:p.write_bytes(s.encode())
  assert p.read_bytes()==s.encode()
 save('referee',a+'\n'+b+'\n'+e)
-if '--full' in sys.argv:sys.exit()
-aux=(root/'referee.aux').read_text(encoding='utf8') if (root/'referee.aux').exists() else (root/'numbers.txt').read_text(encoding='utf8')
-refs=dict(re.findall(r'\\newlabel\{([^{}]+)\}\{\{([^{}]*)\}',aux))
-def standalone(t):
- labels=set(re.findall(r'\\label\{([^}]+)\}',t))
- def sub(m):
-  if m[2] in labels:return m[0]
-  x=refs[m[2]]
-  return '('+x+')' if m[1]=='eqref' else x
- return re.sub(r'\\(eqref|ref)\{([^}]+)\}',sub,t)
-save('contact_deficits',standalone(a+'\n'+e))
-save('supplement',standalone(a.split(r'\title[')[0].replace('pdftitle={','pdftitle={Proof supplement. ')+r'''
+if '--full' in sys.argv and '--export' not in sys.argv:sys.exit()
+if '--full' not in sys.argv:
+    aux=(root/'referee.aux').read_text(encoding='utf8') if (root/'referee.aux').exists() else (root/'numbers.txt').read_text(encoding='utf8')
+    refs=dict(re.findall(r'\\newlabel\{([^{}]+)\}\{\{(\{?[^{}]*\}?)\}\{[0-9]+\}',aux))
+    def standalone(t):
+     labels=set(re.findall(r'\\label\{([^}]+)\}',t))
+     def sub(m):
+      if m[2] in labels:return m[0]
+      x=refs[m[2]].strip('{}')
+      return '('+x+')' if m[1]=='eqref' else x
+     return re.sub(r'\\(eqref|ref)\{([^}]+)\}',sub,t)
+    save('contact_deficits',standalone(a.rstrip()+'\n'+e.removeprefix('\\clearpage\n')))
+    save('supplement',standalone(a.split(r'\title[')[0].replace('pdftitle={','pdftitle={Proof supplement. ')+r'''
 \title[Proof supplement]{Proof supplement\hb Contact deficits in finite sphere packings\hb in three dimensions}
 \author*[1]{\fnm{Joshua} \sur{Smandych}}\email{joshua.smandych@etud.polymtl.ca}
 \affil*[1]{\orgname{Polytechnique Montr\'eal}, \orgaddress{\city{Montr\'eal}, \state{Qu\'ebec}, \country{Canada}}}
@@ -51,3 +52,22 @@ save('supplement',standalone(a.split(r'\title[')[0].replace('pdftitle={','pdftit
 \clearpage
 '''+b.removeprefix('\\clearpage')+'\n'+r'\end{document}'))
 
+
+
+# Export a single TeX file and numbered figures for each distribution.
+if '--export' in sys.argv:
+    images = 'limits union chordfig shell profile capfig windfig squarefig opening polefig linkfig'.split()
+    ids = [str(i) for i in range(1, 10)] + ['S1', 'S2']
+    for folder, job in [('Combined', 'referee'), ('Manuscript', 'contact_deficits'),
+                        ('Supplement', 'supplement')]:
+        if '--full' in sys.argv and job != 'referee':
+            continue
+        dest = root.parent / 'build' / folder
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / (job + '.tex'), dest / (job + '.tex'))
+        if (root / 'sn-jnl.cls').is_file():
+            shutil.copyfile(root / 'sn-jnl.cls', dest / 'sn-jnl.cls')
+        for name, key in zip(images, ids):
+            if job != 'referee' and (job == 'supplement') != key.startswith('S'):
+                continue
+            shutil.copyfile(root / (name + '.pdf'), dest / ('Fig' + key + '.pdf'))

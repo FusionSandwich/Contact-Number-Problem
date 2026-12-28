@@ -1,6 +1,6 @@
 \subsection{The averaging argument}\label{hand:transfer}
 
-We now average the local estimates and reduce the theorem to finitely many tests. Put $n=N^{1/3}$, $t=N^{-1/9}$, $x=1/n=t^3$ and $c=D/n^2$. Take the displacement radius $\ell=d\,n^{2/3}$ with a constant $d$, so that $\xi=(r/d)x^{2/3}$. Each choice of $(j,k,\iota)$ in Table~\ref{tab:local}, together with a line of \eqref{eq:Kaffine}, is called a row. For a row and a value of $u$ set
+We now average the local estimates and reduce the theorem to finitely many tests. Put $n=N^{1/3}$, $t=N^{-1/9}$, $x=1/n=t^3$ and $c=D/n^2$. Take the displacement radius $\ell=d\,n^{2/3}$ with a constant $d$, so that $h=(r/d)x^{2/3}$. Each choice of $(j,k,\iota)$ in Table~\ref{tab:local}, together with a line of \eqref{eq:Kaffine}, is called a row. For a row and a value of $u$ set
 \[{\Upsilon}=2(U-A)/m,\quad B=bu+z(u)/m-mb^2Q_0/S,\quad {\Xi}=mb^2r Q_1/S,\]
 \[\Gamma(n,d,c)=W(A+c{\Upsilon}x)-cB-(0.3491d^2+c{\Xi}/d)x^{2/3} . \qquad (\Gamma)\]
 
@@ -37,10 +37,10 @@ It remains to verify $\Gamma\ge0$ at the endpoints of $u$. An endpoint choice is
 
 \subsubsection{The curves and the limit}\label{hand:root}
 
-It remains to prove the three entries of Table~\ref{tab:base} that vary with $N$. They give the limit. For $n\ge64$, that is $N\ge64^3$, use the exact $W$ in $(\Gamma)$, $\lambda=0.164$, and $1.68\le d\le1.75$. Take the $66$ endpoint tests that apply to $N\ge64$. For each $d$ let $P_d(n)$ be the positive zero of the minimum of their gaps as functions of $c$. Define
+It remains to prove the two entries of Table~\ref{tab:base} that vary with $N$. They give the limit. For $n\ge64$, that is $N\ge64^3$, use the exact $W$ in $(\Gamma)$, $\lambda=0.164$, and $1.68\le d\le1.75$. Take the $66$ endpoint tests that apply to $N\ge64$. For each $d$ let $P_d(n)$ be the positive zero of the minimum of their gaps as functions of $c$. Define
 \[P(n)=\max_{1.68\le d\le1.75} P_d(n).\]
 
-We now run the induction with a larger target. It is the constant entry of Table~\ref{tab:base}, replaced from $N=64^3$ onward by $\max(5.264,P(n))$. We first justify this and then show that $P(n)$ lies above the three closed formulas in the table. Recall from Section~\ref{sec:profiles} that $B_*=1.62-3(1.62)^2/S$ and $C=W(A)/B_*=5.3244\ldots$.
+We now run the induction with a larger target. It is the constant entry of Table~\ref{tab:base}, replaced from $N=64^3$ onward by $\max(5.264,P(n))$. We first justify this and then show that the target dominates both closed formulas in the table. Recall from Section~\ref{sec:profiles} that $B_*=1.62-3(1.62)^2/S$ and $C=W(A)/B_*=5.3244\ldots$.
 
 Direct substitution gives
 \[-0.410<{\Upsilon}<2.33,\qquad -2.081<{\Xi}<1.831,\qquad B\le B_* .\]
@@ -53,10 +53,10 @@ We now show that $P(n)$ varies slowly enough for the deletion step of the induct
 
 Thus each $P_d$ is 1-Lipschitz in $\log n$ by implicit differentiation of its finitely many local active roots, and their maximum has the same bound. Next we check that the target does not jump up at $n=64$. Take $c=5.264$ and the row $j=6$, $k=0$, $\iota=1$ at $u=1$, with the second line of \eqref{eq:Kaffine}. Differentiation shows that its gap increases with $d$ on the interval. Even at $d=1.75$ it is below $-0.0015$. Thus $P(64)<5.264$, so $\max(5.264,P(n))$ joins the constant part continuously. The derivative of the target deficit is bounded above almost everywhere by $(2C+1)/(3n)<1$ thereafter, which also bounds increments by integration. Hence every site still has degree at least six when the target includes $P(n)$. A smallest counterexample cannot violate the constant part, as before. It cannot violate the part $P(n)$ either, by $(\Gamma)$ at a value of $d$ that attains the maximum.
 
-\textbf{Closed lower estimates.} For $(d,q,l,t_0)$ equal to $(1.75,2.8,7,1/4)$, $(1.684,2.10,6.8,1/10)$ or $(1.684,2.09,3.8,1/4)$, $\max(5.264,P(n))$ is at least $C-qt^2+lt^3$ on $0<t\le t_0$. It suffices to test that trial coefficient when it is at least $5.264$. Set $c_-=5.264,c_+=5.325$. Recall that $CB_*=W(A)$. A lower bound for $(\Gamma)$, by the derivative bounds just given, is $a+bt^2+et^3$ with
+\textbf{Closed lower estimates.} For $(d,q,l,t_0)$ equal to $(1.684,2.10,6.8,1/10)$ or $(1.684,2.09,3.8,1/4)$, $\max(5.264,P(n))$ is at least $C-qt^2+lt^3$ on $0<t\le t_0$. It suffices to test that trial coefficient when it is at least $5.264$. Set $c_-=5.264,c_+=5.325$. Recall that $CB_*=W(A)$. A lower bound for $(\Gamma)$, by the derivative bounds just given, is $a+bt^2+et^3$ with
 \[\begin{gathered}a=c_-(B_*-B),\quad b=qB_*-0.3491d^2-\max(c_-{\Xi},c_+{\Xi})/d,\\
  \quad e=\min(0.90c_-{\Upsilon},0.94c_+{\Upsilon})-lB_* .\end{gathered}\]
 
-On the same $66$ endpoints, $a\ge0$ with $b>0$ when $a=0$. At $t_0$ the lower bounds exceed $0.00092$, $0.000129$ and $0.0018$, respectively. The only possible interior minimum for $t>0$ has $b<0<e$ and $t=-2b/(3e)$. If this lies below $t_0$, substitute to check $a+4b^3/(27e^2)$ against the same respective bounds. These rational comparisons prove all three estimates wherever they raise the constant target. The last curve first exceeds $5.264$ at $N=851824$ on its stated range, by monotonicity and bracketing the ninth roots at $851823$ and $851824$.
+On the same $66$ endpoints, $a\ge0$ with $b>0$ when $a=0$. At $t_0$ the lower bounds exceed $0.000129$ and $0.0018$, respectively. The only possible interior minimum for $t>0$ has $b<0<e$ and $t=-2b/(3e)$. If this lies below $t_0$, substitute to check $a+4b^3/(27e^2)$ against the same respective bounds. These rational comparisons prove both estimates wherever they raise the constant target. The curve with $q=2.09$ first exceeds $5.264$ at $N=851824$ on its stated range, by monotonicity and bracketing the ninth roots at $851823$ and $851824$.
 
 The five further constant entries of Supplement~\ref{hand:cutoffs} follow by the same comparisons at fixed targets. They are not needed in the induction. The singleton has deficit six. Together the bounds give $d_3(N)>F(N)\ge5.264$ for every $N\ge2$, which proves Theorem~\ref{claim:A}.

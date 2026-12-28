@@ -77,8 +77,8 @@ does not increase. When all caps have the radius $v$, the number $\theta(v)$ is 
 \emph{The end.} Gauss--Bonnet now limits the number of boundary arcs of a free disk to five, or six when there is an extra. A disk with few arcs, bounded by circles that bulge inward, cannot have large area. Reflecting each arc in its chord adds a definite area to the disk and keeps the length of the boundary (Figure~\ref{fig:cap}). The isoperimetric inequality bounds the area of the new region, even if its boundary crosses itself. At six contacts we need slightly more. There we replace each arc by its chord and use Lemma~\ref{lem:closedpolygon}, which takes the number of sides into account. The result is below $mb/r^2$, a contradiction to $Y>mb/r^2$. With one extra the reflection argument applies to a family of caps of two sizes. With more extras the area at the start already suffices. Part (b) is the same test at the smaller area $\beta_jmb/r^2$, since a close extra removes more area at the start. Part (c) holds because every extra removes area at the start, so a larger exposed area leaves room for fewer extras. Supplement~\ref{hand:several} proves both parts.
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.96\linewidth]{capfig.pdf}
-\caption{Cap growth and straightening in a gnomonic chart centered at the cap pole. The dashed arc marks an earlier radius. On the right the dashed segment represents the shorter great-circle path. Replacing the solid arc by it adds the shaded region to the free side. In this chart great circles are straight lines, while areas and lengths are distorted. The angle $q$ is the azimuth of the arc about the pole. Reflecting the solid arc across the dashed segment gains twice the shaded area.}\label{fig:cap}
+\includegraphics[width=0.96\linewidth]{Fig6.pdf}
+\caption{Cap growth and straightening in a gnomonic chart centered at the cap pole. The dashed arc marks an earlier radius. On the right the dashed segment represents the shorter great-circle path. Replacing the solid arc by it adds the shaded region to the free side. In this chart great circles are straight lines, while areas and lengths are distorted. For azimuth $q$ and polar radius $\arccos c$, the shaded area on the sphere is $D_c(q)$. Reflection in the great circle gains $2D_c(q)$.}\label{fig:cap}
 \end{figure}
 
 \subsubsection{Six contacts without a payment}
@@ -87,8 +87,8 @@ At $j=6$, $k=\iota=0$ the perimeter argument leaves a narrow interval of areas j
 Now look at the walk from $w$. A walk that winds around $w$ must change its azimuth about $w$ by a nonzero multiple of $T$ in total. A unit step between two directions whose products with $w$ are at most $1/2$ changes the azimuth by at most $\tau$, and $5\tau<T$. With one longer step the total change is again below $T$, or it lies strictly between $T$ and $2T$. In no case do five steps close up. Supplement~\ref{hand:winding} gives the details.
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.96\linewidth]{windfig.pdf}
-\caption{Topology of the hypothetical five-arc disk (schematic). Adding sectors and turn triangles cancels the interior edges and leaves the center walk. The second panel illustrates winding in projection perpendicular to $w$. Only the axis is marked, since $w$ and $-w$ project to the same point. The proof allows repeated centers.}\label{fig:wind}
+\includegraphics[width=0.96\linewidth]{Fig7.pdf}
+\caption{Topology of the hypothetical five-arc disk (schematic). Adding sectors and turn triangles cancels the interior edges and leaves the center walk. The second panel projects the walk perpendicular to the axis through $\pm w$. Both poles project to the marked point. The walk may visit a center more than once.}\label{fig:wind}
 \end{figure}
 
 \subsection{Volume, chords and shared payments}\label{hand:moment}
@@ -100,9 +100,9 @@ The average needs two more estimates at each deficient site, for the same expose
 \]
 Here $U_1$ is in Table~\ref{tab:local} and $U_0=5.372$ for $k\le1$. For $k\ge2$ and $j=5,\ldots,11$ use $U_0=4.914$, $5.063$, $5.184$, $5.275$, $5.275$, $5.335$, $5.335$.
 
-\emph{Chords.} Let $\ell$ be the displacement radius and $M=mb/r^2$. Write $\xi$ for the ratio $r/\ell$, called $h$ in Section~\ref{common:patch}, and let $\mathcal K_i$ be the double integral of $1-\tfrac43\xi\delta+\tfrac13\xi^4\delta^4$ over the patch, divided by $M^2$. The simplest lower bound for $\mathcal K_i$ is $(1-16\xi/9)u^2$, by Section~\ref{common:patch}. It is what an evenly spread patch would give. A patch of small perimeter has shorter chords. We measure this with \eqref{common:cross} and with Lemma~\ref{lem:cube}, which shows that one further term has a known sign. Since $u^2\ge2u-1$, all bounds can be taken affine in $u$,
+\emph{Chords.} Let $\ell$ be the displacement radius and $M=mb/r^2$. Put $h=r/\ell$ and let $\mathcal K_i$ be the double integral of $1-\tfrac43h\delta+\tfrac13h^4\delta^4$ over the patch, divided by $M^2$. The simplest lower bound for $\mathcal K_i$ is $(1-16h/9)u^2$, by Section~\ref{common:patch}. It is what an evenly spread patch would give. A patch of small perimeter has shorter chords. We measure this with \eqref{common:cross} and with Lemma~\ref{lem:cube}, which shows that one further term has a known sign. Since $u^2\ge2u-1$, all bounds can be taken affine in $u$,
 \begin{equation}\label{eq:Kaffine}
- \mathcal K_i\ge Q_0-\xi Q_1,\quad Q_0=2u-1,\quad Q_1=
+ \mathcal K_i\ge Q_0-h Q_1,\quad Q_0=2u-1,\quad Q_1=
  \begin{cases}
  16Q_0/9 &(\text{any }u),\\
  (8Q_0-4(I-P'(1-u)))/3 &(u\ge0.94).
@@ -111,6 +111,8 @@ Here $U_1$ is in Table~\ref{tab:local} and $U_0=5.372$ for $k\le1$. For $k\ge2$ 
 The second line is available for $k=0$, $5\le j\le8$ and for $k=1$, $5\le j\le7$. The constants $I,P'$ are in Table~\ref{tab:lags} of Supplement~\ref{ana:chords}, which also proves the volume bound.
 
 \subsubsection{Using the same pair twice}\label{hand:shared}
+A full site that is not clean takes up one of at most five places for a common contact of a pair. The resulting saving of $\lambda/2$ at each endpoint will cover the loss in cell volume after averaging.
+
 Let $S=39.716>4\pi r^2$ and $A=5.5395$. For each full site that is not clean mark one pair of its contact neighbors at distance in $(1,9/8]$. Let $\mu_i$ count the marks at the endpoint $i$. Both endpoints are deficient by Lemma~\ref{lem:pole}, so $\sum\mu_i=2H_f$.
 
 Consider a fixed pair at distance in $(1,9/8]$. Every site that selects it, and every full site that marks it, is a common contact of its two endpoints. These common contacts lie on a circle. There are at most five of them, and at most four if the distance exceeds $1.052$. An endpoint sends $\lambda/2$ for each site that selects the pair. A full site never selects, so each full site that marks the pair takes one of these five or four places without being paid. Hence each mark reduces the largest possible payment by $\lambda/2$. An endpoint with one extra lies in one such pair and so sends at most $5\lambda/2$, or $2\lambda$ if the extra is farther than $1.052$. An endpoint with $k\ge2$ extras has at most $4w$ places in all, with $w$ as in Proposition~\ref{hand:exposed}(c), and so sends at most $2\lambda w$. Together with Proposition~\ref{hand:exposed} this gives, for $j\ge5$,

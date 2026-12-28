@@ -3,14 +3,14 @@ This section collects what both proofs use: a bound for the translation loss, th
 Figure~\ref{fig:union} shows the objects of this section in a planar analogue.
 \begin{figure}[tbp]
 \centering
-\includegraphics{union.pdf}
+\includegraphics{Fig2.pdf}
 \caption{A planar analogue of the reduction (schematic): disks of radius $r=16/9$ about doubled centers of a piece of the triangular lattice. The shaded region is the union $U$, thin lines bound the cells, and the outer arcs are exposed. The marked site $i$ on the top face has two missing contacts. Dashed lines join it to the two empty lattice positions (open circles), and the thickest arc is its exposed part. Interior sites have no exposed boundary.}\label{fig:union}
 \end{figure}
 
 \subsection{Translation loss, patch by patch}\label{audit:chord}
-We first bound the volume of $U$ by a sum of contributions of the individual spheres. Label the points of $X$ as $x_1,\dots,x_N$, and let $r>1$ be the enlarged radius of Section~\ref{sec:idea}. Ball $i$ is $\overline B(2x_i,r)$. Write $U=\bigcup_{x\in X}\overline B(2x,r)$, $V=|U|$ and $S_r=4\pi r^2$.
+We will bound the volume of the union of enlarged balls by a sum of contributions from their exposed patches. Label the points of $X$ as $x_1,\dots,x_N$, and let $r>1$ be the enlarged radius of Section~\ref{sec:idea}. Ball $i$ is $\overline B(2x_i,r)$. Write $U=\bigcup_{x\in X}\overline B(2x,r)$, $V=|U|$ and $S_r=4\pi r^2$.
 Let $V_i$ be the volume of the part of ball $i$ in its own Voronoi cell
-among the doubled centers. Thus $\sum_i V_i=V$. Let $F_i$ be the set of unit directions of the exposed part of sphere $i$, and let $\sigma$ be the area measure on the unit sphere. Put $a_i=r^2\sigma(F_i)$. The exposed part is called a patch, and its vector area is $\mathbf a_i=r^2\int_{F_i}u\,d\sigma(u)$.
+among the doubled centers. Thus $\sum_i V_i=V$. Let $F_i$ consist of the unit directions $u$ for which $2x_i+ru$ lies outside the interiors of all other balls. Ties lie on finitely many circles or points and have zero area. Write $\sigma$ for area measure on the unit sphere. Put $a_i=r^2\sigma(F_i)$. The exposed part is called a patch, and its vector area is $\mathbf a_i=r^2\int_{F_i}u\,d\sigma(u)$. The bisecting plane between two doubled centers is called a cutter. If the original sites are distance $q$ apart in $X$, their cutter is distance $q$ from each doubled center.
 
 We translate $U$ by a random vector of length at most $\ell$. Fix $\ell\ge2r$ and put $h=r/\ell$. The next quantity bounds the contribution of one patch to the normalized mean volume loss. For a measurable set $F$ of directions define
 \begin{equation}\label{eq:patchterm}
@@ -38,7 +38,10 @@ In particular
 \begin{proof}
 Let $Z$ be uniform in the ball of radius $\ell$ about the origin and $s=|Z|$. We estimate the mean loss $\Lambda=\mathbb E|U\setminus(U+Z)|$ from both sides.
 
-\emph{Lower bound.} Riesz rearrangement, applied to two indicators of $U$ and that of the displacement ball, shows that $\Lambda$ is smallest when $U$ is a ball of volume $V$ \cite[Theorem~3.7]{LiebLoss}. Let $R_V$ be the radius of that ball. Up to the diameter, $s\le2R_V$, its loss at distance $s$ equals $\pi R_V^2s-\pi s^3/12$. Beyond the diameter the loss is $V$. This is the largest value of the cubic for $s\ge0$, attained at $s=2R_V$, so the loss is at least the cubic for every $s$. Since $\mathbb Es=3\ell/4$ and $\mathbb Es^3=\ell^3/2$, multiplication by $4/\mathbb Es$, together with $4\pi R_V^2=(36\pi)^{1/3}V^{2/3}$, gives
+\emph{Lower bound.} For the displacement ball $B_\ell$ we have
+\[
+ \Lambda=V-\frac1{|B_\ell|}\iint_{U\times U}1_{B_\ell}(x-y)\,dx\,dy .
+\] By Riesz rearrangement \cite[Theorem~3.7]{LiebLoss}, the double integral is largest, and $\Lambda$ smallest, when $U$ is a ball of volume $V$. Let $R_V$ be its radius. Up to the diameter, $s\le2R_V$, its loss at distance $s$ equals $\pi R_V^2s-\pi s^3/12$. Beyond the diameter the loss is $V$. This is the largest value of the cubic for $s\ge0$, attained at $s=2R_V$, so the loss is at least the cubic for every $s$. Since $\mathbb Es=3\ell/4$ and $\mathbb Es^3=\ell^3/2$, multiplication by $4/\mathbb Es$, together with $4\pi R_V^2=(36\pi)^{1/3}V^{2/3}$, gives
 \begin{equation}\label{eq:losslower}
  (36\pi)^{1/3}V^{2/3}-\frac{2\pi\ell^2}9\le\frac4{\mathbb Es}\,\Lambda .
 \end{equation}
@@ -53,7 +56,7 @@ $u\cdot z<0$ and exits have $u\cdot z>0$. Hence
  w_i(y)=-\int_{F_i}r^2\,u\cdot\kappa(y-2x_i-ru)\,d\sigma(u),\qquad
  \kappa(z)=\frac{3}{4\pi\ell^3}\,z\int_{|z|/\ell}^1\frac{d\tau}{\tau^4}=\frac{k(z)}{4\pi}
 \]
-for $|z|<\ell$, and $\kappa=0$ otherwise. This kernel is odd, so $\int w_i=0$. Therefore
+for $|z|<\ell$, and $\kappa=0$ otherwise. The kernel is integrable since it has bounded support and $|z|^{-2}$ is locally integrable in $\R^3$. Thus Fubini and oddness give $\int w_i=0$. Therefore
 \[
  \Lambda=\mathbb E\int_U\bigl(1_U(y)-1_U(y-Z)\bigr)dy=\sum_i\int_Uw_i\le\sum_i\frac12\int_{\R^3}|w_i| .
 \]
@@ -62,12 +65,12 @@ The inequality holds because $\int w_i=0$. Multiply by $4/\mathbb Es=16/(3\ell)$
 \emph{Chords.} Figure~\ref{fig:chord} shows the idea. Take any set $F$ on one sphere, and define $g$ and $w=\mathbb Eg$ for it as
 above. Then $\mathcal L(F)=(4/\mathbb Es)\cdot\frac12\int|w|$. Moving the
 absolute value inside the expectation gives
-$\int|w|\le\mathbb E\int|g(y,Z)|\,dy$. A line in the direction of $Z$ that meets the sphere enters at a point $p$ and leaves at a point $q$, at distance $r\delta$. On this line $g$ is the indicator of the segment of length $s$ starting at $p$, present if $p\in F$, minus that of the segment of length $s$ starting at $q$, present if $q\in F$. Let $u$ and $v$ be the outer unit normals at $p$ and $q$. If only one of the two points lies in $F$ then $|g|$ has integral $s$. If both do, the integral is $2s-2(s-r\delta)_+$. In both cases the integral is $s(1_F(u)+1_F(v))-2(s-r\delta)_+1_F(u)1_F(v)$. Lines of a uniformly random direction $\omega$ that enter the sphere through an area element $dA$ have mean measure $dA/4$, and the same holds for lines that leave through it. The lines through two area elements $dA(p),dA(q)$, in this order, have measure
-$|u\cdot\omega|\,|v\cdot\omega|\,dA(p)\,dA(q)/(4\pi|p-q|^2)$, where $\omega$ is the direction of the chord. On a sphere both projection factors equal $\delta/2$, so this is $dA(p)\,dA(q)/(4S_r)$. The direction and length of $Z$ are independent. Integrating over the lines therefore gives
+$\int|w|\le\mathbb E\int|g(y,Z)|\,dy$. A line in the direction of $Z$ that meets the sphere enters at a point $p$ and leaves at a point $q$, at distance $r\delta$. Write $u,v$ for the outer unit normals at $p,q$. On this line $g$ is the indicator of the segment of length $s$ starting at $p$, present if $u\in F$, minus that of the segment of length $s$ starting at $q$, present if $v\in F$. If only one of the two points lies in $F$ then $|g|$ has integral $s$. If both do, the integral is $2s-2(s-r\delta)_+$. In both cases the integral is $s(1_F(u)+1_F(v))-2(s-r\delta)_+1_F(u)1_F(v)$. Lines of a uniformly random direction $\omega$ that enter the sphere through an area element $dA$ have mean measure $dA/4$, and the same holds for lines that leave through it. The lines through two area elements $dA(p),dA(q)$, in this order, have measure
+$|u\cdot\omega|\,|v\cdot\omega|\,dA(p)\,dA(q)/(4\pi|p-q|^2)$, where $\omega$ is the chord direction. The first factor projects $dA(p)$ onto the plane perpendicular to $\omega$. The second comes from the solid angle subtended by $dA(q)$ at $p$. On a sphere both projection factors equal $\delta/2$, so this is $dA(p)\,dA(q)/(4S_r)$. The direction and length of $Z$ are independent. Integrating over the lines therefore gives
 \[
- \frac4{\mathbb Es}\cdot\frac12\,\mathbb E\int|g|\le r^2\sigma(F)-\frac{r^4}{S_r}\iint_{F^2}\frac{\mathbb E(s-r\delta)_+}{\mathbb Es}\,d\sigma\,d\sigma .
+ \mathcal L(F)\le\frac2{\mathbb Es}\,\mathbb E\int|g|= r^2\sigma(F)-\frac{r^4}{S_r}\iint_{F^2}\frac{\mathbb E(s-r\delta)_+}{\mathbb Es}\,d\sigma\,d\sigma .
 \]
-The left side is at least $\mathcal L(F)$. Since $r\delta\le2r\le\ell$, the quotient of expectations is $1-\tfrac43h\delta+\tfrac13h^4\delta^4$.
+Since $r\delta\le2r\le\ell$, the quotient of expectations is $1-\tfrac43h\delta+\tfrac13h^4\delta^4$.
 \end{proof}
 The mean loss $\Lambda$ is a nonlocal perimeter of $U$, with the uniform density of a ball as its kernel. The first step of the proof is the known isoperimetric inequality for such perimeters~\cite{CesaroniNovaga}, with the value for the ball bounded by a cubic. What we need in addition is the splitting into one term per sphere, with a term that is smaller than the exposed area.
 
@@ -93,30 +96,30 @@ when we replace these translates by $k_1$ in the normalized integral. The result
 Among patches of area $a$ the vector area is longest for a round cap, where it equals $a-a^2/S_r$. For other shapes entries on one side of the patch cancel exits on the other. The assisted proof uses this at one exceptional kind of site.
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.96\linewidth]{chordfig.pdf}
-\caption{Chords of one patch (schematic). Left: a line enters and leaves one sphere at exposed points with directions $u,v$, so the chord has length $r\delta$. Right: the chord (original) and its copy shifted by $s>r\delta$ (translated). Only the length $r\delta$ is lost. Counting $s$ at the entry overestimates this by $s-r\delta$ (saving).}\label{fig:chord}
+\includegraphics[width=0.96\linewidth]{Fig3.pdf}
+\caption{Chords of one patch (schematic). Left: a line enters and leaves one sphere at exposed points with directions $u,v$, so the chord has length $r\delta$. Right: the chord (original) and its copy shifted by $s>r\delta$ (translated). The solid segment below has length $r\delta$ (loss). The dashed segment has length $s-r\delta$ (saving).}\label{fig:chord}
 \end{figure}
 
 \subsection{Averaging}\label{audit:average}
 A site is \emph{full} if it has twelve contacts and \emph{deficient} otherwise.
 Let $j_i\le12$ be the number of contacts of site $i$ and put $m_i=12-j_i$. Suppose that full sites have no exposed part. Then $D>0$. Indeed, take a generic unit vector $w$ and the point $x\in X$ with the largest $w\cdot x$. The part of its sphere near the direction $w$ is exposed, so this site is deficient. The weights $m_i/(2D)$ on the deficient sites sum to one. A site may also pay an amount to a neighbor in contact with it. Let $z_i$ be what site $i$ pays minus what it receives, so that $\sum z_i=0$. 
 
-Dividing the left side of \eqref{audit:translation} by $2n^2$ gives
-exactly $W(V/N)$, where $W(v)=(9\pi v^2/2)^{1/3}$. The function $W$ is
-increasing and concave. Hence, if numbers $v_i$ attached to the deficient
-sites have weighted mean at most $V/N$, then the weighted mean of
-$W(v_i)$ is at most $W(V/N)$. On the right of \eqref{audit:translation}
-we call the term in brackets the charge of site $i$. After division by
-$2n^2$ the volume bounds and the charges must refer to the same sites and
-the same transfers. The two proofs use different radii and different payments.
+Write $Q_i$ for the bracket in \eqref{audit:translation} and $p_i=m_i/(2D)$ for the weights. Suppose $z_i=0$ at full sites and assign positive volumes $v_i$ to deficient sites with $\sum_{m_i>0}p_i v_i\le V/N$. Put $W(v)=(9\pi v^2/2)^{1/3}$. Then
+\[
+ \sum_{m_i>0}p_iW(v_i)\le W(V/N)
+ \le\frac{\pi\ell^2}{9n^2}+\frac{D}{n^2}
+       \sum_{m_i>0}p_i\,\frac{Q_i+z_i}{m_i}.
+\]
+The first inequality uses the concavity and monotonicity of $W$. For the second, divide \eqref{audit:translation} by $2n^2$ and use $\sum_i z_i=0$. The same weights now compare the volume and the charge at each deficient site.
 
-\paragraph{Spherical isoperimetry.}\phantomsection\label{input:iso}For the classical spherical isoperimetric inequalities see \cite{Schmidt} and \cite[Theorem~2.1]{FLM}. Put $T=2\pi$. A set of area $y>0$ on the unit sphere has perimeter at least $H(y)=\sqrt{y(2T-y)}$. Its open neighborhood of radius $b$ has area at least that of the same neighborhood of a round cap of area $y$. As long as this neighborhood is not the whole sphere, its area is $T-(T-y)\cos b+H(y)\sin b$. Afterwards its area is $2T$, so the expression is still a lower bound. For a set bounded by finitely many smooth arcs, the perimeter bound follows from the neighborhood bound as $b\to0$.
 
 \subsection{Volume and chords of one exposed patch}\label{common:patch}
-\subsubsection{Volume}
-A site that exposes much surface also has a large cell. We bound the cell volume $V_i$ from below in terms of the exposed angular area. The bisecting plane between $2x_i$ and another doubled center is called a cutter. Move inward from the outer sphere. Each cutter stays fixed, so the set of directions that it excludes is a cap that shrinks. We need a lower bound on how many directions become free, even when many caps overlap.
+\paragraph{Spherical isoperimetry.}\phantomsection\label{input:iso}For the classical spherical isoperimetric inequalities see \cite{Schmidt} and \cite[Theorem~2.1]{FLM}. Put $T=2\pi$. A set of area $y>0$ on the unit sphere has perimeter at least $H(y)=\sqrt{y(2T-y)}$. Its open neighborhood of radius $b$ has area at least that of the same neighborhood of a round cap of area $y$. As long as this neighborhood is not the whole sphere, its area is $T-(T-y)\cos b+H(y)\sin b$. Afterwards its area is $2T$, so the expression is still a lower bound. For a set bounded by finitely many smooth arcs, the perimeter bound follows from the neighborhood bound as $b\to0$.
 
-Original distances are those in $X$, before the centers are doubled. A site at original distance $q$ has its cutter at distance $q$ in doubled coordinates. At radius $t'>q$ it excludes a cap of angular radius $\arccos(q/t')$. Put
+\subsubsection{Volume}
+A site that exposes much surface also has a large cell. We bound the cell volume $V_i$ from below in terms of the exposed angular area. Move inward from the outer sphere. Each cutter stays fixed, so the set of directions that it excludes is a cap that shrinks. We need a lower bound on how many directions become free, even when many caps overlap.
+
+At radius $t'>q$ the cutter of a site at original distance $q$ excludes a cap of angular radius $\arccos(q/t')$. Put
 \[
  \Delta(t')=\arccos(1/r)-\arccos(1/t') .
 \]
@@ -141,7 +144,7 @@ Indeed the derivative of the left side in $q$ is $1/\sqrt{(t')^2-q^2}-1/\sqrt{r^
 Figure~\ref{fig:shell} shows one cutter. The same angle $\Delta(t')$ works for all cutters at once, so we expand the patch only once. When $y=0$ we use a separate volume bound.
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{shell.pdf}
+\includegraphics[width=\linewidth]{Fig4.pdf}
 \caption{A contact cutter in a radial plane through the doubled center $O$. The solid ray reaches $A$ at radius $r$, the dashed ray reaches $B$ at $t'$. Their angles to the contact direction are $\alpha=\arccos(1/r)$ and $\arccos(1/t')$. On the right the gray arc has length $\Delta(t')$ on the unit sphere. The black arc shows directions already free of this cutter, and there $A$ and $B$ denote the directions of the points $A$ and $B$. A contact cutter ($q=1$) is the worst case.}\label{fig:shell}
 \end{figure}
 
@@ -199,7 +202,7 @@ $2\mathbb E P_3(X\cdot X')=5\|M\|^2-3|\mu|^2\ge0$.
 Terminating decimals in tests denote rationals. For the first proof one can bound $\pi$ by Machin's identity, square roots by squaring and inverse circular functions by forward substitution on monotone intervals. After reduction to $[-\pi/2,\pi/2]$ use the Taylor polynomial of degree 24 with error $(\pi/2)^{25}/25!$ for sine and cosine. For arctangent use reciprocation and half angles, then the alternating sum through degree 39 for arguments at most $\sqrt2-1$. Increase the degree until the printed strict comparisons separate. The comparisons at consecutive integers in Supplement~\ref{hand:cutoffs} need the finer precision stated there. The arithmetic of the second proof is described in Supplement~\ref{sec:replay}.
 
 \subsection{How a free patch shrinks}
-Both proofs need to know how the free area and its perimeter change as the caps grow. A direction is free when no cap covers it. At the final radius the free directions are the exposed ones. The perimeter changes for two reasons. Each circle expands, but each moving corner cuts length from both adjacent arcs. Only the latter effect depends on the angles between arcs.
+Both proofs need to know how the free area and its perimeter change as the caps grow. A direction is free when no cap covers it. At the final radius the free directions are the exposed ones. The perimeter changes for two reasons. Each circle expands, but each moving corner cuts length from both adjacent arcs. Only the latter effect depends on the angles between arcs. When the caps all have radius $v$ and the free region is a single disk, Gauss--Bonnet identifies $J$ below with the sum of the exterior turns of its boundary.
 
 \begin{lemma}[Cap motion]\label{lem:motion}
 Let finitely many fixed directions carry caps of radii $v-\delta_i$ in $(0,\pi/2)$ with constant offsets $\delta_i$. The union of the caps is called the excluded union, and its complement is the free region. On an interval of $v$ with transverse boundary intersections, no triple boundary points and positive free area $y$, write $P$ for free perimeter. For free boundary arcs of lengths $l_i$ and exterior turns $t$, set

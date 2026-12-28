@@ -13,10 +13,10 @@ angular area $y$, and we call $i=\lfloor1000y\rfloor$ its bin.
 
 Two contact neighbors of a site that nearly touch can increase its exposed area, so we let such a pair pay the site. The payment depends on the distance. There are many local cases, and a program does the arithmetic.
 
- The \emph{link} of a site joins its contact directions that are at distance exactly one. It has at most $t_j$ edges, where $t_6=9$, $t_7=11$, $t_8=13$ and the other values are in \eqref{link:edges}. A link with $5\le j\le8$ and $t_j$ edges is called \emph{saturated}. A fan consists of four consecutive triangles about one vertex.
+ The \emph{link} of a site joins its contact directions that are at distance exactly one. It has at most $t_j$ edges, where $t_6=9$, $t_7=11$, $t_8=13$ and the other values appear in Supplement~\ref{link:draw}, equation~\eqref{link:edges}. A link with $5\le j\le8$ and $t_j$ edges is called \emph{saturated}. A fan consists of four consecutive triangles about one vertex.
 
 \subsubsection{Payments}
-Each deficient site receives a fee for every pair of its contact neighbors at distance in $(1,1.26]$. The fee decreases with the distance except for one small step, and it is listed in Supplement~\ref{link:fees}. Its largest value is $0.257$. Each endpoint sends half of the fee along its contact with that site. Denote the total sent and received by $O$ and $I$, and call $z=O-I$ the \emph{net} of the site. A site with $z<0$ receives more than it sends. Then
+Each deficient site receives a fee for every pair of its contact neighbors at distance in $(1,1.26]$. The fee decreases with the distance except for one small step, and it is listed in Supplement~\ref{link:fees}. Its largest value is $0.257$. Each endpoint sends half of the fee along its contact with that site. Denote the total sent and received by $O$ and $I$, and call $z=O-I$ the \emph{net} of the site. Here $z$ is dimensionless. We multiply it by $\lambda$ in \eqref{eq:target}. A site with $z<0$ receives more than it sends. Then
 \[
  z=O-I,\qquad \sum_{i:\,j_i<12}z_i=0,\qquad O\le 0.8(12-j).
 \]

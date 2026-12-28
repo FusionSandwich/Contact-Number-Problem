@@ -3,7 +3,7 @@
 It remains to treat $N<11^9$ in the assisted proof. The large-order argument loses too much there, because $h=r/\ell$ is no longer small. We divide the range of $n=N^{1/3}$ into $39$ intervals, called \emph{panels}. Each panel has its own displacement radius $\ell$, multiplier $\lambda$, reference volume $A_*$ and coefficient $c_0$ (Tables~\ref{tab:panelsA} and~\ref{tab:panelsB}). The aim on a panel is to prove $D>c_0N^{2/3}$. For every local case we check that, at $D=c_0N^{2/3}$, the volume side of \eqref{audit:translation} would exceed the error term plus the charge. Averaging over the sites then gives a contradiction if the claim fails. We use a more careful lower bound for the chord integral and more careful volume bounds than for large orders. All panels use one set of local cases.
 
 \subsubsection{Starting orders}\label{ca:joins}
-Supplement~\ref{ca:prefix} proves $16688E\le N(1000N+42700)$ by summing a positive definite function of the distance over all pairs of sites. At seven and eight sites we need $E\le19$ and $E\le21$. Strachan proved much more, namely that the largest values are $15$ and $18$~\cite[Theorem~1]{Strachan}. To keep the proof self-contained we also give direct arguments. At seven sites a contact graph with at most one missing edge would contain five points at mutual distance one. At eight, the two ends of each contact have many common neighbors when $E$ is large (Supplement~\ref{ca:prefix}). The deficits at orders 2 through 18 are therefore at least
+Supplement~\ref{ca:prefix} proves $16688E\le N(1000N+42700)$ by summing a positive definite function of the distance over all pairs of sites. At seven and eight sites we need $E\le19$ and $E\le21$. Strachan proved much more, namely that the largest values are $15$ and $18$ (Theorem~1 of \href{https://arxiv.org/abs/2609.31331v1}{arXiv:2609.31331v1}). To keep the proof self-contained we also give direct arguments. At seven sites a contact graph with at most one missing edge would contain a $K_5$. Its five points at mutual distance one would form a regular four-simplex, impossible in $\R^3$. At eight, the two ends of each contact have many common neighbors when $E$ is large (Supplement~\ref{ca:prefix}). The deficits at orders 2 through 18 are therefore at least
 \[(11,15,18,20,21,23,27,27,29,31,33,35,37,39,40,42,43),\]
 and cubing shows that each exceeds $6.240N^{2/3}$.
 
@@ -27,7 +27,7 @@ Let $N$ be the smallest order at which the claim fails, and put $c=D/N^{2/3}\le 
 For a row let $C_*$ be its bound for the charge per missing contact, including $\lambda z/m$ and the error terms in $h$, and let $U$ be its volume bound and $H_{\rm inc}$ its bound for the number of chosen pairs. At $x=1/n$ put
 \[
 \begin{aligned}
- v&=A_*+2cx\{(U-5.55)-(A_*-5.55)(2+H_{\rm inc})/2\}/m,\\
+ v&=A_*+2cx\{U-A_*-\tfrac12(A_*-5.55)H_{\rm inc}\}/m,\\
  R_*&=0.349066\,\ell^2x^2+c\,C_* .
 \end{aligned}
 \]

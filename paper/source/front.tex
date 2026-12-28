@@ -66,14 +66,14 @@ Khan~\cite{BK}. Bezdek~\cite{Bezdek2012} showed that the deficit of
 an arbitrary packing is at least of order $N^{2/3}$, and Bezdek and
 Reid~\cite{BR} proved $d_3(N)>0.926$ for every $N\ge2$.
 For lattice packings they obtained the larger constant $3.665\ldots$.
-For centers in the face-centered cubic lattice Strachan~\cite[Theorem~4]{Strachan} improved this to $6/\sqrt[6]2=5.345\ldots$ at every order. Theorem~\ref{claim:C} gives a larger constant than this for arbitrary packings.
+For centers in the face-centered cubic lattice Strachan (\href{https://arxiv.org/abs/2609.31331v1}{arXiv:2609.31331v1}, Theorem~4) improved this to $6/\sqrt[6]2=5.345\ldots$ at every order. Theorem~\ref{claim:C} gives a larger constant than this for arbitrary packings.
 Clusters cut from the same lattice show that
 $d_3(N)<\sqrt[3]{486}=7.862\ldots$ for infinitely many
 $N$~\cite{Bezdek2012,BR}. For centers in the face-centered cubic lattice,
-Strachan~\cite[Theorem~5]{Strachan} determined the smallest deficit asymptotically as
+Strachan (Theorem~5 of the same preprint) determined the smallest deficit asymptotically as
 $(1+o(1))\,6\sqrt[3]{2}\,N^{2/3}$ and gave constructions with
 $d_3(N)<6\sqrt[3]{2}=7.5595\ldots$ along an infinite
-sequence~\cite[Theorem~6]{Strachan}. Hence $\kappa_3\le6\sqrt[3]{2}$. See Figure~\ref{fig:landscape}.
+sequence (Theorem~6). Hence $\kappa_3\le6\sqrt[3]{2}$. See Figure~\ref{fig:landscape}.
 Both arguments apply to every unit-separated set in $\R^3$. We impose no condition on the contact graph, the orientation of the contacts or the positions of the centers beyond their separation.
 \begin{theorem}[Analytical]\label{claim:A}
 Let $N\ge1$ be an integer.
@@ -96,26 +96,28 @@ Let $N\ge2$ be an integer.
 \end{enumerate}
 \end{theorem}\end{samepage}
 \begin{theorem}[Computer-assisted]\label{claim:D}
-With $\varepsilon=0.06082/\sqrt2$,
+With $\varepsilon=0.06082/\sqrt2$ from the contact flow in Section~\ref{sec:current},
 \[
  \kappa_3\ge\frac{(144\pi)^{1/3}}{1.23}\bigl((1+\varepsilon/4)^2(1+\varepsilon)\bigr)^{1/3}=6.374668297575\ldots .
 \]
 \end{theorem}
 \begin{figure}[!hb]
 \centering
-\includegraphics[width=\linewidth]{limits.pdf}
+\includegraphics[width=\linewidth]{Fig1.pdf}
 \caption{Coefficients $q$ with $6N-E\ge qN^{2/3}$. Filled dots are lower bounds: Bezdek and Reid for arbitrary and for lattice packings, the two parts of Theorems~\ref{claim:A} and~\ref{claim:C}, and Theorem~\ref{claim:D}. Strachan's bound $5.345\ldots$ for the face-centered cubic lattice would lie next to Theorem~\ref{claim:A}(ii) and is not drawn. Open squares mark limiting values along sequences of face-centered cubic clusters. The dashed line marks the ceiling $(54\sqrt3\,\pi)^{1/3}=6.648\ldots$ of Proposition~\ref{prop:reach}, which applies to this method only.}\label{fig:landscape}
 \end{figure}
-At $N=1$ the deficit is six, so Theorem~\ref{claim:A}(i) holds there and Theorem~\ref{claim:C}(i) must start at two. The minimum at each order runs over arbitrary components and includes isolated sites. The limits are lower bounds for $\kappa_3$. We do not claim that they hold at every order. Theorems~\ref{claim:C} and~\ref{claim:D} are stronger than Theorem~\ref{claim:A}, but they rely on interval arithmetic and on three known results with computer-assisted proofs. One of them is Hales' classification of twelve-neighbor shells (Theorem~\ref{thm:hales-shell}), whose full proof is so far available only as a preprint. Theorem~\ref{claim:A} uses none of this. The classification enters Theorem~\ref{claim:C} only through the cell volume $4\sqrt2$ of Lemma~\ref{lem:nativecell}. If every cell is credited with the published value $5.55$ instead, Section~\ref{sec:square-price} still gives $\kappa_3\ge W(5.55)/1.23=6.162\ldots$, where $W(v)=(9\pi v^2/2)^{1/3}$.
+At $N=1$ the deficit is six, so Theorem~\ref{claim:A}(i) holds there and Theorem~\ref{claim:C}(i) must start at two. The minimum at each order runs over arbitrary components and includes isolated sites. The limits are lower bounds for $\kappa_3$. We do not claim that they hold at every order.
 
-It is open whether arbitrary packings can have more contacts than the best clusters from the face-centered cubic lattice. Strachan~\cite[Conjecture~1]{Strachan} conjectures that they cannot when $N$ is large, which would give $\kappa_3=6\sqrt[3]2$. Proposition~\ref{prop:reach} shows that our method cannot decide this. The estimates considered in Section~\ref{sec:reach} cannot pass $(54\sqrt3\,\pi)^{1/3}=6.648\ldots$, whatever local estimates are used.
+Theorems~\ref{claim:C} and~\ref{claim:D} are stronger than Theorem~\ref{claim:A}, but they rely on interval arithmetic and on three known results with computer-assisted proofs. One of them is Hales' classification of twelve-neighbor shells (Theorem~\ref{thm:hales-shell}), whose full proof is so far available only as a preprint. Theorem~\ref{claim:A} uses none of this. The classification enters Theorem~\ref{claim:C} only through the cell volume $4\sqrt2$ of Lemma~\ref{lem:nativecell}. If every cell is credited with the published value $5.55$ instead, Section~\ref{sec:square-price} still gives $\kappa_3\ge W(5.55)/1.23=6.162\ldots$, where $W(v)=(9\pi v^2/2)^{1/3}$.
+
+It is open whether arbitrary packings can have more contacts than the best clusters from the face-centered cubic lattice. Strachan (Conjecture~1 in \href{https://arxiv.org/abs/2609.31331v1}{arXiv:2609.31331v1}) conjectures that they cannot when $N$ is large, which would give $\kappa_3=6\sqrt[3]2$. Proposition~\ref{prop:reach} shows that our method cannot decide this. The estimates considered in Section~\ref{sec:reach} cannot pass $(54\sqrt3\,\pi)^{1/3}=6.648\ldots$, whatever local estimates are used.
 
 \subsection{The idea of the proofs}\label{sec:idea}
 Double all distances, so that the balls have radius one. Then enlarge each ball to a radius $r>1$ and let $U$ be their union. Every site owns a definite share of the volume of $U$, so this volume is of order $N$. For a suitable $r$, the sphere of a site with twelve contacts has zero exposed area. A site with fewer contacts may expose some of its sphere, and the exposed area is at most a constant times the number of missing contacts. The surface area of $U$ is therefore at most a constant times $2D$. By the isoperimetric inequality it is also at least $(36\pi)^{1/3}|U|^{2/3}$. Hence $D$ is at least a multiple of $N^{2/3}$. This is the approach of~\cite{Bezdek2012,BR}. We first describe the three steps common to the finite bounds. A flow along contacts then gives Theorem~\ref{claim:D}.
 
 \emph{A finer isoperimetric step.} The isoperimetric inequality charges a site for its whole exposed area, wherever that area lies. Consider instead the average volume lost when $U$ is translated by a random vector. By Riesz rearrangement this loss is at least that of a ball of the same volume. It is also at most a sum of contributions of the individual spheres (Proposition~\ref{audit:loss}). Comparing the two bounds gives an inequality of isoperimetric type.
 
-Call the exposed part of one sphere its patch. For a patch of positive area, the contribution after normalization is smaller than the area. To see why, follow a line parallel to the translation. If it enters and leaves through the same patch, the two crossings contribute with opposite signs. Each affects a segment as long as the translation. When the translation is longer than the chord between the crossings, these segments overlap and their contributions cancel on the overlap. Shorter chords give a larger saving. Averaging over directions before taking absolute values gives further cancellation. In the limit only the length of the \emph{vector area} of the patch remains, that is, of the integral of the unit normal over the patch.
+Call the exposed part of one sphere its patch. For a patch of positive area, the contribution after normalization is smaller than the area. To see why, follow a line parallel to the translation. If it enters and leaves through the same patch, the two crossings contribute with opposite signs. Each affects a segment as long as the translation. When the translation is longer than the chord between the crossings, these segments overlap and their contributions cancel on the overlap (Figure~\ref{fig:chord}). Shorter chords give a larger saving. Averaging over directions before taking absolute values gives further cancellation. In the limit only the length of the \emph{vector area} of the patch remains, that is, of the integral of the unit normal over the patch.
 
 \emph{Local estimates.} We seek an upper bound on the exposed area per missing contact. On the sphere of a site, each neighboring ball covers a cap, and the exposed part is the free region that remains. To bound its area we start with smaller caps, where the free region is easy to estimate. We then let the caps grow to full size and follow how the free region shrinks. A combination of its area and perimeter changes monotonically (Lemma~\ref{lem:motion}). Two contact neighbors of a site may nearly touch each other. Their caps then overlap almost as much as the caps of two touching neighbors, and more of the sphere can stay exposed. In this case each of the two neighbors takes over a small part of the charge of the site. We call this a payment. Each of the two is a nearby noncontact neighbor of the other, which lowers its own exposure, so it can afford the payment. The payments cancel when we sum over all sites.
 
@@ -129,7 +131,7 @@ Call the exposed part of one sphere its patch. For a patch of positive area, the
 \footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}p{0.1\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}\toprule
 Theorem & Main steps & Outside results & Computer\\\midrule
-\ref{claim:A} & Pole estimate (Lemma~\ref{lem:pole}), exposure (Proposition~\ref{hand:exposed}), averaging (Section~\ref{hand:transfer}) & none & only for arithmetic that can be checked by hand\\[2pt]
+\ref{claim:A} & Pole estimate (Lemma~\ref{lem:pole}), exposure (Proposition~\ref{hand:exposed}), averaging (Section~\ref{hand:transfer}) & none & none required\\[2pt]
 \ref{claim:C} & Net tables (Proposition~\ref{link:tables}), special and ordinary sites (Lemma~\ref{lem:special}, Proposition~\ref{ca:aggregate}), panels (Proposition~\ref{ca:panel}) & annulus inequality, shell classification, cell volume (Section~\ref{ca:imports}) & interval arithmetic, about one minute\\[2pt]
 \ref{claim:D} & all local results for Theorem~\ref{claim:C} except the panels, full and deficient sites with a flow (Lemmas~\ref{lem:ring} and~\ref{lem:local-current}) & the same, and optimal transport & the same, and a search of about two hours\\
 \bottomrule\end{tabular}\end{table}

@@ -6,3 +6,8 @@ __pycache__/
 *.aux
 *.log
 *.out
+/paper/build/
+/paper/source/sn-jnl.cls
+/paper/source/referee.tex
+/paper/source/supplement.tex
+/paper/source/contact_deficits.tex
